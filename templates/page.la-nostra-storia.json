@@ -1,0 +1,113 @@
+{
+  "sections": {
+    "intro": {
+      "type": "vn-intro",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "is_page_title": true,
+        "eyebrow": "La nostra storia",
+        "heading": "Villa Niccolai, tra Milano e la Toscana.",
+        "text": "<p>Un brand di accessori dal design innovativo e dal lusso non convenzionale. Le nostre borse sono disegnate a Milano e realizzate interamente a mano in Toscana, da artigiani che conoscono le stoffe come un ebanista conosce il legno.</p>",
+        "alignment": "left",
+        "padding_top": 96,
+        "padding_bottom": 48
+      }
+    },
+    "how": {
+      "type": "vn-intro",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "label": "Milano",
+            "title": "Il disegno",
+            "text": "La forma si disegna e la stoffa si sceglie, una pezza alla volta."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "label": "Toscana",
+            "title": "La mano",
+            "text": "Artigiani esperti tagliano, cuciono e bordano ogni borsa a mano."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "label": "Una stoffa, una borsa",
+            "title": "La pezza",
+            "text": "Le stoffe arrivano in pezze limitate: quando la pezza finisce, quella borsa non si ripete."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "label": "A casa tua",
+            "title": "La consegna",
+            "text": "Spedita con tracking e consegnata in Italia entro 7 giorni lavorativi."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "eyebrow": "Il nostro approccio",
+        "heading": "Dove la moda incontra l'interior design.",
+        "alignment": "left",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    },
+    "materials": {
+      "type": "vn-intro",
+      "blocks": {
+        "m1": {
+          "type": "step",
+          "settings": {
+            "title": "Velluti, broccati e sete jacquard",
+            "text": "Stoffe nate per l'arredo, portate nella moda: velluti d'imbottito, jacquard, il broccato di seta di San Leucio."
+          }
+        },
+        "m2": {
+          "type": "step",
+          "settings": {
+            "title": "Tela toscana di ginestra",
+            "text": "Tela tessuta con la fibra della ginestra, la pianta che a maggio colora di giallo le colline toscane."
+          }
+        },
+        "m3": {
+          "type": "step",
+          "settings": {
+            "title": "Pelli, cavallino e shearling",
+            "text": "Per l'inverno: naplak lucido, cavallino, shearling bordeaux, con interni in seta stampata."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "settings": {
+        "eyebrow": "Le materie",
+        "heading": "Stoffe che non si ripetono.",
+        "link_label": "Scopri la collezione",
+        "link": "/collections/all",
+        "alignment": "left",
+        "padding_top": 48,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "how",
+    "materials"
+  ]
+}

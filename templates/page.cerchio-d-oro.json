@@ -1,0 +1,69 @@
+{
+  "sections": {
+    "intro": {
+      "type": "vn-intro",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "48 ore prima",
+            "text": "Ogni nuovo pezzo arriva a te due giorni prima di comparire sul sito. Rispondi alla lettera per riservarlo."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "Appuntamenti privati",
+            "text": "A Milano, per vedere e provare i pezzi con calma, con qualcuno dell'atelier."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "title": "Una persona, non un call center",
+            "text": "Ti risponde l'atelier, via email, e ricorda i tuoi gusti."
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "title": "Poche lettere, solo belle",
+            "text": "Una o due al mese, mai di più. Ti cancelli con un clic."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "is_page_title": true,
+        "eyebrow": "Il Cerchio d'Oro",
+        "heading": "I nuovi pezzi li vedi per prima.",
+        "text": "<p>Ogni nuova borsa nasce da una stoffa che non tornerà. Il Cerchio d'Oro è il modo in cui le nostre clienti e i nostri clienti la vedono per primi.</p>",
+        "alignment": "left",
+        "padding_top": 96,
+        "padding_bottom": 48
+      }
+    },
+    "signup": {
+      "type": "vn-signup",
+      "settings": {
+        "eyebrow": "Gratuito",
+        "heading": "Entra nel Cerchio",
+        "button_label": "Entra nel Cerchio",
+        "note": "Una o due lettere al mese. Ti cancelli quando vuoi.",
+        "tag": "cerchio-d-oro",
+        "dark": true,
+        "padding_top": 80,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "signup"
+  ]
+}
