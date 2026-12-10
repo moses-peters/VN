@@ -1,0 +1,23 @@
+{%- comment -%} The four promises, all true to the store's own policies. {%- endcomment -%}
+<ul class="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4 {% if dark %}text-ivory{% else %}text-ink{% endif %}">
+  <li class="flex flex-col gap-2.5">
+    {% render 'vn-icon', name: 'hand', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+    <p class="eyebrow">⟦Fatta a mano in Toscana‖Handmade in Tuscany⟧</p>
+    <p class="text-xs leading-relaxed {% if dark %}text-ivory/65{% else %}text-stone{% endif %}">⟦Disegnata a Milano.‖Designed in Milan.⟧</p>
+  </li>
+  <li class="flex flex-col gap-2.5">
+    {% render 'vn-icon', name: 'truck', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+    <p class="eyebrow">⟦Consegna in 7 giorni‖Delivered in 7 days⟧</p>
+    <p class="text-xs leading-relaxed {% if dark %}text-ivory/65{% else %}text-stone{% endif %}">⟦In Italia, giorni lavorativi, con tracking.‖Within Italy, working days, tracked.⟧</p>
+  </li>
+  <li class="flex flex-col gap-2.5">
+    {% render 'vn-icon', name: 'rotate-ccw', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+    <p class="eyebrow">⟦Reso entro 14 giorni‖14 days to return⟧</p>
+    <p class="text-xs leading-relaxed {% if dark %}text-ivory/65{% else %}text-stone{% endif %}">⟦Rimborso completo del prezzo.‖Full refund of the price.⟧</p>
+  </li>
+  <li class="flex flex-col gap-2.5">
+    {% render 'vn-icon', name: 'lock', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+    <p class="eyebrow">⟦Pagamento sicuro‖Secure payment⟧</p>
+    <p class="text-xs leading-relaxed {% if dark %}text-ivory/65{% else %}text-stone{% endif %}">⟦Carte e checkout Shopify.‖Cards, on Shopify's checkout.⟧</p>
+  </li>
+</ul>

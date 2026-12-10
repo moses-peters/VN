@@ -1,0 +1,84 @@
+{%- comment -%} Bag drawer, Gold Circle invitation, floating WhatsApp, notices and the cookie banner. vn.js opens and fills them. {%- endcomment -%}
+{%- assign wa_hello = ⟪Buongiorno Villa Niccolai, ‖Hello Villa Niccolai, ⟫ -%}
+
+{%- comment -%} Bag drawer {%- endcomment -%}
+<div class="fixed inset-0 z-[65]" role="dialog" aria-modal="true" aria-label="{{ ⟪La tua borsa‖Your bag⟫ }}" data-vn-cart hidden>
+  <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
+  <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory">
+    <div class="flex h-14 shrink-0 items-center justify-between border-b border-border px-5 md:h-16 md:px-8">
+      <p class="eyebrow">⟦La tua borsa‖Your bag⟧<span class="text-stone" data-vn-cart-count></span></p>
+      <button type="button" class="-mr-1.5 p-1.5" aria-label="{{ ⟪Chiudi‖Close⟫ }}" data-vn-close data-vn-focus>
+        {% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}
+      </button>
+    </div>
+    <div class="flex flex-1 flex-col items-center justify-center px-8 text-center" data-vn-cart-empty>
+      <p class="font-display text-2xl">⟦La borsa è vuota‖Your bag is empty⟧</p>
+      <p class="mt-3 text-sm text-stone">⟦Ogni pezzo esiste una volta sola. Trova il tuo.‖Every piece exists once. Find yours.⟧</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn-solid mt-8">⟦Scopri la collezione‖Discover the collection⟧</a>
+    </div>
+    <ul class="flex-1 divide-y divide-border overflow-y-auto px-5 md:px-8" data-vn-cart-lines hidden></ul>
+    <div class="space-y-4 border-t border-border px-5 py-6 md:px-8" data-vn-cart-foot hidden>
+      <div class="flex items-baseline justify-between">
+        <p class="eyebrow">⟦Subtotale‖Subtotal⟧</p>
+        <p class="text-base" data-vn-cart-subtotal></p>
+      </div>
+      {% render 'vn-shipping-note' %}
+      {% render 'vn-checkout-button' %}
+      <p class="text-center text-xs text-destructive" data-vn-cart-allsold hidden>⟦I pezzi nella borsa hanno trovato casa.‖The pieces in your bag have found their home.⟧</p>
+      <div class="flex items-center justify-between text-xs">
+        <a href="{{ routes.cart_url }}" class="underline-offset-4 hover:underline">⟦Vedi la borsa‖View bag⟧</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 underline-offset-4 hover:underline" data-vn-cart-wa>
+          {% render 'vn-icon', name: 'message-circle', class: 'h-3.5 w-3.5', stroke: 1.5 %} ⟦Domande? WhatsApp‖Questions? WhatsApp⟧
+        </a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+{%- comment -%} Gold Circle invitation: once per visitor, after 25 seconds, at 60% of a page, or on exit intent. {%- endcomment -%}
+<div class="animate-fade-in fixed inset-0 z-[70] flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4" data-vn-popup hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="gc-title" class="animate-fade-up relative grid w-full max-w-3xl overflow-hidden bg-ivory text-ink sm:grid-cols-[1fr_1.1fr]" data-vn-stop>
+    <button aria-label="{{ ⟪Chiudi‖Close⟫ }}" type="button" class="absolute right-3 top-3 z-10 p-1.5 hover:opacity-60" data-vn-close data-vn-focus>
+      {% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}
+    </button>
+    <div class="relative hidden bg-tile sm:block">
+      {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI__261101_VILLA_NICCOLAI_16942_phgianlucapezzato_rework_1110.jpg?v=1794406750', alt: '', class: 'absolute inset-0 h-full w-full', width: 900 %}
+    </div>
+    <div class="p-7 pt-12 sm:p-10 sm:pt-14">
+      <p class="eyebrow">⟦Il Cerchio d'Oro‖The Gold Circle⟧</p>
+      <h2 id="gc-title" class="mt-4 font-display text-3xl leading-tight">⟦I nuovi pezzi, prima di tutti.‖New pieces, before anyone else.⟧</h2>
+      <p class="mt-4 text-sm leading-relaxed text-stone">⟦Entra nel Cerchio d'Oro: ogni nuovo pezzo ti arriva 48 ore prima del sito, con l'invito agli appuntamenti privati a Milano. Una o due lettere al mese.‖Join the Gold Circle: every new piece reaches you 48 hours before the site, with an invitation to private appointments in Milan. One or two letters a month.⟧</p>
+      <div class="mt-6">{% render 'vn-signup-form', source: 'popup' %}</div>
+      <button type="button" class="mt-5 text-xs text-stone underline underline-offset-4 hover:text-ink" data-vn-close>⟦No grazie, continuo a guardare‖No thanks, I'll keep browsing⟧</button>
+    </div>
+  </div>
+</div>
+
+{%- comment -%} Floating WhatsApp: not on product pages (they have their own link), and it steps aside at the footer. {%- endcomment -%}
+{%- unless template.name == 'product' -%}
+  <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hello | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ⟪Scrivici su WhatsApp‖Message us on WhatsApp⟫ }}" data-vn-wa-float class="fixed bottom-4 right-4 z-40 flex h-11 items-center gap-2.5 border border-border bg-ivory px-3.5 text-ink shadow-[0_6px_24px_-12px_oklch(0_0_0/0.35)] transition-[opacity,background-color,color,border-color] duration-300 hover:border-ink hover:bg-ink hover:text-ivory md:bottom-6 md:right-6">
+    {% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4', stroke: 1.5 %}
+    <span class="eyebrow hidden sm:inline">⟦Parla con noi‖Talk to us⟧</span>
+  </a>
+{%- endunless -%}
+
+{%- comment -%} A short message at the bottom of the screen (e.g. a piece that just sold). {%- endcomment -%}
+<div class="fixed inset-x-3 bottom-20 z-[80] mx-auto max-w-md animate-fade-up sm:bottom-6" role="status" aria-live="polite" data-vn-notice hidden>
+  <div class="flex items-start gap-3 bg-ink px-5 py-4 text-[0.8125rem] text-ivory shadow-xl">
+    <p class="flex-1 leading-relaxed" data-text></p>
+    <button type="button" aria-label="{{ ⟪Chiudi‖Close⟫ }}" data-vn-close>{% render 'vn-icon', name: 'x', class: 'h-4 w-4' %}</button>
+  </div>
+</div>
+
+{%- comment -%} Only technical cookies are used: language, bag, saved pieces. {%- endcomment -%}
+<div class="fixed inset-x-3 bottom-3 z-[55] mx-auto max-w-xl sm:bottom-5" role="region" aria-label="Cookie" data-vn-cookies hidden>
+  <div class="flex items-center gap-4 border border-border bg-ivory px-4 py-3 text-[0.6875rem] leading-snug text-ink shadow-lg sm:text-xs">
+    <p class="flex-1">⟦Usiamo solo i cookie tecnici che servono al sito: lingua, borsa e preferiti. Nessuna profilazione. ‖We only use the technical cookies the site needs: language, bag and saved pieces. No profiling. ⟧<a href="{{ settings.vn_privacy }}" target="_blank" rel="noopener noreferrer" class="underline">Privacy</a></p>
+    <button type="button" class="btn-solid shrink-0 !min-h-0 !px-4 !py-2.5" data-vn-close>⟦Ho capito‖Got it⟧</button>
+  </div>
+</div>
+
+{%- form 'localization', id: 'vn-localization', class: 'hidden' -%}
+  <input type="hidden" name="locale_code" value="{{ request.locale.iso_code }}">
+  <input type="hidden" name="return_to" value="{{ request.path }}">
+{%- endform -%}

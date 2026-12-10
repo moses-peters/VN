@@ -1,0 +1,8 @@
+{%- comment -%}no-prelude A fold on the product page: render 'vn-fold', title:, body:, open: {%- endcomment -%}
+<details class="group border-b border-border"{% if open %} open{% endif %}>
+  <summary class="eyebrow flex cursor-pointer list-none items-center justify-between py-5 [&::-webkit-details-marker]:hidden">
+    {{ title }}
+    {% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 transition group-open:rotate-180', stroke: 1.25 %}
+  </summary>
+  <div class="pb-5 text-[0.8125rem] leading-relaxed text-stone">{{ body }}</div>
+</details>

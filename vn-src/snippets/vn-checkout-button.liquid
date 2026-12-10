@@ -1,0 +1,10 @@
+{%- comment -%} Re-checks stock with Shopify, then opens the store's secure checkout (vn.js). tone: 'line' when it sits under another main button. {%- endcomment -%}
+{%- liquid
+  assign lbl = label
+  if lbl == blank
+    assign lbl = ⟪Pagamento sicuro‖Secure checkout⟫
+  endif
+-%}
+<button type="button" class="{% if tone == 'line' %}btn-line{% else %}btn-solid{% endif %} w-full {{ class }}" data-vn-checkout data-label="{{ lbl | escape }}" data-busy="{{ ⟪Verifico la disponibilità…‖Checking availability…⟫ }}">
+  {% render 'vn-icon', name: 'lock', class: 'h-3.5 w-3.5', stroke: 1.5 %}<span data-label>{{ lbl }}</span>
+</button>

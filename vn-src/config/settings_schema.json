@@ -1,0 +1,23 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Villa Niccolai",
+    "theme_version": "1.0.0",
+    "theme_author": "Villa Niccolai",
+    "theme_documentation_url": "https://villaniccolaibrand.com",
+    "theme_support_url": "https://villaniccolaibrand.com"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "text", "id": "vn_email", "label": "Contact email", "default": "info@villaniccolai.com" },
+      { "type": "text", "id": "vn_whatsapp", "label": "WhatsApp number (digits only)", "default": "393201710290" },
+      { "type": "text", "id": "vn_phone", "label": "Phone (as shown)", "default": "+39 320 171 0290" },
+      { "type": "url", "id": "vn_instagram", "label": "Instagram", "default": "https://www.instagram.com/villaniccolai_brand/" },
+      { "type": "text", "id": "vn_privacy", "label": "Privacy policy link", "default": "https://villaniccolaibrand.com/policies/privacy-policy" },
+      { "type": "text", "id": "vn_vat", "label": "Partita IVA (shown in the footer when set)" },
+      { "type": "checkbox", "id": "vn_international_shipping", "label": "Ships outside Italy", "default": false },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  }
+]

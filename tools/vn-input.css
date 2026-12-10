@@ -1,0 +1,342 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../work/villa-niccolai-theme/layout";
+@source "../work/villa-niccolai-theme/sections";
+@source "../work/villa-niccolai-theme/snippets";
+@source "../work/villa-niccolai-theme/templates";
+@source "../work/villa-niccolai-theme/assets/vn.js";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-tile: var(--tile);
+  --font-display: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --color-ink: var(--ink);
+  --color-ivory: var(--ivory);
+  --color-stone: var(--stone);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * The look is editorial and monochrome: white paper, near-black type, grey product tiles,
+ * hairlines and square corners. The photographs carry the colour.
+ * - ink: type, solid buttons, dark bands. ivory: the white paper (and type on photos).
+ * - tile: the grey behind product photographs. stone: quiet secondary type.
+ */
+:root {
+  --radius: 0px;
+  --ivory: oklch(1 0 0);
+  --ink: oklch(0.16 0 0);
+  --stone: oklch(0.47 0 0);
+  --tile: oklch(0.955 0 0);
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: oklch(0.975 0 0);
+  --card-foreground: var(--ink);
+  --popover: var(--ivory);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--tile);
+  --secondary-foreground: var(--ink);
+  --muted: var(--tile);
+  --muted-foreground: var(--stone);
+  --accent: var(--tile);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.52 0.19 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.8 0 0);
+  --ring: var(--ink);
+  --chart-1: var(--ink);
+  --chart-2: oklch(0.4 0 0);
+  --chart-3: oklch(0.55 0 0);
+  --chart-4: oklch(0.7 0 0);
+  --chart-5: oklch(0.85 0 0);
+  --sidebar: var(--ivory);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--tile);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* Headlines are set tight; a tracking-* class on the element still wins. */
+  .font-display {
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Small uppercase labels: section names, product lines, navigation. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .btn-solid,
+  .btn-light,
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.85rem 1.75rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .btn-solid {
+    background: var(--ink);
+    color: var(--ivory);
+    border: 1px solid var(--ink);
+  }
+  .btn-solid:hover {
+    background: oklch(0.3 0 0);
+    border-color: oklch(0.3 0 0);
+  }
+  /* For photographs and dark bands. */
+  .btn-light {
+    background: var(--ivory);
+    color: var(--ink);
+    border: 1px solid var(--ivory);
+  }
+  .btn-light:hover {
+    background: oklch(0.92 0 0);
+    border-color: oklch(0.92 0 0);
+  }
+  .btn-line {
+    border: 1px solid currentColor;
+  }
+  .btn-line:hover {
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
+  .btn-solid:disabled,
+  .btn-light:disabled,
+  .btn-line:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  /* A text link set as a call to action: uppercase, underlined. */
+  .link-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+    transition: opacity 0.2s ease;
+  }
+  .link-cta:hover {
+    opacity: 0.65;
+  }
+  .field {
+    width: 100%;
+    border: 1px solid var(--input);
+    background: var(--ivory);
+    padding: 0.8rem 0.9rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field::placeholder {
+    color: oklch(0.6 0 0);
+  }
+  .field:focus {
+    border-color: var(--ink);
+  }
+  /* The page column: wide, with generous side margins. */
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 90rem;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+  /* Horizontal tracks (lookbook) start in line with the page content and peek past the edge. */
+  .track-gutter {
+    padding-inline: calc(max(0px, (100% - 90rem) / 2) + 1rem);
+    scroll-padding-inline: calc(max(0px, (100% - 90rem) / 2) + 1rem);
+  }
+  @media (min-width: 768px) {
+    .track-gutter {
+      padding-inline: calc(max(0px, (100% - 90rem) / 2) + 2.5rem);
+      scroll-padding-inline: calc(max(0px, (100% - 90rem) / 2) + 2.5rem);
+    }
+  }
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.45s ease;
+    padding-bottom: 2px;
+  }
+  .link-underline:hover,
+  .link-underline[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease both;
+}
+@keyframes slide-from-left {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+@keyframes slide-from-right {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+.animate-from-left {
+  animation: slide-from-left 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.animate-from-right {
+  animation: slide-from-right 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* Sections ease in as they scroll into view, where the browser supports it (no JavaScript). */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-up, .animate-fade-in, .animate-from-left, .animate-from-right { animation: none; }
+}
+
+/* Shopify theme additions */
+.shopify-challenge__container { padding-block: 4rem; }
+[hidden] { display: none !important; }

@@ -1,0 +1,1798 @@
+{
+ "PRODUCTS": [
+  {
+   "handle": "gioda-maxi-in-cotone-stampato-e-velluto-1",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in cotone stampato equestre e velluto bordeaux",
+    "en": "Gioda Maxi tote in equestrian print cotton and burgundy velvet"
+   },
+   "variantId": 55415701012818,
+   "shopTitle": "Gioda Maxi in Cotone Stampato e Velluto",
+   "title": {
+    "it": "Gioda Maxi · Equitazione e bordeaux",
+    "en": "Gioda Maxi · Equestrian, Bordeaux"
+   },
+   "line": "Gioda Maxi",
+   "collection": "AI26",
+   "price": 510,
+   "available": true,
+   "family": "printed",
+   "colour": {
+    "it": "Stampa equestre, bordi bordeaux",
+    "en": "Equestrian print, bordeaux edges"
+   },
+   "material": {
+    "it": "Cotone stampato, interno in velluto",
+    "en": "Printed cotton, velvet interior"
+   },
+   "description": {
+    "it": "Realizzata in cotone stampato a tema equestre, con bordi bordeaux. L'interno è interamente foderato in velluto: la Gioda diventa double-face e si porta anche à l'envers.",
+    "en": "Cut from equestrian-print cotton with bordeaux edges. Fully lined in velvet, so the Gioda becomes double-faced and can be worn à l'envers."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano sull'etichetta",
+     "en": "Logo hand-printed on the label"
+    }
+   ],
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17114.jpg?v=1794406363"
+   ],
+   "createdAt": "2026-11-11"
+  },
+  {
+   "handle": "gioda-medium-in-cavallino",
+   "seoName": {
+    "it": "Borsa Gioda Medium in cavallino blu",
+    "en": "Gioda Medium bag in blue pony hair"
+   },
+   "variantId": 55415648059730,
+   "shopTitle": "Gioda Medium in Cavallino",
+   "title": {
+    "it": "Gioda Medium · Cavallino blu",
+    "en": "Gioda Medium · Blue Pony Hair"
+   },
+   "line": "Gioda Medium",
+   "collection": "AI26",
+   "price": 780,
+   "available": true,
+   "family": "leather",
+   "colour": {
+    "it": "Blu, bordi tono su tono",
+    "en": "Blue, tone-on-tone edges"
+   },
+   "material": {
+    "it": "Cavallino, fodera in seta stampata",
+    "en": "Pony hair (cavallino), printed silk lining"
+   },
+   "description": {
+    "it": "Realizzata in cavallino blu, un materiale dalla texture inconfondibile che dà profondità al colore. Bordi blu tono su tono, interno foderato in seta stampata.",
+    "en": "Cut from blue pony hair, whose texture gives the colour real depth. Tone-on-tone blue edges and a printed silk lining."
+   },
+   "details": [
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano sull'etichetta",
+     "en": "Logo hand-printed on the label"
+    }
+   ],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17094.jpg?v=1794406253"
+   ],
+   "createdAt": "2026-11-11"
+  },
+  {
+   "handle": "gioda-medium-in-shearling",
+   "seoName": {
+    "it": "Borsa Gioda Medium in broccato di San Leucio",
+    "en": "Gioda Medium bag in San Leucio silk brocade"
+   },
+   "variantId": 55415593075026,
+   "shopTitle": "Gioda Medium in Shearling",
+   "title": {
+    "it": "Gioda Medium · Broccato di San Leucio",
+    "en": "Gioda Medium · San Leucio Brocade"
+   },
+   "line": "Gioda Medium",
+   "collection": "AI26",
+   "price": 600,
+   "available": true,
+   "family": "velvet",
+   "colour": {
+    "it": "Broccato, bordi in velluto rosso",
+    "en": "Brocade, red velvet edges"
+   },
+   "material": {
+    "it": "Seta broccata di San Leucio, bordi in velluto",
+    "en": "San Leucio brocade silk, velvet edges"
+   },
+   "description": {
+    "it": "Realizzata in seta broccata di San Leucio, una delle più raffinate tradizioni tessili italiane. I bordi in velluto rosso incorniciano la trama del broccato.",
+    "en": "Cut from San Leucio brocade silk, one of Italy's finest weaving traditions. Red velvet edges frame the brocade."
+   },
+   "details": [
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano sull'etichetta",
+     "en": "Logo hand-printed on the label"
+    }
+   ],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17040.jpg?v=1794405905"
+   ],
+   "createdAt": "2026-11-11"
+  },
+  {
+   "handle": "gioda-medium-in-naplak",
+   "seoName": {
+    "it": "Borsa Gioda Medium in naplak nero lucido",
+    "en": "Gioda Medium bag in black patent leather"
+   },
+   "variantId": 55415310745938,
+   "shopTitle": "Gioda Medium in Naplak",
+   "title": {
+    "it": "Gioda Medium · Naplak nero",
+    "en": "Gioda Medium · Black Patent Naplak"
+   },
+   "line": "Gioda Medium",
+   "collection": "AI26",
+   "price": 760,
+   "available": true,
+   "family": "leather",
+   "colour": {
+    "it": "Nero lucido",
+    "en": "Glossy black"
+   },
+   "material": {
+    "it": "Pelle naplak lucida, bordi in velluto, fodera in seta",
+    "en": "Naplak (lacquered patent nappa), velvet edges, silk lining"
+   },
+   "description": {
+    "it": "Realizzata in pelle Naplak nera lucida, con bordi in velluto nero tono su tono. Interno interamente foderato in seta.",
+    "en": "Cut from glossy black naplak, a lacquered patent nappa, with tone-on-tone black velvet edges. Fully lined in silk."
+   },
+   "details": [
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano sull'etichetta",
+     "en": "Logo hand-printed on the label"
+    }
+   ],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_16977_6fd40b6d-9609-40d1-bd1e-9452b8f0c3bf.jpg?v=1794405141"
+   ],
+   "createdAt": "2026-11-11"
+  },
+  {
+   "handle": "gioda-maxi-in-cotone-stampato-e-velluto",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in cotone stampato equestre e velluto verde",
+    "en": "Gioda Maxi tote in equestrian print cotton and green velvet"
+   },
+   "variantId": 55355097678162,
+   "shopTitle": "Gioda Maxi in Cotone stampato e Velluto",
+   "title": {
+    "it": "Gioda Maxi · Equitazione e velluto verde",
+    "en": "Gioda Maxi · Equestrian, Green Velvet"
+   },
+   "line": "Gioda Maxi",
+   "collection": "AI26",
+   "price": 510,
+   "available": true,
+   "family": "printed",
+   "colour": {
+    "it": "Stampa equestre, velluto verde",
+    "en": "Equestrian print, green velvet"
+   },
+   "material": {
+    "it": "Cotone stampato, interno e bordi in velluto verde",
+    "en": "Printed cotton, green velvet interior and edges"
+   },
+   "description": {
+    "it": "Realizzata in cotone stampato a tema equestre. Interno interamente foderato in velluto verde, con bordi coordinati: double-face, si porta anche à l'envers.",
+    "en": "Cut from equestrian-print cotton, fully lined in green velvet with matching edges. Double-faced, so it can be worn à l'envers."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano sull'etichetta",
+     "en": "Logo hand-printed on the label"
+    }
+   ],
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_16953_1.jpg?v=1793963354"
+   ],
+   "createdAt": "2026-11-06"
+  },
+  {
+   "handle": "borsa-gioda-medium-in-shearling",
+   "seoName": {
+    "it": "Borsa Gioda Medium in shearling bordeaux",
+    "en": "Gioda Medium bag in burgundy shearling"
+   },
+   "variantId": 55354969620818,
+   "shopTitle": "Gioda Medium in Shearling",
+   "title": {
+    "it": "Gioda Medium · Shearling bordeaux",
+    "en": "Gioda Medium · Bordeaux Shearling"
+   },
+   "line": "Gioda Medium",
+   "collection": "AI26",
+   "price": 760,
+   "available": true,
+   "family": "leather",
+   "colour": {
+    "it": "Bordeaux",
+    "en": "Bordeaux"
+   },
+   "material": {
+    "it": "Shearling, inserti laterali in pelle, fodera in seta stampata",
+    "en": "Shearling, leather side panels, printed silk lining"
+   },
+   "description": {
+    "it": "Unisce lo shearling bordeaux a inserti laterali in pelle. Interno foderato in seta stampata, bordi coordinati.",
+    "en": "Bordeaux shearling paired with leather side panels. Printed silk lining and matching edges."
+   },
+   "details": [
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano sull'etichetta",
+     "en": "Logo hand-printed on the label"
+    }
+   ],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17026_adb7d312-8bc3-403b-902e-86c1e519ed52.jpg?v=1793964021"
+   ],
+   "createdAt": "2026-11-06"
+  },
+  {
+   "handle": "beatrice-in-paillettes-reversibili-2",
+   "seoName": {
+    "it": "Pochette Beatrice in paillettes reversibili rosa e oro",
+    "en": "Beatrice reversible sequin clutch in pink and gold"
+   },
+   "variantId": 53499778171218,
+   "shopTitle": "Beatrice in paillettes reversibili",
+   "title": {
+    "it": "Beatrice · Paillettes rosa e oro",
+    "en": "Beatrice · Pink & Gold Sequins"
+   },
+   "line": "Beatrice",
+   "collection": "SS26",
+   "price": 250,
+   "available": true,
+   "family": "sequins",
+   "colour": {
+    "it": "Rosa e oro",
+    "en": "Pink and gold"
+   },
+   "material": {
+    "it": "Paillettes reversibili cucite a mano, tasca interna in seta",
+    "en": "Hand-sewn reversible sequins, silk inner pocket"
+   },
+   "description": {
+    "it": "Una forma morbida ed essenziale, dal disegno geometrico e dalle proporzioni compatte. Paillettes reversibili rosa e oro cucite a mano: basta una carezza per cambiarne il colore.",
+    "en": "A soft, essential shape with a geometric line and compact proportions. Hand-sewn reversible sequins in pink and gold: brush them to change the colour."
+   },
+   "details": [
+    {
+     "it": "Doppia tasca interna in seta",
+     "en": "Double silk inner pocket"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in gros grain",
+     "en": "Logo hand-printed on a grosgrain label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 16 cm · Larghezza 23 cm",
+    "en": "Height 16 cm · Width 23 cm"
+   },
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/16_260509_VILLA_NICCOLAI_SS26_ONMODEL_2637.jpg?v=1779208802",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/16_260509_VILLA_NICCOLAI_SS26_ONMODEL_2665.jpg?v=1779208802"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "beatrice-in-paillettes-reversibili-1",
+   "seoName": {
+    "it": "Pochette Beatrice in paillettes reversibili giallo e arancio",
+    "en": "Beatrice reversible sequin clutch in yellow and orange"
+   },
+   "variantId": 53499769684306,
+   "shopTitle": "Beatrice in paillettes reversibili",
+   "title": {
+    "it": "Beatrice · Paillettes giallo e arancio",
+    "en": "Beatrice · Yellow & Orange Sequins"
+   },
+   "line": "Beatrice",
+   "collection": "SS26",
+   "price": 250,
+   "available": true,
+   "family": "sequins",
+   "colour": {
+    "it": "Giallo e arancio",
+    "en": "Yellow and orange"
+   },
+   "material": {
+    "it": "Paillettes reversibili cucite a mano, tasca interna in seta",
+    "en": "Hand-sewn reversible sequins, silk inner pocket"
+   },
+   "description": {
+    "it": "La linea morbida ed essenziale della Beatrice, in paillettes reversibili giallo e arancio cucite a mano. Compatta, geometrica, luminosa.",
+    "en": "The Beatrice's soft, essential line in hand-sewn reversible sequins, yellow on one side and orange on the other. Compact, geometric, luminous."
+   },
+   "details": [
+    {
+     "it": "Doppia tasca interna in seta",
+     "en": "Double silk inner pocket"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in gros grain",
+     "en": "Logo hand-printed on a grosgrain label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 16 cm · Larghezza 23 cm",
+    "en": "Height 16 cm · Width 23 cm"
+   },
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/14_260509_VILLA_NICCOLAI_SS26_ONMODEL_2532.jpg?v=1779208727",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/14_260509_VILLA_NICCOLAI_SS26_ONMODEL_2554.jpg?v=1779208727",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/14_260509_VILLA_NICCOLAI_SS26_ONMODEL_2550.jpg?v=1779208727",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/14_260509_VILLA_NICCOLAI_SS26_ONMODEL_2566.jpg?v=1779208727"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "beatrice-in-paillettes-reversibili",
+   "seoName": {
+    "it": "Pochette Beatrice in paillettes reversibili oro e turchese",
+    "en": "Beatrice reversible sequin clutch in gold and turquoise"
+   },
+   "variantId": 53499668660562,
+   "shopTitle": "Beatrice in paillettes reversibili",
+   "title": {
+    "it": "Beatrice · Paillettes oro e turchese",
+    "en": "Beatrice · Gold & Turquoise Sequins"
+   },
+   "line": "Beatrice",
+   "collection": "SS26",
+   "price": 250,
+   "available": true,
+   "family": "sequins",
+   "colour": {
+    "it": "Oro e turchese",
+    "en": "Gold and turquoise"
+   },
+   "material": {
+    "it": "Paillettes reversibili cucite a mano, tasca interna in seta",
+    "en": "Hand-sewn reversible sequins, silk inner pocket"
+   },
+   "description": {
+    "it": "Una forma morbida ed essenziale, dal disegno geometrico. Paillettes reversibili oro e turchese cucite a mano, doppia tasca interna in seta per le piccole cose.",
+    "en": "A soft, essential, geometric shape in hand-sewn reversible sequins, gold and turquoise, with a double silk pocket for small things."
+   },
+   "details": [
+    {
+     "it": "Doppia tasca interna in seta",
+     "en": "Double silk inner pocket"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in gros grain",
+     "en": "Logo hand-printed on a grosgrain label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 16 cm · Larghezza 23 cm",
+    "en": "Height 16 cm · Width 23 cm"
+   },
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/15_260509_VILLA_NICCOLAI_SS26_ONMODEL_2573.jpg?v=1779208574",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/15_260509_VILLA_NICCOLAI_SS26_ONMODEL_2593.jpg?v=1779208574",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/15_260509_VILLA_NICCOLAI_SS26_ONMODEL_2617.jpg?v=1779208573"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "domenica-in-denim",
+   "seoName": {
+    "it": "Borsa da weekend Domenica in denim",
+    "en": "Domenica weekend bag in denim"
+   },
+   "variantId": 53499664302418,
+   "shopTitle": "Domenica in denim",
+   "title": {
+    "it": "Domenica · Denim",
+    "en": "Domenica · Denim"
+   },
+   "line": "Domenica",
+   "collection": "SS26",
+   "price": 600,
+   "available": true,
+   "family": "denim",
+   "colour": {
+    "it": "Blu denim",
+    "en": "Denim blue"
+   },
+   "material": {
+    "it": "Denim di alta qualità, manici in pelle e bambù, dettaglio in velluto",
+    "en": "High-quality denim, leather-and-bamboo handles, velvet detail"
+   },
+   "description": {
+    "it": "Ampia e semi-strutturata, per il weekend, la città e i viaggi brevi. In denim di alta qualità, con chiusura a zip e ampi manici intrecciati in pelle e bambù. Dettaglio in velluto sul fronte.",
+    "en": "Wide and semi-structured, for weekends, city days and short trips. High-quality denim, a zip closure and wide braided handles in leather and bamboo, with a velvet detail on the front."
+   },
+   "details": [
+    {
+     "it": "Chiusura a zip",
+     "en": "Zip closure"
+    },
+    {
+     "it": "Manici intrecciati in pelle e bambù",
+     "en": "Braided leather-and-bamboo handles"
+    },
+    {
+     "it": "Tasca interna rifinita",
+     "en": "Finished inner pocket"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in gros grain",
+     "en": "Logo hand-printed on a grosgrain label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 47 cm · Larghezza 40 cm · Profondità 21 cm",
+    "en": "Height 47 cm · Width 40 cm · Depth 21 cm"
+   },
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/13_260509_VILLA_NICCOLAI_SS26_ONMODEL_2433.jpg?v=1779208494",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/13_260509_VILLA_NICCOLAI_SS26_ONMODEL_2475.jpg?v=1779208493",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/13_260509_VILLA_NICCOLAI_SS26_ONMODEL_2471.jpg?v=1779208493"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-canvas-stampato-e-velluto",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in canvas stampato e velluto rosso",
+    "en": "Gioda Maxi tote in stamp print canvas and red velvet"
+   },
+   "variantId": 53499650507090,
+   "shopTitle": "Gioda Maxi in canvas stampato e velluto",
+   "title": {
+    "it": "Gioda Maxi · Francobolli e velluto rosso",
+    "en": "Gioda Maxi · Postage Stamps, Red Velvet"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 650,
+   "available": true,
+   "family": "printed",
+   "colour": {
+    "it": "Stampa francobolli, velluto nero e rosso",
+    "en": "Stamp print, black and red velvet"
+   },
+   "material": {
+    "it": "Canvas stampato, bordi in velluto nero, interno in velluto rosso",
+    "en": "Printed canvas, black velvet edges, red velvet interior"
+   },
+   "description": {
+    "it": "Realizzata in canvas stampato a tema francobolli, con bordi sartoriali in velluto nero. L'interno è interamente foderato in velluto rosso: due borse in una.",
+    "en": "Cut from postage-stamp printed canvas with tailored black velvet edges. Fully lined in red velvet: two bags in one."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in tessuto paracadute",
+     "en": "Logo hand-printed on a parachute-fabric label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/12_260509_VILLA_NICCOLAI_SS26_ONMODEL_2343.jpg?v=1779208356",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/12_260509_VILLA_NICCOLAI_SS26_ONMODEL_2390.jpg?v=1779208357",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/12_260509_VILLA_NICCOLAI_SS26_ONMODEL_2354.jpg?v=1779208356"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-tela-toscana",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in tela toscana panna e cannella",
+    "en": "Gioda Maxi tote in cream Tuscan canvas, cinnamon trim"
+   },
+   "variantId": 53499642839378,
+   "shopTitle": "Gioda maxi in tela toscana",
+   "title": {
+    "it": "Gioda Maxi · Tela toscana e cannella",
+    "en": "Gioda Maxi · Tuscan Canvas, Cinnamon"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 350,
+   "available": true,
+   "family": "tuscan",
+   "colour": {
+    "it": "Panna, bordi cannella",
+    "en": "Cream, cinnamon edges"
+   },
+   "material": {
+    "it": "Tela toscana tessuta a mano, bordi in velluto",
+    "en": "Hand-woven Tuscan canvas, velvet edges"
+   },
+   "description": {
+    "it": "Realizzata in tela toscana color panna tessuta a mano, con bordi in velluto color cannella: un'eleganza minimale.",
+    "en": "Cut from hand-woven cream Tuscan canvas with cinnamon velvet edges: quiet, minimal elegance."
+   },
+   "details": [
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in gros grain",
+     "en": "Logo hand-printed on a grosgrain label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/10_260509_VILLA_NICCOLAI_SS26_ONMODEL_2129.jpg?v=1779208271",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/10_260509_VILLA_NICCOLAI_SS26_ONMODEL_2010.jpg?v=1779208271",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/10_260509_VILLA_NICCOLAI_SS26_ONMODEL_1994.jpg?v=1779208271",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/10_260509_VILLA_NICCOLAI_SS26_ONMODEL_1961.jpg?v=1779208271"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-canvas-stampato-3",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in canvas stampato e giallo burro",
+    "en": "Gioda Maxi tote in stamp print canvas, butter yellow trim"
+   },
+   "variantId": 53499622850898,
+   "shopTitle": "Gioda Maxi in canvas stampato",
+   "title": {
+    "it": "Gioda Maxi · Francobolli e giallo burro",
+    "en": "Gioda Maxi · Postage Stamps, Butter Yellow"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 450,
+   "available": true,
+   "family": "printed",
+   "colour": {
+    "it": "Stampa francobolli, bordi giallo burro",
+    "en": "Stamp print, butter-yellow edges"
+   },
+   "material": {
+    "it": "Canvas stampato, bordi in velluto, interno in tela toscana",
+    "en": "Printed canvas, velvet edges, Tuscan canvas interior"
+   },
+   "description": {
+    "it": "Realizzata in canvas stampato a tema francobolli, con bordi sartoriali in velluto giallo burro. Interno foderato in tela toscana: si porta in due modi, anche à l'envers.",
+    "en": "Cut from postage-stamp printed canvas with tailored butter-yellow velvet edges. Lined in Tuscan canvas, so it can be worn two ways, à l'envers included."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in cotone",
+     "en": "Logo hand-printed on a cotton label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/11_260509_VILLA_NICCOLAI_SS26_ONMODEL_2195.jpg?v=1779208122",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/11_260509_VILLA_NICCOLAI_SS26_ONMODEL_2264.jpg?v=1779208122",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/11_260509_VILLA_NICCOLAI_SS26_ONMODEL_2310.jpg?v=1779208122",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/11_260509_VILLA_NICCOLAI_SS26_ONMODEL_2298.jpg?v=1779208122"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-cotone-jacquard",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in cotone jacquard e senape",
+    "en": "Gioda Maxi tote in cotton jacquard, mustard trim"
+   },
+   "variantId": 53499598602578,
+   "shopTitle": "Gioda Maxi in cotone jacquard",
+   "title": {
+    "it": "Gioda Maxi · Jacquard e senape",
+    "en": "Gioda Maxi · Cotton Jacquard, Mustard"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 500,
+   "available": true,
+   "family": "velvet",
+   "colour": {
+    "it": "Jacquard, bordi senape",
+    "en": "Jacquard, mustard edges"
+   },
+   "material": {
+    "it": "Cotone jacquard, bordi in gros grain",
+    "en": "Cotton jacquard, grosgrain edges"
+   },
+   "description": {
+    "it": "Realizzata in cotone jacquard con bordi in gros grain giallo senape, per un carattere romantico e delicato. Si porta anche à l'envers.",
+    "en": "Cut from cotton jacquard with mustard-yellow grosgrain edges: romantic and delicate. Double-faced, to wear à l'envers."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in cotone",
+     "en": "Logo hand-printed on a cotton label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/09_260509_VILLA_NICCOLAI_SS26_ONMODEL_1830.jpg?v=1779208017",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/09_260509_VILLA_NICCOLAI_SS26_ONMODEL_1873.jpg?v=1779208018",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/09_260509_VILLA_NICCOLAI_SS26_ONMODEL_1838.jpg?v=1779208017",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/09_260509_VILLA_NICCOLAI_SS26_ONMODEL_1860.jpg?v=1779208017",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/09_260509_VILLA_NICCOLAI_SS26_ONMODEL_1951.jpg?v=1779208018"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-canvas-stampato-2",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in canvas stampato cavalli",
+    "en": "Gioda Maxi tote in horse print canvas"
+   },
+   "variantId": 53499594473810,
+   "shopTitle": "Gioda Maxi in canvas stampato",
+   "title": {
+    "it": "Gioda Maxi · Cavalli e caffè",
+    "en": "Gioda Maxi · Horses, Coffee"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 450,
+   "available": false,
+   "family": "printed",
+   "colour": {
+    "it": "Stampa cavalli, bordi caffè",
+    "en": "Horse print, coffee-brown edges"
+   },
+   "material": {
+    "it": "Canvas stampato, bordi in velluto, interno in tela toscana",
+    "en": "Printed canvas, velvet edges, Tuscan canvas interior"
+   },
+   "description": {
+    "it": "Realizzata in canvas stampato a tema cavalli, con bordi sartoriali in velluto color caffè. Interno foderato in tela toscana: si porta in due modi, anche à l'envers.",
+    "en": "Cut from horse-print canvas with tailored coffee-brown velvet edges. Lined in Tuscan canvas, so it can be worn two ways, à l'envers included."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in cotone",
+     "en": "Logo hand-printed on a cotton label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/08_260509_VILLA_NICCOLAI_SS26_ONMODEL_1541.jpg?v=1779207916",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/08_260509_VILLA_NICCOLAI_SS26_ONMODEL_1582.jpg?v=1779207916",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/08_260509_VILLA_NICCOLAI_SS26_ONMODEL_1627.jpg?v=1779207916",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/08_260509_VILLA_NICCOLAI_SS26_ONMODEL_1643.jpg?v=1779207916",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/08_260509_VILLA_NICCOLAI_SS26_ONMODEL_1728.jpg?v=1779207916"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "domenica-in-pelle-di-tapiro",
+   "seoName": {
+    "it": "Borsa da weekend Domenica in pelle caramello",
+    "en": "Domenica weekend bag in caramel leather"
+   },
+   "variantId": 53499590443346,
+   "shopTitle": "Domenica in pelle di Tapiro",
+   "title": {
+    "it": "Domenica · Pelle tapiro caramello",
+    "en": "Domenica · Caramel Tapiro Leather"
+   },
+   "line": "Domenica",
+   "collection": "SS26",
+   "price": 800,
+   "available": true,
+   "family": "leather",
+   "colour": {
+    "it": "Caramello",
+    "en": "Caramel"
+   },
+   "material": {
+    "it": "Pelle tapiro, manici in pelle e bambù, applicazione in velluto",
+    "en": "Tapiro leather, leather-and-bamboo handles, velvet appliqué"
+   },
+   "description": {
+    "it": "Ampia e semi-strutturata, per il weekend, i viaggi brevi e la città. In pelle tapiro color caramello, con chiusura a zip, ampi manici intrecciati in pelle e bambù e un'applicazione in velluto sul fronte.",
+    "en": "Wide and semi-structured, for weekends, short trips and the city. Caramel tapiro leather, a zip closure, wide braided leather-and-bamboo handles and a velvet appliqué on the front."
+   },
+   "details": [
+    {
+     "it": "Chiusura a zip",
+     "en": "Zip closure"
+    },
+    {
+     "it": "Manici intrecciati in pelle e bambù",
+     "en": "Braided leather-and-bamboo handles"
+    },
+    {
+     "it": "Tasca interna rifinita",
+     "en": "Finished inner pocket"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in gros grain",
+     "en": "Logo hand-printed on a grosgrain label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 47 cm · Larghezza 40 cm · Profondità 21 cm",
+    "en": "Height 47 cm · Width 40 cm · Depth 21 cm"
+   },
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/07_260509_VILLA_NICCOLAI_SS26_ONMODEL_1485.jpg?v=1779207819",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/07_260509_VILLA_NICCOLAI_SS26_ONMODEL_1358.jpg?v=1779207819",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/07_260509_VILLA_NICCOLAI_SS26_ONMODEL_1252.jpg?v=1779207819"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-seta-jacquard",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in seta jacquard floreale",
+    "en": "Gioda Maxi tote in floral silk jacquard"
+   },
+   "variantId": 53499567833426,
+   "shopTitle": "Gioda Maxi in seta jacquard",
+   "title": {
+    "it": "Gioda Maxi · Seta jacquard floreale",
+    "en": "Gioda Maxi · Floral Silk Jacquard"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 650,
+   "available": true,
+   "family": "velvet",
+   "colour": {
+    "it": "Fiori maxi, bordi verde smeraldo",
+    "en": "Oversized florals, emerald edges"
+   },
+   "material": {
+    "it": "Seta jacquard, bordi in velluto, interno in denim",
+    "en": "Silk jacquard, velvet edges, denim interior"
+   },
+   "description": {
+    "it": "Realizzata in seta jacquard con un motivo floreale maxi e bordi sartoriali in velluto verde smeraldo. Interno in denim di alta qualità: si porta in due modi.",
+    "en": "Cut from silk jacquard with an oversized floral motif and tailored emerald velvet edges. Lined in high-quality denim, to wear two ways."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in cotone",
+     "en": "Logo hand-printed on a cotton label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/06_260509_VILLA_NICCOLAI_SS26_ONMODEL_1188.jpg?v=1779207720",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/06_260509_VILLA_NICCOLAI_SS26_ONMODEL_1183.jpg?v=1779207720"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-velluto-jacquard",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in velluto jacquard e rosa",
+    "en": "Gioda Maxi tote in jacquard velvet, pink trim"
+   },
+   "variantId": 53499554595154,
+   "shopTitle": "Gioda Maxi in velluto jacquard",
+   "title": {
+    "it": "Gioda Maxi · Velluto jacquard e rosa",
+    "en": "Gioda Maxi · Jacquard Velvet, Pink"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 550,
+   "available": true,
+   "family": "velvet",
+   "colour": {
+    "it": "Velluto jacquard, bordi rosa",
+    "en": "Jacquard velvet, pink edges"
+   },
+   "material": {
+    "it": "Velluto jacquard, bordi in velluto",
+    "en": "Jacquard velvet, velvet edges"
+   },
+   "description": {
+    "it": "Realizzata in velluto jacquard morbido e luminoso, con bordi in velluto rosa per un contrasto deciso. Si porta anche à l'envers.",
+    "en": "Cut from soft, luminous jacquard velvet with pink velvet edges for a bold contrast. Double-faced, to wear à l'envers."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in gros grain",
+     "en": "Logo hand-printed on a grosgrain label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/05_260509_VILLA_NICCOLAI_SS26_ONMODEL_1143.jpg?v=1779207612",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/05_260509_VILLA_NICCOLAI_SS26_ONMODEL_1151.jpg?v=1779207611",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/05_260509_VILLA_NICCOLAI_SS26_ONMODEL_1077.jpg?v=1779207612",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/05_260509_VILLA_NICCOLAI_SS26_ONMODEL_0969.jpg?v=1779207611"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-velluto",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in velluto verde menta",
+    "en": "Gioda Maxi tote in mint green velvet"
+   },
+   "variantId": 53499545944402,
+   "shopTitle": "Gioda Maxi in velluto",
+   "title": {
+    "it": "Gioda Maxi · Velluto menta e blu",
+    "en": "Gioda Maxi · Mint Velvet, Navy"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 550,
+   "available": true,
+   "family": "velvet",
+   "colour": {
+    "it": "Verde menta, bordi blu navy",
+    "en": "Mint green, navy edges"
+   },
+   "material": {
+    "it": "Velluto, bordi sartoriali in velluto",
+    "en": "Velvet, tailored velvet edges"
+   },
+   "description": {
+    "it": "Nata dalle ultime pezze di un velluto verde menta, con bordi sartoriali blu navy per un contrasto elegante. Si porta anche à l'envers.",
+    "en": "Cut from the last lengths of a mint-green velvet, with tailored navy edges for an elegant contrast. Double-faced, to wear à l'envers."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in gros grain",
+     "en": "Logo hand-printed on a grosgrain label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/04_260509_VILLA_NICCOLAI_SS26_ONMODEL_0786.jpg?v=1779207444",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/04_260509_VILLA_NICCOLAI_SS26_ONMODEL_0898.jpg?v=1779207444"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-pelle-di-tapiro",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in pelle caramello",
+    "en": "Gioda Maxi tote in caramel leather"
+   },
+   "variantId": 53499539554642,
+   "shopTitle": "Gioda Maxi in pelle di tapiro",
+   "title": {
+    "it": "Gioda Maxi · Pelle tapiro caramello",
+    "en": "Gioda Maxi · Caramel Tapiro Leather"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 650,
+   "available": true,
+   "family": "leather",
+   "colour": {
+    "it": "Caramello, bordi bordeaux",
+    "en": "Caramel, burgundy edges"
+   },
+   "material": {
+    "it": "Pelle tapiro, inserto interno rigato, bordi in velluto",
+    "en": "Tapiro leather, striped inner panel, velvet edges"
+   },
+   "description": {
+    "it": "Realizzata in pelle tapiro color caramello, con bordi in velluto bordeaux e un inserto in tessuto rigato all'interno. Si porta anche à l'envers.",
+    "en": "Cut from caramel tapiro leather with burgundy velvet edges and a striped fabric panel inside. Double-faced, to wear à l'envers."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in gros grain",
+     "en": "Logo hand-printed on a grosgrain label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0628.jpg?v=1779207310",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0659.jpg?v=1779207310",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0677.jpg?v=1779207310",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0723.jpg?v=1779207310",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0742.jpg?v=1779207309"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-canvas-stampato-1",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in canvas stampato impero",
+    "en": "Gioda Maxi tote in Empire print canvas"
+   },
+   "variantId": 53499517141330,
+   "shopTitle": "Gioda Maxi in canvas stampato",
+   "title": {
+    "it": "Gioda Maxi · Impero e vinaccia",
+    "en": "Gioda Maxi · Empire, Wine Red"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 450,
+   "available": true,
+   "family": "printed",
+   "colour": {
+    "it": "Stampa imperiale, bordi vinaccia",
+    "en": "Imperial print, wine-red edges"
+   },
+   "material": {
+    "it": "Canvas stampato, bordi in velluto, interno in tela toscana",
+    "en": "Printed canvas, velvet edges, Tuscan canvas interior"
+   },
+   "description": {
+    "it": "Realizzata in canvas stampato a tema imperiale, con bordi sartoriali in velluto vinaccia. Interno foderato in tela toscana: si porta in due modi, anche à l'envers.",
+    "en": "Cut from imperial-print canvas with tailored wine-red velvet edges. Lined in Tuscan canvas, so it can be worn two ways, à l'envers included."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in cotone",
+     "en": "Logo hand-printed on a cotton label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/02_260509_VILLA_NICCOLAI_SS26_ONMODEL_0426.jpg?v=1779207085",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/02_260509_VILLA_NICCOLAI_SS26_ONMODEL_0545.jpg?v=1779207085",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/02_260509_VILLA_NICCOLAI_SS26_ONMODEL_0597.jpg?v=1779207085",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/02_260509_VILLA_NICCOLAI_SS26_ONMODEL_0452.jpg?v=1779207085"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "gioda-maxi-in-canvas-stampato",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in canvas stampato circo",
+    "en": "Gioda Maxi tote in circus print canvas"
+   },
+   "variantId": 53499511767378,
+   "shopTitle": "Gioda Maxi in canvas stampato",
+   "title": {
+    "it": "Gioda Maxi · Circo e rosso",
+    "en": "Gioda Maxi · Circus, Red"
+   },
+   "line": "Gioda Maxi",
+   "collection": "SS26",
+   "price": 450,
+   "available": true,
+   "family": "printed",
+   "colour": {
+    "it": "Stampa circo, bordi rossi",
+    "en": "Circus print, red edges"
+   },
+   "material": {
+    "it": "Canvas stampato, bordi in velluto, interno in tela toscana",
+    "en": "Printed canvas, velvet edges, Tuscan canvas interior"
+   },
+   "description": {
+    "it": "Realizzata in canvas stampato a tema circo, con bordi sartoriali in velluto rosso. Interno foderato in tela toscana: si porta in due modi, anche à l'envers.",
+    "en": "Cut from circus-print canvas with tailored red velvet edges. Lined in Tuscan canvas, so it can be worn two ways, à l'envers included."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo timbrato a mano su etichetta in cotone",
+     "en": "Logo hand-stamped on a cotton label"
+    }
+   ],
+   "dims": {
+    "it": "Altezza 60 cm · Larghezza 50 cm · Profondità 23 cm",
+    "en": "Height 60 cm · Width 50 cm · Depth 23 cm"
+   },
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/01_260509_VILLA_NICCOLAI_SS26_ONMODEL_0409.jpg?v=1779206997",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/01_260509_VILLA_NICCOLAI_SS26_ONMODEL_0229.jpg?v=1779206996",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/01_260509_VILLA_NICCOLAI_SS26_ONMODEL_0348.jpg?v=1779206997",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/01_260509_VILLA_NICCOLAI_SS26_ONMODEL_0359.jpg?v=1779206997"
+   ],
+   "createdAt": "2026-05-19"
+  },
+  {
+   "handle": "borsa-gioda-medium-in-paracadute",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in tessuto paracadute arancio",
+    "en": "Gioda Maxi tote in orange parachute fabric"
+   },
+   "variantId": 52336295477586,
+   "shopTitle": "Borsa Gioda Maxi in paracadute",
+   "title": {
+    "it": "Gioda Maxi · Paracadute arancio",
+    "en": "Gioda Maxi · Orange Parachute"
+   },
+   "line": "Gioda Maxi",
+   "collection": "Y25",
+   "price": 180,
+   "available": true,
+   "family": "technical",
+   "colour": {
+    "it": "Arancio, bordi fucsia",
+    "en": "Orange, fuchsia edges"
+   },
+   "material": {
+    "it": "Tessuto paracadute, bordi in gros grain",
+    "en": "Parachute fabric, grosgrain edges"
+   },
+   "description": {
+    "it": "Realizzata in tessuto paracadute arancio, con bordi in gros grain fucsia a contrasto. Leggerissima e comoda: la compagna ideale per viaggiare.",
+    "en": "Cut from orange parachute fabric with contrasting fuchsia grosgrain edges. Feather-light and easy: made for travelling."
+   },
+   "details": [
+    {
+     "it": "Logo stampato a mano sull'etichetta",
+     "en": "Logo hand-printed on the label"
+    }
+   ],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/Tavoladadisegno12copia.webp?v=1766481152",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/Tavoladadisegno13.jpg?v=1766481153",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/Tavoladadisegno8.jpg?v=1766481153",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/Tavoladadisegno9.jpg?v=1766481153",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/Tavoladadisegno11.jpg?v=1766481153"
+   ],
+   "createdAt": "2025-12-23"
+  },
+  {
+   "handle": "borsa-gioda-maxi-in-tela-toscana-1",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in tela toscana panna e ruggine",
+    "en": "Gioda Maxi tote in cream Tuscan canvas, rust trim"
+   },
+   "variantId": 52292220748114,
+   "shopTitle": "Borsa Gioda maxi in tela toscana",
+   "title": {
+    "it": "Gioda Maxi · Tela toscana e ruggine",
+    "en": "Gioda Maxi · Tuscan Canvas, Rust"
+   },
+   "line": "Gioda Maxi",
+   "collection": "Y25",
+   "price": 250,
+   "available": false,
+   "family": "tuscan",
+   "colour": {
+    "it": "Panna, bordi ruggine",
+    "en": "Cream, rust edges"
+   },
+   "material": {
+    "it": "Tela toscana tessuta a mano, bordi in velluto",
+    "en": "Hand-woven Tuscan canvas, velvet edges"
+   },
+   "description": {
+    "it": "Realizzata in tela toscana color panna tessuta a mano, incorniciata da bordi in velluto color ruggine: elegante e versatile.",
+    "en": "Cut from hand-woven cream Tuscan canvas, framed in rust velvet: elegant and versatile."
+   },
+   "details": [
+    {
+     "it": "Logo stampato a mano sull'etichetta",
+     "en": "Logo hand-printed on the label"
+    }
+   ],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_83011.jpg?v=1765990679",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8312.jpg?v=1765990800",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8304.jpg?v=1765990800",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8307.jpg?v=1765990800",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8313.jpg?v=1765990680",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8347.jpg?v=1765990680",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8353.jpg?v=1765990680"
+   ],
+   "createdAt": "2025-12-17"
+  },
+  {
+   "handle": "borsa-gioda-maxi-in-tela-toscana",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in tela toscana panna e ocra",
+    "en": "Gioda Maxi tote in cream Tuscan canvas, ochre trim"
+   },
+   "variantId": 52292217241938,
+   "shopTitle": "Borsa Gioda maxi in tela toscana",
+   "title": {
+    "it": "Gioda Maxi · Tela toscana e ocra",
+    "en": "Gioda Maxi · Tuscan Canvas, Ochre"
+   },
+   "line": "Gioda Maxi",
+   "collection": "Y25",
+   "price": 250,
+   "available": false,
+   "family": "tuscan",
+   "colour": {
+    "it": "Panna, bordi ocra",
+    "en": "Cream, ochre edges"
+   },
+   "material": {
+    "it": "Tela toscana tessuta a mano, bordi in gros grain",
+    "en": "Hand-woven Tuscan canvas, grosgrain edges"
+   },
+   "description": {
+    "it": "Realizzata in tela toscana color panna tessuta a mano, con bordi in gros grain ocra che aggiungono contrasto.",
+    "en": "Cut from hand-woven cream Tuscan canvas, with ochre grosgrain edges for contrast."
+   },
+   "details": [
+    {
+     "it": "Logo stampato a mano sull'etichetta",
+     "en": "Logo hand-printed on the label"
+    }
+   ],
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_83161.jpg?v=1765990528",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8321.jpg?v=1765990811",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8333.jpg?v=1765990811",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8327.jpg?v=1765990528",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8318.jpg?v=1765990528",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8336.jpg?v=1765990529",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8338.jpg?v=1765990528",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8339.jpg?v=1765990529",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8334.jpg?v=1765990528"
+   ],
+   "createdAt": "2025-12-17"
+  },
+  {
+   "handle": "borsa-giotto-medium-in-velluto",
+   "seoName": {
+    "it": "Borsa Gioda Maxi in velluto ostrica e giallo fluo",
+    "en": "Gioda Maxi tote in oyster velvet, neon yellow trim"
+   },
+   "variantId": 51895689838930,
+   "shopTitle": "Borsa Gioda maxi in Velluto",
+   "title": {
+    "it": "Gioda Maxi · Velluto ostrica e giallo fluo",
+    "en": "Gioda Maxi · Oyster Velvet, Neon Yellow"
+   },
+   "line": "Gioda Maxi",
+   "collection": "Y25",
+   "price": 400,
+   "available": true,
+   "family": "velvet",
+   "colour": {
+    "it": "Ostrica, bordi giallo fluo",
+    "en": "Oyster, neon-yellow edges"
+   },
+   "material": {
+    "it": "Velluto da tappezzeria, bordi in gros grain",
+    "en": "Upholstery velvet, grosgrain edges"
+   },
+   "description": {
+    "it": "In morbido e luminoso velluto da tappezzeria color ostrica, con bordi in gros grain giallo fluo per un contrasto audace. Si porta anche à l'envers.",
+    "en": "Soft, luminous upholstery velvet the colour of oyster shell, with neon-yellow grosgrain edges for a daring contrast. Double-faced, to wear à l'envers."
+   },
+   "details": [
+    {
+     "it": "Double-face: si porta anche à l'envers",
+     "en": "Double-faced: wear it à l'envers"
+    },
+    {
+     "it": "Laccio portachiavi interno",
+     "en": "Inner key-ring lace"
+    },
+    {
+     "it": "Logo stampato a mano su etichetta in tessuto paracadute",
+     "en": "Logo hand-printed on a parachute-fabric label"
+    }
+   ],
+   "reversible": true,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_7970_fc55b8d0-5d14-4ef9-8cbf-7d5e48187d2c.jpg?v=1767618912",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251025_VILLANICCOLAI_ONMODEL_6381_97f6d703-8b18-44d2-844a-5a3af15787de.jpg?v=1767618912",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_7981_3deeed3b-a002-4eae-a616-f29ce7807acb.jpg?v=1764326954",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_7986_dc3f52d4-e592-47bd-a757-3bc98dc65bcc.jpg?v=1764326955",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_7989_9045fac9-81ca-400e-bfa2-febad07b936c.jpg?v=1764326955",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_7993_beecca65-ffdb-40e1-b9a1-fd1fd89e4d3d.jpg?v=1764326955",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8225_8242fddc-5749-456b-9ac1-a7338a839aba.jpg?v=1764326955",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8229_a3dfc4c8-7909-453b-b66b-402c4f652fc0.jpg?v=1764326955",
+    "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/251122_VILLA_NICCOLAI_ECOMMERCE_8230_b47b824b-8fd1-4944-a256-f53dd451f12c.jpg?v=1764326956"
+   ],
+   "createdAt": "2025-10-30"
+  }
+ ],
+ "LINES": {
+  "Gioda Maxi": {
+   "tagline": {
+    "it": "La borsa che guida la collezione",
+    "en": "The bag that leads the collection"
+   },
+   "text": {
+    "it": "Morbida, generosa, bordata a mano in velluto o gros grain. Molte si portano anche à l'envers: due borse in una.",
+    "en": "Soft and generous, hand-edged in velvet or grosgrain. Many are double-faced and can be worn à l'envers: two bags in one."
+   }
+  },
+  "Gioda Medium": {
+   "tagline": {
+    "it": "La Gioda, più raccolta",
+    "en": "The Gioda, more compact"
+   },
+   "text": {
+    "it": "Il formato medio, nei materiali della stagione fredda: cavallino, naplak, shearling, broccato di San Leucio.",
+    "en": "The medium size, in cold-season materials: pony hair, patent naplak, shearling and San Leucio brocade."
+   }
+  },
+  "Domenica": {
+   "tagline": {
+    "it": "La borsa del weekend",
+    "en": "The weekend bag"
+   },
+   "text": {
+    "it": "Ampia e semi-strutturata, con zip e manici intrecciati in pelle e bambù. Per la città, il weekend e i viaggi brevi.",
+    "en": "Wide and semi-structured, with a zip and braided leather-and-bamboo handles. For the city, the weekend and short trips."
+   }
+  },
+  "Beatrice": {
+   "tagline": {
+    "it": "La pochette in paillettes",
+    "en": "The sequin pochette"
+   },
+   "text": {
+    "it": "Paillettes reversibili cucite a mano, doppia tasca in seta per occhiali e chiavi. 16 × 23 cm.",
+    "en": "Hand-sewn reversible sequins and a double silk pocket for glasses and keys. 16 × 23 cm."
+   }
+  }
+ },
+ "FAMILIES": {
+  "velvet": {
+   "it": "Velluti, sete e jacquard",
+   "en": "Velvet, silk & jacquard"
+  },
+  "printed": {
+   "it": "Canvas e cotoni stampati",
+   "en": "Printed canvas & cotton"
+  },
+  "tuscan": {
+   "it": "Tela toscana",
+   "en": "Tuscan canvas"
+  },
+  "leather": {
+   "it": "Pelli, cavallino e shearling",
+   "en": "Leather, pony hair & shearling"
+  },
+  "sequins": {
+   "it": "Paillettes",
+   "en": "Sequins"
+  },
+  "technical": {
+   "it": "Tessuto paracadute",
+   "en": "Parachute fabric"
+  },
+  "denim": {
+   "it": "Denim",
+   "en": "Denim"
+  }
+ },
+ "COLLECTIONS": {
+  "AI26": {
+   "it": "Autunno-Inverno 26",
+   "en": "Autumn-Winter 26"
+  },
+  "SS26": {
+   "it": "Primavera-Estate 26",
+   "en": "Spring-Summer 26"
+  },
+  "Y25": {
+   "it": "Collezione 2025",
+   "en": "2025 collection"
+  },
+  "NEW": {
+   "it": "Novità",
+   "en": "New in"
+  }
+ },
+ "SITE_IMAGES": {
+  "hero": "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI__261101_VILLA_NICCOLAI_16942_phgianlucapezzato_rework_1110.jpg?v=1794406750",
+  "editorial": "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17026.jpg?v=1793963354",
+  "about": "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/EmptyName_5_b549ed2a-cb76-49e2-bee0-9c3263a8452b.jpg?v=1764003912",
+  "about2": "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/EmptyName-4.jpg?v=1761749302",
+  "popup": "https://cdn.shopify.com/s/files/1/1009/4320/0594/files/Negozio_pop-up_tra_archi_e_borse_1.png?v=1791476592",
+  "gioda": "https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/251025_VILLANICCOLAI_ONMODEL_6163.jpg?v=1779209377",
+  "ai26": "https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/261101_VILLA_NICCOLAI_16977.jpg?v=1793963925",
+  "ss26": "https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/04_260509_VILLA_NICCOLAI_SS26_ONMODEL_0929.jpg?v=1779209500",
+  "beatrice": "https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/14_260509_VILLA_NICCOLAI_SS26_ONMODEL_2554.jpg?v=1779209335",
+  "domenica": "https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/13_260509_VILLA_NICCOLAI_SS26_ONMODEL_2475.jpg?v=1779209359",
+  "summerLeather": "https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0659.jpg?v=1779209550"
+ },
+ "LINE_IMAGES": {
+  "Gioda Maxi": "https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/251025_VILLANICCOLAI_ONMODEL_6163.jpg?v=1779209377",
+  "Gioda Medium": "https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/261101_VILLA_NICCOLAI_16977.jpg?v=1793963925",
+  "Domenica": "https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/13_260509_VILLA_NICCOLAI_SS26_ONMODEL_2475.jpg?v=1779209359",
+  "Beatrice": "https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/14_260509_VILLA_NICCOLAI_SS26_ONMODEL_2554.jpg?v=1779209335"
+ },
+ "LINE_COPY": {
+  "Gioda Maxi": {
+   "h1": {
+    "it": "Borsa Gioda Maxi",
+    "en": "The Gioda Maxi tote"
+   },
+   "anchor": {
+    "it": "Borse Gioda Maxi",
+    "en": "Gioda Maxi totes"
+   },
+   "title": {
+    "it": "Borsa Gioda Maxi: fatta a mano in Italia",
+    "en": "Gioda Maxi tote bag: handmade in Italy"
+   },
+   "description": {
+    "it": "La borsa Gioda Maxi, morbida e capiente, in velluto, jacquard, canvas stampato, tela toscana o pelle. Una stoffa, una borsa, fatta a mano in Toscana.",
+    "en": "The Gioda Maxi tote, soft and roomy, in velvet, jacquard, printed canvas, Tuscan canvas or leather. One fabric, one bag, handmade in Tuscany."
+   },
+   "intro": {
+    "it": "La Gioda Maxi è la borsa che ha dato forma a Villa Niccolai: morbida, capiente, bordata a mano in velluto o gros grain. Nasce da stoffe che di solito vestono le case, velluti da tappezzeria, sete jacquard, canvas stampati e tela toscana, e da pelli scelte per l'inverno. Molte sono double-face e si portano à l'envers, con l'interno in velluto o in tela: due borse in una. Ogni Gioda Maxi è tagliata da una sola pezza, per questo la trovi qui una volta sola, esattamente come la vedi in foto.",
+    "en": "The Gioda Maxi is the bag that shaped Villa Niccolai: soft, roomy and edged by hand in velvet or grosgrain. It is cut from fabrics usually made for homes, upholstery velvet, silk jacquard, printed canvas and Tuscan canvas, and from leathers chosen for winter. Many are double-faced and can be worn à l'envers, with a velvet or canvas lining: two bags in one. Each Gioda Maxi is cut from a single length of fabric, which is why you find it here only once, exactly as it looks in the photos."
+   }
+  },
+  "Gioda Medium": {
+   "h1": {
+    "it": "Borsa Gioda Medium",
+    "en": "The Gioda Medium bag"
+   },
+   "anchor": {
+    "it": "Borse Gioda Medium",
+    "en": "Gioda Medium bags"
+   },
+   "title": {
+    "it": "Borsa Gioda Medium in cavallino, shearling e naplak",
+    "en": "Gioda Medium bag in pony hair, shearling, patent leather"
+   },
+   "description": {
+    "it": "La Gioda nel formato medio, nei materiali della stagione fredda: cavallino, shearling, naplak lucido e broccato di San Leucio. Fatta a mano in Toscana.",
+    "en": "The Gioda in a medium size, in cold-season materials: pony hair, shearling, patent naplak and San Leucio brocade. Handmade in Tuscany."
+   },
+   "intro": {
+    "it": "La Gioda Medium è la Gioda più raccolta, pensata per l'autunno e l'inverno. Stessa linea morbida e stessi bordi cuciti a mano, in materiali dal carattere deciso: cavallino dalla texture vellutata, shearling bordeaux con inserti in pelle, naplak nero lucido e seta broccata di San Leucio, una delle tradizioni tessili più raffinate d'Italia. All'interno, fodere in seta stampata e il laccio portachiavi. Ogni pezzo nasce da un solo taglio di materiale e non viene ripetuto.",
+    "en": "The Gioda Medium is the more compact Gioda, made for autumn and winter. The same soft line and hand-sewn edges, in materials with real character: velvety pony hair, bordeaux shearling with leather side panels, glossy black patent naplak and San Leucio silk brocade, one of Italy's finest weaving traditions. Inside, printed silk linings and a key-ring lace. Each piece is cut from a single length of material and is never repeated."
+   }
+  },
+  "Domenica": {
+   "h1": {
+    "it": "Borsa da weekend Domenica",
+    "en": "The Domenica weekend bag"
+   },
+   "anchor": {
+    "it": "Borsa da weekend Domenica",
+    "en": "Domenica weekend bag"
+   },
+   "title": {
+    "it": "Borsa da weekend Domenica, fatta a mano in Italia",
+    "en": "Domenica weekend bag, handmade in Italy"
+   },
+   "description": {
+    "it": "Domenica, la borsa da weekend ampia e semi-strutturata, con zip e manici intrecciati in pelle e bambù. In denim o pelle, fatta a mano in Toscana.",
+    "en": "Domenica, the wide, semi-structured weekend bag with a zip and braided leather-and-bamboo handles. In denim or leather, handmade in Tuscany."
+   },
+   "intro": {
+    "it": "Domenica è la borsa del weekend: ampia, semi-strutturata, chiusa da una zip, con manici intrecciati in pelle e bambù da tenere a mano o al braccio. Contiene tutto quello che serve per due giorni fuori città e resta elegante in ufficio il lunedì. La realizziamo in denim di alta qualità con un dettaglio in velluto, o in pelle tapiro color caramello. Come ogni borsa Villa Niccolai è disegnata a Milano e cucita a mano in Toscana, una stoffa alla volta.",
+    "en": "Domenica is the weekend bag: wide, semi-structured, closed with a zip, with braided leather-and-bamboo handles to carry by hand or on the arm. It holds everything for two days out of town and still looks right at the office on Monday. We make it in high-quality denim with a velvet detail, or in caramel tapiro leather. Like every Villa Niccolai bag, it is designed in Milan and sewn by hand in Tuscany, one fabric at a time."
+   }
+  },
+  "Beatrice": {
+   "h1": {
+    "it": "Pochette Beatrice in paillettes",
+    "en": "The Beatrice sequin clutch"
+   },
+   "anchor": {
+    "it": "Pochette Beatrice in paillettes",
+    "en": "Beatrice sequin clutch"
+   },
+   "title": {
+    "it": "Pochette Beatrice in paillettes reversibili",
+    "en": "Beatrice reversible sequin clutch"
+   },
+   "description": {
+    "it": "Beatrice, la pochette in paillettes reversibili cucite a mano, con doppia tasca in seta. Rosa e oro, giallo e arancio, oro e turchese. 16 × 23 cm.",
+    "en": "Beatrice, the clutch in hand-sewn reversible sequins with a double silk pocket. Pink and gold, yellow and orange, gold and turquoise. 16 × 23 cm."
+   },
+   "intro": {
+    "it": "Beatrice è la nostra pochette da sera: geometrica, 16 × 23 cm, ricoperta di paillettes reversibili cucite a mano che cambiano colore al passaggio della mano. Dentro, una doppia tasca in seta per occhiali e chiavi. È la borsa delle cene d'estate e delle feste, leggera da tenere in mano o sotto il braccio. Ogni Beatrice è cucita a mano in Toscana, una alla volta.",
+    "en": "Beatrice is our evening clutch: geometric, 16 × 23 cm, covered in hand-sewn reversible sequins that change colour as you brush them. Inside, a double silk pocket for glasses and keys. It is the bag for summer dinners and parties, light to hold in the hand or under the arm. Each Beatrice is sewn by hand in Tuscany, one at a time."
+   }
+  }
+ },
+ "TONES": {
+  "neutral": {
+   "it": "Neutri",
+   "en": "Neutrals"
+  },
+  "warm": {
+   "it": "Caldi",
+   "en": "Warm"
+  },
+  "cool": {
+   "it": "Freddi",
+   "en": "Cool"
+  },
+  "bright": {
+   "it": "Luminosi",
+   "en": "Bright"
+  }
+ },
+ "TONE_SWATCH": {
+  "neutral": "linear-gradient(135deg,#efe6d2,#1f1a15)",
+  "warm": "linear-gradient(135deg,#7a1f24,#d9822b)",
+  "cool": "linear-gradient(135deg,#1d2f6b,#2f7a5a)",
+  "bright": "linear-gradient(135deg,#e8c873,#e0408a)"
+ },
+ "CARE": {
+  "it": "Si consiglia il lavaggio a secco presso lavanderie specializzate. Sconsigliato bagnare la pelle.",
+  "en": "Dry-clean only, at a specialist cleaner. Keep leather away from water."
+ },
+ "BUDGETS": {
+  "under-300": {
+   "label": {
+    "it": "Fino a €300",
+    "en": "Up to €300"
+   },
+   "min": 0,
+   "max": 300
+  },
+  "300-600": {
+   "label": {
+    "it": "€300–600",
+    "en": "€300–600"
+   },
+   "min": 300,
+   "max": 600
+  },
+  "over-600": {
+   "label": {
+    "it": "Oltre €600",
+    "en": "Over €600"
+   },
+   "min": 600,
+   "max": null
+  }
+ },
+ "tones": {
+  "gioda-maxi-in-cotone-stampato-e-velluto-1": [
+   "warm"
+  ],
+  "gioda-medium-in-cavallino": [
+   "cool"
+  ],
+  "gioda-medium-in-shearling": [
+   "warm",
+   "bright"
+  ],
+  "gioda-medium-in-naplak": [
+   "neutral"
+  ],
+  "gioda-maxi-in-cotone-stampato-e-velluto": [
+   "cool"
+  ],
+  "borsa-gioda-medium-in-shearling": [
+   "warm"
+  ],
+  "beatrice-in-paillettes-reversibili-2": [
+   "warm",
+   "bright"
+  ],
+  "beatrice-in-paillettes-reversibili-1": [
+   "warm",
+   "bright"
+  ],
+  "beatrice-in-paillettes-reversibili": [
+   "cool",
+   "bright"
+  ],
+  "domenica-in-denim": [
+   "cool"
+  ],
+  "gioda-maxi-in-canvas-stampato-e-velluto": [
+   "neutral",
+   "warm"
+  ],
+  "gioda-maxi-in-tela-toscana": [
+   "neutral",
+   "warm"
+  ],
+  "gioda-maxi-in-canvas-stampato-3": [
+   "warm"
+  ],
+  "gioda-maxi-in-cotone-jacquard": [
+   "warm"
+  ],
+  "gioda-maxi-in-canvas-stampato-2": [
+   "neutral"
+  ],
+  "domenica-in-pelle-di-tapiro": [
+   "warm"
+  ],
+  "gioda-maxi-in-seta-jacquard": [
+   "cool"
+  ],
+  "gioda-maxi-in-velluto-jacquard": [
+   "warm"
+  ],
+  "gioda-maxi-in-velluto": [
+   "cool"
+  ],
+  "gioda-maxi-in-pelle-di-tapiro": [
+   "warm"
+  ],
+  "gioda-maxi-in-canvas-stampato-1": [
+   "warm"
+  ],
+  "gioda-maxi-in-canvas-stampato": [
+   "warm"
+  ],
+  "borsa-gioda-medium-in-paracadute": [
+   "warm",
+   "bright"
+  ],
+  "borsa-gioda-maxi-in-tela-toscana-1": [
+   "neutral",
+   "warm"
+  ],
+  "borsa-gioda-maxi-in-tela-toscana": [
+   "neutral",
+   "warm"
+  ],
+  "borsa-giotto-medium-in-velluto": [
+   "neutral",
+   "warm",
+   "bright"
+  ]
+ },
+ "seo": {
+  "gioda-maxi-in-cotone-stampato-e-velluto-1": {
+   "it": "Borsa Gioda Maxi in cotone stampato equestre e velluto bordeaux",
+   "en": "Gioda Maxi tote in equestrian print cotton and burgundy velvet"
+  },
+  "gioda-medium-in-cavallino": {
+   "it": "Borsa Gioda Medium in cavallino blu",
+   "en": "Gioda Medium bag in blue pony hair"
+  },
+  "gioda-medium-in-shearling": {
+   "it": "Borsa Gioda Medium in broccato di San Leucio",
+   "en": "Gioda Medium bag in San Leucio silk brocade"
+  },
+  "gioda-medium-in-naplak": {
+   "it": "Borsa Gioda Medium in naplak nero lucido",
+   "en": "Gioda Medium bag in black patent leather"
+  },
+  "gioda-maxi-in-cotone-stampato-e-velluto": {
+   "it": "Borsa Gioda Maxi in cotone stampato equestre e velluto verde",
+   "en": "Gioda Maxi tote in equestrian print cotton and green velvet"
+  },
+  "borsa-gioda-medium-in-shearling": {
+   "it": "Borsa Gioda Medium in shearling bordeaux",
+   "en": "Gioda Medium bag in burgundy shearling"
+  },
+  "beatrice-in-paillettes-reversibili-2": {
+   "it": "Pochette Beatrice in paillettes reversibili rosa e oro",
+   "en": "Beatrice reversible sequin clutch in pink and gold"
+  },
+  "beatrice-in-paillettes-reversibili-1": {
+   "it": "Pochette Beatrice in paillettes reversibili giallo e arancio",
+   "en": "Beatrice reversible sequin clutch in yellow and orange"
+  },
+  "beatrice-in-paillettes-reversibili": {
+   "it": "Pochette Beatrice in paillettes reversibili oro e turchese",
+   "en": "Beatrice reversible sequin clutch in gold and turquoise"
+  },
+  "domenica-in-denim": {
+   "it": "Borsa da weekend Domenica in denim",
+   "en": "Domenica weekend bag in denim"
+  },
+  "gioda-maxi-in-canvas-stampato-e-velluto": {
+   "it": "Borsa Gioda Maxi in canvas stampato e velluto rosso",
+   "en": "Gioda Maxi tote in stamp print canvas and red velvet"
+  },
+  "gioda-maxi-in-tela-toscana": {
+   "it": "Borsa Gioda Maxi in tela toscana panna e cannella",
+   "en": "Gioda Maxi tote in cream Tuscan canvas, cinnamon trim"
+  },
+  "gioda-maxi-in-canvas-stampato-3": {
+   "it": "Borsa Gioda Maxi in canvas stampato e giallo burro",
+   "en": "Gioda Maxi tote in stamp print canvas, butter yellow trim"
+  },
+  "gioda-maxi-in-cotone-jacquard": {
+   "it": "Borsa Gioda Maxi in cotone jacquard e senape",
+   "en": "Gioda Maxi tote in cotton jacquard, mustard trim"
+  },
+  "gioda-maxi-in-canvas-stampato-2": {
+   "it": "Borsa Gioda Maxi in canvas stampato cavalli",
+   "en": "Gioda Maxi tote in horse print canvas"
+  },
+  "domenica-in-pelle-di-tapiro": {
+   "it": "Borsa da weekend Domenica in pelle caramello",
+   "en": "Domenica weekend bag in caramel leather"
+  },
+  "gioda-maxi-in-seta-jacquard": {
+   "it": "Borsa Gioda Maxi in seta jacquard floreale",
+   "en": "Gioda Maxi tote in floral silk jacquard"
+  },
+  "gioda-maxi-in-velluto-jacquard": {
+   "it": "Borsa Gioda Maxi in velluto jacquard e rosa",
+   "en": "Gioda Maxi tote in jacquard velvet, pink trim"
+  },
+  "gioda-maxi-in-velluto": {
+   "it": "Borsa Gioda Maxi in velluto verde menta",
+   "en": "Gioda Maxi tote in mint green velvet"
+  },
+  "gioda-maxi-in-pelle-di-tapiro": {
+   "it": "Borsa Gioda Maxi in pelle caramello",
+   "en": "Gioda Maxi tote in caramel leather"
+  },
+  "gioda-maxi-in-canvas-stampato-1": {
+   "it": "Borsa Gioda Maxi in canvas stampato impero",
+   "en": "Gioda Maxi tote in Empire print canvas"
+  },
+  "gioda-maxi-in-canvas-stampato": {
+   "it": "Borsa Gioda Maxi in canvas stampato circo",
+   "en": "Gioda Maxi tote in circus print canvas"
+  },
+  "borsa-gioda-medium-in-paracadute": {
+   "it": "Borsa Gioda Maxi in tessuto paracadute arancio",
+   "en": "Gioda Maxi tote in orange parachute fabric"
+  },
+  "borsa-gioda-maxi-in-tela-toscana-1": {
+   "it": "Borsa Gioda Maxi in tela toscana panna e ruggine",
+   "en": "Gioda Maxi tote in cream Tuscan canvas, rust trim"
+  },
+  "borsa-gioda-maxi-in-tela-toscana": {
+   "it": "Borsa Gioda Maxi in tela toscana panna e ocra",
+   "en": "Gioda Maxi tote in cream Tuscan canvas, ochre trim"
+  },
+  "borsa-giotto-medium-in-velluto": {
+   "it": "Borsa Gioda Maxi in velluto ostrica e giallo fluo",
+   "en": "Gioda Maxi tote in oyster velvet, neon yellow trim"
+  }
+ }
+}

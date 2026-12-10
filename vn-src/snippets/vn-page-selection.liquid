@@ -1,0 +1,28 @@
+{%- liquid
+  assign eyebrow = ⟪Selezione privata‖Private selection⟫
+  assign intro = ⟪Pezzi scelti uno per uno, fatti a mano in Toscana. Quello che vedi in foto è esattamente il pezzo che riceverai.‖Pieces picked one by one, handmade in Tuscany. What you see in the photos is exactly the piece you will receive.⟫
+  assign wa_sel = ⟪Buongiorno, ho ricevuto una selezione e vorrei vedere meglio un pezzo.‖Hello, I received a selection and would like a closer look at a piece.⟫
+-%}
+<div data-vn-selection>
+  <section class="wrap pb-10 pt-12 md:pb-14 md:pt-20">
+    <p class="eyebrow text-stone">{{ eyebrow }}</p>
+    <h1 class="mt-4 max-w-3xl font-display text-3xl leading-[1.06] md:text-5xl" data-title>⟦Una selezione per te.‖A selection for you.⟧</h1>
+    <div class="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-stone">{{ intro }}</div>
+  </section>
+  <section class="wrap pb-16">
+    <div class="border border-border bg-card p-8 text-center" data-empty hidden>
+      <p class="font-display text-2xl">⟦Questa selezione non è più disponibile.‖This selection is no longer available.⟧</p>
+      <a href="{{ routes.all_products_collection_url }}?show=available" class="btn-solid mt-6">⟦Vedi i pezzi disponibili‖See the pieces available⟧</a>
+    </div>
+    <div class="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4" data-vn-grid></div>
+    <p class="mt-8 text-sm text-muted-foreground" data-allsold hidden>⟦Questi pezzi hanno già trovato casa. ‖These pieces have already found their home. ⟧<a href="{{ root }}pages/find-your-piece" class="underline">⟦Richiedine uno simile‖Request a similar one⟧</a>.</p>
+    <div class="mt-12 flex flex-col items-start gap-4 border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-display text-xl">⟦Vuoi vederli meglio?‖Want a closer look?⟧</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_sel | url_encode }}" target="_blank" rel="noopener noreferrer" class="btn-solid">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4' %} ⟦Videochiamata su WhatsApp‖Video call on WhatsApp⟧</a>
+        <a href="{{ routes.all_products_collection_url }}" class="btn-line">⟦Tutta la collezione‖The whole collection⟧</a>
+      </div>
+    </div>
+    <div class="mt-12">{% render 'vn-trust-row' %}</div>
+  </section>
+</div>

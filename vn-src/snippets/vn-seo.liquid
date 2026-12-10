@@ -1,0 +1,104 @@
+{%- comment -%} Page titles and descriptions as on the Lovable site: "Page | Villa Niccolai". {%- endcomment -%}
+{%- liquid
+  assign t = ''
+  assign d = ''
+  assign exact = false
+  assign image = ''
+  case template.name
+    when 'index'
+      assign t = ⟪Villa Niccolai: borse artigianali fatte a mano in Toscana‖Villa Niccolai: handmade Italian bags from Tuscany⟫
+      assign d = ⟪Borse disegnate a Milano e fatte a mano in Toscana: Gioda, Domenica e la pochette Beatrice, in velluti, jacquard e pelli scelte. Ogni borsa nasce da una sola stoffa.‖Bags designed in Milan and handmade in Tuscany: the Gioda, the Domenica and the Beatrice clutch, in velvets, jacquards and fine leathers. Each from a single fabric.⟫
+      assign exact = true
+      assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI__261101_VILLA_NICCOLAI_16942_phgianlucapezzato_rework_1110.jpg?v=1794406750'
+    when 'collection'
+      assign t = ⟪Borse fatte a mano in Italia: la collezione‖Handmade Italian bags: the collection⟫
+      assign d = ⟪Tutte le borse Villa Niccolai: Gioda Maxi, Gioda Medium, Domenica e la pochette Beatrice, in velluto, jacquard, canvas e pelle. Fatte a mano in Toscana.‖Every Villa Niccolai bag: the Gioda Maxi, Gioda Medium, Domenica and the Beatrice clutch, in velvet, jacquard, canvas and leather. Handmade in Tuscany.⟫
+    when 'product'
+      capture t
+        render 'vn-meta', handle: product.handle, field: 'seo'
+      endcapture
+      if t == blank
+        assign t = product.title
+      endif
+      capture d
+        render 'vn-meta', handle: product.handle, field: 'description'
+      endcapture
+      if d == blank
+        assign d = product.description | strip_html | truncate: 160
+      endif
+      if product.featured_image
+        assign image = product.featured_image | image_url: width: 1200 | prepend: 'https:'
+      endif
+    when 'cart'
+      assign t = ⟪La tua borsa‖Your bag⟫
+      assign d = ⟪I pezzi che hai scelto.‖The pieces you chose.⟫
+    when '404'
+      assign t = ⟪Pagina non trovata‖Page not found⟫
+    when 'page'
+      case page.handle
+        when 'our-story'
+          assign t = ⟪Chi siamo: Villa Niccolai, tra Milano e la Toscana‖About Villa Niccolai: designed in Milan, made in Tuscany⟫
+          assign d = ⟪Villa Niccolai: borse disegnate a Milano e fatte a mano in Toscana, dove la moda incontra l'interior design. Stoffe rare come il broccato di San Leucio, la tela di ginestra e il tessuto paracadute.‖Villa Niccolai: bags designed in Milan and handmade in Tuscany, where fashion meets interior design. Rare fabrics such as San Leucio brocade, broom canvas and parachute fabric.⟫
+          assign exact = true
+          assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0659.jpg?v=1779209550'
+        when 'gold-circle'
+          assign t = ⟪Il Cerchio d'Oro: i nuovi pezzi 48 ore prima‖The Gold Circle: new pieces 48 hours early⟫
+          assign d = ⟪Il Cerchio d'Oro ti mostra le nuove borse Villa Niccolai 48 ore prima del sito, con l'invito agli appuntamenti privati a Milano. Gratuito, una o due lettere al mese.‖The Gold Circle shows you new Villa Niccolai bags 48 hours before the site, with an invitation to private appointments in Milan. Free, one or two letters a month.⟫
+          assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17026.jpg?v=1793963354'
+        when 'find-your-piece'
+          assign t = ⟪Trova il tuo pezzo: borse simili disponibili‖Find your piece: similar bags in stock⟫
+          assign d = ⟪Scegli forma, materiale, colori e budget: ti mostriamo subito le borse Villa Niccolai disponibili più vicine. Se non c'è, l'atelier la realizza per te.‖Choose shape, material, colours and budget to see the closest Villa Niccolai bags in stock right away. If it is not there yet, the atelier makes it for you.⟫
+        when 'lookbook'
+          assign t = ⟪Lookbook: le borse Villa Niccolai, una per una‖Lookbook: Villa Niccolai bags, one by one⟫
+          assign d = ⟪Sfoglia le borse Villa Niccolai una per una: Gioda Maxi, Gioda Medium, Domenica e la pochette Beatrice, fatte a mano in Toscana. Disponibilità in tempo reale.‖Swipe through Villa Niccolai bags one by one: the Gioda Maxi, Gioda Medium, Domenica and the Beatrice clutch, handmade in Tuscany. Live availability.⟫
+          assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/04_260509_VILLA_NICCOLAI_SS26_ONMODEL_0929.jpg?v=1779209500'
+        when 'faq'
+          assign t = ⟪Domande frequenti‖Frequently asked questions⟫
+          assign d = ⟪Misure, materiali, cura, pagamento, consegna in 7 giorni lavorativi e reso entro 14 giorni: le risposte dell'atelier Villa Niccolai sulle sue borse.‖Sizes, materials, care, payment, delivery in 7 working days and 14-day returns: answers from the Villa Niccolai atelier about its bags.⟫
+        when 'shipping-returns'
+          assign t = ⟪Spedizioni e resi‖Shipping and returns⟫
+          assign d = ⟪Consegna in Italia entro 7 giorni lavorativi con tracking, costo calcolato al checkout. Reso entro 14 giorni con rimborso del prezzo.‖Delivery within Italy in 7 working days with tracking, cost calculated at checkout. Returns within 14 days with a refund of the price.⟫
+        when 'contact'
+          assign t = ⟪Contatti e appuntamenti‖Contact and appointments⟫
+          assign d = ⟪Scrivi all'atelier Villa Niccolai su WhatsApp o via email: domande su un ordine, una videochiamata per vedere una borsa o un appuntamento privato a Milano.‖Write to the Villa Niccolai atelier on WhatsApp or by email: questions about an order, a video call to see a bag, or a private appointment in Milan.⟫
+        when 'saved'
+          assign t = ⟪I tuoi preferiti‖Your saved pieces⟫
+          assign d = ⟪I pezzi che hai salvato.‖The pieces you saved.⟫
+        when 'selection'
+          assign t = ⟪Una selezione per te‖A selection for you⟫
+          assign d = ⟪Borse Villa Niccolai fatte a mano, scelte per te.‖Handmade Villa Niccolai bags, picked for you.⟫
+      endcase
+  endcase
+  if t == blank
+    assign t = page_title
+  endif
+  if d == blank
+    assign d = page_description | default: ''
+  endif
+  if d == blank
+    assign d = ⟪Borse artigianali disegnate a Milano e fatte a mano in Toscana, in velluto, seta jacquard, tela toscana, pelle e stoffe rare.‖Handmade Italian bags, designed in Milan and made by hand in Tuscany from velvet, silk jacquard, Tuscan canvas, leather and rare fabrics.⟫
+  endif
+  assign t = t | strip
+  if exact == false
+    assign t = t | append: ' | Villa Niccolai'
+  endif
+  if current_page != 1
+    assign t = t | append: ' · ' | append: current_page
+  endif
+-%}
+<title>{{ t | escape }}</title>
+<meta name="description" content="{{ d | strip | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:title" content="{{ t | escape }}">
+<meta property="og:description" content="{{ d | strip | escape }}">
+<meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:locale" content="{% if en %}en_GB{% else %}it_IT{% endif %}">
+<meta property="og:locale:alternate" content="{% if en %}it_IT{% else %}en_GB{% endif %}">
+{%- if image != blank -%}
+  <meta property="og:image" content="{{ image }}">
+  <meta name="twitter:card" content="summary_large_image">
+{%- endif -%}
+{%- if template.name == 'cart' or page.handle == 'saved' or page.handle == 'selection' -%}
+  <meta name="robots" content="noindex">
+{%- endif -%}

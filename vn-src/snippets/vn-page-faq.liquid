@@ -1,0 +1,116 @@
+{%- liquid
+  assign eyebrow = ⟪Domande frequenti‖FAQ⟫
+  assign title = ⟪Tutto quello che vorresti sapere.‖Everything you might want to know.⟫
+  assign intro = ⟪Non trovi la risposta? Scrivici: ti risponde una persona.‖Not here? Write to us: a person will answer.⟫
+  assign wa_q = ⟪Buongiorno, ho una domanda: ‖Hello, I have a question: ⟫
+-%}
+{% render 'vn-page-hero', eyebrow: eyebrow, title: title, intro: intro %}
+<div class="wrap pb-24">
+  <div class="max-w-3xl">
+    <section class="mb-12">
+      <h2 class="eyebrow mb-4 text-stone">⟦I pezzi‖The pieces⟧</h2>
+      <div class="divide-y divide-border border-y border-border">
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Perché ogni borsa è diversa?‖Why is every bag different?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Perché ogni borsa nasce da una sola pezza di stoffa, spesso un velluto d'arredo, un broccato o una tela toscana, tagliata e cucita a mano. Quando la pezza finisce, quella borsa non si ripete.‖Because each bag is born from a single length of fabric, often an upholstery velvet, a brocade or Tuscan canvas, cut and sewn by hand. When the length runs out, that bag is not made again.⟧</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Il pezzo che volevo ha trovato casa. Cosa posso fare?‖The piece I wanted has found its home. What can I do?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Nella sua pagina ti mostriamo subito i pezzi disponibili più simili per materia, forma e colori. Se nessuno è quello giusto, l'atelier può realizzarne uno nello stesso spirito con le stoffe che ha: ti scrive con foto, prezzo e tempi. Chiedere non ti impegna.‖Its page shows you the most similar pieces in stock straight away, by material, shape and colours. If none is right, the atelier can make one in the same spirit from the fabrics in hand, and writes to you with photos, a price and timing. Asking commits you to nothing.⟧</p>
+          <a href="{{ root }}pages/find-your-piece" class="mt-3 inline-block text-sm underline underline-offset-4">⟦Trova un pezzo simile‖Find something similar⟧ →</a>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Dove sono fatte?‖Where are they made?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Disegnate a Milano e realizzate interamente a mano in Toscana, da artigiani esperti.‖Designed in Milan and made entirely by hand in Tuscany, by expert artisans.⟧</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Le foto mostrano proprio la borsa che riceverò?‖Do the photos show the bag I will receive?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Sì: le foto sono della borsa esatta che ricevi. Vuoi vederla meglio? Chiedici altre foto o una videochiamata.‖Yes: the photos show the exact bag you receive. Want a closer look? Ask us for more photos or a video call.⟧</p>
+          <a href="{{ root }}pages/contact" class="mt-3 inline-block text-sm underline underline-offset-4">⟦Chiedi una videochiamata‖Ask for a video call⟧ →</a>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Quali sono le misure?‖What are the sizes?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Le misure sono in ogni scheda prodotto, quando le abbiamo. Domenica: 47 × 40 × 21 cm. Beatrice: 16 × 23 cm. Gioda Maxi in velluto: 60 × 50 × 23 cm. Per gli altri pezzi scrivici: ti mandiamo misure e una foto indossata.‖Sizes are on each product page, when we have them. Domenica: 47 × 40 × 21 cm. Beatrice: 16 × 23 cm. Gioda Maxi in velvet: 60 × 50 × 23 cm. For the other pieces, write to us and we will send sizes and a photo of it worn.⟧</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Cosa vuol dire «à l'envers»?‖What does “à l'envers” mean?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Molte Gioda sono double-face: l'interno è foderato in velluto o tela, così la borsa si gira e si porta al rovescio. Due borse in una.‖Many Giodas are double-faced: the inside is lined in velvet or canvas, so the bag can be turned and worn inside out. Two bags in one.⟧</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Come si curano?‖How do I care for it?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Si consiglia il lavaggio a secco presso lavanderie specializzate. Sconsigliato bagnare la pelle.‖Dry-clean only, at a specialist cleaner. Keep leather away from water.⟧</p>
+        </details>
+      </div>
+    </section>
+    <section class="mb-12">
+      <h2 class="eyebrow mb-4 text-stone">⟦Ordini e pagamento‖Orders and payment⟧</h2>
+      <div class="divide-y divide-border border-y border-border">
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Come pago?‖How do I pay?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Sul checkout sicuro di Shopify del nostro negozio: con carta (Visa, Mastercard, Maestro, American Express, UnionPay) o con gli altri metodi mostrati al momento del pagamento.‖On our store's secure Shopify checkout: by card (Visa, Mastercard, Maestro, American Express, UnionPay) or with the other methods shown at payment.⟧</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦I prezzi includono l'IVA?‖Do prices include VAT?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Sì, i prezzi sono in euro, IVA inclusa.‖Yes, prices are in euros, VAT included.⟧</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Mettere un pezzo nella borsa lo riserva?‖Does adding a piece to the bag reserve it?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦No: ogni borsa va a chi completa per primo l'ordine, e prima del pagamento ricontrolliamo che sia ancora disponibile. Ti serve tempo per decidere? Scrivici.‖No: each bag goes to whoever completes the order first, and we check it is still available just before payment. Need time to decide? Write to us.⟧</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Posso vedere un pezzo prima di comprarlo?‖Can I see a piece before buying?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Sì: in videochiamata, oppure su appuntamento a Milano.‖Yes: on a video call, or by appointment in Milan.⟧</p>
+          <a href="{{ root }}pages/contact" class="mt-3 inline-block text-sm underline underline-offset-4">⟦Prenota‖Book⟧ →</a>
+        </details>
+      </div>
+    </section>
+    <section class="mb-12">
+      <h2 class="eyebrow mb-4 text-stone">⟦Spedizioni e resi‖Shipping and returns⟧</h2>
+      <div class="divide-y divide-border border-y border-border">
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Dove spedite e in quanto tempo?‖Where do you ship, and how fast?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{% if settings.vn_international_shipping %}⟦In Italia e all'estero. In Italia la consegna avviene entro 7 giorni lavorativi, all'estero entro 15.‖Within Italy and abroad. Delivery takes up to 7 working days in Italy and up to 15 abroad.⟧{% else %}⟦Gli ordini online si spediscono in Italia, con consegna entro 7 giorni lavorativi. Vivi all'estero? Scrivici: troviamo insieme il modo.‖Online orders ship within Italy, delivered within 7 working days. Live abroad? Write to us and we will find a way together.⟧{% endif %}</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Quanto costa la spedizione?‖How much is shipping?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Il costo viene calcolato al checkout, prima di pagare. Quando il pezzo parte ricevi il tracking via email.‖It is calculated at checkout, before you pay. When the piece ships you get the tracking by email.⟧</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Posso restituirla?‖Can I return it?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Sì: hai 14 giorni dalla consegna per recedere. Le spese di reso sono a tuo carico e ti rimborsiamo il prezzo entro 14 giorni.‖Yes: you have 14 days from delivery to withdraw. Return shipping is at your cost, and we refund the price within 14 days.⟧</p>
+          <a href="{{ root }}pages/shipping-returns" class="mt-3 inline-block text-sm underline underline-offset-4">⟦Come fare un reso‖How to return⟧ →</a>
+        </details>
+      </div>
+    </section>
+    <section class="mb-12">
+      <h2 class="eyebrow mb-4 text-stone">⟦Villa Niccolai‖Villa Niccolai⟧</h2>
+      <div class="divide-y divide-border border-y border-border">
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Dove nascono le vostre borse?‖Where are your bags made?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦Si disegnano a Milano e si realizzano interamente a mano in Toscana, da artigiani esperti. Partiamo da stoffe nate per l'arredamento e da materiali inaspettati, come il tessuto paracadute: è il punto in cui la moda incontra l'interior design.‖They are designed in Milan and made entirely by hand in Tuscany, by expert artisans. We start from fabrics made for interiors and from unexpected materials such as parachute fabric: it is where fashion meets interior design.⟧</p>
+          <a href="{{ root }}pages/our-story" class="mt-3 inline-block text-sm underline underline-offset-4">⟦La nostra storia‖Our story⟧ →</a>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">⟦Cos'è il Cerchio d'Oro?‖What is the Gold Circle?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">⟦La nostra lista privata, gratuita: i nuovi pezzi ti arrivano 48 ore prima del sito, con l'invito agli appuntamenti privati a Milano. Una o due lettere al mese.‖Our private list, free: new pieces reach you 48 hours before the site, with an invitation to private appointments in Milan. One or two letters a month.⟧</p>
+          <a href="{{ root }}pages/gold-circle" class="mt-3 inline-block text-sm underline underline-offset-4">⟦Entra nel Cerchio‖Join the Circle⟧ →</a>
+        </details>
+      </div>
+    </section>
+    <div class="flex flex-col items-start gap-4 bg-tile p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+      <p class="font-display text-xl">⟦Hai un'altra domanda?‖Another question?⟧</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_q | url_encode }}" target="_blank" rel="noopener noreferrer" class="btn-solid">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4', stroke: 1.5 %} WhatsApp</a>
+        <a href="{{ root }}pages/contact" class="btn-line">⟦Scrivici‖Write to us⟧</a>
+      </div>
+    </div>
+  </div>
+</div>
+{%- liquid
+  if settings.vn_international_shipping
+    assign faq_ship = ⟪In Italia e all'estero. In Italia la consegna avviene entro 7 giorni lavorativi, all'estero entro 15.‖Within Italy and abroad. Delivery takes up to 7 working days in Italy and up to 15 abroad.⟫
+  else
+    assign faq_ship = ⟪Gli ordini online si spediscono in Italia, con consegna entro 7 giorni lavorativi. Vivi all'estero? Scrivici: troviamo insieme il modo.‖Online orders ship within Italy, delivered within 7 working days. Live abroad? Write to us and we will find a way together.⟫
+  endif
+-%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":{{ ⟪Perché ogni borsa è diversa?‖Why is every bag different?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Perché ogni borsa nasce da una sola pezza di stoffa, spesso un velluto d'arredo, un broccato o una tela toscana, tagliata e cucita a mano. Quando la pezza finisce, quella borsa non si ripete.‖Because each bag is born from a single length of fabric, often an upholstery velvet, a brocade or Tuscan canvas, cut and sewn by hand. When the length runs out, that bag is not made again.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Il pezzo che volevo ha trovato casa. Cosa posso fare?‖The piece I wanted has found its home. What can I do?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Nella sua pagina ti mostriamo subito i pezzi disponibili più simili per materia, forma e colori. Se nessuno è quello giusto, l'atelier può realizzarne uno nello stesso spirito con le stoffe che ha: ti scrive con foto, prezzo e tempi. Chiedere non ti impegna.‖Its page shows you the most similar pieces in stock straight away, by material, shape and colours. If none is right, the atelier can make one in the same spirit from the fabrics in hand, and writes to you with photos, a price and timing. Asking commits you to nothing.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Dove sono fatte?‖Where are they made?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Disegnate a Milano e realizzate interamente a mano in Toscana, da artigiani esperti.‖Designed in Milan and made entirely by hand in Tuscany, by expert artisans.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Le foto mostrano proprio la borsa che riceverò?‖Do the photos show the bag I will receive?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Sì: le foto sono della borsa esatta che ricevi. Vuoi vederla meglio? Chiedici altre foto o una videochiamata.‖Yes: the photos show the exact bag you receive. Want a closer look? Ask us for more photos or a video call.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Quali sono le misure?‖What are the sizes?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Le misure sono in ogni scheda prodotto, quando le abbiamo. Domenica: 47 × 40 × 21 cm. Beatrice: 16 × 23 cm. Gioda Maxi in velluto: 60 × 50 × 23 cm. Per gli altri pezzi scrivici: ti mandiamo misure e una foto indossata.‖Sizes are on each product page, when we have them. Domenica: 47 × 40 × 21 cm. Beatrice: 16 × 23 cm. Gioda Maxi in velvet: 60 × 50 × 23 cm. For the other pieces, write to us and we will send sizes and a photo of it worn.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Cosa vuol dire «à l'envers»?‖What does “à l'envers” mean?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Molte Gioda sono double-face: l'interno è foderato in velluto o tela, così la borsa si gira e si porta al rovescio. Due borse in una.‖Many Giodas are double-faced: the inside is lined in velvet or canvas, so the bag can be turned and worn inside out. Two bags in one.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Come si curano?‖How do I care for it?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Si consiglia il lavaggio a secco presso lavanderie specializzate. Sconsigliato bagnare la pelle.‖Dry-clean only, at a specialist cleaner. Keep leather away from water.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Come pago?‖How do I pay?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Sul checkout sicuro di Shopify del nostro negozio: con carta (Visa, Mastercard, Maestro, American Express, UnionPay) o con gli altri metodi mostrati al momento del pagamento.‖On our store's secure Shopify checkout: by card (Visa, Mastercard, Maestro, American Express, UnionPay) or with the other methods shown at payment.⟫ | json }}}},{"@type":"Question","name":{{ ⟪I prezzi includono l'IVA?‖Do prices include VAT?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Sì, i prezzi sono in euro, IVA inclusa.‖Yes, prices are in euros, VAT included.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Mettere un pezzo nella borsa lo riserva?‖Does adding a piece to the bag reserve it?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪No: ogni borsa va a chi completa per primo l'ordine, e prima del pagamento ricontrolliamo che sia ancora disponibile. Ti serve tempo per decidere? Scrivici.‖No: each bag goes to whoever completes the order first, and we check it is still available just before payment. Need time to decide? Write to us.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Posso vedere un pezzo prima di comprarlo?‖Can I see a piece before buying?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Sì: in videochiamata, oppure su appuntamento a Milano.‖Yes: on a video call, or by appointment in Milan.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Dove spedite e in quanto tempo?‖Where do you ship, and how fast?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ faq_ship | json }}}},{"@type":"Question","name":{{ ⟪Quanto costa la spedizione?‖How much is shipping?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Il costo viene calcolato al checkout, prima di pagare. Quando il pezzo parte ricevi il tracking via email.‖It is calculated at checkout, before you pay. When the piece ships you get the tracking by email.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Posso restituirla?‖Can I return it?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Sì: hai 14 giorni dalla consegna per recedere. Le spese di reso sono a tuo carico e ti rimborsiamo il prezzo entro 14 giorni.‖Yes: you have 14 days from delivery to withdraw. Return shipping is at your cost, and we refund the price within 14 days.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Dove nascono le vostre borse?‖Where are your bags made?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪Si disegnano a Milano e si realizzano interamente a mano in Toscana, da artigiani esperti. Partiamo da stoffe nate per l'arredamento e da materiali inaspettati, come il tessuto paracadute: è il punto in cui la moda incontra l'interior design.‖They are designed in Milan and made entirely by hand in Tuscany, by expert artisans. We start from fabrics made for interiors and from unexpected materials such as parachute fabric: it is where fashion meets interior design.⟫ | json }}}},{"@type":"Question","name":{{ ⟪Cos'è il Cerchio d'Oro?‖What is the Gold Circle?⟫ | json }},"acceptedAnswer":{"@type":"Answer","text":{{ ⟪La nostra lista privata, gratuita: i nuovi pezzi ti arrivano 48 ore prima del sito, con l'invito agli appuntamenti privati a Milano. Una o due lettere al mese.‖Our private list, free: new pieces reach you 48 hours before the site, with an invitation to private appointments in Milan. One or two letters a month.⟫ | json }}}}]}</script>

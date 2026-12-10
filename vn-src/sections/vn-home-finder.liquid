@@ -1,0 +1,57 @@
+{%- assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|' -%}
+<section class="bg-tile">
+  <div class="wrap grid gap-12 py-20 md:grid-cols-2 md:gap-16 md:py-28">
+    <div class="reveal">
+      <p class="eyebrow text-stone">⟦Trova il tuo pezzo‖Find your piece⟧</p>
+      <h2 class="mt-4 font-display text-3xl leading-[1.08] md:text-[2.75rem]">⟦Cerchi una borsa precisa?‖After a particular bag?⟧</h2>
+      <p class="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-stone">⟦Scegli una forma o i tuoi colori: ti mostriamo subito le borse disponibili più vicine.‖Choose a shape or your colours: we show you the closest bags in stock straight away.⟧</p>
+      <div class="mt-9 space-y-6">
+        <div>
+          <p class="eyebrow text-stone">⟦Forma‖Shape⟧</p>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            {%- for line in lines -%}
+              <a href="{{ root }}pages/find-your-piece?line={{ line | url_encode }}" class="border border-ink/15 bg-ivory px-4 py-2.5 text-xs transition-colors hover:border-ink">{{ line }}</a>
+            {%- endfor -%}
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow text-stone">⟦Colori‖Colours⟧</p>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            {%- assign tones = 'neutral|warm|cool|bright' | split: '|' -%}
+            {%- for tone in tones -%}
+              {%- liquid
+                case tone
+                  when 'neutral'
+                    assign sw = 'linear-gradient(135deg,#efe6d2,#1f1a15)'
+                  when 'warm'
+                    assign sw = 'linear-gradient(135deg,#7a1f24,#d9822b)'
+                  when 'cool'
+                    assign sw = 'linear-gradient(135deg,#1d2f6b,#2f7a5a)'
+                  else
+                    assign sw = 'linear-gradient(135deg,#e8c873,#e0408a)'
+                endcase
+                assign k = 'tone.' | append: tone
+              -%}
+              <a href="{{ root }}pages/find-your-piece?tone={{ tone }}" class="inline-flex items-center gap-2 border border-ink/15 bg-ivory px-4 py-2.5 text-xs transition-colors hover:border-ink">
+                <span aria-hidden="true" class="h-3 w-3 rounded-full ring-1 ring-ink/10" style="background: {{ sw }}"></span>{% render 'vn-cat', k: k %}
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col justify-between gap-10 bg-ivory p-8 md:p-12">
+      <div>
+        <p class="font-display text-2xl leading-snug md:text-3xl">⟦Ti piaceva una borsa che ha già trovato casa?‖Loved a bag that has already found its home?⟧</p>
+        <p class="mt-4 text-sm leading-relaxed text-stone">⟦Ti mostriamo subito le più simili disponibili: stessa materia, stessa forma, toni vicini. Se nessuna è quella giusta, l'atelier ne realizza una per te con le stoffe disponibili, e ti scrive con foto, prezzo e tempi.‖We show you the most similar bags in stock straight away: the same material, the same shape, close colours. If none is right, the atelier makes one for you from the fabrics available, and writes to you with photos, a price and timing.⟧</p>
+      </div>
+      <div class="grid gap-2">
+        <a href="{{ root }}pages/find-your-piece" class="btn-solid w-full">⟦Trova un pezzo simile‖Find something similar⟧</a>
+        <a href="{{ root }}pages/find-your-piece#request" class="btn-line w-full">⟦Chiedi all'atelier‖Ask the atelier⟧</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Find your piece", "settings": [], "presets": [{ "name": "Find your piece" }] }
+{% endschema %}

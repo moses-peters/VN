@@ -1,0 +1,92 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+  assign lang = request.locale.iso_code
+  assign en = false
+  if lang == 'en'
+    assign en = true
+  endif
+-%}
+<!doctype html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    {%- render 'vn-seo' -%}
+    <meta name="author" content="Villa Niccolai">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:site_name" content="Villa Niccolai">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500&display=swap">
+    {{ 'vn.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": {{ shop.url | append: '/#brand' | json }},
+            "name": "Villa Niccolai",
+            "url": {{ shop.url | append: '/' | json }},
+            "description": {% if en %}"A brand of bags and accessories designed in Milan and handmade in Tuscany."{% else %}"Brand di borse e accessori disegnati a Milano e fatti a mano in Toscana."{% endif %},
+            "email": {{ settings.vn_email | json }},
+            "sameAs": [{{ settings.vn_instagram | json }}]
+          },
+          {
+            "@type": "WebSite",
+            "@id": {{ shop.url | append: '/#website' | json }},
+            "name": "Villa Niccolai",
+            "url": {{ shop.url | append: '/' | json }},
+            "inLanguage": {% if en %}"en-GB"{% else %}"it-IT"{% endif %},
+            "publisher": { "@id": {{ shop.url | append: '/#brand' | json }} }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="flex min-h-screen flex-col">
+      <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory">Skip to content</a>
+      {% sections 'header-group' %}
+      <main id="main" class="flex-1">
+        {{ content_for_layout }}
+      </main>
+      {% sections 'footer-group' %}
+    </div>
+    {%- render 'vn-overlays' -%}
+    {%- render 'vn-live' -%}
+    <script>
+      window.VN = {
+        lang: {{ lang | json }},
+        root: {{ root | json }},
+        shop: {{ shop.url | json }},
+        template: {{ template.name | json }},
+        suffix: {{ template.suffix | json }},
+        email: {{ settings.vn_email | json }},
+        whatsapp: {{ settings.vn_whatsapp | json }},
+        instagram: {{ settings.vn_instagram | json }},
+        privacy: {{ settings.vn_privacy | json }},
+        internationalShipping: {{ settings.vn_international_shipping | json }},
+        pages: {
+          shop: {{ root | append: 'collections/all' | json }},
+          product: {{ root | append: 'products/' | json }},
+          lookbook: {{ root | append: 'pages/lookbook' | json }},
+          find: {{ root | append: 'pages/find-your-piece' | json }},
+          story: {{ root | append: 'pages/our-story' | json }},
+          gold: {{ root | append: 'pages/gold-circle' | json }},
+          saved: {{ root | append: 'pages/saved' | json }},
+          contact: {{ root | append: 'pages/contact' | json }},
+          shipping: {{ root | append: 'pages/shipping-returns' | json }},
+          faq: {{ root | append: 'pages/faq' | json }},
+          cart: {{ root | append: 'cart' | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'vn-data.js' | asset_url }}" defer></script>
+    <script src="{{ 'vn.js' | asset_url }}" defer></script>
+  </body>
+</html>

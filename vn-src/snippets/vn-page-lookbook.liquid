@@ -1,0 +1,31 @@
+{%- assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|' -%}
+<div data-vn-lookbook-page>
+  <section class="pb-10 pt-6 md:pb-14 md:pt-8">
+    <div class="wrap flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="eyebrow text-stone">Lookbook</p>
+        <h1 class="mt-3 font-display text-3xl leading-tight md:text-[2.25rem]">⟦Le borse, una per una.‖The bags, one by one.⟧</h1>
+        <p class="mt-2 text-xs text-stone" data-count></p>
+      </div>
+      <div class="no-scrollbar -mx-1 flex max-w-full gap-5 overflow-x-auto pl-1 pr-10 [mask-image:linear-gradient(to_left,transparent,#000_2.5rem)] md:gap-7 md:pr-1 md:[mask-image:none]" role="radiogroup" aria-label="{{ ⟪Linea‖Line⟫ }}">
+        <button type="button" role="radio" aria-checked="true" data-line-btn="" class="eyebrow shrink-0 border-b pb-1.5 transition-colors border-ink text-ink">⟦Tutte‖All⟧</button>
+        {%- for line in lines -%}
+          <button type="button" role="radio" aria-checked="false" data-line-btn="{{ line }}" class="eyebrow shrink-0 border-b pb-1.5 transition-colors border-transparent text-stone hover:text-ink">{{ line }}</button>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="mt-6 md:mt-8" data-mount></div>
+  </section>
+  <section class="border-t border-border">
+    <div class="wrap flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center md:py-16">
+      <div>
+        <p class="font-display text-2xl md:text-3xl">⟦Preferisci vederle tutte insieme?‖Prefer to see them all at once?⟧</p>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-stone">⟦Nella collezione puoi filtrare per forma e materiale. Cerchi qualcosa di preciso? Ti aiutiamo a trovarlo.‖In the collection you can filter by shape and material. Looking for something specific? We will help you find it.⟧</p>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-2">
+        <a href="{{ routes.all_products_collection_url }}" class="btn-solid">⟦Vai alla collezione‖Go to the collection⟧</a>
+        <a href="{{ root }}pages/find-your-piece" class="btn-line">⟦Trova il tuo pezzo‖Find your piece⟧</a>
+      </div>
+    </div>
+  </section>
+</div>

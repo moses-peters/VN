@@ -1,0 +1,21 @@
+{
+  "name": "tools",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@shopify/theme-check-node": "^4.1.0",
+    "@tailwindcss/cli": "^4.2.1",
+    "esbuild": "^0.24.2",
+    "liquidjs": "^10.31.0",
+    "lucide-static": "^0.575.0",
+    "tailwindcss": "^4.2.1",
+    "tw-animate-css": "^1.3.4"
+  }
+}

@@ -1,0 +1,36 @@
+{%- liquid
+  assign eyebrow = ⟪Contatti‖Contact⟫
+  assign title = ⟪Parla con l'atelier.‖Talk to the atelier.⟫
+  assign intro = ⟪Per un ordine, uno sguardo più da vicino a un pezzo, un appuntamento privato o una collaborazione. Ti risponde una persona.‖For an order, a closer look at a piece, a private appointment or a collaboration. A person answers.⟫
+  assign wa_hi = ⟪Buongiorno Villa Niccolai!‖Hello Villa Niccolai!⟫
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+-%}
+{% render 'vn-page-hero', eyebrow: eyebrow, title: title, intro: intro %}
+<div class="wrap grid gap-10 pb-24 md:grid-cols-[1fr_1.4fr]">
+  <div class="space-y-3">
+    <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hi | url_encode }}" target="_blank" rel="noopener noreferrer" class="flex gap-4 border border-border p-5 transition hover:border-ink">
+      {% render 'vn-icon', name: 'message-circle', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
+      <div class="min-w-0"><p class="break-words font-display text-lg">WhatsApp</p><p class="text-sm text-muted-foreground">⟦Il modo più veloce: foto, video e consigli.‖The quickest way: photos, videos and advice.⟧</p></div>
+    </a>
+    <a href="mailto:{{ settings.vn_email }}" class="flex gap-4 border border-border p-5 transition hover:border-ink">
+      {% render 'vn-icon', name: 'mail', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
+      <div class="min-w-0"><p class="break-words font-display text-lg">{{ settings.vn_email }}</p><p class="text-sm text-muted-foreground">⟦Ordini, vendite e stampa.‖Orders, sales and press.⟧</p></div>
+    </a>
+    <a href="{{ settings.vn_instagram }}" target="_blank" rel="noopener noreferrer" class="flex gap-4 border border-border p-5 transition hover:border-ink">
+      {% render 'vn-icon', name: 'instagram', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
+      <div class="min-w-0"><p class="break-words font-display text-lg">@villaniccolai_brand</p><p class="text-sm text-muted-foreground">⟦Seguici su Instagram.‖Follow us on Instagram.⟧</p></div>
+    </a>
+    <a href="https://maps.app.goo.gl/W78Sv61fNW5wStJx7" target="_blank" rel="noopener noreferrer" class="flex gap-4 border border-border p-5 transition hover:border-ink">
+      {% render 'vn-icon', name: 'map-pin', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
+      <div><p class="font-display text-lg">Milano</p><p class="text-sm text-muted-foreground">{% if today <= 20261130 %}⟦Pop-up in Via Santa Marta 3, Milano, da ottobre a novembre 2026. Visite private su appuntamento.‖Pop-up at Via Santa Marta 3, Milano, October to November 2026. Private visits by appointment.⟧{% else %}⟦Visite private su appuntamento.‖Private visits by appointment.⟧{% endif %}</p></div>
+    </a>
+    <p class="pt-2 text-sm text-muted-foreground">⟦Prima di scrivere, forse la risposta è già qui: ‖Before you write, the answer may already be here: ⟧<a href="{{ root }}pages/faq" class="underline">⟦domande frequenti‖FAQ⟧</a> · <a href="{{ root }}pages/shipping-returns" class="underline">⟦spedizioni e resi‖shipping and returns⟧</a>.</p>
+  </div>
+  <div class="border border-border bg-card p-5 sm:p-6 md:p-8" data-vn-contact>
+    <p class="eyebrow mb-3 text-stone">⟦Di cosa si tratta?‖What is it about?⟧</p>
+    <div class="mb-6 flex flex-wrap gap-2" role="radiogroup" aria-label="{{ ⟪Argomento‖Topic⟫ }}" data-topics></div>
+    <p class="mb-4 text-sm" data-piece hidden></p>
+    <p class="mb-4 text-xs text-muted-foreground" data-appointment-note hidden>⟦Gli appuntamenti privati si tengono a Milano: ti confermiamo luogo, giorno e ora.‖Private appointments take place in Milan: we confirm the place, day and time.⟧</p>
+    <div data-form></div>
+  </div>
+</div>

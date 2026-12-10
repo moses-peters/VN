@@ -1,0 +1,113 @@
+{%- liquid
+  assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
+  assign families = 'velvet|printed|tuscan|leather|sequins|technical|denim' | split: '|'
+-%}
+<div data-vn-shop>
+  <section class="wrap pb-8 pt-10 md:pb-10 md:pt-16">
+    <p class="eyebrow text-stone">
+      <span data-line-variant="all">⟦La collezione‖The collection⟧</span>
+      {%- for line in lines -%}{%- assign k = 'lines.' | append: line | append: '.tagline' -%}<span data-line-variant="{{ line }}" hidden>{% render 'vn-cat', k: k %}</span>{%- endfor -%}
+    </p>
+    <div class="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+      <h1 class="font-display text-3xl leading-[1.06] md:text-[2.75rem]">
+        <span data-line-variant="all">⟦Borse fatte a mano in Toscana‖Bags handmade in Tuscany⟧</span>
+        {%- for line in lines -%}{%- assign k = 'line.' | append: line | append: '.h1' -%}<span data-line-variant="{{ line }}" hidden>{% render 'vn-cat', k: k %}</span>{%- endfor -%}
+      </h1>
+      <p class="text-xs text-stone" aria-live="polite" data-count></p>
+    </div>
+  </section>
+
+  {%- comment -%} Sticky on larger screens; on a phone it scrolls away so the bags get the whole screen. {%- endcomment -%}
+  <div class="z-30 border-y border-border bg-ivory md:sticky md:top-16">
+    <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-1">
+      <div class="no-scrollbar -mx-1 flex max-w-full gap-5 overflow-x-auto pl-1 pr-10 [mask-image:linear-gradient(to_left,transparent,#000_2.5rem)] md:gap-7 md:pr-1 md:[mask-image:none]" role="group" aria-label="{{ ⟪Linee‖Lines⟫ }}">
+        <button type="button" data-line-btn="" class="eyebrow shrink-0 border-b py-4 transition-colors border-ink text-ink" aria-pressed="true">⟦Tutte‖All⟧</button>
+        {%- for line in lines -%}
+          <button type="button" data-line-btn="{{ line }}" class="eyebrow shrink-0 border-b py-4 transition-colors border-transparent text-stone hover:text-ink" aria-pressed="false">{{ line }}</button>
+        {%- endfor -%}
+      </div>
+      <div class="ml-auto flex flex-wrap items-center gap-x-5 gap-y-2 py-2.5 text-xs">
+        <select class="cursor-pointer bg-transparent py-1.5 pr-1 outline-none" aria-label="{{ ⟪Materia‖Material⟫ }}" data-family>
+          <option value="">⟦Tutte le materie‖All materials⟧</option>
+          {%- for f in families -%}{%- assign k = 'family.' | append: f -%}<option value="{{ f }}">{% render 'vn-cat', k: k %}</option>{%- endfor -%}
+        </select>
+        <select class="cursor-pointer bg-transparent py-1.5 pr-1 outline-none" aria-label="{{ ⟪Ordina‖Sort⟫ }}" data-sort>
+          <option value="">⟦Novità‖Newest⟧</option>
+          <option value="price-asc">⟦Prezzo crescente‖Price, low to high⟧</option>
+          <option value="price-desc">⟦Prezzo decrescente‖Price, high to low⟧</option>
+        </select>
+        <label class="flex cursor-pointer items-center gap-2">
+          <input type="checkbox" class="accent-ink" data-show>
+          ⟦Solo disponibili‖In stock only⟧
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap py-8 md:py-10">
+    <div class="py-24 text-center" data-empty hidden>
+      <p class="font-display text-2xl">⟦Nessuna borsa con questi filtri.‖No bags match these filters.⟧</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-2">
+        <a href="{{ routes.all_products_collection_url }}" class="btn-solid">⟦Vedi tutte le borse‖See all bags⟧</a>
+        <a href="{{ root }}pages/find-your-piece" class="btn-line" data-empty-find>⟦Trova il tuo pezzo‖Find your piece⟧</a>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-x-1 gap-y-8 md:gap-x-1.5 md:gap-y-10 lg:grid-cols-4" data-vn-grid="shop"></div>
+  </section>
+
+  {%- comment -%} How the pieces are made: for people and for search engines, after the pieces. {%- endcomment -%}
+  <section class="border-t border-border">
+    <div class="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-10 md:py-24" data-line-variant="all">
+      <div class="md:col-span-6">
+        <h2 class="eyebrow text-stone">⟦Come nascono le borse‖How the bags are made⟧</h2>
+        <p class="mt-5 max-w-xl text-[0.9375rem] leading-relaxed">⟦Ogni borsa Villa Niccolai nasce da una sola pezza di stoffa. Velluti d'arredo, sete jacquard, broccati, canvas stampati, tela toscana e pelli scelte: li tagliamo e li cuciamo a mano in Toscana, bordo dopo bordo, e quando la pezza finisce quella borsa non si ripete. Per questo ogni pezzo che vedi qui esiste una volta sola, ed è esattamente quello che ricevi.‖Every Villa Niccolai bag is born from a single length of fabric. Upholstery velvets, silk jacquards, brocades, printed canvas, Tuscan canvas and chosen leathers: we cut and sew them by hand in Tuscany, edge by edge, and when the length runs out that bag is not made again. That is why each piece you see here exists only once, and it is exactly the one you receive.⟧</p>
+      </div>
+      <ul class="divide-y divide-border border-y border-border md:col-span-5 md:col-start-8">
+        <li class="py-5"><p class="eyebrow">⟦Una stoffa, una borsa‖One fabric, one bag⟧</p><p class="mt-2 text-sm text-stone">⟦Ogni borsa nasce da una sola pezza: quando finisce, quella borsa non si ripete.‖Each bag comes from a single length: when it runs out, that bag is not made again.⟧</p></li>
+        <li class="py-5"><p class="eyebrow">⟦La borsa che vedi è la tua‖The bag you see is yours⟧</p><p class="mt-2 text-sm text-stone">⟦Le foto mostrano il pezzo esatto che arriva a casa tua.‖The photos show the exact piece that reaches your door.⟧</p></li>
+        <li class="py-5"><p class="eyebrow">⟦Se ha già trovato casa‖If it has found its home⟧</p><p class="mt-2 text-sm text-stone">⟦Ti mostriamo subito i più simili disponibili, o lo realizziamo per te.‖We show you the most similar in stock, or make one for you.⟧</p></li>
+      </ul>
+    </div>
+    {%- for line in lines -%}
+      {%- liquid
+        assign ka = 'line.' | append: line | append: '.anchor'
+        assign ki = 'line.' | append: line | append: '.intro'
+      -%}
+      <div class="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-10 md:py-24" data-line-variant="{{ line }}" hidden>
+        <div class="md:col-span-6">
+          <h2 class="eyebrow text-stone">{% render 'vn-cat', k: ka %}</h2>
+          <p class="mt-5 max-w-xl text-[0.9375rem] leading-relaxed">{% render 'vn-cat', k: ki %}</p>
+        </div>
+        <nav class="md:col-span-5 md:col-start-8" aria-label="{{ ⟪Le altre linee‖The other lines⟫ }}">
+          <p class="eyebrow text-stone">⟦Scopri anche‖Discover also⟧</p>
+          <ul class="mt-5 divide-y divide-border border-y border-border">
+            {%- for other in lines -%}
+              {%- if other != line -%}
+                {%- assign ko = 'line.' | append: other | append: '.anchor' -%}
+                <li><a href="{{ routes.all_products_collection_url }}?line={{ other | url_encode }}" class="flex items-center justify-between py-4 text-[0.9375rem] transition-opacity hover:opacity-60">{% render 'vn-cat', k: ko %}{% render 'vn-icon', name: 'arrow-right', class: 'h-4 w-4', stroke: 1.25 %}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+            <li><a href="{{ root }}pages/our-story" class="flex items-center justify-between py-4 text-[0.9375rem] text-stone transition-opacity hover:opacity-60">⟦Come nascono le nostre borse‖How our bags are made⟧{% render 'vn-icon', name: 'arrow-right', class: 'h-4 w-4', stroke: 1.25 %}</a></li>
+          </ul>
+        </nav>
+      </div>
+    {%- endfor -%}
+  </section>
+
+  <section class="bg-tile">
+    <div class="wrap grid gap-8 py-16 md:grid-cols-[1.2fr_1fr] md:items-center md:py-20">
+      <div>
+        <p class="eyebrow text-stone">⟦Trova il tuo pezzo‖Find your piece⟧</p>
+        <p class="mt-4 font-display text-3xl leading-tight md:text-4xl">⟦Cerchi qualcosa di preciso?‖Looking for something specific?⟧</p>
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-stone">⟦Scegli forma, materia, colori e budget: ti mostriamo subito le borse disponibili più vicine. Se non c'è ancora, l'atelier la realizza per te.‖Choose shape, material, colours and budget to see the closest bags in stock. If it is not there yet, the atelier makes it for you.⟧</p>
+      </div>
+      <div class="flex flex-wrap gap-2 md:justify-end">
+        <a href="{{ root }}pages/find-your-piece" class="btn-solid">⟦Trova il tuo pezzo‖Find your piece⟧</a>
+        <a href="{{ root }}pages/lookbook" class="btn-line" data-lookbook-link>⟦Sfoglia il lookbook‖Browse the lookbook⟧</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% schema %}
+{ "name": "Collection", "settings": [] }
+{% endschema %}

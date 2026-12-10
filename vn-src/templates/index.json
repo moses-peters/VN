@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "campaign": { "type": "vn-home-campaign", "settings": {} },
+    "new_in": { "type": "vn-home-new-in", "settings": {} },
+    "lines_1": { "type": "vn-line-pair", "settings": { "line_1": "Gioda Maxi", "line_2": "Gioda Medium" } },
+    "one_fabric": { "type": "vn-home-one-fabric", "settings": {} },
+    "lines_2": { "type": "vn-line-pair", "settings": { "line_1": "Domenica", "line_2": "Beatrice" } },
+    "lookbook": { "type": "vn-home-lookbook", "settings": {} },
+    "materials": { "type": "vn-home-materials", "settings": {} },
+    "finder": { "type": "vn-home-finder", "settings": {} },
+    "in_person": { "type": "vn-home-in-person", "settings": {} },
+    "press": { "type": "vn-press", "settings": {} },
+    "services": { "type": "vn-services", "settings": {} }
+  },
+  "order": ["campaign", "new_in", "lines_1", "one_fabric", "lines_2", "lookbook", "materials", "finder", "in_person", "press", "services"]
+}

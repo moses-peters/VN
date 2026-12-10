@@ -1,0 +1,7 @@
+{%- comment -%} The one tag a piece carries: "Disponibile" while it can be bought, "Trova un pezzo simile" once it has found its home. render 'vn-stock-tag', available: true, class: '', tone: 'light' {%- endcomment -%}
+{%- assign base = 'inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-[0.3rem] text-[0.5625rem] font-medium uppercase leading-none tracking-[0.12em] sm:text-[0.625rem]' -%}
+{%- if available -%}
+  <span class="{{ base }} {% if tone == 'dark' %}bg-ink/80 text-ivory{% else %}bg-ivory text-ink{% endif %} {{ class }}"><span class="h-[5px] w-[5px] rounded-full {% if tone == 'dark' %}bg-ivory{% else %}bg-ink{% endif %}" aria-hidden="true"></span>⟦Disponibile‖In stock⟧</span>
+{%- else -%}
+  <span class="{{ base }} {% if tone == 'dark' %}bg-ivory text-ink{% else %}bg-ink text-ivory{% endif %} {{ class }}">⟦Trova un pezzo simile‖Find something similar⟧</span>
+{%- endif -%}

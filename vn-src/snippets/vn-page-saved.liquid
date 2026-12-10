@@ -1,0 +1,13 @@
+{%- liquid
+  assign eyebrow = ⟪Preferiti‖Saved⟫
+  assign title = ⟪I pezzi che ami‖The pieces you love⟫
+  assign intro = ⟪Sono salvati su questo dispositivo. Se uno trova casa, nella sua pagina ti mostriamo i pezzi più simili disponibili.‖They are saved on this device. If one finds its home, its page shows you the most similar pieces in stock.⟫
+-%}
+{% render 'vn-page-hero', eyebrow: eyebrow, title: title, intro: intro %}
+<section class="wrap pb-20" data-vn-saved>
+  <div class="py-16 text-center" data-empty>
+    <p class="font-display text-2xl">⟦Nessun pezzo salvato, per ora.‖No saved pieces yet.⟧</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn-solid mt-6">⟦Scopri la collezione‖Discover the collection⟧</a>
+  </div>
+  <div class="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 lg:grid-cols-4" data-vn-grid hidden></div>
+</section>

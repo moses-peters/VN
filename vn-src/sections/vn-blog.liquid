@@ -1,0 +1,23 @@
+{% render 'vn-page-hero', eyebrow: 'Villa Niccolai', title: blog.title %}
+<section class="wrap pb-24">
+  {%- paginate blog.articles by 12 -%}
+    <div class="grid gap-10 md:grid-cols-3">
+      {%- for article in blog.articles -%}
+        <a href="{{ article.url }}" class="group block">
+          {%- if article.image -%}
+            {%- assign src = article.image | image_url | prepend: 'https:' -%}
+            <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-img', src: src, alt: article.title, class: 'absolute inset-0 h-full w-full', width: 900 %}</div>
+          {%- endif -%}
+          <p class="eyebrow mt-4 text-stone">{{ article.published_at | date: '%d.%m.%Y' }}</p>
+          <p class="mt-2 font-display text-2xl">{{ article.title }}</p>
+        </a>
+      {%- else -%}
+        <p class="text-sm text-stone">⟦Ancora nessun articolo.‖No articles yet.⟧</p>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}<nav class="mt-12 flex gap-6 text-xs">{{ paginate | default_pagination }}</nav>{%- endif -%}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

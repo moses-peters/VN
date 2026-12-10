@@ -1,0 +1,24 @@
+<section class="mx-auto max-w-6xl px-4 py-14 md:px-8 md:py-20" data-vn-cart-page>
+  <h1 class="font-display text-4xl md:text-5xl">⟦La tua borsa‖Your bag⟧</h1>
+  <div class="py-20 text-center" data-vn-cart-empty>
+    <p class="font-display text-2xl">⟦La borsa è vuota.‖Your bag is empty.⟧</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn-solid mt-6">⟦Scopri la collezione‖Discover the collection⟧</a>
+  </div>
+  <div class="mt-10 grid gap-10 md:grid-cols-[1.4fr_1fr]" data-vn-cart-full hidden>
+    <ul class="divide-y divide-border border-y border-border" data-vn-cart-lines></ul>
+    <aside class="h-fit space-y-4 bg-card p-6 ring-1 ring-border md:sticky md:top-24">
+      <div class="flex items-baseline justify-between">
+        <p>⟦Subtotale‖Subtotal⟧</p>
+        <p class="font-display text-3xl" data-vn-cart-subtotal></p>
+      </div>
+      {% render 'vn-shipping-note' %}
+      {% render 'vn-checkout-button' %}
+      <p class="text-center text-[0.7rem] text-muted-foreground">⟦Il pagamento avviene sul negozio ufficiale villaniccolaibrand.com (Shopify).‖Payment takes place on the official store, villaniccolaibrand.com (Shopify).⟧</p>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-xs text-ink" data-vn-cart-wa>{% render 'vn-icon', name: 'message-circle', class: 'h-3.5 w-3.5' %} ⟦Hai domande? Scrivici su WhatsApp‖Questions? Message us on WhatsApp⟧</a>
+    </aside>
+  </div>
+  <div class="mt-16">{% render 'vn-trust-row' %}</div>
+</section>
+{% schema %}
+{ "name": "Bag", "settings": [] }
+{% endschema %}
