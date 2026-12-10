@@ -4,6 +4,47 @@
   assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
   assign col_ul = 'mt-5 space-y-3 text-[0.8125rem] text-stone [&_a:hover]:text-ink [&_a]:transition-colors'
 -%}
+{%- if template.name == 'index' -%}
+<footer class="border-t border-border bg-ivory text-ink" data-vn-footer>
+  <div class="grid gap-10 px-4 py-12 text-[0.6875rem] uppercase tracking-[0.1em] md:grid-cols-12 md:px-8 md:py-16">
+    <div class="md:col-span-5">
+      <p class="font-medium">⟦Iscriviti al Cerchio d'Oro‖Join the Gold Circle⟧</p>
+      <div class="mt-5 max-w-sm normal-case tracking-normal">
+        {% render 'vn-signup-form', source: 'footer', compact: true %}
+      </div>
+    </div>
+    <div class="md:col-span-3">
+      <p class="font-medium">⟦Servizio clienti‖Client service⟧</p>
+      <ul class="mt-5 space-y-3 text-stone [&_a:hover]:text-ink [&_a]:transition-colors">
+        <li><a href="{{ root }}pages/contact">⟦Contatti e appuntamenti‖Contact & appointments⟧</a></li>
+        <li><a href="{{ root }}pages/shipping-returns">⟦Spedizioni e resi‖Shipping & returns⟧</a></li>
+        <li><a href="{{ root }}pages/faq">⟦Domande frequenti‖FAQ⟧</a></li>
+        <li><a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hello | url_encode }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-2">
+      <p class="font-medium">⟦Area legale‖Legal⟧</p>
+      <ul class="mt-5 space-y-3 text-stone [&_a:hover]:text-ink [&_a]:transition-colors">
+        <li><a href="{{ settings.vn_privacy }}" target="_blank" rel="noopener noreferrer">⟦Informativa sulla privacy‖Privacy policy⟧</a></li>
+        <li><a href="{{ root }}pages/shipping-returns">⟦Condizioni di vendita‖Terms of sale⟧</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-2">
+      <p class="font-medium">⟦Seguici‖Follow us⟧</p>
+      <ul class="mt-5 space-y-3 text-stone [&_a:hover]:text-ink [&_a]:transition-colors">
+        <li><a href="{{ settings.vn_instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="flex flex-col gap-4 border-t border-border px-4 py-6 text-[0.6875rem] uppercase tracking-[0.1em] md:flex-row md:items-center md:justify-between md:px-8">
+    <div class="flex items-center gap-6">
+      <span class="text-stone">⟦Spedire in‖Ship to⟧ <span class="text-ink">Italia €</span></span>
+      {% render 'vn-lang-switch', class: 'text-ink', en: en %}
+    </div>
+    <p class="text-stone">© {{ 'now' | date: '%Y' }} Villa Niccolai{% if settings.vn_vat != blank %} · P.IVA {{ settings.vn_vat }}{% endif %}</p>
+  </div>
+</footer>
+{%- else -%}
 <footer class="border-t border-border bg-ivory text-ink" data-vn-footer>
   <div class="wrap">
     <div class="grid gap-14 py-14 md:py-20 lg:grid-cols-12">
@@ -68,6 +109,7 @@
     </div>
   </div>
 </footer>
+{%- endif -%}
 
 {% schema %}
 {

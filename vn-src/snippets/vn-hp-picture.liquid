@@ -1,0 +1,35 @@
+{%- comment -%}no-prelude Homepage photos kept in the theme's assets as vn-hp-<name>-<width>.jpg.
+render 'vn-hp-picture', d: 'hero-d', dw: '1280,1920,2560', m: 'hero-m', mw: '750,1200', mh: 1131, alt: alt, eager: true, class: '...'
+d/dw: the computer version (shown from 768px), m/mw: the phone version (and the only one when d is blank), mh: height of the first m width. {%- endcomment -%}
+{%- liquid
+  assign mws = mw | split: ','
+  assign mset = ''
+  for w in mws
+    assign f = 'vn-hp-' | append: m | append: '-' | append: w | append: '.jpg'
+    assign u = f | asset_url
+    if forloop.first
+      assign msrc = u
+      assign mw0 = w
+    endif
+    assign mset = mset | append: u | append: ' ' | append: w | append: 'w'
+    unless forloop.last
+      assign mset = mset | append: ', '
+    endunless
+  endfor
+  if d != blank
+    assign dws = dw | split: ','
+    assign dset = ''
+    for w in dws
+      assign f = 'vn-hp-' | append: d | append: '-' | append: w | append: '.jpg'
+      assign u = f | asset_url
+      assign dset = dset | append: u | append: ' ' | append: w | append: 'w'
+      unless forloop.last
+        assign dset = dset | append: ', '
+      endunless
+    endfor
+  endif
+-%}
+<picture>
+  {%- if d != blank -%}<source media="(min-width: 768px)" srcset="{{ dset }}" sizes="100vw">{%- endif -%}
+  <img src="{{ msrc }}" srcset="{{ mset }}" sizes="{{ sizes | default: '100vw' }}" width="{{ mw0 }}" height="{{ mh }}" alt="{{ alt | escape }}" class="{{ class }}" decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+</picture>

@@ -390,7 +390,7 @@
 
   // ——— header: on the photo in white until the photo scrolls away ———
   var header = $('[data-vn-header]');
-  var OVER = 'bg-transparent text-ivory hover:bg-ivory hover:text-ink focus-within:bg-ivory focus-within:text-ink'.split(' ');
+  var OVER = (header && header.hasAttribute('data-hp-header') ? 'bg-transparent text-ivory' : 'bg-transparent text-ivory hover:bg-ivory hover:text-ink focus-within:bg-ivory focus-within:text-ink').split(' ');
   var SOLID = 'border-b border-border bg-ivory text-ink'.split(' ');
   function heroCheck() {
     if (!header) return;
@@ -399,6 +399,26 @@
     var over = hero ? hero.getBoundingClientRect().bottom > bar : false;
     OVER.forEach(function (c) { header.classList.toggle(c, over); });
     SOLID.forEach(function (c) { header.classList.toggle(c, !over); });
+  }
+  // Homepage: the logo starts across the full width over the first photo and shrinks into the bar as the page scrolls.
+  var hpLogo = $('[data-hp-logo]');
+  function hpLogoFit() {
+    var vw = document.documentElement.clientWidth;
+    var mobile = vw < 768;
+    var small = mobile ? 136 : 208;
+    var big = Math.max(small, vw - (mobile ? 32 : 64));
+    var bar = header ? header.offsetHeight || (mobile ? 56 : 64) : 64;
+    var bigTop = bar + (mobile ? 4 : 8);
+    var smallTop = (bar - small * 378 / 4000) / 2;
+    var p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight * 0.35)));
+    var e = 1 - (1 - p) * (1 - p);
+    hpLogo.style.setProperty('--hp-w', (big + (small - big) * e).toFixed(1) + 'px');
+    hpLogo.style.setProperty('--hp-top', (bigTop + (smallTop - bigTop) * e).toFixed(1) + 'px');
+  }
+  if (hpLogo) {
+    window.addEventListener('scroll', hpLogoFit, { passive: true });
+    window.addEventListener('resize', hpLogoFit);
+    hpLogoFit();
   }
   window.addEventListener('scroll', heroCheck, { passive: true });
   window.addEventListener('resize', heroCheck);
