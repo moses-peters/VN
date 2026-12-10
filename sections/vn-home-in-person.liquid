@@ -1,0 +1,51 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+{%- liquid
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  assign popup = false
+  if today <= 20261130
+    assign popup = true
+  endif
+  if popup
+    assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/Negozio_pop-up_tra_archi_e_borse_1.png?v=1791476592'
+    assign alt = 'vn.s.se9908bd42c_html' | t
+  else
+    assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/EmptyName-4.jpg?v=1761749302'
+    assign alt = ''
+  endif
+-%}
+<section class="grid md:grid-cols-2">
+  <div class="relative min-h-[520px] overflow-hidden bg-ink text-ivory md:min-h-[680px]">
+    {% render 'vn-img', src: src, alt: alt, class: 'absolute inset-0 h-full w-full', width: 1400, sizes: '(min-width: 768px) 50vw, 100vw' %}
+    <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/75 via-ink/25 to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 p-6 md:px-10 md:pb-12">
+      {%- if popup -%}
+        <p class="eyebrow">{{ 'vn.s.s3aa115e92d_html' | t }} · {{ 'vn.s.s85def4abb1_html' | t }}</p>
+        <p class="mt-3 font-display text-3xl md:text-4xl">Via Santa Marta 3, Milano</p>
+        <p class="mt-3 max-w-sm text-sm text-ivory/80">{{ 'vn.s.scd0bb3dce8_html' | t }}</p>
+        <div class="mt-7 flex flex-wrap gap-2">
+          <a href="{{ root }}pages/contact?topic=appointment" class="btn-light">{{ 'vn.s.se8866812d4_html' | t }}</a>
+          <a href="https://maps.app.goo.gl/W78Sv61fNW5wStJx7" target="_blank" rel="noopener noreferrer" class="btn-line">{% render 'vn-icon', name: 'map-pin', class: 'h-3.5 w-3.5', stroke: 1.5 %} {{ 'vn.s.sf09b874544_html' | t }}</a>
+        </div>
+      {%- else -%}
+        <p class="eyebrow">{{ 'vn.s.scccfe91411_html' | t }}</p>
+        <p class="mt-3 font-display text-3xl md:text-4xl">{{ 'vn.s.sf7b6511cae_html' | t }}</p>
+        <p class="mt-3 max-w-sm text-sm text-ivory/80">{{ 'vn.s.s04044fc8a4_html' | t }}</p>
+        <div class="mt-7">
+          <a href="{{ root }}pages/contact?topic=appointment" class="btn-light">{{ 'vn.s.se8866812d4_html' | t }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="flex flex-col justify-center px-6 py-16 md:px-16 lg:px-24">
+    <p class="eyebrow text-stone">{{ 'vn.s.s4528ca72c2_html' | t }}</p>
+    <h2 class="mt-5 max-w-md font-display text-3xl leading-[1.08] md:text-[2.75rem]">{{ 'vn.s.s13aef593d6_html' | t }}</h2>
+    <p class="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.sfe019af0b3_html' | t }}</p>
+    <div class="mt-8 max-w-md">{% render 'vn-signup-form', source: 'home' %}</div>
+    <a href="{{ root }}pages/gold-circle" class="link-cta mt-8">{{ 'vn.s.sf7cf6b400d_html' | t }}</a>
+  </div>
+</section>
+{% schema %}
+{ "name": "In person and Gold Circle", "settings": [], "presets": [{ "name": "In person and Gold Circle" }] }
+{% endschema %}

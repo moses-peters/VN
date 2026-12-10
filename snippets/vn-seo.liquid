@@ -1,0 +1,110 @@
+{%- liquid
+  assign en = false
+  if request.locale.iso_code == 'en'
+    assign en = true
+  endif
+-%}
+{%- comment -%} Page titles and descriptions as on the Lovable site: "Page | Villa Niccolai". {%- endcomment -%}
+{%- liquid
+  assign t = ''
+  assign d = ''
+  assign exact = false
+  assign image = ''
+  case template.name
+    when 'index'
+      assign t = 'vn.s.s293071d866_html' | t
+      assign d = 'vn.s.s05a0b00d39_html' | t
+      assign exact = true
+      assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI__261101_VILLA_NICCOLAI_16942_phgianlucapezzato_rework_1110.jpg?v=1794406750'
+    when 'collection'
+      assign t = 'vn.s.s8949fb2ab3_html' | t
+      assign d = 'vn.s.s259085cf9a_html' | t
+    when 'product'
+      capture t
+        render 'vn-meta', handle: product.handle, field: 'seo'
+      endcapture
+      if t == blank
+        assign t = product.title
+      endif
+      capture d
+        render 'vn-meta', handle: product.handle, field: 'description'
+      endcapture
+      if d == blank
+        assign d = product.description | strip_html | truncate: 160
+      endif
+      if product.featured_image
+        assign image = product.featured_image | image_url: width: 1200 | prepend: 'https:'
+      endif
+    when 'cart'
+      assign t = 'vn.s.s0e24d15166_html' | t
+      assign d = 'vn.s.sd56c840b43_html' | t
+    when '404'
+      assign t = 'vn.s.sf3be3b50c5_html' | t
+    when 'page'
+      case page.handle
+        when 'our-story'
+          assign t = 'vn.s.s16e9c114be_html' | t
+          assign d = 'vn.s.sd81239446b_html' | t
+          assign exact = true
+          assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0659.jpg?v=1779209550'
+        when 'gold-circle'
+          assign t = 'vn.s.s48313817b6_html' | t
+          assign d = 'vn.s.sf7e74dbe5f_html' | t
+          assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17026.jpg?v=1793963354'
+        when 'find-your-piece'
+          assign t = 'vn.s.s32f6f9beca_html' | t
+          assign d = 'vn.s.s52f42758cc_html' | t
+        when 'lookbook'
+          assign t = 'vn.s.s01aaef9b79_html' | t
+          assign d = 'vn.s.sf0ad877e5a_html' | t
+          assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/04_260509_VILLA_NICCOLAI_SS26_ONMODEL_0929.jpg?v=1779209500'
+        when 'faq'
+          assign t = 'vn.s.se15779591d_html' | t
+          assign d = 'vn.s.s7f00ab6f40_html' | t
+        when 'shipping-returns'
+          assign t = 'vn.s.s9ce6d070cf_html' | t
+          assign d = 'vn.s.s03fef623c3_html' | t
+        when 'contact'
+          assign t = 'vn.s.s400d6ee4af_html' | t
+          assign d = 'vn.s.sfe78aad1ee_html' | t
+        when 'saved'
+          assign t = 'vn.s.s20775c114b_html' | t
+          assign d = 'vn.s.sd1c3f85150_html' | t
+        when 'selection'
+          assign t = 'vn.s.s0b13e85bdd_html' | t
+          assign d = 'vn.s.s2b05d583c8_html' | t
+      endcase
+  endcase
+  if t == blank
+    assign t = page_title
+  endif
+  if d == blank
+    assign d = page_description | default: ''
+  endif
+  if d == blank
+    assign d = 'vn.s.saa807f7210_html' | t
+  endif
+  assign t = t | strip
+  if exact == false
+    assign t = t | append: ' | Villa Niccolai'
+  endif
+  if current_page != 1
+    assign t = t | append: ' · ' | append: current_page
+  endif
+-%}
+<title>{{ t | escape }}</title>
+<meta name="description" content="{{ d | strip | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:title" content="{{ t | escape }}">
+<meta property="og:description" content="{{ d | strip | escape }}">
+<meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:locale" content="{% if en %}en_GB{% else %}it_IT{% endif %}">
+<meta property="og:locale:alternate" content="{% if en %}it_IT{% else %}en_GB{% endif %}">
+{%- if image != blank -%}
+  <meta property="og:image" content="{{ image }}">
+  <meta name="twitter:card" content="summary_large_image">
+{%- endif -%}
+{%- if template.name == 'cart' or page.handle == 'saved' or page.handle == 'selection' -%}
+  <meta name="robots" content="noindex">
+{%- endif -%}

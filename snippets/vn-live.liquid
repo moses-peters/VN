@@ -1,0 +1,14 @@
+{%- comment -%}no-prelude
+  The live catalogue, as the Lovable site read it from products.json: one entry per product with
+  its first variant, price, availability, photos and date. vn.js merges it with the bilingual copy.
+{%- endcomment -%}
+<script type="application/json" id="vn-live">
+  [
+  {%- paginate collections.all.products by 250 -%}
+    {%- for p in collections.all.products -%}
+      {%- assign v = p.selected_or_first_available_variant -%}
+      {"handle":{{ p.handle | json }},"title":{{ p.title | json }},"text":{{ p.description | strip_html | truncate: 1200 | json }},"images":[{%- for i in p.images -%}{{ i | image_url | prepend: 'https:' | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],"variantId":{{ v.id | json }},"available":{{ p.available | json }},"price":{{ p.price | divided_by: 100.0 | json }},"createdAt":{{ p.created_at | date: '%Y-%m-%d' | json }}}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  {%- endpaginate -%}
+  ]
+</script>

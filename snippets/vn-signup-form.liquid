@@ -1,0 +1,38 @@
+{%- comment -%} Gold Circle sign-up: early access to new pieces. No discounts, by design. render 'vn-signup-form', source: 'footer', compact: true, dark: false. vn.js sends it to Shopify's newsletter form. {%- endcomment -%}
+{%- liquid
+  if compact
+    if dark
+      assign field = 'w-full border-0 border-b bg-transparent px-0 py-3 text-sm outline-none transition-colors border-ivory/40 text-ivory placeholder:text-ivory/50 focus:border-ivory'
+    else
+      assign field = 'w-full border-0 border-b bg-transparent px-0 py-3 text-sm outline-none transition-colors border-ink/40 placeholder:text-stone focus:border-ink'
+    endif
+  elsif dark
+    assign field = 'field border-ivory/30 bg-transparent text-ivory placeholder:text-ivory/50 focus:border-ivory'
+  else
+    assign field = 'field'
+  endif
+-%}
+<div data-vn-signup data-source="{{ source }}">
+  <form novalidate class="space-y-2" data-vn-signup-form>
+    {%- unless compact -%}
+      <input class="{{ field }}" name="name" placeholder="{{ 'vn.s.s401f73e418_html' | t | escape }}" autocomplete="given-name" aria-label="{{ 'vn.s.s8ead26207f_html' | t | escape }}">
+    {%- endunless -%}
+    <div class="{% if compact %}relative flex items-center{% else %}flex gap-2{% endif %}">
+      <input class="{{ field }}" type="email" name="email" inputmode="email" placeholder="{{ 'vn.s.sd675737c5a_html' | t | escape }}" autocomplete="email" aria-label="Email">
+      {%- if compact -%}
+        <button type="submit" class="eyebrow absolute right-0 flex h-full items-center gap-2 pl-3"><span data-label>{{ 'vn.s.s41ae938813_html' | t }}</span>{% render 'vn-icon', name: 'arrow-right', class: 'h-3.5 w-3.5', stroke: 1.5 %}</button>
+      {%- else -%}
+        <button type="submit" class="{% if dark %}btn-light{% else %}btn-solid{% endif %} shrink-0 !px-5"><span data-label>{{ 'vn.s.s41ae938813_html' | t }}</span></button>
+      {%- endif -%}
+    </div>
+    <label class="flex items-start gap-2 pt-1 text-[0.6875rem] leading-snug {% if dark %}text-ivory/65{% else %}text-stone{% endif %}">
+      <input type="checkbox" name="consent" class="mt-0.5 accent-ink">
+      <span>{{ 'vn.s.sb59d91080f_html' | t }}</span>
+    </label>
+  </form>
+  <p class="mt-2 text-xs {% if dark %}text-red-300{% else %}text-destructive{% endif %}" role="alert" data-err hidden></p>
+  <div class="flex items-start gap-3 text-sm {% if dark %}text-ivory/85{% else %}text-foreground{% endif %}" role="status" data-done hidden>
+    {% render 'vn-icon', name: 'check', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.5 %}
+    <p>{{ 'vn.s.sc8d7717143_html' | t }}</p>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+{%- comment -%} Bag drawer, Gold Circle invitation, floating WhatsApp, notices and the cookie banner. vn.js opens and fills them. {%- endcomment -%}
+{%- assign wa_hello = 'vn.s.sb56d5e246c_html' | t -%}
+
+{%- comment -%} Bag drawer {%- endcomment -%}
+<div class="fixed inset-0 z-[65]" role="dialog" aria-modal="true" aria-label="{{ 'vn.s.s0e24d15166_html' | t | escape }}" data-vn-cart hidden>
+  <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
+  <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory">
+    <div class="flex h-14 shrink-0 items-center justify-between border-b border-border px-5 md:h-16 md:px-8">
+      <p class="eyebrow">{{ 'vn.s.s0e24d15166_html' | t }}<span class="text-stone" data-vn-cart-count></span></p>
+      <button type="button" class="-mr-1.5 p-1.5" aria-label="{{ 'vn.s.sc5fe2601c1_html' | t | escape }}" data-vn-close data-vn-focus>
+        {% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}
+      </button>
+    </div>
+    <div class="flex flex-1 flex-col items-center justify-center px-8 text-center" data-vn-cart-empty>
+      <p class="font-display text-2xl">{{ 'vn.s.s6a4780680d_html' | t }}</p>
+      <p class="mt-3 text-sm text-stone">{{ 'vn.s.s05cacece7c_html' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn-solid mt-8">{{ 'vn.s.sc1afcf41f2_html' | t }}</a>
+    </div>
+    <ul class="flex-1 divide-y divide-border overflow-y-auto px-5 md:px-8" data-vn-cart-lines hidden></ul>
+    <div class="space-y-4 border-t border-border px-5 py-6 md:px-8" data-vn-cart-foot hidden>
+      <div class="flex items-baseline justify-between">
+        <p class="eyebrow">{{ 'vn.s.s3d1e58101e_html' | t }}</p>
+        <p class="text-base" data-vn-cart-subtotal></p>
+      </div>
+      {% render 'vn-shipping-note' %}
+      {% render 'vn-checkout-button' %}
+      <p class="text-center text-xs text-destructive" data-vn-cart-allsold hidden>{{ 'vn.s.s6cd26198a2_html' | t }}</p>
+      <div class="flex items-center justify-between text-xs">
+        <a href="{{ routes.cart_url }}" class="underline-offset-4 hover:underline">{{ 'vn.s.s5a22e9a6e4_html' | t }}</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 underline-offset-4 hover:underline" data-vn-cart-wa>
+          {% render 'vn-icon', name: 'message-circle', class: 'h-3.5 w-3.5', stroke: 1.5 %} {{ 'vn.s.s16a16aff74_html' | t }}
+        </a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+{%- comment -%} Gold Circle invitation: once per visitor, after 25 seconds, at 60% of a page, or on exit intent. {%- endcomment -%}
+<div class="animate-fade-in fixed inset-0 z-[70] flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4" data-vn-popup hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="gc-title" class="animate-fade-up relative grid w-full max-w-3xl overflow-hidden bg-ivory text-ink sm:grid-cols-[1fr_1.1fr]" data-vn-stop>
+    <button aria-label="{{ 'vn.s.sc5fe2601c1_html' | t | escape }}" type="button" class="absolute right-3 top-3 z-10 p-1.5 hover:opacity-60" data-vn-close data-vn-focus>
+      {% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}
+    </button>
+    <div class="relative hidden bg-tile sm:block">
+      {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI__261101_VILLA_NICCOLAI_16942_phgianlucapezzato_rework_1110.jpg?v=1794406750', alt: '', class: 'absolute inset-0 h-full w-full', width: 900 %}
+    </div>
+    <div class="p-7 pt-12 sm:p-10 sm:pt-14">
+      <p class="eyebrow">{{ 'vn.s.s4528ca72c2_html' | t }}</p>
+      <h2 id="gc-title" class="mt-4 font-display text-3xl leading-tight">{{ 'vn.s.s7075624723_html' | t }}</h2>
+      <p class="mt-4 text-sm leading-relaxed text-stone">{{ 'vn.s.se988ed3092_html' | t }}</p>
+      <div class="mt-6">{% render 'vn-signup-form', source: 'popup' %}</div>
+      <button type="button" class="mt-5 text-xs text-stone underline underline-offset-4 hover:text-ink" data-vn-close>{{ 'vn.s.sbed2a4682c_html' | t }}</button>
+    </div>
+  </div>
+</div>
+
+{%- comment -%} Floating WhatsApp: not on product pages (they have their own link), and it steps aside at the footer. {%- endcomment -%}
+{%- unless template.name == 'product' -%}
+  <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hello | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'vn.s.s287e2a4cf0_html' | t | escape }}" data-vn-wa-float class="fixed bottom-4 right-4 z-40 flex h-11 items-center gap-2.5 border border-border bg-ivory px-3.5 text-ink shadow-[0_6px_24px_-12px_oklch(0_0_0/0.35)] transition-[opacity,background-color,color,border-color] duration-300 hover:border-ink hover:bg-ink hover:text-ivory md:bottom-6 md:right-6">
+    {% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4', stroke: 1.5 %}
+    <span class="eyebrow hidden sm:inline">{{ 'vn.s.se165641ed3_html' | t }}</span>
+  </a>
+{%- endunless -%}
+
+{%- comment -%} A short message at the bottom of the screen (e.g. a piece that just sold). {%- endcomment -%}
+<div class="fixed inset-x-3 bottom-20 z-[80] mx-auto max-w-md animate-fade-up sm:bottom-6" role="status" aria-live="polite" data-vn-notice hidden>
+  <div class="flex items-start gap-3 bg-ink px-5 py-4 text-[0.8125rem] text-ivory shadow-xl">
+    <p class="flex-1 leading-relaxed" data-text></p>
+    <button type="button" aria-label="{{ 'vn.s.sc5fe2601c1_html' | t | escape }}" data-vn-close>{% render 'vn-icon', name: 'x', class: 'h-4 w-4' %}</button>
+  </div>
+</div>
+
+{%- comment -%} Only technical cookies are used: language, bag, saved pieces. {%- endcomment -%}
+<div class="fixed inset-x-3 bottom-3 z-[55] mx-auto max-w-xl sm:bottom-5" role="region" aria-label="Cookie" data-vn-cookies hidden>
+  <div class="flex items-center gap-4 border border-border bg-ivory px-4 py-3 text-[0.6875rem] leading-snug text-ink shadow-lg sm:text-xs">
+    <p class="flex-1">{{ 'vn.s.sd123663dbf_html' | t }}<a href="{{ settings.vn_privacy }}" target="_blank" rel="noopener noreferrer" class="underline">Privacy</a></p>
+    <button type="button" class="btn-solid shrink-0 !min-h-0 !px-4 !py-2.5" data-vn-close>{{ 'vn.s.s9a40133123_html' | t }}</button>
+  </div>
+</div>
+
+{%- form 'localization', id: 'vn-localization', class: 'hidden' -%}
+  <input type="hidden" name="locale_code" value="{{ request.locale.iso_code }}">
+  <input type="hidden" name="return_to" value="{{ request.path }}">
+{%- endform -%}

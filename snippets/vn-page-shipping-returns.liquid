@@ -1,0 +1,50 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+{%- liquid
+  assign eyebrow = 'vn.s.s9ce6d070cf_html' | t
+  assign title = 'vn.s.s0188bb57bd_html' | t
+  assign intro = 'vn.s.sfe8480ac09_html' | t
+  assign return_text = 'vn.s.sdb229227c2_html' | t
+  assign return_subject = 'vn.s.sc147b02667_html' | t
+-%}
+{% render 'vn-page-hero', eyebrow: eyebrow, title: title, intro: intro %}
+<div class="wrap pb-24">
+  <div class="max-w-3xl">
+    <ul class="grid gap-px bg-border sm:grid-cols-3">
+      <li class="bg-ivory p-5">{% render 'vn-icon', name: 'truck', class: 'h-5 w-5', stroke: 1.4 %}<p class="mt-2 font-display text-lg">{{ 'vn.s.sa9940cb915_html' | t }}</p><p class="text-xs text-muted-foreground">{{ 'vn.s.s1fde7cfabd_html' | t }}</p></li>
+      <li class="bg-ivory p-5">{% render 'vn-icon', name: 'package', class: 'h-5 w-5', stroke: 1.4 %}<p class="mt-2 font-display text-lg">{{ 'vn.s.sab3d12ff80_html' | t }}</p><p class="text-xs text-muted-foreground">{{ 'vn.s.s87cc9502f4_html' | t }}</p></li>
+      <li class="bg-ivory p-5">{% render 'vn-icon', name: 'rotate-ccw', class: 'h-5 w-5', stroke: 1.4 %}<p class="mt-2 font-display text-lg">{{ 'vn.s.s758864a366_html' | t }}</p><p class="text-xs text-muted-foreground">{{ 'vn.s.s54edc7984a_html' | t }}</p></li>
+    </ul>
+    <h2 class="mt-14 font-display text-3xl">{{ 'vn.s.s74200b5dff_html' | t }}</h2>
+    <table class="mt-6 w-full text-left text-sm">
+      <thead><tr class="border-b border-border text-muted-foreground"><th class="py-3 font-normal">{{ 'vn.s.s87d081778a_html' | t }}</th><th class="py-3 font-normal">{{ 'vn.s.s2a8556e0a6_html' | t }}</th></tr></thead>
+      <tbody>
+        <tr class="border-b border-border"><td class="py-3">{{ 'vn.s.s4e634e1ff1_html' | t }}</td><td class="py-3 text-muted-foreground">{{ 'vn.s.s0ded3210b3_html' | t }}</td></tr>
+        <tr class="border-b border-border"><td class="py-3">{{ 'vn.s.s3e203b5431_html' | t }}</td><td class="py-3 text-muted-foreground">{% if settings.vn_international_shipping %}{{ 'vn.s.sc510144a95_html' | t }}{% else %}{{ 'vn.s.s03251a0d4c_html' | t }}{% endif %}</td></tr>
+      </tbody>
+    </table>
+    <div class="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
+      <p>{{ 'vn.s.sb1828438c4_html' | t }}</p>
+      <p>{{ 'vn.s.sbad74c993e_html' | t }}</p>
+      {%- unless settings.vn_international_shipping -%}<p>{{ 'vn.s.se276d159a2_html' | t }}</p>{%- endunless -%}
+    </div>
+    <h2 class="mt-14 font-display text-3xl">{{ 'vn.s.sba5393a2ef_html' | t }}</h2>
+    <div class="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
+      <p>{{ 'vn.s.s7c3c74e4b3_html' | t }}</p>
+      <ol class="list-decimal space-y-2 pl-5">
+        <li>{{ 'vn.s.sbb8d86432f_html' | t }}<a href="mailto:{{ settings.vn_email }}" class="text-foreground underline">{{ settings.vn_email }}</a>{{ 'vn.s.s2a03e19b16_html' | t }}</li>
+        <li>{{ 'vn.s.s31456bfb93_html' | t }}</li>
+        <li>{{ 'vn.s.sc5ccc506cf_html' | t }}</li>
+      </ol>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <a href="mailto:{{ settings.vn_email }}?subject={{ return_subject | url_encode }}&body={{ return_text | url_encode }}" class="btn-solid">{% render 'vn-icon', name: 'mail', class: 'h-4 w-4' %} {{ 'vn.s.sc7e87325dc_html' | t }}</a>
+        <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ return_text | url_encode }}" target="_blank" rel="noopener noreferrer" class="btn-line">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4' %} WhatsApp</a>
+      </div>
+    </div>
+    <div class="mt-14 flex flex-wrap gap-3 border-t border-border pt-8">
+      <a href="{{ root }}pages/faq" class="btn-line">{{ 'vn.s.s53964c00ea_html' | t }}</a>
+      <a href="{{ root }}pages/contact" class="btn-line">{{ 'vn.s.s32128538e2_html' | t }}</a>
+    </div>
+  </div>
+</div>

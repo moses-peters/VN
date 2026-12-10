@@ -1,0 +1,19 @@
+{%- assign eyebrow = 'vn.s.sa612882ad8_html' | t -%}
+{%- assign title = 'vn.s.s4a3fddcc55_html' | t -%}
+{% render 'vn-page-hero', eyebrow: eyebrow, title: title %}
+<section class="wrap pb-24">
+  <ul class="grid grid-cols-2 gap-x-1 gap-y-10 md:gap-x-1.5 lg:grid-cols-4">
+    {%- for c in collections -%}
+      {%- if c.products_count > 0 -%}
+        <li><a href="{{ c.url }}" class="group block">
+          {%- assign src = c.featured_image | default: c.products.first.featured_image | image_url | prepend: 'https:' -%}
+          <div class="relative aspect-[3/4] overflow-hidden bg-tile">{% render 'vn-img', src: src, alt: c.title, class: 'absolute inset-0 h-full w-full transition duration-[1.4s] ease-out group-hover:scale-[1.02]', width: 700 %}</div>
+          <p class="eyebrow mt-4">{{ c.title }}</p>
+        </a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Collections", "settings": [] }
+{% endschema %}

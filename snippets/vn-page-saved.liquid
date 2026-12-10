@@ -1,0 +1,13 @@
+{%- liquid
+  assign eyebrow = 'vn.s.s419a786def_html' | t
+  assign title = 'vn.s.s6eda0526a4_html' | t
+  assign intro = 'vn.s.sfc2ddd6877_html' | t
+-%}
+{% render 'vn-page-hero', eyebrow: eyebrow, title: title, intro: intro %}
+<section class="wrap pb-20" data-vn-saved>
+  <div class="py-16 text-center" data-empty>
+    <p class="font-display text-2xl">{{ 'vn.s.s2a14492647_html' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn-solid mt-6">{{ 'vn.s.sc1afcf41f2_html' | t }}</a>
+  </div>
+  <div class="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 lg:grid-cols-4" data-vn-grid hidden></div>
+</section>

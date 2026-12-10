@@ -1,0 +1,21 @@
+{%- comment -%} The opening of a page. With an image: a full-bleed photograph with the title in white (the header sits on it); without: a quiet title block on white. Pass eyebrow, title, intro (HTML), image, extra (HTML after the intro). {%- endcomment -%}
+{%- if image != blank -%}
+  <section data-hero class="relative -mt-14 flex min-h-[78svh] items-end overflow-hidden bg-ink text-ivory md:-mt-16 md:min-h-[88svh]">
+    {% render 'vn-img', src: image, alt: '', class: 'absolute inset-0 h-full w-full', width: 2400, eager: true, sizes: '100vw' %}
+    <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/35 to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/60 via-ink/20 to-transparent"></div>
+    <div class="wrap relative pb-12 pt-32 md:pb-16">
+      <p class="eyebrow">{{ eyebrow }}</p>
+      <h1 class="mt-4 max-w-3xl font-display text-4xl leading-[1.04] md:text-6xl">{{ title }}</h1>
+      {%- if intro != blank -%}<div class="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-ivory/85">{{ intro }}</div>{%- endif -%}
+      {{ extra }}
+    </div>
+  </section>
+{%- else -%}
+  <section class="wrap pb-10 pt-12 md:pb-14 md:pt-20">
+    <p class="eyebrow text-stone">{{ eyebrow }}</p>
+    <h1 class="mt-4 max-w-3xl font-display text-3xl leading-[1.06] md:text-5xl">{{ title }}</h1>
+    {%- if intro != blank -%}<div class="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-stone">{{ intro }}</div>{%- endif -%}
+    {{ extra }}
+  </section>
+{%- endif -%}

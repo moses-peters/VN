@@ -1,0 +1,182 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+{%- liquid
+  assign eyebrow = 'vn.s.sace1a98505_html' | t
+  assign title = 'vn.s.s61fa2caa9f_html' | t
+  assign intro = 'vn.s.sb750831216_html' | t
+  assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
+-%}
+{% render 'vn-page-hero', image: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0659.jpg?v=1779209550', eyebrow: eyebrow, title: title, intro: intro %}
+
+<section class="grid items-center md:grid-cols-2">
+  <div class="relative aspect-[4/5] overflow-hidden bg-tile">
+    {%- assign alt = 'vn.s.sbcd0679441_html' | t -%}
+    {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/04_260509_VILLA_NICCOLAI_SS26_ONMODEL_0929.jpg?v=1779209500', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1400, sizes: '(min-width: 768px) 50vw, 100vw' %}
+  </div>
+  <div class="reveal px-6 py-16 md:px-16 lg:px-24">
+    <p class="eyebrow text-stone">{{ 'vn.s.sd5f0946a41_html' | t }}</p>
+    <h2 class="mt-5 max-w-md font-display text-4xl leading-[1.04] md:text-[3.25rem]">{{ 'vn.s.s70da1bc803_html' | t }}</h2>
+    <p class="mt-6 max-w-md text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.s0f09d826a8_html' | t }}</p>
+    <p class="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.s3881ad585d_html' | t }}</p>
+  </div>
+</section>
+
+<section class="wrap py-20 md:py-28">
+  <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+    <div>
+      <p class="eyebrow text-stone">{{ 'vn.s.sfdc4110578_html' | t }}</p>
+      <h2 class="mt-4 max-w-xl font-display text-3xl leading-[1.08] md:text-[2.75rem]">{{ 'vn.s.sefaf4ba7d8_html' | t }}</h2>
+    </div>
+    <p class="max-w-sm text-sm leading-relaxed text-stone">{{ 'vn.s.s2b2ffa2a62_html' | t }}</p>
+  </div>
+  <div class="mt-10 grid grid-cols-2 gap-1 md:grid-cols-12">
+    <div class="relative overflow-hidden bg-tile col-span-2 aspect-[4/3] md:col-span-7">
+      {%- assign alt = 'vn.s.sfb92151235_html' | t -%}
+      {% render 'vn-img', src: 'https://villaniccolai.com/media/roots-and-memories/full-carousel/villa-niccolai-pink-room-fireplace.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1200, sizes: '(min-width: 768px) 40vw, 50vw' %}
+    </div>
+    <div class="relative overflow-hidden bg-tile aspect-[3/4] md:col-span-5 md:aspect-auto">
+      {%- assign alt = 'vn.s.s1c59dc0a08_html' | t -%}
+      {% render 'vn-img', src: 'https://villaniccolai.com/media/guest-house/interiors-carousel/villa-niccolai-interior-tassel-detail.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1200, sizes: '(min-width: 768px) 40vw, 50vw' %}
+    </div>
+    <div class="relative overflow-hidden bg-tile aspect-[3/4] md:col-span-4">
+      {%- assign alt = 'vn.s.sc370e5bbd5_html' | t -%}
+      {% render 'vn-img', src: 'https://villaniccolai.com/media/film-location/main-carousel/film-production-location-08.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1200, sizes: '(min-width: 768px) 40vw, 50vw' %}
+    </div>
+    <div class="relative overflow-hidden bg-tile aspect-[3/4] md:col-span-4">
+      {%- assign alt = 'vn.s.sea3767bd4a_html' | t -%}
+      {% render 'vn-img', src: 'https://villaniccolai.com/media/film-location/main-carousel/film-production-location-11.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1200, sizes: '(min-width: 768px) 40vw, 50vw' %}
+    </div>
+    <div class="relative overflow-hidden bg-tile aspect-[3/4] md:col-span-4">
+      {%- assign alt = 'vn.s.s97e1d874f0_html' | t -%}
+      {% render 'vn-img', src: 'https://villaniccolai.com/media/roots-and-memories/gallery/villa-niccolai-historic-kitchen-fireplace.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1200, sizes: '(min-width: 768px) 40vw, 50vw' %}
+    </div>
+  </div>
+</section>
+
+<section class="border-y border-border">
+  <blockquote class="reveal mx-auto max-w-4xl px-5 py-20 text-center md:py-28">
+    <p class="font-display text-3xl leading-[1.15] md:text-[2.75rem]">{{ 'vn.s.s5f1b36991d_html' | t }}</p>
+    <footer class="eyebrow mt-7 text-stone">Villa Niccolai</footer>
+  </blockquote>
+</section>
+
+<section class="wrap py-20 md:py-28">
+  <p class="eyebrow text-stone">{{ 'vn.s.s15d0d72fc9_html' | t }}</p>
+  <h2 class="mt-4 max-w-3xl font-display text-3xl leading-[1.08] md:text-[2.75rem]">{{ 'vn.s.sfaf6a081a4_html' | t }}</h2>
+  <ol class="mt-12 grid gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-8">
+    <li class="reveal border-t border-ink pt-5"><p class="eyebrow tabular-nums">01</p><p class="mt-4 font-display text-2xl">Milano</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s5d4e9f9578_html' | t }}</p></li>
+    <li class="reveal border-t border-ink pt-5"><p class="eyebrow tabular-nums">02</p><p class="mt-4 font-display text-2xl">{{ 'vn.s.sf7c9d28cb2_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s8a12966d6d_html' | t }}</p></li>
+    <li class="reveal border-t border-ink pt-5"><p class="eyebrow tabular-nums">03</p><p class="mt-4 font-display text-2xl">{{ 'vn.s.s6ef1e2264e_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s6540db310c_html' | t }}</p></li>
+    <li class="reveal border-t border-ink pt-5"><p class="eyebrow tabular-nums">04</p><p class="mt-4 font-display text-2xl">{{ 'vn.s.s3d2767dd25_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s1af230ad6b_html' | t }}</p></li>
+  </ol>
+  <div class="mt-16 grid gap-1 md:grid-cols-2">
+    <div class="bg-tile p-6 md:p-10">
+      <p class="eyebrow">{{ 'vn.s.s09b5d7f98e_html' | t }}</p>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        <li class="flex gap-3"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink"></span> {{ 'vn.s.s971685f6f5_html' | t }}</li>
+        <li class="flex gap-3"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink"></span> {{ 'vn.s.sd2c02190c4_html' | t }}</li>
+        <li class="flex gap-3"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink"></span> {{ 'vn.s.s61827e3547_html' | t }}</li>
+        <li class="flex gap-3"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink"></span> {{ 'vn.s.sbcdc13aa52_html' | t }}</li>
+      </ul>
+    </div>
+    <div class="bg-tile p-6 md:p-10">
+      <p class="eyebrow">{{ 'vn.s.s8d299050aa_html' | t }}</p>
+      <p class="mt-5 text-sm leading-relaxed">{% render 'vn-cat', k: 'care' %}</p>
+      <p class="mt-3 text-sm leading-relaxed text-stone">{{ 'vn.s.se325acfb9f_html' | t }}</p>
+    </div>
+  </div>
+</section>
+
+<section id="materials" class="scroll-mt-24 border-t border-border">
+  <div class="wrap py-20 md:py-28">
+    <p class="eyebrow text-stone">{{ 'vn.s.s41bba64085_html' | t }}</p>
+    <h2 class="mt-4 font-display text-3xl leading-[1.08] md:text-[2.75rem]">{{ 'vn.s.s516b655b0a_html' | t }}</h2>
+    <ul class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">{{ 'vn.s.sb6268384f2_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s7782644f15_html' | t }}</p><a href="{{ routes.all_products_collection_url }}?family=velvet" class="link-cta mt-5">{{ 'vn.s.s8f5d15ab41_html' | t }}</a></li>
+      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">{{ 'vn.s.s86f2e1b838_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s452f369fc8_html' | t }}</p><a href="{{ routes.all_products_collection_url }}?family=tuscan" class="link-cta mt-5">{{ 'vn.s.s8f5d15ab41_html' | t }}</a></li>
+      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">{{ 'vn.s.s980e6337d4_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s82b9dd83e9_html' | t }}</p><a href="{{ routes.all_products_collection_url }}?family=printed" class="link-cta mt-5">{{ 'vn.s.s8f5d15ab41_html' | t }}</a></li>
+      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">{{ 'vn.s.s7ecbefdef6_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s5aa31070fc_html' | t }}</p><a href="{{ routes.all_products_collection_url }}?family=leather" class="link-cta mt-5">{{ 'vn.s.s8f5d15ab41_html' | t }}</a></li>
+      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">{{ 'vn.s.s5dafe5dfe0_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s961a366899_html' | t }}</p><a href="{{ routes.all_products_collection_url }}?family=technical" class="link-cta mt-5">{{ 'vn.s.s8f5d15ab41_html' | t }}</a></li>
+      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">{{ 'vn.s.secb8acfbb8_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s40290f3be8_html' | t }}</p><a href="{{ routes.all_products_collection_url }}?family=sequins" class="link-cta mt-5">{{ 'vn.s.s8f5d15ab41_html' | t }}</a></li>
+    </ul>
+    <div class="mt-16 grid grid-cols-2 gap-1 md:grid-cols-4">
+      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
+        {%- assign alt = 'vn.s.s48737b3596_html' | t -%}
+        {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17026.jpg?v=1793963354', alt: alt, class: 'absolute inset-0 h-full w-full', width: 700, sizes: '(min-width: 768px) 25vw, 50vw' %}
+      </div>
+      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
+        {%- assign alt = 'vn.s.s502e30982b_html' | t -%}
+        {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/251025_VILLANICCOLAI_ONMODEL_6163.jpg?v=1779209377', alt: alt, class: 'absolute inset-0 h-full w-full', width: 700, sizes: '(min-width: 768px) 25vw, 50vw' %}
+      </div>
+      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
+        {%- assign alt = 'vn.s.s68b953a8b0_html' | t -%}
+        {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/13_260509_VILLA_NICCOLAI_SS26_ONMODEL_2475.jpg?v=1779209359', alt: alt, class: 'absolute inset-0 h-full w-full', width: 700, sizes: '(min-width: 768px) 25vw, 50vw' %}
+      </div>
+      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
+        {%- assign alt = 'vn.s.s3167ddccfe_html' | t -%}
+        {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/EmptyName-4.jpg?v=1761749302', alt: alt, class: 'absolute inset-0 h-full w-full', width: 700, sizes: '(min-width: 768px) 25vw, 50vw' %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-border">
+  <div class="wrap py-20 md:py-28">
+    <p class="eyebrow text-stone">{{ 'vn.s.s0ecd8bfa7f_html' | t }}</p>
+    <h2 class="mt-4 font-display text-3xl leading-[1.08] md:text-[2.75rem]">{{ 'vn.s.s0e4a0b747d_html' | t }}</h2>
+    <ul class="mt-12 grid grid-cols-2 gap-x-1 gap-y-10 md:gap-x-1.5 lg:grid-cols-4">
+      {%- for line in lines -%}
+        {%- liquid
+          case line
+            when 'Gioda Maxi'
+              assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/251025_VILLANICCOLAI_ONMODEL_6163.jpg?v=1779209377'
+            when 'Gioda Medium'
+              assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/261101_VILLA_NICCOLAI_16977.jpg?v=1793963925'
+            when 'Domenica'
+              assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/13_260509_VILLA_NICCOLAI_SS26_ONMODEL_2475.jpg?v=1779209359'
+            else
+              assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/14_260509_VILLA_NICCOLAI_SS26_ONMODEL_2554.jpg?v=1779209335'
+          endcase
+          assign kh = 'line.' | append: line | append: '.h1'
+          assign kt = 'lines.' | append: line | append: '.tagline'
+        -%}
+        {%- capture alt -%}{% render 'vn-cat', k: kh %}{%- endcapture -%}
+        <li class="reveal">
+          <a href="{{ routes.all_products_collection_url }}?line={{ line | url_encode }}" class="group block">
+            <div class="relative aspect-[3/4] overflow-hidden bg-tile">
+              {% render 'vn-img', src: src, alt: alt, class: 'absolute inset-0 h-full w-full transition duration-[1.4s] ease-out group-hover:scale-[1.02]', width: 700, sizes: '(min-width: 1024px) 25vw, 50vw' %}
+            </div>
+            <p class="eyebrow mt-4">{{ line }}</p>
+            <p class="mt-1.5 text-[0.8125rem] text-stone">{% render 'vn-cat', k: kt %}</p>
+            <p class="mt-1 text-[0.8125rem]" data-vn-from="{{ line }}">&nbsp;</p>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+<section class="bg-tile">
+  <div class="wrap py-16 md:py-24">
+    <p class="eyebrow text-stone">{{ 'vn.s.s78e0630d7f_html' | t }}</p>
+    <div class="mt-8 grid gap-12 md:grid-cols-2 md:gap-16">
+      <figure>
+        <blockquote class="max-w-lg font-display text-xl leading-snug md:text-2xl">{{ 'vn.s.scf5142756c_html' | t }}</blockquote>
+        <figcaption class="eyebrow mt-5 text-stone"><a href="https://wumagazine.com/2026/10/28/villa-niccolai-il-brand-di-lusso-non-convenzional/" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:text-ink hover:underline">WU Magazine · {{ 'vn.s.s23a869e00f_html' | t }}</a></figcaption>
+      </figure>
+      <figure>
+        <blockquote class="max-w-lg font-display text-xl leading-snug md:text-2xl">{{ 'vn.s.s71df3cbf43_html' | t }}</blockquote>
+        <figcaption class="eyebrow mt-5 text-stone"><a href="https://www.lamiafinanza.it/2026/10/villa-niccolai-crea-accessori-artigianali-tra-broccati-e-ginestra-a-milano-inaugurazione-in-via-santa-marta/" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:text-ink hover:underline">LaMiaFinanza · {{ 'vn.s.s2a861fb982_html' | t }}</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap py-16 md:py-20">
+  {% render 'vn-trust-row' %}
+  <div class="mt-14 flex flex-wrap justify-center gap-2">
+    <a href="{{ routes.all_products_collection_url }}" class="btn-solid">{{ 'vn.s.sc1afcf41f2_html' | t }}</a>
+    <a href="{{ root }}pages/find-your-piece" class="btn-line">{{ 'vn.s.s226496377a_html' | t }}</a>
+  </div>
+</section>

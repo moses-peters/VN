@@ -1,0 +1,44 @@
+{%- comment -%} Two lines side by side, each a full-height photograph with its name. {%- endcomment -%}
+{%- assign pair = section.settings.line_1 | append: '|' | append: section.settings.line_2 | split: '|' -%}
+<section class="grid gap-1 md:grid-cols-2">
+  {%- for line in pair -%}
+    {%- liquid
+      case line
+        when 'Gioda Maxi'
+          assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/251025_VILLANICCOLAI_ONMODEL_6163.jpg?v=1779209377'
+        when 'Gioda Medium'
+          assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/261101_VILLA_NICCOLAI_16977.jpg?v=1793963925'
+        when 'Domenica'
+          assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/13_260509_VILLA_NICCOLAI_SS26_ONMODEL_2475.jpg?v=1779209359'
+        else
+          assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/14_260509_VILLA_NICCOLAI_SS26_ONMODEL_2554.jpg?v=1779209335'
+      endcase
+      assign k = 'line.' | append: line | append: '.anchor'
+      assign kt = 'lines.' | append: line | append: '.tagline'
+    -%}
+    {%- capture alt -%}{% render 'vn-cat', k: k %}{%- endcapture -%}
+    <a href="{{ routes.all_products_collection_url }}?line={{ line | url_encode }}" class="group relative block aspect-[4/5] overflow-hidden bg-tile text-ivory md:aspect-[5/6]">
+      {% render 'vn-img', src: src, alt: alt, class: 'absolute inset-0 h-full w-full transition duration-[1.4s] ease-out group-hover:scale-[1.02]', width: 1600, sizes: '(min-width: 768px) 50vw, 100vw' %}
+      <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/55 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 p-6 md:p-10">
+        <p class="eyebrow">{% render 'vn-cat', k: kt %}</p>
+        <h3 class="mt-2.5 font-display text-2xl uppercase tracking-[0.04em] md:text-[2rem]">{{ line }}</h3>
+        <span class="link-cta mt-5">{{ 'vn.s.s14a24821bc_html' | t }}</span>
+      </div>
+    </a>
+  {%- endfor -%}
+</section>
+{% schema %}
+{
+  "name": "Two lines",
+  "settings": [
+    { "type": "select", "id": "line_1", "label": "Left", "default": "Gioda Maxi", "options": [
+      { "value": "Gioda Maxi", "label": "Gioda Maxi" }, { "value": "Gioda Medium", "label": "Gioda Medium" },
+      { "value": "Domenica", "label": "Domenica" }, { "value": "Beatrice", "label": "Beatrice" } ] },
+    { "type": "select", "id": "line_2", "label": "Right", "default": "Gioda Medium", "options": [
+      { "value": "Gioda Maxi", "label": "Gioda Maxi" }, { "value": "Gioda Medium", "label": "Gioda Medium" },
+      { "value": "Domenica", "label": "Domenica" }, { "value": "Beatrice", "label": "Beatrice" } ] }
+  ],
+  "presets": [{ "name": "Two lines" }]
+}
+{% endschema %}

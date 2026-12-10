@@ -1,0 +1,96 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+  assign en = false
+  if request.locale.iso_code == 'en'
+    assign en = true
+  endif
+-%}
+{%- liquid
+  assign hero_page = false
+  assign ph = template.suffix
+  if template.name == 'page'
+    assign ph = page.handle
+  endif
+  if template.name == 'index' or ph == 'our-story' or ph == 'gold-circle'
+    assign hero_page = true
+  endif
+  assign shop_url = routes.all_products_collection_url
+  assign wa_hello = 'vn.s.sb56d5e246c_html' | t
+  assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
+-%}
+<header data-vn-header class="transition-colors duration-300 {% if hero_page %}bg-transparent text-ivory hover:bg-ivory hover:text-ink focus-within:bg-ivory focus-within:text-ink{% else %}border-b border-border bg-ivory text-ink{% endif %}">
+  <div class="wrap relative flex h-14 items-center justify-between md:h-16">
+    <div class="flex items-center gap-8">
+      <button type="button" class="-ml-1.5 flex items-center gap-2.5 p-1.5" aria-label="{{ 'vn.s.s2c77648763_html' | t | escape }}" aria-expanded="false" data-vn-menu-open>
+        {% render 'vn-icon', name: 'menu', class: 'h-5 w-5', stroke: 1.25 %}
+        <span class="eyebrow hidden md:inline">Menu</span>
+      </button>
+      <nav class="hidden items-center gap-7 xl:flex" aria-label="{{ 'vn.s.s954a46ea31_html' | t | escape }}">
+        <a href="{{ shop_url }}" class="eyebrow link-underline"{% if template.name == 'collection' or template.name == 'product' %} aria-current="page"{% endif %}>{{ 'vn.s.sa612882ad8_html' | t }}</a>
+        <a href="{{ root }}pages/lookbook" class="eyebrow link-underline"{% if ph == 'lookbook' %} aria-current="page"{% endif %}>Lookbook</a>
+        <a href="{{ root }}pages/our-story" class="eyebrow link-underline"{% if ph == 'our-story' %} aria-current="page"{% endif %}>{{ 'vn.s.s5a435b42c1_html' | t }}</a>
+      </nav>
+    </div>
+    <a href="{{ routes.root_url }}" aria-label="{{ 'vn.s.sb91c2c48e6_html' | t | escape }}" class="absolute left-1/2 -translate-x-1/2">
+      {% render 'vn-logo', class: 'text-[0.8125rem] sm:text-[0.9375rem] md:text-base' %}
+    </a>
+    <div class="flex items-center gap-4 md:gap-6">
+      <a href="{{ root }}pages/find-your-piece" class="eyebrow link-underline hidden xl:inline"{% if ph == 'find-your-piece' %} aria-current="page"{% endif %}>{{ 'vn.s.s226496377a_html' | t }}</a>
+      {% render 'vn-lang-switch', class: 'hidden md:flex', en: en %}
+      <a href="{{ root }}pages/saved" class="relative hidden items-center gap-1 p-1 sm:flex" data-vn-saved-link data-label-it="Preferiti, " data-label-en="Saved pieces, " aria-label="{{ 'vn.s.s4a8c1dd74d_html' | t | escape }}">
+        {% render 'vn-icon', name: 'heart', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+        <span class="text-[0.6875rem] tabular-nums" data-vn-saved-count hidden></span>
+      </a>
+      <button type="button" class="relative -mr-1 flex items-center gap-1 p-1" data-vn-cart-open aria-label="{{ 'vn.s.sd5b28151d5_html' | t | escape }}{{ cart.item_count }} {{ 'vn.s.s14adc02358_html' | t | escape }}">
+        {% render 'vn-icon', name: 'shopping-bag', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+        <span class="text-[0.6875rem] tabular-nums" data-vn-bag-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Menu" data-vn-menu hidden>
+  <button type="button" tabindex="-1" aria-hidden="true" class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></button>
+  <aside class="animate-from-left absolute inset-y-0 left-0 flex w-full max-w-[27rem] flex-col overflow-y-auto bg-ivory text-ink">
+    <div class="flex h-14 shrink-0 items-center px-5 md:h-16 md:px-10">
+      <button type="button" class="-ml-1.5 flex items-center gap-2.5 p-1.5" aria-label="{{ 'vn.s.sc9cf603934_html' | t | escape }}" data-vn-close data-vn-focus>
+        {% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}
+        <span class="eyebrow">{{ 'vn.s.sc5fe2601c1_html' | t }}</span>
+      </button>
+    </div>
+    <nav class="px-5 pb-10 pt-6 md:px-10" aria-label="Menu">
+      <p class="eyebrow text-stone">{{ 'vn.s.sa612882ad8_html' | t }}</p>
+      <ul class="mt-5 space-y-3.5">
+        <li><a href="{{ shop_url }}" class="font-display text-2xl">{{ 'vn.s.s0cd4716efe_html' | t }}</a></li>
+        {%- for line in lines -%}
+          <li><a href="{{ shop_url }}?line={{ line | url_encode }}" class="font-display text-2xl">{%- assign k = 'line.' | append: line | append: '.anchor' -%}{% render 'vn-cat', k: k %}</a></li>
+        {%- endfor -%}
+      </ul>
+      <ul class="mt-9 space-y-3.5 border-t border-border pt-9">
+        <li><a href="{{ root }}pages/lookbook" class="font-display text-2xl">Lookbook</a></li>
+        <li><a href="{{ root }}pages/find-your-piece" class="font-display text-2xl">{{ 'vn.s.s226496377a_html' | t }}</a></li>
+        <li><a href="{{ root }}pages/our-story" class="font-display text-2xl">{{ 'vn.s.s5a435b42c1_html' | t }}</a></li>
+        <li><a href="{{ root }}pages/gold-circle" class="font-display text-2xl">{{ 'vn.s.s4528ca72c2_html' | t }}</a></li>
+      </ul>
+      <ul class="mt-9 space-y-3 border-t border-border pt-9 text-sm">
+        <li><a href="{{ root }}pages/saved">{{ 'vn.s.s419a786def_html' | t }}<span data-vn-saved-paren></span></a></li>
+        <li><a href="{{ root }}pages/contact">{{ 'vn.s.s7aa480922a_html' | t }}</a></li>
+        <li><a href="{{ root }}pages/shipping-returns">{{ 'vn.s.s5b1124eec2_html' | t }}</a></li>
+        <li><a href="{{ root }}pages/faq">{{ 'vn.s.s3dcac7f4f8_html' | t }}</a></li>
+        <li><a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hello | url_encode }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      </ul>
+    </nav>
+    <div class="mt-auto border-t border-border px-5 py-6 md:px-10">
+      {% render 'vn-lang-switch', en: en %}
+    </div>
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "sticky top-0 z-40",
+  "settings": [],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

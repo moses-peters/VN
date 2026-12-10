@@ -1,0 +1,39 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+{%- liquid
+  assign eyebrow = 'vn.s.s39633dcb8c_html' | t
+  assign title = 'vn.s.s6fa0f05c93_html' | t
+  assign intro = 'vn.s.sf9c597605f_html' | t
+  assign wa_hi = 'vn.s.s3733c865f1_html' | t
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+-%}
+{% render 'vn-page-hero', eyebrow: eyebrow, title: title, intro: intro %}
+<div class="wrap grid gap-10 pb-24 md:grid-cols-[1fr_1.4fr]">
+  <div class="space-y-3">
+    <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hi | url_encode }}" target="_blank" rel="noopener noreferrer" class="flex gap-4 border border-border p-5 transition hover:border-ink">
+      {% render 'vn-icon', name: 'message-circle', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
+      <div class="min-w-0"><p class="break-words font-display text-lg">WhatsApp</p><p class="text-sm text-muted-foreground">{{ 'vn.s.sbeb6310ceb_html' | t }}</p></div>
+    </a>
+    <a href="mailto:{{ settings.vn_email }}" class="flex gap-4 border border-border p-5 transition hover:border-ink">
+      {% render 'vn-icon', name: 'mail', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
+      <div class="min-w-0"><p class="break-words font-display text-lg">{{ settings.vn_email }}</p><p class="text-sm text-muted-foreground">{{ 'vn.s.s6d7866e83e_html' | t }}</p></div>
+    </a>
+    <a href="{{ settings.vn_instagram }}" target="_blank" rel="noopener noreferrer" class="flex gap-4 border border-border p-5 transition hover:border-ink">
+      {% render 'vn-icon', name: 'instagram', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
+      <div class="min-w-0"><p class="break-words font-display text-lg">@villaniccolai_brand</p><p class="text-sm text-muted-foreground">{{ 'vn.s.sc963deeb0a_html' | t }}</p></div>
+    </a>
+    <a href="https://maps.app.goo.gl/W78Sv61fNW5wStJx7" target="_blank" rel="noopener noreferrer" class="flex gap-4 border border-border p-5 transition hover:border-ink">
+      {% render 'vn-icon', name: 'map-pin', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
+      <div><p class="font-display text-lg">Milano</p><p class="text-sm text-muted-foreground">{% if today <= 20261130 %}{{ 'vn.s.s9566203f8e_html' | t }}{% else %}{{ 'vn.s.sce79246711_html' | t }}{% endif %}</p></div>
+    </a>
+    <p class="pt-2 text-sm text-muted-foreground">{{ 'vn.s.sc1a27f1751_html' | t }}<a href="{{ root }}pages/faq" class="underline">{{ 'vn.s.sb5ac83bdbc_html' | t }}</a> · <a href="{{ root }}pages/shipping-returns" class="underline">{{ 'vn.s.s3595ee8133_html' | t }}</a>.</p>
+  </div>
+  <div class="border border-border bg-card p-5 sm:p-6 md:p-8" data-vn-contact>
+    <p class="eyebrow mb-3 text-stone">{{ 'vn.s.s65eb7678af_html' | t }}</p>
+    <div class="mb-6 flex flex-wrap gap-2" role="radiogroup" aria-label="{{ 'vn.s.sddb4287df7_html' | t | escape }}" data-topics></div>
+    <p class="mb-4 text-sm" data-piece hidden></p>
+    <p class="mb-4 text-xs text-muted-foreground" data-appointment-note hidden>{{ 'vn.s.s14a40c67d4_html' | t }}</p>
+    <div data-form></div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+<section class="border-t border-border">
+  <div class="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12 lg:items-end lg:gap-16">
+    <div class="reveal lg:col-span-4">
+      <p class="eyebrow text-stone">{{ 'vn.s.s1435359f56_html' | t }}</p>
+      <h2 class="mt-4 font-display text-3xl leading-[1.08] md:text-[2.75rem]">{{ 'vn.s.s70da1bc803_html' | t }}</h2>
+      <p class="mt-5 text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.s814dfd0b49_html' | t }}</p>
+      <a href="{{ root }}pages/our-story#materials" class="link-cta mt-8">{{ 'vn.s.sa97bccb225_html' | t }}</a>
+    </div>
+    <div class="grid grid-cols-3 gap-1 lg:col-span-8">
+      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
+        {%- assign alt = 'vn.s.s1c59dc0a08_html' | t -%}
+        {% render 'vn-img', src: 'https://villaniccolai.com/media/guest-house/interiors-carousel/villa-niccolai-interior-tassel-detail.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 900, sizes: '(min-width: 1024px) 22vw, 33vw' %}
+      </div>
+      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
+        {%- assign alt = 'vn.s.sfb92151235_html' | t -%}
+        {% render 'vn-img', src: 'https://villaniccolai.com/media/roots-and-memories/full-carousel/villa-niccolai-pink-room-fireplace.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 900, sizes: '(min-width: 1024px) 22vw, 33vw' %}
+      </div>
+      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
+        {%- assign alt = 'vn.s.sbd236be3af_html' | t -%}
+        {% render 'vn-img', src: 'https://villaniccolai.com/media/roots-and-memories/full-carousel/villa-niccolai-antique-chair-interior.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 900, sizes: '(min-width: 1024px) 22vw, 33vw' %}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Materials", "settings": [], "presets": [{ "name": "Materials" }] }
+{% endschema %}

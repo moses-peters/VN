@@ -1,0 +1,23 @@
+{%- comment -%} The four promises, all true to the store's own policies. {%- endcomment -%}
+<ul class="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4 {% if dark %}text-ivory{% else %}text-ink{% endif %}">
+  <li class="flex flex-col gap-2.5">
+    {% render 'vn-icon', name: 'hand', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+    <p class="eyebrow">{{ 'vn.s.s65b45052ec_html' | t }}</p>
+    <p class="text-xs leading-relaxed {% if dark %}text-ivory/65{% else %}text-stone{% endif %}">{{ 'vn.s.s91793547d3_html' | t }}</p>
+  </li>
+  <li class="flex flex-col gap-2.5">
+    {% render 'vn-icon', name: 'truck', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+    <p class="eyebrow">{{ 'vn.s.s002048bd44_html' | t }}</p>
+    <p class="text-xs leading-relaxed {% if dark %}text-ivory/65{% else %}text-stone{% endif %}">{{ 'vn.s.s8668ffb135_html' | t }}</p>
+  </li>
+  <li class="flex flex-col gap-2.5">
+    {% render 'vn-icon', name: 'rotate-ccw', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+    <p class="eyebrow">{{ 'vn.s.sf9d39f8e7e_html' | t }}</p>
+    <p class="text-xs leading-relaxed {% if dark %}text-ivory/65{% else %}text-stone{% endif %}">{{ 'vn.s.sfb46480878_html' | t }}</p>
+  </li>
+  <li class="flex flex-col gap-2.5">
+    {% render 'vn-icon', name: 'lock', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+    <p class="eyebrow">{{ 'vn.s.s2f8e233c7f_html' | t }}</p>
+    <p class="text-xs leading-relaxed {% if dark %}text-ivory/65{% else %}text-stone{% endif %}">{{ 'vn.s.sb371465458_html' | t }}</p>
+  </li>
+</ul>

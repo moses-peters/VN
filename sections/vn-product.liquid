@@ -1,0 +1,391 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+  assign en = false
+  if request.locale.iso_code == 'en'
+    assign en = true
+  endif
+-%}
+{%- liquid
+  assign h = product.handle
+  capture known
+    render 'vn-meta', handle: h, field: 'known'
+  endcapture
+  if known == 'true'
+    capture title
+      render 'vn-meta', handle: h, field: 'title'
+    endcapture
+    capture line
+      render 'vn-meta', handle: h, field: 'line'
+    endcapture
+    capture coll
+      render 'vn-meta', handle: h, field: 'collection'
+    endcapture
+    capture material
+      render 'vn-meta', handle: h, field: 'material'
+    endcapture
+    capture colour
+      render 'vn-meta', handle: h, field: 'colour'
+    endcapture
+    capture description
+      render 'vn-meta', handle: h, field: 'description'
+    endcapture
+    capture details
+      render 'vn-meta', handle: h, field: 'details'
+    endcapture
+    capture dims
+      render 'vn-meta', handle: h, field: 'dims'
+    endcapture
+    capture reversible
+      render 'vn-meta', handle: h, field: 'reversible'
+    endcapture
+    capture seo_name
+      render 'vn-meta', handle: h, field: 'seo'
+    endcapture
+  else
+    assign title = product.title
+    assign tl = product.title | downcase
+    if tl contains 'beatrice'
+      assign line = 'Beatrice'
+    elsif tl contains 'domenica'
+      assign line = 'Domenica'
+    elsif tl contains 'medium'
+      assign line = 'Gioda Medium'
+    else
+      assign line = 'Gioda Maxi'
+    endif
+    capture coll
+      render 'vn-cat', k: 'collection.NEW'
+    endcapture
+    assign material = ''
+    assign colour = ''
+    assign description = product.description | strip_html | strip
+    assign details = ''
+    assign dims = ''
+    assign reversible = ''
+    assign seo_name = product.title
+  endif
+  assign title = title | strip
+  assign line = line | strip
+  assign parts = title | split: ' · '
+  assign line_name = parts[0]
+  assign variant_name = parts[1]
+  assign clutch = false
+  if line == 'Beatrice'
+    assign clutch = true
+  endif
+  if en
+    if clutch
+      assign kind = line | append: ' clutch'
+    else
+      assign kind = line | append: ' bag'
+    endif
+  else
+    if clutch
+      assign kind = 'Pochette ' | append: line
+    else
+      assign kind = 'Borsa ' | append: line
+    endif
+  endif
+  assign available = product.available
+  capture price
+    render 'vn-eur', cents: product.price
+  endcapture
+  assign price = price | strip
+  assign url = shop.url | append: product.url
+  assign ask_text = 'vn.s.s679f2fc3dc_html' | t
+  assign ask_text = ask_text | replace: '[name]', title | replace: '[price]', price | replace: '[url]', url
+  assign video_text = 'vn.s.sf8e43cdf6a_html' | t
+  assign video_text = video_text | replace: '[name]', title
+  assign worn = 'vn.s.s0db8ccfcec_html' | t
+  assign detail_word = 'vn.s.sfe613c0dd4_html' | t
+-%}
+{%- capture ask -%}https://wa.me/{{ settings.vn_whatsapp }}?text={{ ask_text | url_encode }}{%- endcapture -%}
+{%- capture video -%}https://wa.me/{{ settings.vn_whatsapp }}?text={{ video_text | url_encode }}{%- endcapture -%}
+
+<div data-vn-product="{{ h }}">
+  <nav class="wrap pt-5 text-[0.6875rem] text-stone md:pt-6" aria-label="Breadcrumb">
+    <ol class="flex flex-wrap items-center gap-x-1.5">
+      <li><a href="{{ routes.root_url }}" class="hover:text-foreground">Home</a> /</li>
+      <li><a href="{{ routes.all_products_collection_url }}" class="hover:text-foreground">{{ 'vn.s.sa612882ad8_html' | t }}</a> /</li>
+      <li><a href="{{ routes.all_products_collection_url }}?line={{ line | url_encode }}" class="hover:text-foreground">{{ line }}</a> /</li>
+      <li class="text-foreground" aria-current="page">{{ variant_name | default: title }}</li>
+    </ol>
+  </nav>
+
+  <section class="wrap grid gap-8 pb-16 pt-4 max-md:px-0 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-12 md:pt-6 lg:gap-20">
+    {%- comment -%} Product photos: swipe on mobile, a grid on desktop, full-screen zoom on tap. {%- endcomment -%}
+    {%- capture images_json -%}[{%- for im in product.images -%}{{ im | image_url | prepend: 'https:' | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endcapture -%}
+    <div data-vn-gallery data-images="{{ images_json | escape }}" data-alt="{{ seo_name | strip | escape }}">
+      <div class="relative md:hidden">
+        <div class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto" data-strip>
+          {%- for im in product.images -%}
+            {%- liquid
+              assign src = im | image_url | prepend: 'https:'
+              assign alt = seo_name | strip
+              if src contains 'ONMODEL'
+                assign alt = alt | append: worn
+              elsif forloop.index0 > 0
+                assign alt = alt | append: detail_word | append: forloop.index0
+              endif
+              assign eager = false
+              if forloop.first
+                assign eager = true
+              endif
+            -%}
+            <button type="button" class="relative aspect-[3/4] w-full shrink-0 snap-center bg-tile" data-zoom="{{ forloop.index0 }}" aria-label="{{ 'vn.s.sb964874680_html' | t | replace: '[n]', forloop.index }}">
+              {% render 'vn-img', src: src, alt: alt, class: 'h-full w-full', width: 1200, eager: eager, sizes: '100vw' %}
+            </button>
+          {%- else -%}
+            <div class="relative aspect-[3/4] w-full shrink-0 bg-tile"></div>
+          {%- endfor -%}
+        </div>
+        {%- if product.images.size > 1 -%}
+          <div class="pointer-events-none absolute inset-x-4 bottom-3 flex gap-1" aria-hidden="true">
+            {%- for im in product.images -%}<span data-dot class="h-[2px] flex-1 transition-colors {% if forloop.first %}bg-ink{% else %}bg-ink/15{% endif %}"></span>{%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="hidden grid-cols-2 gap-1 md:grid">
+        {%- for im in product.images -%}
+          {%- liquid
+            assign src = im | image_url | prepend: 'https:'
+            assign alt = seo_name | strip
+            if src contains 'ONMODEL'
+              assign alt = alt | append: worn
+            elsif forloop.index0 > 0
+              assign alt = alt | append: detail_word | append: forloop.index0
+            endif
+          -%}
+          <button type="button" data-zoom="{{ forloop.index0 }}" class="group relative cursor-zoom-in overflow-hidden bg-tile {% if forloop.first %}col-span-2 aspect-[4/5]{% else %}aspect-[3/4]{% endif %}" aria-label="{{ 'vn.s.sb964874680_html' | t | replace: '[n]', forloop.index }}">
+            {%- if forloop.first -%}
+              {% render 'vn-img', src: src, alt: alt, class: 'h-full w-full', width: 1600, eager: true, sizes: '(min-width: 1024px) 55vw, 100vw' %}
+            {%- else -%}
+              {% render 'vn-img', src: src, alt: alt, class: 'h-full w-full', width: 1000, sizes: '28vw' %}
+            {%- endif -%}
+            {% render 'vn-icon', name: 'expand', class: 'absolute right-3 top-3 h-4 w-4 text-ink opacity-0 transition group-hover:opacity-100', stroke: 1.25 %}
+          </button>
+        {%- else -%}
+          <div class="relative col-span-2 aspect-[4/5] bg-tile"></div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="px-4 md:px-0">
+      <div class="md:sticky md:top-24 md:pt-6">
+        <p class="eyebrow text-stone">{{ coll | strip }}</p>
+        <h1 class="mt-4">
+          {%- if variant_name -%}
+            <span class="eyebrow block">{{ kind }}</span>
+            <span class="mt-2.5 block font-display text-[1.75rem] leading-tight md:text-[2.125rem]">{{ variant_name }}</span>
+          {%- else -%}
+            <span class="block font-display text-[1.75rem] leading-tight md:text-[2.125rem]">{{ line_name }}</span>
+          {%- endif -%}
+        </h1>
+        {%- if material != blank -%}<p class="mt-2 text-[0.8125rem] text-stone">{{ material }}</p>{%- endif -%}
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <p class="text-lg {% unless available %}text-stone{% endunless %}">{{ price }}</p>
+          {%- if available -%}
+            {% render 'vn-stock-tag', available: true %}
+          {%- else -%}
+            <a href="#similar" class="transition hover:opacity-80" data-next-step>{% render 'vn-stock-tag', available: false %}</a>
+          {%- endif -%}
+        </div>
+        <p class="mt-1 text-[0.6875rem] text-stone">{{ 'vn.s.s95c59a3dd4_html' | t }}</p>
+        {%- if description != blank -%}<p class="mt-7 text-[0.875rem] leading-relaxed">{{ description }}</p>{%- endif -%}
+        <p class="mt-6 flex gap-3 border-l border-ink pl-4 text-[0.8125rem] leading-relaxed text-stone">
+          {% render 'vn-icon', name: 'scissors', class: 'mt-0.5 h-4 w-4 shrink-0 text-ink', stroke: 1.25 %}
+          <span>{%- if clutch -%}{{ 'vn.s.scf38cce822_html' | t }}{%- else -%}{{ 'vn.s.s89d0bedfe9_html' | t }}{%- endif -%}</span>
+        </p>
+
+        {%- if available -%}
+          <div class="mt-8 space-y-2">
+            <button type="button" class="btn-solid w-full" data-vn-open-cart data-in-cart hidden>{% render 'vn-icon', name: 'check', class: 'h-4 w-4', stroke: 1.5 %} {{ 'vn.s.s2d1b9c34c3_html' | t }}</button>
+            <button type="button" class="btn-solid w-full" data-vn-add data-not-in-cart>{{ 'vn.s.s2f577ad00f_html' | t }}</button>
+            {%- assign buy = 'vn.s.saab0306918_html' | t -%}
+            <button type="button" class="btn-line w-full" data-vn-checkout data-handle="{{ h }}" data-label="{{ buy | escape }}" data-busy="{{ 'vn.s.s4ef5ad399f_html' | t | escape }}">{% render 'vn-icon', name: 'lock', class: 'h-3.5 w-3.5', stroke: 1.5 %}<span data-label>{{ buy }}</span></button>
+            <div class="flex items-center justify-between pt-3">
+              <button type="button" data-vn-wish="{{ h }}" data-with-label class="inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'heart', class: 'h-[1.05rem] w-[1.05rem] transition', stroke: 1.25 %}<span class="eyebrow" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
+              <a href="{{ ask }}" target="_blank" rel="noopener noreferrer" class="eyebrow inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4', stroke: 1.25 %} {{ 'vn.s.s48bd3d6993_html' | t }}</a>
+            </div>
+            <p class="pt-1 text-xs text-stone" role="status" data-added hidden>{{ 'vn.s.s930d327357_html' | t }}</p>
+          </div>
+        {%- else -%}
+          <div class="mt-8 border border-ink p-6">
+            <p class="font-display text-xl">{%- if clutch -%}{{ 'vn.s.s14a5bac6e0_html' | t }}{%- else -%}{{ 'vn.s.sd6bd9c2819_html' | t }}{%- endif -%}</p>
+            <p class="mt-2 text-[0.8125rem] leading-relaxed text-stone">
+              <span data-has-similar>{{ 'vn.s.s265485f971_html' | t }}</span>
+              <span data-no-similar hidden>{{ 'vn.s.sa27576e184_html' | t }}</span>
+            </p>
+            <div class="mt-5 grid gap-2 sm:grid-cols-2">
+              <a href="#similar" class="btn-solid" data-has-similar>{{ 'vn.s.s08debb3053_html' | t }}</a>
+              <a href="#request" class="btn-line" data-request-btn>{{ 'vn.s.s5e95d0f17f_html' | t }}</a>
+            </div>
+            <button type="button" data-vn-wish="{{ h }}" data-with-label class="mt-4 inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'heart', class: 'h-[1.05rem] w-[1.05rem] transition', stroke: 1.25 %}<span class="eyebrow" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
+          </div>
+        {%- endif -%}
+
+        <ul class="mt-9 grid gap-3.5 text-[0.8125rem]">
+          <li class="flex gap-3">
+            {% render 'vn-icon', name: 'truck', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
+            <span><span data-deliver>{{ 'vn.s.s6cb35cdb7b_html' | t }}</span><span class="block text-xs text-stone">{{ 'vn.s.sfe5a98ff3b_html' | t }}</span></span>
+          </li>
+          <li class="flex gap-3">
+            {% render 'vn-icon', name: 'rotate-ccw', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
+            <span>{{ 'vn.s.sa605bfb851_html' | t }}</span>
+          </li>
+          <li class="flex gap-3">
+            {% render 'vn-icon', name: 'lock', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
+            <span>{{ 'vn.s.sde37840577_html' | t }}Visa, Mastercard, Maestro, American Express, UnionPay.</span>
+          </li>
+          <li class="flex gap-3">
+            {% render 'vn-icon', name: 'video', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
+            <a href="{{ video }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-60">{{ 'vn.s.s0d371700cd_html' | t }}</a>
+          </li>
+        </ul>
+
+        <div class="mt-9 border-t border-border">
+          {%- if details != blank -%}
+            {%- capture body -%}
+              <ul class="space-y-1.5">
+                {%- if reversible == 'true' -%}<li class="flex items-center gap-2 text-ink">{% render 'vn-icon', name: 'sparkles', class: 'h-3.5 w-3.5', stroke: 1.25 %} {{ 'vn.s.s1d5608502a_html' | t }}</li>{%- endif -%}
+                {{ details }}
+                <li>· {{ 'vn.s.safc9962301_html' | t }}</li>
+              </ul>
+            {%- endcapture -%}
+            {%- assign fold_title = 'vn.s.s3ca4ea3b31_html' | t -%}
+          {% render 'vn-fold', title: fold_title, body: body, open: true %}
+          {%- endif -%}
+          {%- capture body -%}
+            {%- if dims != blank -%}<p>{{ dims }}</p>{%- else -%}<p>{{ 'vn.s.sb5e37ca98e_html' | t }}<a class="text-ink underline underline-offset-2" href="{{ ask }}" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s0a3063f665_html' | t }}</a>.</p>{%- endif -%}
+            {%- assign k = 'lines.' | append: line | append: '.text' -%}
+            <p class="mt-2">{% render 'vn-cat', k: k %}</p>
+          {%- endcapture -%}
+          {%- assign fold_title = 'vn.s.sc0a100ba2a_html' | t -%}
+          {% render 'vn-fold', title: fold_title, body: body %}
+          {%- capture body -%}
+            {%- if material != blank -%}<p>{{ material }}.</p>{%- endif -%}
+            {%- if colour != blank -%}<p class="mt-1">{{ colour }}.</p>{%- endif -%}
+            <p class="mt-2">{% render 'vn-cat', k: 'care' %}</p>
+          {%- endcapture -%}
+          {%- assign fold_title = 'vn.s.s6bae6c1736_html' | t -%}
+          {% render 'vn-fold', title: fold_title, body: body %}
+          {%- capture body -%}
+            <p>{{ 'vn.s.se920d30121_html' | t }}</p>
+            {%- unless settings.vn_international_shipping -%}
+              <p class="mt-2">{{ 'vn.s.sbd3023f4f4_html' | t }}<a class="text-ink underline underline-offset-2" href="{{ ask }}" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s6e228255a2_html' | t }}</a></p>
+            {%- endunless -%}
+            <a href="{{ root }}pages/shipping-returns" class="mt-2 inline-block text-ink underline underline-offset-2">{{ 'vn.s.s224945dbae_html' | t }}</a>
+          {%- endcapture -%}
+          {%- assign fold_title = 'vn.s.s32b2e83265_html' | t -%}
+          {% render 'vn-fold', title: fold_title, body: body %}
+          {%- capture body -%}
+            <p>{{ 'vn.s.s4552770510_html' | t }}</p>
+            <a href="{{ root }}pages/our-story" class="mt-2 inline-block text-ink underline underline-offset-2">{{ 'vn.s.sace1a98505_html' | t }}</a>
+          {%- endcapture -%}
+          {%- assign fold_title = 'vn.s.s6ef1e2264e_html' | t -%}
+          {% render 'vn-fold', title: fold_title, body: body %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- if available -%}
+    <section class="wrap border-t border-border py-16 md:py-20">
+      <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+        <h2 class="font-display text-2xl md:text-[2rem]">{{ 'vn.s.s72b8c1374e_html' | t }}</h2>
+        <a href="{{ routes.all_products_collection_url }}?line={{ line | url_encode }}" class="link-cta">{{ 'vn.s.s6ff85c4058_html' | t | replace: '[line]', line }}</a>
+      </div>
+      <div class="mt-8 grid grid-cols-2 gap-x-1 gap-y-8 md:gap-x-1.5 lg:grid-cols-4" data-vn-grid="similar"></div>
+    </section>
+  {%- else -%}
+    <section id="similar" class="wrap scroll-mt-24 border-t border-border py-16 md:py-20">
+      <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow text-stone">{{ 'vn.s.s6a8ae30be7_html' | t }}</p>
+          <h2 class="mt-3 font-display text-2xl md:text-[2rem]">{{ 'vn.s.secceedd7b9_html' | t }}</h2>
+        </div>
+        <a href="{{ root }}pages/find-your-piece?piece={{ h }}" class="link-cta">{{ 'vn.s.sbbfeb0310c_html' | t }}</a>
+      </div>
+      <div class="mt-8 grid grid-cols-2 gap-x-1 gap-y-8 md:gap-x-1.5 lg:grid-cols-4" data-vn-grid="similar"></div>
+    </section>
+    <section id="request" class="scroll-mt-24 bg-tile">
+      <div class="wrap grid gap-10 py-16 md:grid-cols-[1fr_1.2fr] md:gap-16 md:py-24">
+        <div>
+          <p class="eyebrow text-stone">{{ 'vn.s.s452b3399d4_html' | t }}</p>
+          <h2 class="mt-4 font-display text-3xl leading-tight md:text-[2.75rem]">{{ 'vn.s.s7095b9ea2f_html' | t }}</h2>
+          <p class="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.s5616bedbb0_html' | t }}</p>
+        </div>
+        <div data-vn-similar-form></div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  <section class="wrap pb-20 pt-4" hidden>
+    <h2 class="eyebrow">{{ 'vn.s.s7662eab5c7_html' | t }}</h2>
+    <div class="mt-6 grid grid-cols-2 gap-x-1 gap-y-8 md:gap-x-1.5 lg:grid-cols-4" data-vn-grid="recent"></div>
+  </section>
+
+  {%- comment -%} Mobile: price and the main action always in reach. {%- endcomment -%}
+  <div class="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-border bg-ivory px-4 py-3 md:hidden">
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-[0.8125rem]">{{ variant_name | default: title }}</p>
+      <p class="text-xs text-stone">{% if available %}{{ price }}{% else %}{{ 'vn.s.sd5ccb944ad_html' | t }}{% endif %}</p>
+    </div>
+    {%- if available -%}
+      <button type="button" class="btn-solid !px-4" data-vn-open-cart data-in-cart hidden>{{ 'vn.s.s2da650e96d_html' | t }}</button>
+      <button type="button" class="btn-solid !px-5" data-vn-add data-not-in-cart>{{ 'vn.s.saa530d17c4_html' | t }}</button>
+    {%- else -%}
+      <a href="#similar" class="btn-solid !px-4" data-next-step><span data-has-similar>{{ 'vn.s.s6a8ae30be7_html' | t }}</span><span data-no-similar hidden>{{ 'vn.s.s5e95d0f17f_html' | t }}</span></a>
+    {%- endif -%}
+  </div>
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": {{ url | append: '#product' | json }},
+        "name": {{ seo_name | strip | json }},
+        "url": {{ url | json }},
+        {%- if description != blank -%}"description": {{ description | strip | json }},{%- endif -%}
+        "image": [{%- for im in product.images -%}{{ im | image_url: width: 1200 | prepend: 'https:' | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+        "brand": { "@type": "Brand", "name": "Villa Niccolai" },
+        {%- if material != blank -%}"material": {{ material | strip | json }},{%- endif -%}
+        {%- if colour != blank -%}"color": {{ colour | strip | json }},{%- endif -%}
+        "sku": {{ product.selected_or_first_available_variant.id | append: '' | json }},
+        "offers": {
+          "@type": "Offer",
+          "url": {{ url | json }},
+          "priceCurrency": "EUR",
+          "price": {{ product.price | divided_by: 100.0 | json }},
+          "availability": "{% if available %}https://schema.org/InStock{% else %}https://schema.org/SoldOut{% endif %}",
+          "itemCondition": "https://schema.org/NewCondition",
+          "seller": { "@type": "Organization", "name": "Villa Niccolai" },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "IT",
+            "returnPolicyCountry": "IT",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 14,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | append: routes.root_url | json }} },
+          { "@type": "ListItem", "position": 2, "name": {% if en %}"Shop"{% else %}"Collezione"{% endif %}, "item": {{ shop.url | append: routes.all_products_collection_url | json }} },
+          { "@type": "ListItem", "position": 3, "name": {{ line | json }}, "item": {{ shop.url | append: routes.all_products_collection_url | append: '?line=' | append: line | json }} },
+          { "@type": "ListItem", "position": 4, "name": {{ seo_name | strip | json }}, "item": {{ url | json }} }
+        ]
+      }
+    ]
+  }
+</script>
+{% schema %}
+{ "name": "Product", "settings": [] }
+{% endschema %}

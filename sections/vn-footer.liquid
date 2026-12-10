@@ -1,0 +1,81 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+{%- liquid
+  assign shop_url = routes.all_products_collection_url
+  assign wa_hello = 'vn.s.sb56d5e246c_html' | t
+  assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
+  assign col_ul = 'mt-5 space-y-3 text-[0.8125rem] text-stone [&_a:hover]:text-ink [&_a]:transition-colors'
+-%}
+<footer class="border-t border-border bg-ivory text-ink" data-vn-footer>
+  <div class="wrap">
+    <div class="grid gap-14 py-14 md:py-20 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">{{ 'vn.s.s4528ca72c2_html' | t }}</p>
+        <p class="mt-4 max-w-sm font-display text-2xl leading-tight">{{ 'vn.s.seada516313_html' | t }}</p>
+        <div class="mt-6 max-w-sm">
+          {% render 'vn-signup-form', source: 'footer', compact: true %}
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:col-span-7 lg:col-start-6">
+        <div>
+          <p class="eyebrow">{{ 'vn.s.sa612882ad8_html' | t }}</p>
+          <ul class="{{ col_ul }}">
+            <li><a href="{{ shop_url }}">{{ 'vn.s.s0cd4716efe_html' | t }}</a></li>
+            {%- for line in lines -%}
+              {%- assign k = 'line.' | append: line | append: '.anchor' -%}
+              <li><a href="{{ shop_url }}?line={{ line | url_encode }}">{% render 'vn-cat', k: k %}</a></li>
+            {%- endfor -%}
+            <li><a href="{{ root }}pages/lookbook">Lookbook</a></li>
+            <li><a href="{{ root }}pages/find-your-piece">{{ 'vn.s.s226496377a_html' | t }}</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Villa Niccolai</p>
+          <ul class="{{ col_ul }}">
+            <li><a href="{{ root }}pages/our-story">{{ 'vn.s.s5a435b42c1_html' | t }}</a></li>
+            <li><a href="{{ root }}pages/gold-circle">{{ 'vn.s.s4528ca72c2_html' | t }}</a></li>
+            <li><a href="{{ root }}pages/saved">{{ 'vn.s.s8faf47785d_html' | t }}</a></li>
+            <li><a href="https://wumagazine.com/2026/10/28/villa-niccolai-il-brand-di-lusso-non-convenzional/" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s7c5a8fd795_html' | t }}</a></li>
+            <li><a href="{{ settings.vn_instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">{{ 'vn.s.s9669e77f42_html' | t }}</p>
+          <ul class="{{ col_ul }}">
+            <li><a href="{{ root }}pages/contact">{{ 'vn.s.s7aa480922a_html' | t }}</a></li>
+            <li><a href="{{ root }}pages/shipping-returns">{{ 'vn.s.s5b1124eec2_html' | t }}</a></li>
+            <li><a href="{{ root }}pages/faq">{{ 'vn.s.s6d8adfa033_html' | t }}</a></li>
+            <li><a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hello | url_encode }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="mailto:{{ settings.vn_email }}" class="break-all">{{ settings.vn_email }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col gap-6 border-t border-border py-7 text-[0.6875rem] text-stone lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        {% render 'vn-logo', class: 'text-[0.75rem] text-ink' %}
+        <p>
+          © {{ 'now' | date: '%Y' }} Villa Niccolai{% if settings.vn_vat != blank %} · P.IVA {{ settings.vn_vat }}{% endif %} ·
+          <a href="{{ settings.vn_privacy }}" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:text-ink hover:underline">{{ 'vn.s.s8d5717bbf3_html' | t }}</a>
+          · {{ 'vn.s.s49aef58485_html' | t }}
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        {% render 'vn-lang-switch', class: 'text-ink' %}
+        <ul class="flex flex-wrap items-center gap-x-3 gap-y-1" aria-label="{{ 'vn.s.s751bd67b64_html' | t | escape }}">
+          <li>Visa</li><li>Mastercard</li><li>Maestro</li><li>American Express</li><li>UnionPay</li>
+          <li>· {{ 'vn.s.sb1d9cca892_html' | t }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

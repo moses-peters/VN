@@ -1,0 +1,31 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+{%- liquid
+  assign eyebrow = 'vn.s.s7d3113bab0_html' | t
+  assign intro = 'vn.s.s13c5cf7c11_html' | t
+  assign wa_sel = 'vn.s.s71779edddb_html' | t
+-%}
+<div data-vn-selection>
+  <section class="wrap pb-10 pt-12 md:pb-14 md:pt-20">
+    <p class="eyebrow text-stone">{{ eyebrow }}</p>
+    <h1 class="mt-4 max-w-3xl font-display text-3xl leading-[1.06] md:text-5xl" data-title>{{ 'vn.s.s233b386cf3_html' | t }}</h1>
+    <div class="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-stone">{{ intro }}</div>
+  </section>
+  <section class="wrap pb-16">
+    <div class="border border-border bg-card p-8 text-center" data-empty hidden>
+      <p class="font-display text-2xl">{{ 'vn.s.s8d0a0383ba_html' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}?show=available" class="btn-solid mt-6">{{ 'vn.s.s29601598ba_html' | t }}</a>
+    </div>
+    <div class="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4" data-vn-grid></div>
+    <p class="mt-8 text-sm text-muted-foreground" data-allsold hidden>{{ 'vn.s.sa728c15b44_html' | t }}<a href="{{ root }}pages/find-your-piece" class="underline">{{ 'vn.s.s860d41f1c0_html' | t }}</a>.</p>
+    <div class="mt-12 flex flex-col items-start gap-4 border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-display text-xl">{{ 'vn.s.sddfbe1c348_html' | t }}</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_sel | url_encode }}" target="_blank" rel="noopener noreferrer" class="btn-solid">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4' %} {{ 'vn.s.s2706b6f505_html' | t }}</a>
+        <a href="{{ routes.all_products_collection_url }}" class="btn-line">{{ 'vn.s.s30c41b6603_html' | t }}</a>
+      </div>
+    </div>
+    <div class="mt-12">{% render 'vn-trust-row' %}</div>
+  </section>
+</div>

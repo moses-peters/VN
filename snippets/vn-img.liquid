@@ -1,0 +1,21 @@
+{%- comment -%}no-prelude Image with a quiet grey fallback when it can't load (vn.js swaps a failed image for the grey tile). Shopify images get a responsive srcset. render 'vn-img', src:, alt:, class:, width: 1200, eager: false, sizes: {%- endcomment -%}
+{%- liquid
+  assign w = width | default: 1200
+  assign half = w | divided_by: 2
+  assign sz = sizes | default: '(min-width: 1024px) 33vw, 90vw'
+  assign resizable = false
+  if src contains 'cdn.shopify.com' or src contains '/cdn/shop/'
+    assign resizable = true
+  endif
+  assign joiner = '?'
+  if src contains '?'
+    assign joiner = '&'
+  endif
+-%}
+{%- if src == blank -%}
+  <div role="img" aria-label="{{ alt | escape }}" class="{% unless class contains 'absolute' or class contains 'fixed' %}relative {% endunless %}flex items-end overflow-hidden bg-[linear-gradient(160deg,oklch(0.93_0_0),oklch(0.86_0_0))] {{ class }}"></div>
+{%- elsif resizable -%}
+  <img src="{{ src }}{{ joiner }}width={{ w }}" srcset="{{ src }}{{ joiner }}width={{ half }} {{ half }}w, {{ src }}{{ joiner }}width={{ w }} {{ w }}w" sizes="{{ sz }}" alt="{{ alt | escape }}" loading="{% if eager %}eager{% else %}lazy{% endif %}" decoding="async" fetchpriority="{% if eager %}high{% else %}auto{% endif %}" data-vn-img class="object-cover {{ class }}">
+{%- else -%}
+  <img src="{{ src }}" alt="{{ alt | escape }}" loading="{% if eager %}eager{% else %}lazy{% endif %}" decoding="async" fetchpriority="{% if eager %}high{% else %}auto{% endif %}" data-vn-img class="object-cover {{ class }}">
+{%- endif -%}

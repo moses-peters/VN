@@ -1,0 +1,24 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+<section class="grid items-center md:grid-cols-2">
+  <div class="relative aspect-[4/5] overflow-hidden bg-tile">
+    {%- assign alt = 'vn.s.sd039fe658d_html' | t -%}
+    {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/EmptyName_5_b549ed2a-cb76-49e2-bee0-9c3263a8452b.jpg?v=1764003912', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1400, sizes: '(min-width: 768px) 50vw, 100vw' %}
+  </div>
+  <div class="reveal px-6 py-16 md:px-16 lg:px-24">
+    <p class="eyebrow text-stone">{{ 'vn.s.sdb6115f6f6_html' | t }}</p>
+    <h2 class="mt-5 max-w-md font-display text-4xl leading-[1.04] md:text-[3.25rem]">{{ 'vn.s.s01441bdcef_html' | t }}</h2>
+    <p class="mt-6 max-w-md text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.se45fca30c4_html' | t }}</p>
+    <p class="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.sd9f83f571e_html' | t }}</p>
+    <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-border pt-6">
+      <div><dt class="eyebrow">{{ 'vn.s.sa203c293b2_html' | t }}</dt><dd class="mt-1.5 text-xs text-stone">{{ 'vn.s.sd7a9bf5a19_html' | t }}</dd></div>
+      <div><dt class="eyebrow">{{ 'vn.s.s00327a6704_html' | t }}</dt><dd class="mt-1.5 text-xs text-stone">{{ 'vn.s.sd3a57e3ca4_html' | t }}</dd></div>
+      <div><dt class="eyebrow">{{ 'vn.s.sf1390c6081_html' | t }}</dt><dd class="mt-1.5 text-xs text-stone">{{ 'vn.s.sc3a48a469a_html' | t }}</dd></div>
+    </dl>
+    <a href="{{ root }}pages/our-story" class="link-cta mt-10">{{ 'vn.s.sace1a98505_html' | t }}</a>
+  </div>
+</section>
+{% schema %}
+{ "name": "One fabric, one bag", "settings": [], "presets": [{ "name": "One fabric, one bag" }] }
+{% endschema %}

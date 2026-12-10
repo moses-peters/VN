@@ -1,0 +1,43 @@
+{%- assign eyebrow = 'vn.s.s103e02959a_html' | t -%}
+<section class="wrap pb-10 pt-12 md:pb-14 md:pt-20">
+  <p class="eyebrow text-stone">{{ eyebrow }}</p>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="mt-6 flex max-w-xl gap-2">
+    <input type="search" name="q" value="{{ search.terms | escape }}" class="field" placeholder="{{ 'vn.s.s6b3e073bf9_html' | t | escape }}" aria-label="{{ 'vn.s.s103e02959a_html' | t | escape }}">
+    <input type="hidden" name="type" value="product">
+    <button type="submit" class="btn-solid shrink-0">{{ 'vn.s.s103e02959a_html' | t }}</button>
+  </form>
+  {%- if search.performed -%}
+    <p class="mt-4 text-xs text-stone">{{ search.results_count }} {{ 'vn.s.s18af6da072_html' | t }}</p>
+  {%- endif -%}
+</section>
+{%- if search.performed -%}
+  <section class="wrap pb-24">
+    {%- paginate search.results by 24 -%}
+      <div class="grid grid-cols-2 gap-x-1 gap-y-8 md:gap-x-1.5 md:gap-y-10 lg:grid-cols-4">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {%- assign src = item.featured_image | image_url | prepend: 'https:' -%}
+            <a href="{{ item.url }}" class="block">
+              <div class="relative aspect-[3/4] overflow-hidden bg-tile">
+                {% render 'vn-img', src: src, alt: item.title, class: 'h-full w-full', width: 800, sizes: '(min-width: 1024px) 25vw, 50vw' %}
+                {% render 'vn-stock-tag', available: item.available, class: 'absolute bottom-2 left-2 sm:bottom-3 sm:left-3' %}
+              </div>
+              <div class="pb-2 pr-8 pt-3.5">
+                <p class="mt-1.5 text-[0.8125rem] leading-snug">{{ item.title }}</p>
+                <p class="mt-1 text-[0.8125rem]">{% render 'vn-eur', cents: item.price %}</p>
+              </div>
+            </a>
+          {%- else -%}
+            <a href="{{ item.url }}" class="block border border-border p-5"><p class="font-display text-lg">{{ item.title }}</p></a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="mt-12 flex gap-6 text-xs">{{ paginate | default_pagination }}</nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </section>
+{%- endif -%}
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

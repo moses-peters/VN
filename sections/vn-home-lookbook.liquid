@@ -1,0 +1,16 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+<section class="overflow-hidden py-20 md:py-28" data-vn-strip-section>
+  <div class="wrap flex items-end justify-between gap-6">
+    <div>
+      <p class="eyebrow text-stone">Lookbook</p>
+      <h2 class="mt-3 font-display text-2xl md:text-[2rem]">{{ 'vn.s.se01e44d0be_html' | t }}</h2>
+    </div>
+    <a href="{{ root }}pages/lookbook" class="link-cta shrink-0">{{ 'vn.s.s1769fe9d99_html' | t }}</a>
+  </div>
+  <div class="mt-8 md:mt-10" data-vn-lookbook="strip" data-label="{{ 'vn.s.sde4ec22848_html' | t | escape }}"></div>
+</section>
+{% schema %}
+{ "name": "Lookbook strip", "settings": [], "presets": [{ "name": "Lookbook strip" }] }
+{% endschema %}

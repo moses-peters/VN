@@ -1,0 +1,9 @@
+{%- assign date = article.published_at | date: '%d.%m.%Y' -%}
+{% render 'vn-page-hero', eyebrow: date, title: article.title %}
+<div class="wrap pb-24">
+  <div class="max-w-3xl space-y-4 text-[0.9375rem] leading-relaxed text-stone [&_a]:text-ink [&_a]:underline [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-ink [&_img]:my-8">{{ article.content }}</div>
+  <a href="{{ blog.url }}" class="link-cta mt-12">{{ 'vn.s.s625f0c416f_html' | t }}</a>
+</div>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}
