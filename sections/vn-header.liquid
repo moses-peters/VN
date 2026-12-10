@@ -18,6 +18,43 @@
   assign wa_hello = 'vn.s.sb56d5e246c_html' | t
   assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
 -%}
+{%- if template.name == 'index' -%}
+<style>
+  [data-hp-logo]{--hp-w:calc(100vw - 2rem);--hp-top:3.75rem;width:var(--hp-w);top:var(--hp-top)}
+  @media (min-width:768px){[data-hp-logo]{--hp-w:calc(100vw - 4rem);--hp-top:4.5rem}}
+</style>
+<header data-vn-header data-hp-header class="transition-colors duration-300 bg-transparent text-ivory">
+  <div class="relative flex h-14 items-center justify-between px-4 md:h-16 md:px-8">
+    <div class="flex items-center gap-6">
+      <button type="button" class="-ml-1.5 p-1.5 xl:hidden" aria-label="{{ 'vn.s.s2c77648763_html' | t | escape }}" aria-expanded="false" data-vn-menu-open>
+        {% render 'vn-icon', name: 'menu', class: 'h-5 w-5', stroke: 1.25 %}
+      </button>
+      <nav class="hidden items-center gap-6 text-[0.6875rem] font-medium uppercase tracking-[0.1em] xl:flex" aria-label="{{ 'vn.s.s954a46ea31_html' | t | escape }}">
+        <a href="{{ shop_url }}" class="link-underline">{{ 'vn.s.sa612882ad8_html' | t }}</a>
+        <a href="{{ root }}pages/lookbook" class="link-underline">Lookbook</a>
+        <a href="{{ root }}pages/our-story" class="link-underline">{{ 'vn.s.s5a435b42c1_html' | t }}</a>
+        <a href="{{ root }}pages/find-your-piece" class="link-underline">{{ 'vn.s.s226496377a_html' | t }}</a>
+      </nav>
+    </div>
+    <a href="{{ routes.root_url }}" aria-label="{{ 'vn.s.sb91c2c48e6_html' | t | escape }}" data-hp-logo class="absolute left-1/2 z-10 block -translate-x-1/2">
+      {% render 'vn-wordmark', class: 'block h-auto w-full' %}
+    </a>
+    <div class="flex items-center gap-4 text-[0.6875rem] font-medium uppercase tracking-[0.1em] md:gap-6">
+      <a href="{{ root }}pages/gold-circle" class="link-underline hidden xl:inline">{{ 'vn.s.s4528ca72c2_html' | t }}</a>
+      <a href="{{ root }}pages/contact" class="link-underline hidden xl:inline">{{ 'vn.s.s39633dcb8c_html' | t }}</a>
+      {% render 'vn-lang-switch', class: 'hidden md:flex', en: en %}
+      <a href="{{ root }}pages/saved" class="relative hidden items-center gap-1 p-1 sm:flex" data-vn-saved-link data-label-it="Preferiti, " data-label-en="Saved pieces, " aria-label="{{ 'vn.s.s4a8c1dd74d_html' | t | escape }}">
+        {% render 'vn-icon', name: 'heart', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+        <span class="text-[0.6875rem] tabular-nums" data-vn-saved-count hidden></span>
+      </a>
+      <button type="button" class="relative -mr-1 flex items-center gap-1 p-1" data-vn-cart-open aria-label="{{ 'vn.s.sd5b28151d5_html' | t | escape }}{{ cart.item_count }} {{ 'vn.s.s14adc02358_html' | t | escape }}">
+        {% render 'vn-icon', name: 'shopping-bag', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+        <span class="text-[0.6875rem] tabular-nums" data-vn-bag-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+{%- else -%}
 <header data-vn-header class="transition-colors duration-300 {% if hero_page %}bg-transparent text-ivory hover:bg-ivory hover:text-ink focus-within:bg-ivory focus-within:text-ink{% else %}border-b border-border bg-ivory text-ink{% endif %}">
   <div class="wrap relative flex h-14 items-center justify-between md:h-16">
     <div class="flex items-center gap-8">
@@ -48,6 +85,7 @@
     </div>
   </div>
 </header>
+{%- endif -%}
 
 <div class="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Menu" data-vn-menu hidden>
   <button type="button" tabindex="-1" aria-hidden="true" class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></button>

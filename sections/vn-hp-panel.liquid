@@ -1,0 +1,84 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+{%- comment -%} Homepage: one full-screen photo with its title and link at the bottom, as on the YSL homepage.
+The photo, title and link are chosen by "content". {%- endcomment -%}
+{%- liquid
+  assign shop_url = routes.all_products_collection_url
+  assign content = section.settings.content
+  assign dw = '1280,1920,2560'
+  assign hero = false
+  case content
+    when 'hero'
+      assign hero = true
+      assign d = 'hero-d'
+      assign m = 'hero-m'
+      assign title = 'vn.s.s20095dc823_html' | t
+      assign cta = 'vn.s.s14a24821bc_html' | t
+      assign url = shop_url
+      assign alt = 'vn.s.s55cf2e8b7d_html' | t
+    when 'lookbook'
+      assign d = 'lookbook-d'
+      assign m = 'lookbook-m'
+      assign title = 'Lookbook'
+      assign cta = 'vn.s.sd311c21885_html' | t
+      assign url = root | append: 'pages/lookbook'
+      assign alt = 'vn.s.sa6318261d3_html' | t
+    when 'story'
+      assign d = 'story-d'
+      assign dw = '1280,2048'
+      assign m = 'story-m'
+      assign title = 'vn.s.s5a435b42c1_html' | t
+      assign cta = 'vn.s.sd311c21885_html' | t
+      assign url = root | append: 'pages/our-story'
+      assign alt = 'vn.s.s087656ae76_html' | t
+    when 'finder'
+      assign d = 'finder-d'
+      assign dw = '1280,2048'
+      assign m = 'finder-m'
+      assign title = 'vn.s.s226496377a_html' | t
+      assign cta = 'vn.s.s8c3b68584b_html' | t
+      assign url = root | append: 'pages/find-your-piece'
+      assign alt = 'vn.s.s92bc17c03d_html' | t
+    else
+      assign d = 'gold-d'
+      assign m = 'gold-m'
+      assign title = 'vn.s.s4528ca72c2_html' | t
+      assign cta = 'vn.s.s14a24821bc_html' | t
+      assign url = root | append: 'pages/gold-circle'
+      assign alt = 'vn.s.s3d505274d5_html' | t
+  endcase
+-%}
+<section {% if hero %}data-hero {% endif %}class="relative h-[100svh] min-h-[540px] overflow-hidden bg-ink text-ivory{% if hero %} -mt-14 md:-mt-16{% endif %}">
+  {%- if hero -%}<h1 class="sr-only">{{ 'vn.s.safdd72eba4_html' | t }}</h1>{%- endif -%}
+  <a href="{{ url }}" class="absolute inset-0 block" tabindex="-1" aria-hidden="true">
+    {% render 'vn-hp-picture', d: d, dw: dw, m: m, mw: '750,1200', mh: 1131, alt: alt, eager: hero, class: 'absolute inset-0 h-full w-full object-cover' %}
+  </a>
+  {%- if hero -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/35 to-transparent md:h-64"></div>{%- endif -%}
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/45 to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-12 text-center md:pb-14">
+    <h2 class="text-[0.9375rem] font-medium uppercase leading-tight tracking-[0.12em] md:text-[1.0625rem]">{{ title }}</h2>
+    <a href="{{ url }}" class="mt-3 text-[0.6875rem] font-medium uppercase tracking-[0.14em] underline decoration-1 underline-offset-[5px] transition-opacity hover:opacity-70">{{ cta }}</a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Full-screen photo",
+  "settings": [
+    {
+      "type": "select",
+      "id": "content",
+      "label": "Content",
+      "default": "hero",
+      "options": [
+        { "value": "hero", "label": "Autumn-Winter 26 (collection)" },
+        { "value": "lookbook", "label": "Lookbook" },
+        { "value": "story", "label": "Our story" },
+        { "value": "finder", "label": "Find your piece" },
+        { "value": "gold", "label": "Gold Circle" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Full-screen photo" }]
+}
+{% endschema %}
