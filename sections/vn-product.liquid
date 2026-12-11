@@ -94,13 +94,10 @@
   assign url = shop.url | append: product.url
   assign ask_text = 'vn.s.s679f2fc3dc_html' | t
   assign ask_text = ask_text | replace: '[name]', title | replace: '[price]', price | replace: '[url]', url
-  assign video_text = 'vn.s.sf8e43cdf6a_html' | t
-  assign video_text = video_text | replace: '[name]', title
   assign worn = 'vn.s.s0db8ccfcec_html' | t
   assign detail_word = 'vn.s.sfe613c0dd4_html' | t
 -%}
 {%- capture ask -%}https://wa.me/{{ settings.vn_whatsapp }}?text={{ ask_text | url_encode }}{%- endcapture -%}
-{%- capture video -%}https://wa.me/{{ settings.vn_whatsapp }}?text={{ video_text | url_encode }}{%- endcapture -%}
 
 <div data-vn-product="{{ h }}">
   <nav class="wrap pt-5 text-[0.6875rem] text-stone md:pt-6" aria-label="Breadcrumb">
@@ -192,10 +189,25 @@
         </div>
         <p class="mt-1 text-[0.6875rem] text-stone">{{ 'vn.s.s95c59a3dd4_html' | t }}</p>
         {%- if description != blank -%}<p class="mt-7 text-[0.875rem] leading-relaxed">{{ description }}</p>{%- endif -%}
-        <p class="mt-6 flex gap-3 border-l border-ink pl-4 text-[0.8125rem] leading-relaxed text-stone">
-          {% render 'vn-icon', name: 'scissors', class: 'mt-0.5 h-4 w-4 shrink-0 text-ink', stroke: 1.25 %}
-          <span>{%- if clutch -%}{{ 'vn.s.scf38cce822_html' | t }}{%- else -%}{{ 'vn.s.s89d0bedfe9_html' | t }}{%- endif -%}</span>
-        </p>
+        {%- comment -%} Details, Size, Materials, Shipping and One fabric: a row of words; each opens the side panel below. {%- endcomment -%}
+        {%- liquid
+          assign w_details = 'vn.s.s3ca4ea3b31_html' | t
+          assign w_size = 'vn.s.sc0a100ba2a_html' | t
+          assign w_care = 'vn.s.s6bae6c1736_html' | t
+          assign w_ship = 'vn.s.s32b2e83265_html' | t
+          assign w_fabric = 'vn.s.s6ef1e2264e_html' | t
+          assign s_care = 'vn.s.sae8bdace28_html' | t
+          assign s_ship = 'vn.s.sfb53c2fa97_html' | t
+          assign word_cls = 'whitespace-nowrap uppercase tracking-[0.14em] underline-offset-[6px] decoration-[0.5px] hover:underline aria-[current=true]:underline'
+        -%}
+        {%- capture words -%}
+          {%- if details != blank -%}<button type="button" class="{{ word_cls }}" data-vn-info-open="details">{{ w_details }}</button>{%- endif -%}
+          <button type="button" class="{{ word_cls }}" data-vn-info-open="size">{{ w_size }}</button>
+          <button type="button" class="{{ word_cls }}" data-vn-info-open="care">{{ s_care }}</button>
+          <button type="button" class="{{ word_cls }}" data-vn-info-open="shipping">{{ s_ship }}</button>
+          <button type="button" class="{{ word_cls }}" data-vn-info-open="fabric">{{ w_fabric }}</button>
+        {%- endcapture -%}
+        <div class="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-[0.6875rem] uppercase tracking-[0.14em]">{{ words }}</div>
 
         {%- if available -%}
           <div class="mt-8 space-y-2">
@@ -224,70 +236,71 @@
           </div>
         {%- endif -%}
 
-        <ul class="mt-9 grid gap-3.5 text-[0.8125rem]">
-          <li class="flex gap-3">
-            {% render 'vn-icon', name: 'truck', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
-            <span><span data-deliver>{{ 'vn.s.s6cb35cdb7b_html' | t }}</span><span class="block text-xs text-stone">{{ 'vn.s.sfe5a98ff3b_html' | t }}</span></span>
-          </li>
-          <li class="flex gap-3">
-            {% render 'vn-icon', name: 'rotate-ccw', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
-            <span>{{ 'vn.s.sa605bfb851_html' | t }}</span>
-          </li>
-          <li class="flex gap-3">
-            {% render 'vn-icon', name: 'lock', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
-            <span>{{ 'vn.s.sde37840577_html' | t }}Visa, Mastercard, Maestro, American Express, UnionPay.</span>
-          </li>
-          <li class="flex gap-3">
-            {% render 'vn-icon', name: 'video', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
-            <a href="{{ video }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-60">{{ 'vn.s.s0d371700cd_html' | t }}</a>
-          </li>
-        </ul>
-
-        <div class="mt-9 border-t border-border">
-          {%- if details != blank -%}
-            {%- capture body -%}
-              <ul class="space-y-1.5">
-                {%- if reversible == 'true' -%}<li class="flex items-center gap-2 text-ink">{% render 'vn-icon', name: 'sparkles', class: 'h-3.5 w-3.5', stroke: 1.25 %} {{ 'vn.s.s1d5608502a_html' | t }}</li>{%- endif -%}
-                {{ details }}
-                <li>· {{ 'vn.s.safc9962301_html' | t }}</li>
-              </ul>
-            {%- endcapture -%}
-            {%- assign fold_title = 'vn.s.s3ca4ea3b31_html' | t -%}
-          {% render 'vn-fold', title: fold_title, body: body, open: true %}
-          {%- endif -%}
-          {%- capture body -%}
-            {%- if dims != blank -%}<p>{{ dims }}</p>{%- else -%}<p>{{ 'vn.s.sb5e37ca98e_html' | t }}<a class="text-ink underline underline-offset-2" href="{{ ask }}" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s0a3063f665_html' | t }}</a>.</p>{%- endif -%}
-            {%- assign k = 'lines.' | append: line | append: '.text' -%}
-            <p class="mt-2">{% render 'vn-cat', k: k %}</p>
-          {%- endcapture -%}
-          {%- assign fold_title = 'vn.s.sc0a100ba2a_html' | t -%}
-          {% render 'vn-fold', title: fold_title, body: body %}
-          {%- capture body -%}
-            {%- if material != blank -%}<p>{{ material }}.</p>{%- endif -%}
-            {%- if colour != blank -%}<p class="mt-1">{{ colour }}.</p>{%- endif -%}
-            <p class="mt-2">{% render 'vn-cat', k: 'care' %}</p>
-          {%- endcapture -%}
-          {%- assign fold_title = 'vn.s.s6bae6c1736_html' | t -%}
-          {% render 'vn-fold', title: fold_title, body: body %}
-          {%- capture body -%}
-            <p>{{ 'vn.s.se920d30121_html' | t }}</p>
-            {%- unless settings.vn_international_shipping -%}
-              <p class="mt-2">{{ 'vn.s.sbd3023f4f4_html' | t }}<a class="text-ink underline underline-offset-2" href="{{ ask }}" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s6e228255a2_html' | t }}</a></p>
-            {%- endunless -%}
-            <a href="{{ root }}pages/shipping-returns" class="mt-2 inline-block text-ink underline underline-offset-2">{{ 'vn.s.s224945dbae_html' | t }}</a>
-          {%- endcapture -%}
-          {%- assign fold_title = 'vn.s.s32b2e83265_html' | t -%}
-          {% render 'vn-fold', title: fold_title, body: body %}
-          {%- capture body -%}
-            <p>{{ 'vn.s.s4552770510_html' | t }}</p>
-            <a href="{{ root }}pages/our-story" class="mt-2 inline-block text-ink underline underline-offset-2">{{ 'vn.s.sace1a98505_html' | t }}</a>
-          {%- endcapture -%}
-          {%- assign fold_title = 'vn.s.s6ef1e2264e_html' | t -%}
-          {% render 'vn-fold', title: fold_title, body: body %}
-        </div>
+        <button type="button" class="mt-6 text-[0.8125rem] underline underline-offset-4 transition-opacity hover:opacity-60" data-vn-book-open="{{ h }}">{{ 'vn.s.sbbb5480f8c_html' | t }}</button>
       </div>
     </div>
   </section>
+
+  {%- liquid
+    assign first_src = ''
+    if product.featured_image
+      assign first_src = product.featured_image | image_url | prepend: 'https:'
+    endif
+    assign part_cls = 'space-y-4'
+  -%}
+  <div class="fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label="{{ variant_name | default: title | escape }}" data-vn-info hidden>
+    <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
+    <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory text-ink">
+      <div class="flex h-14 shrink-0 items-center justify-between px-5 md:h-16 md:px-8">
+        <p class="text-[0.6875rem] uppercase tracking-[0.14em]" data-info-title>{{ w_details }}</p>
+        <button type="button" class="-mr-1.5 p-1.5" aria-label="{{ 'vn.s.sc5fe2601c1_html' | t | escape }}" data-vn-close data-vn-focus>{% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}</button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-5 pb-10 md:px-8" data-info-scroll>
+        <div class="flex items-center gap-4 border-y border-border py-4">
+          <div class="relative aspect-[4/5] w-14 shrink-0 overflow-hidden bg-tile">{% render 'vn-img', src: first_src, alt: '', class: 'h-full w-full', width: 200, sizes: '56px' %}</div>
+          <div class="min-w-0 text-[0.8125rem] leading-relaxed">
+            <p class="truncate">{{ variant_name | default: title }}</p>
+            <p class="text-stone">{% if available %}{{ price }}{% else %}{{ 'vn.s.sd5ccb944ad_html' | t }}{% endif %}</p>
+          </div>
+        </div>
+        <div class="pt-8 text-[0.875rem] leading-[1.75]">
+          {%- if details != blank -%}
+            <div class="{{ part_cls }}" data-info-part="details" data-info-name="{{ w_details | escape }}">
+              <ul class="space-y-1.5">
+                {%- if reversible == 'true' -%}<li>{{ 'vn.s.s1d5608502a_html' | t }}</li>{%- endif -%}
+                {{ details | replace: '<li>· ', '<li>' }}
+                <li>{{ 'vn.s.safc9962301_html' | t }}</li>
+              </ul>
+            </div>
+          {%- endif -%}
+          <div class="{{ part_cls }}" data-info-part="size" data-info-name="{{ w_size | escape }}" hidden>
+            {%- if dims != blank -%}<p>{{ dims }}</p>{%- else -%}<p>{{ 'vn.s.sb5e37ca98e_html' | t }}<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s0a3063f665_html' | t }}</a>.</p>{%- endif -%}
+            {%- assign k = 'lines.' | append: line | append: '.text' -%}
+            <p>{% render 'vn-cat', k: k %}</p>
+          </div>
+          <div class="{{ part_cls }}" data-info-part="care" data-info-name="{{ w_care | escape }}" hidden>
+            {%- if material != blank -%}<p>{{ material }}.{% if colour != blank %} {{ colour }}.{% endif %}</p>{%- endif -%}
+            <p>{% render 'vn-cat', k: 'care' %}</p>
+          </div>
+          <div class="{{ part_cls }}" data-info-part="shipping" data-info-name="{{ w_ship | escape }}" hidden>
+            <p>{{ 'vn.s.s16317cab0f_html' | t }}</p>
+            <p>{{ 'vn.s.s5876698bf3_html' | t }}</p>
+            <p>{{ 'vn.s.sb4bbfdae27_html' | t }}</p>
+            {%- unless settings.vn_international_shipping -%}
+              <p>{{ 'vn.s.sbd3023f4f4_html' | t }}<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s6e228255a2_html' | t }}</a></p>
+            {%- endunless -%}
+            <p><a href="{{ root }}pages/shipping-returns" class="underline underline-offset-4">{{ 'vn.s.s224945dbae_html' | t }}</a></p>
+          </div>
+          <div class="{{ part_cls }}" data-info-part="fabric" data-info-name="{{ w_fabric | escape }}" hidden>
+            <p>{%- if clutch -%}{{ 'vn.s.scf38cce822_html' | t }}{%- else -%}{{ 'vn.s.s89d0bedfe9_html' | t }}{%- endif -%}</p>
+            <p>{{ 'vn.s.s30358384f1_html' | t }}</p>
+            <p><a href="{{ root }}pages/about-us" class="underline underline-offset-4">{{ 'vn.s.s4209a6d199_html' | t }}</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-x-5 gap-y-2.5 border-t border-border px-5 py-5 text-[0.6875rem] uppercase tracking-[0.14em] md:px-8">{{ words }}</div>
+    </aside>
+  </div>
 
   {%- if available -%}
     <section class="wrap border-t border-border py-16 md:py-20">

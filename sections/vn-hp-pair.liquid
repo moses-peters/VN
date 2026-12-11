@@ -1,0 +1,83 @@
+{%- comment -%} Homepage: two photos side by side on a computer, one after the other on a phone. No words (editorial).
+"content" picks the pair: from the 1 Nov 2026 shoot, or (m1) two mood photos of interiors from the Lovable demo. {%- endcomment -%}
+{%- liquid
+  assign mood = false
+  case section.settings.content
+    when 'm1'
+      assign mood = true
+      assign tone_a = 'dark'
+      assign tone_b = 'dark'
+      assign a = 'pink-room'
+      assign alt_a = 'vn.s.sfb92151235_html' | t
+      assign b = 'antique-chair'
+      assign alt_b = 'vn.s.sbd236be3af_html' | t
+    when 'p2'
+      assign tone_a = 'dark'
+      assign tone_b = 'dark'
+      assign a = '17040'
+      assign alt_a = 'vn.s.s210c5edd13_html' | t
+      assign b = '17094'
+      assign alt_b = 'vn.s.s5be36b6acd_html' | t
+    when 'p3'
+      assign tone_a = 'light'
+      assign tone_b = 'light'
+      assign a = '17157'
+      assign alt_a = 'vn.s.sf803ce3e5e_html' | t
+      assign b = '17150'
+      assign alt_b = 'vn.s.sce64c49223_html' | t
+    when 'p4'
+      assign tone_a = 'dark'
+      assign tone_b = 'dark'
+      assign a = '17069'
+      assign alt_a = 'vn.s.s5292996956_html' | t
+      assign b = '17076'
+      assign alt_b = 'vn.s.sfe6035a6b4_html' | t
+    else
+      assign tone_a = 'dark'
+      assign tone_b = 'dark'
+      assign a = '17003'
+      assign alt_a = 'vn.s.s92bc17c03d_html' | t
+      assign b = '17026'
+      assign alt_b = 'vn.s.s455978fc68_html' | t
+  endcase
+-%}
+<section data-hp-page data-hp-split data-tone="{{ tone_a }}" class="grid bg-ink md:h-[100svh] md:min-h-[540px] md:grid-cols-2">
+  {%- for i in (1..2) -%}
+    {%- liquid
+      if i == 1
+        assign n = a
+        assign alt = alt_a
+        assign tone = tone_a
+      else
+        assign n = b
+        assign alt = alt_b
+        assign tone = tone_b
+      endif
+    -%}
+    <div data-hp-half data-tone="{{ tone }}" class="relative h-[100svh] min-h-[540px] overflow-hidden md:h-full md:min-h-0">
+      {%- if mood -%}{% render 'vn-mood', k: n, alt: alt %}{%- else -%}{% render 'vn-hp-img', n: n, alt: alt %}{%- endif -%}
+      {%- if tone == 'dark' -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>{%- endif -%}
+    </div>
+  {%- endfor -%}
+</section>
+{% schema %}
+{
+  "name": "Two photos",
+  "settings": [
+    {
+      "type": "select",
+      "id": "content",
+      "label": "Photos",
+      "default": "p1",
+      "options": [
+        { "value": "p1", "label": "17003 and 17026" },
+        { "value": "p2", "label": "17040 and 17094" },
+        { "value": "p3", "label": "17157 and 17150" },
+        { "value": "p4", "label": "17069 and 17076" },
+        { "value": "m1", "label": "Pink room and chair" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Two photos" }]
+}
+{% endschema %}

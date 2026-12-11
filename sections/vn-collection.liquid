@@ -1,115 +1,55 @@
 {%- liquid
   assign root = routes.root_url | append: '/' | replace: '//', '/'
 -%}
+{%- comment -%} Shop: only the product grid, in the Prada style the founder pointed to (Dec 2026): a bar with the
+lines, the number of products with material, sort and in-stock options, then the grid edge to edge.
+The cards are drawn by vn.js (renderShop / shopCard) from the live catalogue. {%- endcomment -%}
 {%- liquid
   assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
   assign families = 'velvet|printed|tuscan|leather|sequins|technical|denim' | split: '|'
 -%}
 <div data-vn-shop>
-  <section class="wrap pb-8 pt-10 md:pb-10 md:pt-16">
-    <p class="eyebrow text-stone">
-      <span data-line-variant="all">{{ 'vn.s.s0295d72a9a_html' | t }}</span>
-      {%- for line in lines -%}{%- assign k = 'lines.' | append: line | append: '.tagline' -%}<span data-line-variant="{{ line }}" hidden>{% render 'vn-cat', k: k %}</span>{%- endfor -%}
-    </p>
-    <div class="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-      <h1 class="font-display text-3xl leading-[1.06] md:text-[2.75rem]">
-        <span data-line-variant="all">{{ 'vn.s.s4a3fddcc55_html' | t }}</span>
-        {%- for line in lines -%}{%- assign k = 'line.' | append: line | append: '.h1' -%}<span data-line-variant="{{ line }}" hidden>{% render 'vn-cat', k: k %}</span>{%- endfor -%}
-      </h1>
-      <p class="text-xs text-stone" aria-live="polite" data-count></p>
-    </div>
-  </section>
-
-  {%- comment -%} Sticky on larger screens; on a phone it scrolls away so the bags get the whole screen. {%- endcomment -%}
-  <div class="z-30 border-y border-border bg-ivory md:sticky md:top-16">
-    <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-1">
-      <div class="no-scrollbar -mx-1 flex max-w-full gap-5 overflow-x-auto pl-1 pr-10 [mask-image:linear-gradient(to_left,transparent,#000_2.5rem)] md:gap-7 md:pr-1 md:[mask-image:none]" role="group" aria-label="{{ 'vn.s.sf4d683cb54_html' | t | escape }}">
-        <button type="button" data-line-btn="" class="eyebrow shrink-0 border-b py-4 transition-colors border-ink text-ink" aria-pressed="true">{{ 'vn.s.s2590db63d8_html' | t }}</button>
+  <div class="border-b border-border">
+    <div class="relative flex h-14 items-stretch px-4 md:h-[3.75rem] md:px-8">
+      <h1 class="sr-only">{{ 'vn.s.sa8c82c8a76_html' | t }}</h1>
+      <div class="no-scrollbar flex min-w-0 items-stretch gap-6 overflow-x-auto md:absolute md:inset-y-0 md:left-1/2 md:-translate-x-1/2 md:gap-8" role="group" aria-label="{{ 'vn.s.sf4d683cb54_html' | t | escape }}">
+        <button type="button" data-line-btn="" class="shrink-0 border-b pt-px text-[0.8125rem] transition-colors border-ink text-ink" aria-pressed="true">{{ 'vn.s.s1e46564cf4_html' | t }}</button>
         {%- for line in lines -%}
-          <button type="button" data-line-btn="{{ line }}" class="eyebrow shrink-0 border-b py-4 transition-colors border-transparent text-stone hover:text-ink" aria-pressed="false">{{ line }}</button>
+          <button type="button" data-line-btn="{{ line }}" class="shrink-0 border-b pt-px text-[0.8125rem] transition-colors border-transparent text-stone hover:text-ink" aria-pressed="false">{{ line }}</button>
         {%- endfor -%}
-      </div>
-      <div class="ml-auto flex flex-wrap items-center gap-x-5 gap-y-2 py-2.5 text-xs">
-        <select class="cursor-pointer bg-transparent py-1.5 pr-1 outline-none" aria-label="{{ 'vn.s.s013941e8ca_html' | t | escape }}" data-family>
-          <option value="">{{ 'vn.s.s9765803158_html' | t }}</option>
-          {%- for f in families -%}{%- assign k = 'family.' | append: f -%}<option value="{{ f }}">{% render 'vn-cat', k: k %}</option>{%- endfor -%}
-        </select>
-        <select class="cursor-pointer bg-transparent py-1.5 pr-1 outline-none" aria-label="{{ 'vn.s.se58f8a5647_html' | t | escape }}" data-sort>
-          <option value="">{{ 'vn.s.s846cb1e050_html' | t }}</option>
-          <option value="price-asc">{{ 'vn.s.s59db00c21a_html' | t }}</option>
-          <option value="price-desc">{{ 'vn.s.s07073b669d_html' | t }}</option>
-        </select>
-        <label class="flex cursor-pointer items-center gap-2">
-          <input type="checkbox" class="accent-ink" data-show>
-          {{ 'vn.s.s3dc9703348_html' | t }}
-        </label>
       </div>
     </div>
   </div>
 
-  <section class="wrap py-8 md:py-10">
-    <div class="py-24 text-center" data-empty hidden>
-      <p class="font-display text-2xl">{{ 'vn.s.s0e242e12a4_html' | t }}</p>
-      <div class="mt-8 flex flex-wrap justify-center gap-2">
-        <a href="{{ routes.all_products_collection_url }}" class="btn-solid">{{ 'vn.s.sed52397c74_html' | t }}</a>
-        <a href="{{ root }}pages/find-your-piece" class="btn-line" data-empty-find>{{ 'vn.s.s226496377a_html' | t }}</a>
-      </div>
-    </div>
-    <div class="grid grid-cols-2 gap-x-1 gap-y-8 md:gap-x-1.5 md:gap-y-10 lg:grid-cols-4" data-vn-grid="shop"></div>
-  </section>
+  {%- comment -%} Phone: two rows (count and in-stock, then material and sort); computer: one row. {%- endcomment -%}
+  <div class="grid grid-cols-2 items-center gap-y-3 px-4 py-5 text-[0.8125rem] md:flex md:gap-x-2.5 md:px-8 md:py-7">
+    <p class="text-stone md:order-0" aria-live="polite" data-count></p>
+    <label class="flex cursor-pointer items-center gap-1.5 justify-self-end md:order-5">
+      <input type="checkbox" class="h-3 w-3 accent-ink" data-show>
+      {{ 'vn.s.s3dc9703348_html' | t }}
+    </label>
+    <select class="cursor-pointer appearance-none justify-self-start bg-transparent outline-none md:order-1 md:ml-auto" aria-label="{{ 'vn.s.s013941e8ca_html' | t | escape }}" data-family>
+      <option value="">{{ 'vn.s.sbaca8da257_html' | t }}</option>
+      {%- for f in families -%}{%- assign k = 'family.' | append: f -%}<option value="{{ f }}">{% render 'vn-cat', k: k %}</option>{%- endfor -%}
+    </select>
+    <span class="hidden md:order-2 md:inline" aria-hidden="true">·</span>
+    <select class="cursor-pointer appearance-none justify-self-end bg-transparent text-right outline-none md:order-3 md:text-left" aria-label="{{ 'vn.s.se58f8a5647_html' | t | escape }}" data-sort>
+      <option value="">{{ 'vn.s.sdcd368c79b_html' | t }}</option>
+      <option value="price-asc">{{ 'vn.s.s4aaf861686_html' | t }}</option>
+      <option value="price-desc">{{ 'vn.s.sd6f5eb743b_html' | t }}</option>
+    </select>
+    <span class="hidden md:order-4 md:inline" aria-hidden="true">·</span>
+  </div>
 
-  {%- comment -%} How the pieces are made: for people and for search engines, after the pieces. {%- endcomment -%}
-  <section class="border-t border-border">
-    <div class="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-10 md:py-24" data-line-variant="all">
-      <div class="md:col-span-6">
-        <h2 class="eyebrow text-stone">{{ 'vn.s.s15f56bf5ae_html' | t }}</h2>
-        <p class="mt-5 max-w-xl text-[0.9375rem] leading-relaxed">{{ 'vn.s.s98c4aef669_html' | t }}</p>
-      </div>
-      <ul class="divide-y divide-border border-y border-border md:col-span-5 md:col-start-8">
-        <li class="py-5"><p class="eyebrow">{{ 'vn.s.s6ef1e2264e_html' | t }}</p><p class="mt-2 text-sm text-stone">{{ 'vn.s.sd834bb5e50_html' | t }}</p></li>
-        <li class="py-5"><p class="eyebrow">{{ 'vn.s.s8834cb8370_html' | t }}</p><p class="mt-2 text-sm text-stone">{{ 'vn.s.s4e76412127_html' | t }}</p></li>
-        <li class="py-5"><p class="eyebrow">{{ 'vn.s.s7526d341ee_html' | t }}</p><p class="mt-2 text-sm text-stone">{{ 'vn.s.s43a7c0ab65_html' | t }}</p></li>
-      </ul>
+  <div class="px-4 py-24 text-center" data-empty hidden>
+    <p class="text-[0.8125rem]">{{ 'vn.s.s0e242e12a4_html' | t }}</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-6 text-[0.8125rem]">
+      <a href="{{ routes.all_products_collection_url }}" class="underline underline-offset-4">{{ 'vn.s.sed52397c74_html' | t }}</a>
+      {%- capture find_h -%}{% render 'vn-handle', list: 'find-your-piece,trova-il-tuo-pezzo,personal-styling,virtual-appointment,book-an-appointment' %}{%- endcapture -%}
+      <a href="{{ root }}pages/{{ find_h }}" class="underline underline-offset-4" data-empty-find>{{ 'vn.s.s226496377a_html' | t }}</a>
     </div>
-    {%- for line in lines -%}
-      {%- liquid
-        assign ka = 'line.' | append: line | append: '.anchor'
-        assign ki = 'line.' | append: line | append: '.intro'
-      -%}
-      <div class="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-10 md:py-24" data-line-variant="{{ line }}" hidden>
-        <div class="md:col-span-6">
-          <h2 class="eyebrow text-stone">{% render 'vn-cat', k: ka %}</h2>
-          <p class="mt-5 max-w-xl text-[0.9375rem] leading-relaxed">{% render 'vn-cat', k: ki %}</p>
-        </div>
-        <nav class="md:col-span-5 md:col-start-8" aria-label="{{ 'vn.s.s19ad60a659_html' | t | escape }}">
-          <p class="eyebrow text-stone">{{ 'vn.s.s2af4d2c8cd_html' | t }}</p>
-          <ul class="mt-5 divide-y divide-border border-y border-border">
-            {%- for other in lines -%}
-              {%- if other != line -%}
-                {%- assign ko = 'line.' | append: other | append: '.anchor' -%}
-                <li><a href="{{ routes.all_products_collection_url }}?line={{ other | url_encode }}" class="flex items-center justify-between py-4 text-[0.9375rem] transition-opacity hover:opacity-60">{% render 'vn-cat', k: ko %}{% render 'vn-icon', name: 'arrow-right', class: 'h-4 w-4', stroke: 1.25 %}</a></li>
-              {%- endif -%}
-            {%- endfor -%}
-            <li><a href="{{ root }}pages/our-story" class="flex items-center justify-between py-4 text-[0.9375rem] text-stone transition-opacity hover:opacity-60">{{ 'vn.s.s1a396c3a31_html' | t }}{% render 'vn-icon', name: 'arrow-right', class: 'h-4 w-4', stroke: 1.25 %}</a></li>
-          </ul>
-        </nav>
-      </div>
-    {%- endfor -%}
-  </section>
-
-  <section class="bg-tile">
-    <div class="wrap grid gap-8 py-16 md:grid-cols-[1.2fr_1fr] md:items-center md:py-20">
-      <div>
-        <p class="eyebrow text-stone">{{ 'vn.s.s226496377a_html' | t }}</p>
-        <p class="mt-4 font-display text-3xl leading-tight md:text-4xl">{{ 'vn.s.s586e0f3ea6_html' | t }}</p>
-        <p class="mt-4 max-w-xl text-sm leading-relaxed text-stone">{{ 'vn.s.sba6d09498c_html' | t }}</p>
-      </div>
-      <div class="flex flex-wrap gap-2 md:justify-end">
-        <a href="{{ root }}pages/find-your-piece" class="btn-solid">{{ 'vn.s.s226496377a_html' | t }}</a>
-        <a href="{{ root }}pages/lookbook" class="btn-line" data-lookbook-link>{{ 'vn.s.s041286904d_html' | t }}</a>
-      </div>
-    </div>
-  </section>
+  </div>
+  <div class="grid grid-cols-2 gap-px border-y border-ivory bg-ivory lg:grid-cols-4" data-vn-grid="shop"></div>
 </div>
 {% schema %}
 { "name": "Collection", "settings": [] }

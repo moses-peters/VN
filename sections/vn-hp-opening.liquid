@@ -1,0 +1,19 @@
+{%- comment -%} Homepage: the opening photo, full screen, no words (editorial).
+Computer: the retouched 16942 from the store's files. Phone: 16953, the same bag in portrait. {%- endcomment -%}
+{%- liquid
+  assign cdn = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI__261101_VILLA_NICCOLAI_16942_phgianlucapezzato_rework_1110.jpg?v=1794406750'
+  assign alt = 'vn.s.s288e68a9a3_html' | t
+  assign m600 = 'vn-hp-16953-600.jpg' | asset_url
+  assign m864 = 'vn-hp-16953-864.jpg' | asset_url
+-%}
+<section data-hp-page data-hero data-tone="dark" class="relative -mt-14 h-[100svh] min-h-[540px] overflow-hidden bg-ink md:-mt-16">
+  <h1 class="sr-only">{{ 'vn.s.safdd72eba4_html' | t }}</h1>
+  <picture>
+    <source media="(min-width: 768px)" srcset="{{ cdn }}&amp;width=1280 1280w, {{ cdn }}&amp;width=1920 1920w, {{ cdn }}&amp;width=2560 2560w" sizes="100vw">
+    <img src="{{ m600 }}" srcset="{{ m600 }} 600w, {{ m864 }} 864w" sizes="100vw" width="600" height="750" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>
+</section>
+{% schema %}
+{ "name": "Opening photo", "settings": [], "presets": [{ "name": "Opening photo" }] }
+{% endschema %}

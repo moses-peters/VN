@@ -1,37 +1,63 @@
-{%- assign eyebrow = 'vn.s.s226496377a_html' | t -%}
-<div data-vn-finder>
-  <section class="wrap pb-10 pt-12 md:pb-14 md:pt-20">
-    <p class="eyebrow text-stone">{{ eyebrow }}</p>
-    <h1 class="mt-4 max-w-3xl font-display text-3xl leading-[1.06] md:text-5xl" data-title>{{ 'vn.s.s91f682058a_html' | t }}</h1>
-    <div class="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-stone" data-intro>{{ 'vn.s.s5258230a50_html' | t }}</div>
-    <div class="mt-8 flex max-w-md items-center gap-4 border border-border p-3" data-ref hidden></div>
-  </section>
-
-  <section class="wrap" aria-label="{{ 'vn.s.s37f418c5b7_html' | t | escape }}">
-    <div class="border-t border-border" data-chips></div>
-    <button type="button" class="mt-4 inline-flex items-center gap-2 text-xs text-stone underline underline-offset-4 hover:text-ink" data-clear hidden>{% render 'vn-icon', name: 'rotate-ccw', class: 'h-3.5 w-3.5', stroke: 1.5 %} {{ 'vn.s.sbfa3ee6edb_html' | t }}</button>
-  </section>
-
-  <section class="wrap py-12 md:py-16" aria-live="polite" data-results></section>
-
-  <section id="request" class="scroll-mt-24 bg-tile">
-    <div class="wrap grid gap-12 py-16 md:grid-cols-[1fr_1.2fr] md:gap-16 md:py-24">
-      <div>
-        <p class="eyebrow text-stone">{{ 'vn.s.s452b3399d4_html' | t }}</p>
-        <h2 class="mt-4 font-display text-3xl leading-tight md:text-[2.75rem]">{{ 'vn.s.s66d5158bd7_html' | t }}</h2>
-        <ol class="mt-10 space-y-6">
-          <li class="flex gap-5 border-t border-ink/15 pt-5"><span class="eyebrow pt-1 tabular-nums">01</span><div><p class="text-[0.9375rem]">{{ 'vn.s.se0fa3cd222_html' | t }}</p><p class="mt-1 text-sm text-stone">{{ 'vn.s.s7ffd0c4f8e_html' | t }}</p></div></li>
-          <li class="flex gap-5 border-t border-ink/15 pt-5"><span class="eyebrow pt-1 tabular-nums">02</span><div><p class="text-[0.9375rem]">{{ 'vn.s.s6664a7c459_html' | t }}</p><p class="mt-1 text-sm text-stone">{{ 'vn.s.sf8beae3a92_html' | t }}</p></div></li>
-          <li class="flex gap-5 border-t border-ink/15 pt-5"><span class="eyebrow pt-1 tabular-nums">03</span><div><p class="text-[0.9375rem]">{{ 'vn.s.sb93397696f_html' | t }}</p><p class="mt-1 text-sm text-stone">{{ 'vn.s.s5ff99d7783_html' | t }}</p></div></li>
-        </ol>
+{%- comment -%} Find your piece: personal styling. The client books a virtual appointment in the showroom to see the
+pieces live (first name, surname, email, phone with country code, date and time). One text size, no titles.
+The form is Shopify's own contact form, so each booking arrives in the store's inbox. Photos: 1 Nov 2026 shoot (WEB_OK / ALTA_OK). {%- endcomment -%}
+{%- liquid
+  assign field = 'w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-[0.9375rem] outline-none transition-colors placeholder:text-stone focus:border-ink'
+  assign alt_open = 'vn.s.sf245b09cc6_html' | t
+  assign alt_1 = 'vn.s.scd0d68a956_html' | t
+  assign alt_2 = 'vn.s.s1ee805873e_html' | t
+  assign alt_3 = 'vn.s.sb67e2dab27_html' | t
+  assign today = 'now' | date: '%Y-%m-%d'
+-%}
+<div class="bg-ivory text-ink" data-vn-styling>
+  <section class="grid md:min-h-[calc(100svh-4rem)] md:grid-cols-2">
+    <div class="order-2 flex items-center px-6 py-14 md:order-1 md:px-16 md:py-20">
+      <div class="mx-auto w-full max-w-[30rem] text-[0.9375rem] leading-relaxed">
+        <h1 class="sr-only">{{ 'vn.s.s226496377a_html' | t }}</h1>
+        <div class="space-y-5" data-styling-intro>
+          <p>{{ 'vn.s.s7985b1917e_html' | t }}</p>
+          <p>{{ 'vn.s.s59f7b63c98_html' | t }}</p>
+        </div>
+        <p class="hidden" role="status" data-styling-done>{{ 'vn.s.sc52f038af3_html' | t }}</p>
+        {%- form 'contact', id: 'vn-styling-form', class: 'mt-8 grid grid-cols-2 gap-x-6 gap-y-2' -%}
+          {%- if form.errors -%}<div class="col-span-2 text-destructive">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <input type="hidden" name="contact[Request]" value="Virtual showroom appointment (Find your piece)">
+          <input type="hidden" name="contact[Language]" value="{{ request.locale.iso_code }}">
+          <label class="col-span-1"><span class="sr-only">{{ 'vn.s.s8ead26207f_html' | t }}</span><input class="{{ field }}" name="contact[First name]" placeholder="{{ 'vn.s.s8ead26207f_html' | t | escape }}" autocomplete="given-name" required></label>
+          <label class="col-span-1"><span class="sr-only">{{ 'vn.s.s0692e10d96_html' | t }}</span><input class="{{ field }}" name="contact[Surname]" placeholder="{{ 'vn.s.s0692e10d96_html' | t | escape }}" autocomplete="family-name" required></label>
+          <label class="col-span-2"><span class="sr-only">Email</span><input class="{{ field }}" type="email" name="contact[email]" placeholder="Email" autocomplete="email" inputmode="email" required></label>
+          <div class="col-span-2 flex gap-4">
+            <label class="w-32 shrink-0"><span class="sr-only">{{ 'vn.s.sb8029fd512_html' | t }}</span>
+              <select class="{{ field }} cursor-pointer appearance-none" name="contact[Country code]" autocomplete="tel-country-code">
+                {% render 'vn-phone-codes' %}
+              </select>
+            </label>
+            <label class="min-w-0 flex-1"><span class="sr-only">{{ 'vn.s.s59bd382473_html' | t }}</span><input class="{{ field }}" type="tel" name="contact[Phone]" placeholder="{{ 'vn.s.s59bd382473_html' | t | escape }}" autocomplete="tel-national" inputmode="tel" required></label>
+          </div>
+          <label class="col-span-1"><span class="sr-only">{{ 'vn.s.sf6770d5f5c_html' | t }}</span><input class="{{ field }}" type="date" name="contact[Date]" min="{{ today }}" required data-styling-date></label>
+          <label class="col-span-1"><span class="sr-only">{{ 'vn.s.s59bb54ec51_html' | t }}</span>
+            <select class="{{ field }} cursor-pointer appearance-none" name="contact[Time]" required>
+              <option value="">{{ 'vn.s.s8f99d90c61_html' | t }}</option>
+              {%- for h in (10..18) -%}<option value="{{ h }}:00">{{ h }}:00</option><option value="{{ h }}:30">{{ h }}:30</option>{%- endfor -%}
+            </select>
+          </label>
+          <label class="col-span-2 flex items-start gap-2 pt-4 text-stone">
+            <input type="checkbox" class="mt-1.5 accent-ink" required>
+            <span>{{ 'vn.s.s25e1f1a42f_html' | t }}</span>
+          </label>
+          <div class="col-span-2 pt-5">
+            <button type="submit" class="inline-flex items-center gap-3 bg-ink px-7 py-3.5 text-[0.9375rem] text-ivory transition-opacity hover:opacity-85">{{ 'vn.s.s0d3e63f4c5_html' | t }}{% render 'vn-icon', name: 'arrow-right', class: 'h-3.5 w-3.5', stroke: 1.25 %}</button>
+          </div>
+        {%- endform -%}
       </div>
-      <div data-vn-similar-form></div>
+    </div>
+    <div class="relative order-1 h-[58svh] min-h-[360px] overflow-hidden bg-tile md:order-2 md:h-auto md:min-h-0" data-tone="light">
+      {% render 'vn-os-pic', a: '17163', aw: '600,1000', alt: alt_open, sizes: '(min-width: 768px) 50vw, 100vw', eager: true %}
     </div>
   </section>
-
-  <section class="wrap py-16 md:py-20" data-sold hidden>
-    <h2 class="font-display text-2xl md:text-[2rem]">{{ 'vn.s.sa9cccd070d_html' | t }}</h2>
-    <p class="mt-3 text-sm text-stone">{{ 'vn.s.s724337557b_html' | t }}</p>
-    <div class="mt-8 grid grid-cols-2 gap-x-1 gap-y-8 md:gap-x-1.5 lg:grid-cols-4" data-grid></div>
-  </section>
+  <div class="grid grid-cols-3 gap-px">
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-lb-img', n: '17170', alt: alt_1 %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-lb-img', n: '17098', alt: alt_2 %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-lb-img', n: '17068', alt: alt_3 %}</div>
+  </div>
 </div>

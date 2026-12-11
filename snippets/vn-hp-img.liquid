@@ -1,0 +1,9 @@
+{%- comment -%}no-prelude A homepage photo kept in the theme's assets as vn-hp-<n>-600.jpg and -864.jpg (the 1 Nov 2026 shoot, web size 864×1080).
+render 'vn-hp-img', n: '17003', alt: alt, sizes: '(min-width: 768px) 50vw, 100vw' {%- endcomment -%}
+{%- liquid
+  assign f600 = 'vn-hp-' | append: n | append: '-600.jpg'
+  assign f864 = 'vn-hp-' | append: n | append: '-864.jpg'
+  assign u600 = f600 | asset_url
+  assign u864 = f864 | asset_url
+-%}
+<img src="{{ u600 }}" srcset="{{ u600 }} 600w, {{ u864 }} 864w" sizes="{{ sizes | default: '(min-width: 768px) 50vw, 100vw' }}" width="600" height="750" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover" decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>

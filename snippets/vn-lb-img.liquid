@@ -1,0 +1,43 @@
+{%- comment -%}no-prelude One lookbook photo by its shoot number (1 Nov 2026, Drive folder WEB_OK), from the theme assets it
+already lives in. half: 'a' or 'b' shows the left or right half of a landscape photo across a spread; fit: 'contain'
+shows a landscape photo whole on a single page. {%- endcomment -%}
+{%- liquid
+  case n
+    when '16942', '17068', '17098', '17170'
+      assign pre = 'vn-lb-'
+    when '16967', '17009', '17036', '17129', '17145', '17155', '17166', '17161', '17162', '17163'
+      assign pre = 'vn-os-'
+    else
+      assign pre = 'vn-hp-'
+  endcase
+  case n
+    when '16942', '17036'
+      assign w1 = '720'
+      assign w2 = '1080'
+    when '17129', '17145', '17162'
+      assign w1 = '700'
+      assign w2 = '1200'
+    when '17161', '17163'
+      assign w1 = '600'
+      assign w2 = '1000'
+    else
+      assign w1 = '600'
+      assign w2 = '864'
+  endcase
+  assign u1 = pre | append: n | append: '-' | append: w1 | append: '.jpg' | asset_url
+  assign u2 = pre | append: n | append: '-' | append: w2 | append: '.jpg' | asset_url
+  if half == 'a'
+    assign cls = 'absolute left-0 top-0 h-full w-[200%] max-w-none object-cover'
+    assign sz = '(min-width: 768px) 92vw, 100vw'
+  elsif half == 'b'
+    assign cls = 'absolute -left-full top-0 h-full w-[200%] max-w-none object-cover'
+    assign sz = '(min-width: 768px) 92vw, 100vw'
+  elsif fit == 'contain'
+    assign cls = 'absolute inset-0 h-full w-full object-contain px-5'
+    assign sz = '100vw'
+  else
+    assign cls = 'absolute inset-0 h-full w-full object-cover'
+    assign sz = '(min-width: 768px) 46vw, 100vw'
+  endif
+-%}
+<img src="{{ u1 }}" srcset="{{ u1 }} {{ w1 }}w, {{ u2 }} {{ w2 }}w" sizes="{{ sz }}" width="{{ w1 }}" height="750" alt="{{ alt | escape }}" class="{{ cls }}" decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} draggable="false">

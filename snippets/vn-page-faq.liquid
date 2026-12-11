@@ -3,110 +3,103 @@
 -%}
 {%- liquid
   assign eyebrow = 'vn.s.s6d8adfa033_html' | t
-  assign title = 'vn.s.sc03019ba20_html' | t
-  assign intro = 'vn.s.sa23a228694_html' | t
   assign wa_q = 'vn.s.sf3e0ca80fc_html' | t
 -%}
-{% render 'vn-page-hero', eyebrow: eyebrow, title: title, intro: intro %}
-<div class="wrap pb-24">
-  <div class="max-w-3xl">
-    <section class="mb-12">
-      <h2 class="eyebrow mb-4 text-stone">{{ 'vn.s.s012daf1403_html' | t }}</h2>
+{%- comment -%} One text size, no titles (Dec 2026 redesign). {%- endcomment -%}
+<div class="bg-ivory text-ink">
+  <div class="mx-auto max-w-[40rem] px-6 pb-28 pt-16 text-[0.9375rem] leading-[1.8] md:pt-24">
+    <h1 class="sr-only">{{ eyebrow }}</h1>
+    <section class="mb-10">
+      <h2 class="sr-only">{{ 'vn.s.s012daf1403_html' | t }}</h2>
       <div class="divide-y divide-border border-y border-border">
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.sa4f1753f0a_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s1bad10a803_html' | t }}</p>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.sa4f1753f0a_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s1bad10a803_html' | t }}</p>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.s9c462c56e7_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s81efc05184_html' | t }}</p>
-          <a href="{{ root }}pages/find-your-piece" class="mt-3 inline-block text-sm underline underline-offset-4">{{ 'vn.s.s0ddf55c574_html' | t }} →</a>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.s9c462c56e7_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s81efc05184_html' | t }}</p>
+          <a href="{{ root }}pages/find-your-piece" class="mt-3 inline-block underline underline-offset-4">{{ 'vn.s.s0ddf55c574_html' | t }} →</a>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.s7ab8f5a09e_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s66e6489105_html' | t }}</p>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.s7ab8f5a09e_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s66e6489105_html' | t }}</p>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.s1f676a5b59_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s913b56fb93_html' | t }}</p>
-          <a href="{{ root }}pages/contact" class="mt-3 inline-block text-sm underline underline-offset-4">{{ 'vn.s.s148fd34665_html' | t }} →</a>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.s1f676a5b59_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s913b56fb93_html' | t }}</p>
+          <a href="{{ root }}pages/contact" class="mt-3 inline-block underline underline-offset-4">{{ 'vn.s.s148fd34665_html' | t }} →</a>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.s62b629204b_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.sd973cc71d8_html' | t }}</p>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.s62b629204b_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.sd973cc71d8_html' | t }}</p>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.sbbfb4ebba0_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s439a0fce8f_html' | t }}</p>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.sbbfb4ebba0_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s439a0fce8f_html' | t }}</p>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.sa87f4c602b_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s5f72ff4413_html' | t }}</p>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.sa87f4c602b_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s5f72ff4413_html' | t }}</p>
         </details>
       </div>
     </section>
-    <section class="mb-12">
-      <h2 class="eyebrow mb-4 text-stone">{{ 'vn.s.s86fc596009_html' | t }}</h2>
+    <section class="mb-10">
+      <h2 class="sr-only">{{ 'vn.s.s86fc596009_html' | t }}</h2>
       <div class="divide-y divide-border border-y border-border">
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.s4d8ac5d93a_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s85887cacfa_html' | t }}</p>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.s4d8ac5d93a_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s85887cacfa_html' | t }}</p>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.sa9a8b02ec7_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s923f05edae_html' | t }}</p>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.sa9a8b02ec7_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s923f05edae_html' | t }}</p>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.sd77eabdadf_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s2f64586bbf_html' | t }}</p>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.sd77eabdadf_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s2f64586bbf_html' | t }}</p>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.s3488deedfc_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.sfa0ea44ef0_html' | t }}</p>
-          <a href="{{ root }}pages/contact" class="mt-3 inline-block text-sm underline underline-offset-4">{{ 'vn.s.s0ffa3fe1e3_html' | t }} →</a>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.s3488deedfc_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.sfa0ea44ef0_html' | t }}</p>
+          <a href="{{ root }}pages/contact" class="mt-3 inline-block underline underline-offset-4">{{ 'vn.s.s0ffa3fe1e3_html' | t }} →</a>
         </details>
       </div>
     </section>
-    <section class="mb-12">
-      <h2 class="eyebrow mb-4 text-stone">{{ 'vn.s.s9ce6d070cf_html' | t }}</h2>
+    <section class="mb-10">
+      <h2 class="sr-only">{{ 'vn.s.s9ce6d070cf_html' | t }}</h2>
       <div class="divide-y divide-border border-y border-border">
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.s8543757e05_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{% if settings.vn_international_shipping %}{{ 'vn.s.sbb3f5789f0_html' | t }}{% else %}{{ 'vn.s.s4ccec60193_html' | t }}{% endif %}</p>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.s8543757e05_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{% if settings.vn_international_shipping %}{{ 'vn.s.sbb3f5789f0_html' | t }}{% else %}{{ 'vn.s.s4ccec60193_html' | t }}{% endif %}</p>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.s33b557b145_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.sac63d8e8b5_html' | t }}</p>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.s33b557b145_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.sac63d8e8b5_html' | t }}</p>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.s8a6f32a717_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s05520d260f_html' | t }}</p>
-          <a href="{{ root }}pages/shipping-returns" class="mt-3 inline-block text-sm underline underline-offset-4">{{ 'vn.s.sebdaab3f3f_html' | t }} →</a>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.s8a6f32a717_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s05520d260f_html' | t }}</p>
+          <a href="{{ root }}pages/shipping-returns" class="mt-3 inline-block underline underline-offset-4">{{ 'vn.s.sebdaab3f3f_html' | t }} →</a>
         </details>
       </div>
     </section>
-    <section class="mb-12">
-      <h2 class="eyebrow mb-4 text-stone">{{ 'vn.s.s32f153a963_html' | t }}</h2>
+    <section class="mb-10">
+      <h2 class="sr-only">{{ 'vn.s.s32f153a963_html' | t }}</h2>
       <div class="divide-y divide-border border-y border-border">
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.sfbe7e1f114_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.s372c0f940b_html' | t }}</p>
-          <a href="{{ root }}pages/our-story" class="mt-3 inline-block text-sm underline underline-offset-4">{{ 'vn.s.sace1a98505_html' | t }} →</a>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.sfbe7e1f114_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.s372c0f940b_html' | t }}</p>
+          <a href="{{ root }}pages/about-us" class="mt-3 inline-block underline underline-offset-4">{{ 'vn.s.sace1a98505_html' | t }} →</a>
         </details>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] [&::-webkit-details-marker]:hidden">{{ 'vn.s.sb1e96cecc3_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stone">{{ 'vn.s.sb8f591bf7b_html' | t }}</p>
-          <a href="{{ root }}pages/gold-circle" class="mt-3 inline-block text-sm underline underline-offset-4">{{ 'vn.s.sd5ff5cf629_html' | t }} →</a>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">{{ 'vn.s.sb1e96cecc3_html' | t }}{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
+          <p class="mt-3 text-stone">{{ 'vn.s.sb8f591bf7b_html' | t }}</p>
+          <a href="{{ root }}pages/gold-circle" class="mt-3 inline-block underline underline-offset-4">{{ 'vn.s.sd5ff5cf629_html' | t }} →</a>
         </details>
       </div>
     </section>
-    <div class="flex flex-col items-start gap-4 bg-tile p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
-      <p class="font-display text-xl">{{ 'vn.s.s4aae7456ed_html' | t }}</p>
-      <div class="flex flex-wrap gap-2">
-        <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_q | url_encode }}" target="_blank" rel="noopener noreferrer" class="btn-solid">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4', stroke: 1.5 %} WhatsApp</a>
-        <a href="{{ root }}pages/contact" class="btn-line">{{ 'vn.s.s5ab4fdeddc_html' | t }}</a>
-      </div>
-    </div>
+    <p>{{ 'vn.s.s732b2c3cb2_html' | t }}<a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_q | url_encode }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">WhatsApp</a> · <button type="button" class="underline underline-offset-4" data-vn-contact-open>{{ 'vn.s.s5ab4fdeddc_html' | t }}</button></p>
   </div>
 </div>
 {%- liquid

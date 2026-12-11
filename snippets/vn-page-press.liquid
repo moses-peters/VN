@@ -1,0 +1,40 @@
+{%- comment -%} Press (page with handle press, or the "press" template): what magazines wrote, each beside a photo.
+One text size, no titles. Photos: 1 Nov 2026 shoot and the Lovable demo's mood photos. {%- endcomment -%}
+{%- liquid
+  assign tx = 'text-[1.0625rem] leading-[1.75] md:text-[1.1875rem]'
+  assign alt_1 = 'vn.s.s455978fc68_html' | t
+  assign alt_2 = 'vn.s.sfb92151235_html' | t
+  assign alt_3 = 'vn.s.sce64c49223_html' | t
+  assign alt_4 = 'vn.s.sea3767bd4a_html' | t
+-%}
+<div class="bg-ivory text-ink">
+  <h1 class="sr-only">{{ 'vn.s.s7c5a8fd795_html' | t }}</h1>
+  <section class="grid md:grid-cols-2">
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile md:aspect-auto md:min-h-[calc(100svh-4rem)]">{% render 'vn-hp-img', n: '17026', alt: alt_1, sizes: '(min-width: 768px) 50vw, 100vw', eager: true %}</div>
+    <figure class="flex items-center px-6 py-20 md:px-16">
+      <div class="mx-auto max-w-[30rem] space-y-6 {{ tx }}">
+        <blockquote>{{ 'vn.s.scf5142756c_html' | t }}</blockquote>
+        <figcaption class="text-stone">WU Magazine, {{ 'vn.s.s23a869e00f_html' | t }}. <a href="https://wumagazine.com/2026/10/28/villa-niccolai-il-brand-di-lusso-non-convenzional/" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-4 hover:opacity-60">{{ 'vn.s.s87e6afd7cf_html' | t }}</a></figcaption>
+      </div>
+    </figure>
+  </section>
+  <section class="grid md:grid-cols-2">
+    <figure class="order-2 flex items-center px-6 py-20 md:order-1 md:px-16">
+      <div class="mx-auto max-w-[30rem] space-y-6 {{ tx }}">
+        <blockquote>{{ 'vn.s.s71df3cbf43_html' | t }}</blockquote>
+        <figcaption class="text-stone">LaMiaFinanza, {{ 'vn.s.s2a861fb982_html' | t }}. <a href="https://www.lamiafinanza.it/2026/10/villa-niccolai-crea-accessori-artigianali-tra-broccati-e-ginestra-a-milano-inaugurazione-in-via-santa-marta/" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-4 hover:opacity-60">{{ 'vn.s.s87e6afd7cf_html' | t }}</a></figcaption>
+      </div>
+    </figure>
+    <div class="relative order-1 aspect-[4/5] overflow-hidden bg-tile md:order-2 md:aspect-auto md:min-h-[calc(100svh-4rem)]">{% render 'vn-mood', k: 'pink-room', alt: alt_2 %}</div>
+  </section>
+  {%- if page.content != blank -%}
+    <div class="vn-prose mx-auto max-w-[40rem] px-6 py-20 {{ tx }}">{{ page.content }}</div>
+  {%- endif -%}
+  <div class="mx-auto max-w-[40rem] px-6 py-20 text-center {{ tx }}">
+    <p>{{ 'vn.s.sbf11bad60b_html' | t }}<a href="mailto:{{ settings.vn_email }}" class="underline underline-offset-4 hover:opacity-60">{{ settings.vn_email }}</a></p>
+  </div>
+  <div class="grid grid-cols-2 gap-px">
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-os-pic', a: '17145', aw: '700,1200', alt: alt_3, sizes: '50vw' %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-mood', k: 'objects', alt: alt_4 %}</div>
+  </div>
+</div>

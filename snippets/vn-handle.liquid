@@ -1,0 +1,13 @@
+{%- comment -%}no-prelude The first of these page handles that exists in Online Store → Pages, else the first one, so links
+still work if a page got another handle. capture h: render 'vn-handle', list: 'press,stampa' {%- endcomment -%}
+{%- liquid
+  assign hs = list | split: ','
+  assign found = hs[0]
+  for x in hs
+    if pages[x].handle != blank
+      assign found = x
+      break
+    endif
+  endfor
+  echo found
+-%}

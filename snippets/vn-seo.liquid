@@ -42,18 +42,18 @@
       assign t = 'vn.s.sf3be3b50c5_html' | t
     when 'page'
       case page.handle
-        when 'our-story'
+        when 'our-story', 'about-us'
           assign t = 'vn.s.s16e9c114be_html' | t
-          assign d = 'vn.s.sd81239446b_html' | t
+          assign d = 'vn.s.sdef616e78d_html' | t
           assign exact = true
-          assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0659.jpg?v=1779209550'
-        when 'gold-circle'
+          assign image = 'vn-os-17036-1080.jpg' | asset_url | prepend: 'https:'
+        when 'gold-circle', 'golden-circle', 'the-gold-circle', 'the-golden-circle', 'cerchio-doro', 'il-cerchio-doro', 'cerchio-d-oro', 'il-cerchio-d-oro', 'circolo-doro'
           assign t = 'vn.s.s48313817b6_html' | t
           assign d = 'vn.s.sf7e74dbe5f_html' | t
           assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17026.jpg?v=1793963354'
-        when 'find-your-piece'
-          assign t = 'vn.s.s32f6f9beca_html' | t
-          assign d = 'vn.s.s52f42758cc_html' | t
+        when 'find-your-piece', 'trova-il-tuo-pezzo', 'personal-styling', 'personal-shopping', 'virtual-appointment', 'book-an-appointment', 'appointment', 'styling'
+          assign t = 'vn.s.s1c69b689f5_html' | t
+          assign d = 'vn.s.sdee9a91b4e_html' | t
         when 'lookbook'
           assign t = 'vn.s.s01aaef9b79_html' | t
           assign d = 'vn.s.sf0ad877e5a_html' | t

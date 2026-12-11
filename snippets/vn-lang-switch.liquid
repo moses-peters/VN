@@ -4,13 +4,13 @@
     assign en = true
   endif
 -%}
-{%- comment -%} IT | EN. Saves the choice and reloads the page in that language (Shopify's own language URLs). {%- endcomment -%}
+{%- comment -%} EN | IT. Saves the choice and reloads the page in that language (Shopify's own language URLs). {%- endcomment -%}
 <div class="flex items-center gap-2 text-[0.6875rem] font-medium tracking-[0.14em] {{ class }}">
   <span class="flex items-center gap-2">
-    <button type="button" data-vn-lang="it" aria-pressed="{% if en %}false{% else %}true{% endif %}" aria-label="Italiano" class="uppercase transition-opacity {% if en %}opacity-50 hover:opacity-100{% else %}underline underline-offset-4{% endif %}">it</button>
+    <button type="button" data-vn-lang="en" aria-pressed="{% if en %}true{% else %}false{% endif %}" aria-label="English" class="uppercase transition-opacity {% if en %}underline underline-offset-4{% else %}opacity-50 hover:opacity-100{% endif %}">en</button>
   </span>
   <span class="flex items-center gap-2">
     <span class="opacity-30">/</span>
-    <button type="button" data-vn-lang="en" aria-pressed="{% if en %}true{% else %}false{% endif %}" aria-label="English" class="uppercase transition-opacity {% if en %}underline underline-offset-4{% else %}opacity-50 hover:opacity-100{% endif %}">en</button>
+    <button type="button" data-vn-lang="it" aria-pressed="{% if en %}false{% else %}true{% endif %}" aria-label="Italiano" class="uppercase transition-opacity {% if en %}opacity-50 hover:opacity-100{% else %}underline underline-offset-4{% endif %}">it</button>
   </span>
 </div>

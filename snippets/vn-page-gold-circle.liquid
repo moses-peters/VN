@@ -1,40 +1,30 @@
+{%- comment -%} The Gold Circle (sign up for news and to see each new piece 48 hours before it goes live). One text size,
+no titles. Colours of the Lovable demo: white, near-black, grey tiles. Photos: 1 Nov 2026 shoot (WEB_OK). {%- endcomment -%}
 {%- liquid
-  assign root = routes.root_url | append: '/' | replace: '//', '/'
+  assign alt_open = 'vn.s.s69f0423639_html' | t
+  assign alt_1 = 'vn.s.s288e68a9a3_html' | t
+  assign alt_2 = 'vn.s.s92bc17c03d_html' | t
+  assign alt_3 = 'vn.s.s0636babdf8_html' | t
+  assign alt_4 = 'vn.s.sfe6035a6b4_html' | t
 -%}
-{%- liquid
-  assign eyebrow = 'vn.s.s1f0ebc59b8_html' | t
-  assign title = 'vn.s.s4528ca72c2_html' | t
-  assign intro = 'vn.s.sfca798c649_html' | t
--%}
-{% render 'vn-page-hero', image: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17026.jpg?v=1793963354', eyebrow: eyebrow, title: title, intro: intro %}
-
-<section class="wrap grid gap-14 py-16 md:grid-cols-12 md:gap-10 md:py-24">
-  <ul class="divide-y divide-border border-y border-border md:col-span-6">
-    <li class="py-6"><p class="eyebrow">{{ 'vn.s.s80b069ded9_html' | t }}</p><p class="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.s6823990162_html' | t }}</p></li>
-    <li class="py-6"><p class="eyebrow">{{ 'vn.s.s1dc5a100af_html' | t }}</p><p class="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.s387c776cd0_html' | t }}</p></li>
-    <li class="py-6"><p class="eyebrow">{{ 'vn.s.scfb724c1c0_html' | t }}</p><p class="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.scc941c2d8a_html' | t }}</p></li>
-    <li class="py-6"><p class="eyebrow">{{ 'vn.s.se6de3a60c7_html' | t }}</p><p class="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-stone">{{ 'vn.s.scc4275cece_html' | t }}</p></li>
-  </ul>
-  <div class="md:col-span-5 md:col-start-8">
-    <div class="border border-ink p-6 sm:p-8 md:sticky md:top-24 md:p-10">
-      <p class="font-display text-3xl">{{ 'vn.s.sd5ff5cf629_html' | t }}</p>
-      <p class="mt-2 text-sm text-stone">{{ 'vn.s.s408f22a908_html' | t }}</p>
-      <div class="mt-7">{% render 'vn-signup-form', source: 'gold-circle-page' %}</div>
+<div class="bg-ivory text-ink">
+  <section class="grid md:min-h-[calc(100svh-4rem)] md:grid-cols-2">
+    <div class="relative h-[62svh] min-h-[380px] overflow-hidden bg-ink md:h-auto md:min-h-0" data-tone="dark">
+      {% render 'vn-hp-img', n: '17069', alt: alt_open, sizes: '(min-width: 768px) 50vw, 100vw', eager: true %}
     </div>
-  </div>
-</section>
-
-<section class="border-t border-border">
-  <div class="wrap py-16 md:py-24">
-    <p class="eyebrow text-stone">{{ 'vn.s.sf7cf6b400d_html' | t }}</p>
-    <ol class="mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
-      <li class="border-t border-ink pt-5"><p class="eyebrow tabular-nums">01</p><p class="mt-4 font-display text-2xl">{{ 'vn.s.s3643df7695_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s9404b9fe16_html' | t }}</p></li>
-      <li class="border-t border-ink pt-5"><p class="eyebrow tabular-nums">02</p><p class="mt-4 font-display text-2xl">{{ 'vn.s.s3e8df76856_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s8dce6be835_html' | t }}</p></li>
-      <li class="border-t border-ink pt-5"><p class="eyebrow tabular-nums">03</p><p class="mt-4 font-display text-2xl">{{ 'vn.s.sc66c7c80c3_html' | t }}</p><p class="mt-2 text-sm leading-relaxed text-stone">{{ 'vn.s.s6e279c059e_html' | t }}</p></li>
-    </ol>
-    <div class="mt-14 flex flex-wrap gap-2">
-      <a href="{{ routes.all_products_collection_url }}?show=available" class="btn-solid">{{ 'vn.s.sc62508b454_html' | t }}</a>
-      <a href="{{ root }}pages/lookbook" class="btn-line">{{ 'vn.s.s041286904d_html' | t }}</a>
+    <div class="flex items-center px-6 py-16 md:px-16 md:py-20">
+      <div class="mx-auto w-full max-w-[27rem] space-y-6 text-[0.9375rem] leading-relaxed">
+        <h1 class="sr-only">{{ 'vn.s.s4528ca72c2_html' | t }}</h1>
+        <p>{{ 'vn.s.sc5eae39d84_html' | t }}</p>
+        <p>{{ 'vn.s.s779149e3e3_html' | t }}</p>
+        <div class="pt-4">{% render 'vn-signup-form', source: 'gold-circle-page', plain: true %}</div>
+      </div>
     </div>
+  </section>
+  <div class="grid grid-cols-2 gap-px md:grid-cols-4">
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-hp-img', n: '16953', alt: alt_1, sizes: '(min-width: 768px) 25vw, 50vw' %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-hp-img', n: '17003', alt: alt_2, sizes: '(min-width: 768px) 25vw, 50vw' %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-hp-img', n: '17157', alt: alt_3, sizes: '(min-width: 768px) 25vw, 50vw' %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-hp-img', n: '17076', alt: alt_4, sizes: '(min-width: 768px) 25vw, 50vw' %}</div>
   </div>
-</section>
+</div>

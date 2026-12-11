@@ -1,0 +1,20 @@
+{%- comment -%}no-prelude A photo of the Our Story page, kept in the theme's assets as vn-os-<name>-<width>.jpg.
+a / aw: the photo and its two widths; b / bw (optional): a portrait version shown on phones instead.
+render 'vn-os-pic', a: '27-14', aw: '1280,1920', b: '27-12', bw: '700,1100', alt: alt, sizes: '100vw', eager: true {%- endcomment -%}
+{%- liquid
+  assign aws = aw | split: ','
+  assign a1 = 'vn-os-' | append: a | append: '-' | append: aws[0] | append: '.jpg' | asset_url
+  assign a2 = 'vn-os-' | append: a | append: '-' | append: aws[1] | append: '.jpg' | asset_url
+  assign sz = sizes | default: '100vw'
+-%}
+<picture>
+  {%- if b != blank -%}
+    {%- liquid
+      assign bws = bw | split: ','
+      assign b1 = 'vn-os-' | append: b | append: '-' | append: bws[0] | append: '.jpg' | asset_url
+      assign b2 = 'vn-os-' | append: b | append: '-' | append: bws[1] | append: '.jpg' | asset_url
+    -%}
+    <source media="(max-width: 767px)" srcset="{{ b1 }} {{ bws[0] }}w, {{ b2 }} {{ bws[1] }}w" sizes="100vw">
+  {%- endif -%}
+  <img src="{{ a1 }}" srcset="{{ a1 }} {{ aws[0] }}w, {{ a2 }} {{ aws[1] }}w" sizes="{{ sz }}" width="1200" height="800" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover" decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+</picture>

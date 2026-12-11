@@ -10,6 +10,10 @@
 <html lang="{{ lang }}">
   <head>
     <meta charset="utf-8">
+    {%- if lang != 'en' and request.design_mode != true -%}
+      {%- comment -%} The site opens in English. Italian stays only for a visitor who picked IT in the switch (cookie vn_lang=it). {%- endcomment -%}
+      <script>(function(){try{if(/(^|; )vn_lang=it(;|$)/.test(document.cookie))return;var p=location.pathname;location.replace('/en'+(p==='/'?'':p)+location.search+location.hash);}catch(e){}})();</script>
+    {%- endif -%}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     {%- render 'vn-seo' -%}
     <meta name="author" content="Villa Niccolai">
@@ -76,7 +80,7 @@
           product: {{ root | append: 'products/' | json }},
           lookbook: {{ root | append: 'pages/lookbook' | json }},
           find: {{ root | append: 'pages/find-your-piece' | json }},
-          story: {{ root | append: 'pages/our-story' | json }},
+          story: {{ root | append: 'pages/about-us' | json }},
           gold: {{ root | append: 'pages/gold-circle' | json }},
           saved: {{ root | append: 'pages/saved' | json }},
           contact: {{ root | append: 'pages/contact' | json }},
