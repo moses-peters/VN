@@ -19,10 +19,7 @@
   assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
 -%}
 {%- if template.name == 'index' -%}
-<style>
-  [data-hp-logo]{--hp-w:calc(100vw - 2rem);--hp-top:3.75rem;width:var(--hp-w);top:var(--hp-top)}
-  @media (min-width:768px){[data-hp-logo]{--hp-w:calc(100vw - 4rem);--hp-top:4.5rem}}
-</style>
+<style>html{scroll-snap-type:y mandatory}</style>
 <header data-vn-header data-hp-header class="transition-colors duration-300 bg-transparent text-ivory">
   <div class="relative flex h-14 items-center justify-between px-4 md:h-16 md:px-8">
     <div class="flex items-center gap-6">
@@ -36,7 +33,7 @@
         <a href="{{ root }}pages/find-your-piece" class="link-underline">{{ 'vn.s.s226496377a_html' | t }}</a>
       </nav>
     </div>
-    <a href="{{ routes.root_url }}" aria-label="{{ 'vn.s.sb91c2c48e6_html' | t | escape }}" data-hp-logo class="absolute left-1/2 z-10 block -translate-x-1/2">
+    <a href="{{ routes.root_url }}" aria-label="{{ 'vn.s.sb91c2c48e6_html' | t | escape }}" class="absolute left-1/2 top-1/2 z-10 block w-[8.5rem] -translate-x-1/2 -translate-y-1/2 md:w-[13rem]">
       {% render 'vn-wordmark', class: 'block h-auto w-full' %}
     </a>
     <div class="flex items-center gap-4 text-[0.6875rem] font-medium uppercase tracking-[0.1em] md:gap-6">

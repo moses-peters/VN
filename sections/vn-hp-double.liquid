@@ -6,7 +6,7 @@
   assign cta_medium = 'vn.s.s8c3b68584b_html' | t
   assign cta_maxi = 'vn.s.s14a24821bc_html' | t
 -%}
-<section class="grid bg-ink md:grid-cols-2">
+<section data-hp-page class="grid bg-ink md:h-[100svh] md:min-h-[540px] md:snap-start md:snap-always md:grid-cols-2">
   {%- for i in (1..2) -%}
     {%- liquid
       if i == 1
@@ -25,7 +25,8 @@
         assign cta = cta_maxi
       endif
     -%}
-    <div class="relative aspect-[4/5] overflow-hidden text-ivory">
+    <div class="relative h-[100svh] min-h-[540px] snap-start snap-always overflow-hidden text-ivory md:h-full md:min-h-0 md:snap-align-none">
+      <div class="pointer-events-none absolute inset-x-0 top-0 z-[1] h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>
       <a href="{{ shop_url }}?line={{ line | url_encode }}" class="absolute inset-0 block" tabindex="-1" aria-hidden="true">
         {% render 'vn-hp-picture', m: m, mw: mw, mh: mh, alt: alt, sizes: '(min-width: 768px) 50vw, 100vw', class: 'absolute inset-0 h-full w-full object-cover' %}
       </a>
