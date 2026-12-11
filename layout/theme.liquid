@@ -98,6 +98,10 @@
       };
     </script>
     <script src="{{ 'vn-data.js' | asset_url }}" defer></script>
+    {%- if template.name != 'index' -%}
+      {%- comment -%} Smooth scrolling on computers (Lenis, MIT licence); vn.js decides where it runs. The homepage fades instead. {%- endcomment -%}
+      <script src="{{ 'vn-lenis.js' | asset_url }}" defer></script>
+    {%- endif %}
     <script src="{{ 'vn.js' | asset_url }}" defer></script>
   </body>
 </html>
