@@ -1,20 +1,23 @@
 {%- comment -%} Contact (page with handle contact, or the "contact" template): one text size, no titles. A short note,
-Shopify's own contact form (so each message arrives in the store's inbox) and the ways to reach the atelier, beside a large
-framed photo, then two photos at different heights (editorial grid).
-After sending, Shopify reloads the page with contact_posted=true and vn.js shows the thank-you line. {%- endcomment -%}
+Shopify's own contact form (so each message arrives in the store's inbox, and in Klaviyo when it is set up) and the ways to
+reach the atelier, beside a photo half; then a row of three photos. Hairline gutters, no empty space. Every photo can be
+replaced in the theme editor (Theme settings → Photos · Contact). After sending, Shopify reloads the page with
+contact_posted=true and vn.js shows the thank-you line. {%- endcomment -%}
 {%- liquid
-  assign field = 'w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-[0.9375rem] outline-none transition-colors placeholder:text-stone focus:border-ink'
-  assign wa_hi = ⟪Buongiorno Villa Niccolai!‖Hello Villa Niccolai!⟫
-  assign g = 'grid grid-cols-12 gap-x-4 px-6 md:gap-x-8 md:px-12 lg:px-16'
-  assign fr = 'relative overflow-hidden bg-tile'
-  assign alt_open = ⟪Un interno rosa con camino‖A pink interior with a fireplace⟫
-  assign alt_1 = ⟪Dettaglio di nappe d'arredo‖Detail of upholstery tassels⟫
-  assign alt_2 = ⟪Una borsa in raso blu su una poltrona dorata‖A blue satin bag on a gold armchair⟫
+  assign ph = 'relative aspect-[4/5] overflow-hidden bg-tile md:aspect-auto md:h-[calc(100svh-4rem)] md:min-h-[36rem] md:max-h-[62rem]'
+  assign tc = 'flex items-center px-6 py-14 sm:px-10 md:px-14 md:py-20 lg:px-24'
+  assign trio = 'mt-[3px] grid grid-cols-2 gap-[3px] md:grid-cols-3'
+  assign cell = 'relative aspect-[4/5] overflow-hidden bg-tile'
+  assign big = 'col-span-2 md:col-span-1'
+  assign half = '(min-width: 768px) 50vw, 100vw'
+  assign third = '(min-width: 768px) 33vw, 50vw'
+  assign third_big = '(min-width: 768px) 33vw, 100vw'
+  assign alt_3 = ⟪Una borsa su un divano in damasco, in una stanza calda‖A bag on a damask sofa in a warm room⟫
 -%}
-<div class="bg-ivory pb-28 text-ink md:pb-44" data-vn-styling>
-  <section class="{{ g }} pt-8 md:items-center md:pt-14">
-    <figure class="{{ fr }} col-span-12 aspect-[4/5] md:col-span-5 md:col-start-2">{% render 'vn-photo', n: 'pink-room', alt: alt_open, eager: true %}</figure>
-    <div class="col-span-12 mt-12 md:col-span-4 md:col-start-8 md:mt-0">
+<div class="bg-ivory text-ink" data-vn-styling>
+  <section class="grid md:grid-cols-2">
+    <figure class="{{ ph }}">{% render 'vn-pic', img: settings.ct_1, n: 'pink-room', alt: alt_open, sizes: half, eager: true %}</figure>
+    <div class="{{ tc }}"><div class="w-full max-w-[28rem]">
       <div class="text-[0.9375rem] leading-[1.8]">
         <h1 class="sr-only">⟦Contatti‖Contact⟧</h1>
         <div class="space-y-5" data-styling-intro>
@@ -33,6 +36,10 @@ After sending, Shopify reloads the page with contact_posted=true and vn.js shows
             <input type="checkbox" class="mt-1.5 accent-ink" required>
             <span>⟦Acconsento a essere ricontattata/o da Villa Niccolai.‖I agree to be contacted by Villa Niccolai.⟧</span>
           </label>
+          <label class="col-span-2 flex items-start gap-2 pt-2 text-stone">
+            <input type="checkbox" name="contact[News]" value="Yes" class="mt-1.5 accent-ink">
+            <span>⟦Voglio ricevere novità e nuovi pezzi 48 ore prima di tutti (facoltativo). Posso disiscrivermi quando voglio.‖Send me news and new pieces 48 hours before anyone else (optional). Unsubscribe at any time.⟧</span>
+          </label>
           <div class="col-span-2 pt-5">
             <button type="submit" class="inline-flex items-center gap-3 bg-ink px-7 py-3.5 text-[0.9375rem] text-ivory transition-opacity hover:opacity-85">⟦Invia‖Send⟧{% render 'vn-icon', name: 'arrow-right', class: 'h-3.5 w-3.5', stroke: 1.25 %}</button>
           </div>
@@ -44,10 +51,11 @@ After sending, Shopify reloads the page with contact_posted=true and vn.js shows
           <p class="text-stone">⟦Milano, visite private su appuntamento.‖Milan, private visits by appointment.⟧ <button type="button" class="text-ink underline underline-offset-4" data-vn-book-open="">⟦Prenota‖Book⟧</button></p>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
-  <section class="{{ g }} mt-24 items-start md:mt-44">
-    <figure class="{{ fr }} col-span-7 aspect-[4/5] md:col-span-4 md:col-start-3">{% render 'vn-photo', n: '17094', alt: alt_2, sizes: '(min-width: 768px) 32vw, 58vw' %}</figure>
-    <figure class="{{ fr }} col-span-5 mt-24 aspect-[3/4] md:col-span-3 md:col-start-9 md:mt-40">{% render 'vn-photo', n: 'tassels', alt: alt_1 %}</figure>
+  <section class="{{ trio }}">
+    <figure class="{{ cell }} {{ big }}">{% render 'vn-pic', img: settings.ct_2, n: '17094', alt: alt_2, sizes: third_big %}</figure>
+    <figure class="{{ cell }}">{% render 'vn-pic', img: settings.ct_3, n: 'tassels', alt: alt_1, sizes: third %}</figure>
+    <figure class="{{ cell }}">{% render 'vn-pic', img: settings.ct_4, n: '17114', alt: alt_3, sizes: third %}</figure>
   </section>
 </div>

@@ -1,6 +1,12 @@
 <section data-hero class="relative -mt-14 h-[100svh] min-h-[560px] overflow-hidden bg-ink text-ivory md:-mt-16">
   {%- assign alt = ⟪Autunno-Inverno 26: una borsa Villa Niccolai indossata‖Autumn-Winter 26: a Villa Niccolai bag, worn⟫ -%}
-  {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI__261101_VILLA_NICCOLAI_16942_phgianlucapezzato_rework_1110.jpg?v=1794406750', alt: alt, class: 'absolute inset-0 h-full w-full', width: 2400, eager: true, sizes: '100vw' %}
+  {%- liquid
+    assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI__261101_VILLA_NICCOLAI_16942_phgianlucapezzato_rework_1110.jpg?v=1794406750'
+    if section.settings.image != blank
+      assign src = section.settings.image | image_url
+    endif
+  -%}
+  {% render 'vn-img', src: src, alt: alt, class: 'absolute inset-0 h-full w-full', width: 2400, eager: true, sizes: '100vw' %}
   <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/40 to-transparent"></div>
   <div class="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/60 via-ink/15 to-transparent"></div>
   <div class="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-24 text-center md:pb-16">
@@ -13,5 +19,19 @@
   </div>
 </section>
 {% schema %}
-{ "name": "Campaign", "settings": [], "presets": [{ "name": "Campaign" }] }
+{
+  "name": "Campaign",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo (replaces the built-in one)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Campaign"
+    }
+  ]
+}
 {% endschema %}

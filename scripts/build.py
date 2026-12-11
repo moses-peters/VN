@@ -126,7 +126,7 @@ open(f'{OUT}/snippets/vn-cat.liquid', 'w').write('\n'.join(cat) + '\n')
 # icons
 ICONS = ['menu','x','heart','shopping-bag','arrow-right','arrow-left','check','message-circle','mail','instagram',
          'map-pin','hand','truck','rotate-ccw','lock','chevron-down','chevron-left','chevron-right','expand',
-         'scissors','sparkles','video','package']
+         'scissors','sparkles','video','package','search','user']
 inner = {}
 for n in ICONS:
     svg = open(f'{TOOLS}/node_modules/lucide-static/icons/{n}.svg').read()

@@ -11,6 +11,9 @@
     assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/EmptyName-4.jpg?v=1761749302'
     assign alt = ''
   endif
+  if section.settings.image != blank
+    assign src = section.settings.image | image_url
+  endif
 -%}
 <section class="grid md:grid-cols-2">
   <div class="relative min-h-[520px] overflow-hidden bg-ink text-ivory md:min-h-[680px]">
@@ -44,5 +47,19 @@
   </div>
 </section>
 {% schema %}
-{ "name": "In person and Gold Circle", "settings": [], "presets": [{ "name": "In person and Gold Circle" }] }
+{
+  "name": "In person and Gold Circle",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo (replaces the built-in one)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "In person and Gold Circle"
+    }
+  ]
+}
 {% endschema %}

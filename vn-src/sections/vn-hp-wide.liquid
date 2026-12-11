@@ -1,5 +1,6 @@
-{%- comment -%} Homepage: one horizontal photo, full screen, no words. The 16:9 crops are cut around the bag from the
-full-size ALTA_OK files (1 Nov 2026 shoot); phones get an upright crop of the same photo, also centred on the bag. {%- endcomment -%}
+{%- comment -%} Homepage: one horizontal photo, full screen, no words. A photo chosen in the theme editor replaces the
+built-in one (16:9 crops cut around the bag from the full-size ALTA_OK files, 1 Nov 2026 shoot; phones get an upright crop
+of the same photo). With a link set, the whole photo leads there (for example to the bag it shows). {%- endcomment -%}
 {%- liquid
   case section.settings.photo
     when '17150'
@@ -13,8 +14,15 @@ full-size ALTA_OK files (1 Nov 2026 shoot); phones get an upright crop of the sa
   endcase
   assign n = section.settings.photo | default: '17129'
 -%}
-<section data-hp-page data-tone="light" class="relative h-[100svh] min-h-[540px] overflow-hidden bg-[#e8e3df]">
-  {% render 'vn-hz-img', n: n, alt: alt, sizes: '100vw' %}
+{%- liquid
+  assign tone = section.settings.tone | default: 'light'
+  assign link = section.settings.link
+-%}
+<section data-hp-page data-tone="{{ tone }}" class="relative h-[100svh] min-h-[540px] overflow-hidden {% if tone == 'dark' %}bg-ink{% else %}bg-[#e8e3df]{% endif %}">
+  {%- if link != blank -%}<a href="{{ link }}" class="absolute inset-0 block" aria-label="{{ alt | escape }}">{%- endif -%}
+  {% render 'vn-band', img: section.settings.image, img_m: section.settings.image_m, n: n, alt: alt %}
+  {%- if link != blank -%}</a>{%- endif -%}
+  {%- if tone == 'dark' -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>{%- endif -%}
 </section>
 {% schema %}
 {
@@ -23,7 +31,7 @@ full-size ALTA_OK files (1 Nov 2026 shoot); phones get an upright crop of the sa
     {
       "type": "select",
       "id": "photo",
-      "label": "Photo",
+      "label": "Built-in photo",
       "default": "17129",
       "options": [
         { "value": "17129", "label": "17129 black bag" },
@@ -31,7 +39,14 @@ full-size ALTA_OK files (1 Nov 2026 shoot); phones get an upright crop of the sa
         { "value": "17162", "label": "17162 red clutch" },
         { "value": "17163", "label": "17163 two clutches" }
       ]
-    }
+    },
+    { "type": "image_picker", "id": "image", "label": "Your photo (horizontal, replaces the built-in one)" },
+    { "type": "image_picker", "id": "image_m", "label": "Your photo on phones (upright, optional)" },
+    { "type": "url", "id": "link", "label": "Link (optional): the whole photo leads here" },
+    { "type": "select", "id": "tone", "label": "Header over this photo", "default": "light", "options": [
+      { "value": "light", "label": "Black logo and text (light photo)" },
+      { "value": "dark", "label": "White logo and text (dark photo)" }
+    ] }
   ],
   "presets": [{ "name": "Horizontal photo" }]
 }

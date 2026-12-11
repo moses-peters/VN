@@ -1,0 +1,28 @@
+{%- comment -%}no-prelude The brand's fonts (brand book): Gill Sans for text, Felix Titling for titles, in capitals.
+Order of use: an Adobe Fonts web project (Gill Sans Nova), licensed web font files linked in Theme settings →
+Typography, the copies installed on the device (Apple devices have Gill Sans; Windows with Office has Gill Sans MT and
+Felix Titling), and last Cabin from Shopify's font library, the free face Shopify names in place of Gill Sans Nova (retired
+from its library in 2025). A browser downloads Cabin only on a device that has none of the others. {%- endcomment -%}
+{%- liquid
+  assign f4 = settings.vn_font
+  assign f5 = f4 | font_modify: 'weight', '500'
+  assign kit = settings.vn_adobe_kit | strip
+  assign gs4 = settings.vn_gill_file | strip
+  assign gs5 = settings.vn_gill_file_medium | strip
+  assign fx = settings.vn_felix_file | strip
+-%}
+{%- if kit != blank -%}
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/{{ kit | url_encode }}.css">
+{%- endif -%}
+<style>
+  {%- if gs4 != blank %}@font-face{font-family:"Gill Sans Nova";src:url("{{ gs4 }}") format("woff2");font-weight:400;font-style:normal;font-display:swap}{% endif -%}
+  {%- if gs5 != blank %}@font-face{font-family:"Gill Sans Nova";src:url("{{ gs5 }}") format("woff2");font-weight:500;font-style:normal;font-display:swap}{% endif -%}
+  {%- if fx != blank %}@font-face{font-family:"Felix Titling";src:url("{{ fx }}") format("woff2");font-weight:400;font-style:normal;font-display:swap}{% endif %}
+  {{ f4 | font_face: font_display: 'swap' }}
+  {%- if f5 %}{{ f5 | font_face: font_display: 'swap' }}{% endif %}
+  :root {
+    --vn-font: "gill-sans-nova", "Gill Sans Nova", "Gill Sans", "Gill Sans MT", {{ f4.family }}, {{ f4.fallback_families }};
+    --vn-font-title: "Felix Titling", var(--vn-font);
+  }
+</style>

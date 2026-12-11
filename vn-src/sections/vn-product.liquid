@@ -212,6 +212,7 @@
               <button type="button" data-vn-wish="{{ h }}" data-with-label class="inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'heart', class: 'h-[1.05rem] w-[1.05rem] transition', stroke: 1.25 %}<span class="eyebrow" data-wish-label>⟦Salva‖Save⟧</span></button>
               <a href="{{ ask }}" target="_blank" rel="noopener noreferrer" class="eyebrow inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4', stroke: 1.25 %} ⟦Domande? Scrivici‖Questions? Message us⟧</a>
             </div>
+            {% render 'vn-pay-icons', class: 'pt-2' %}
             <p class="pt-1 text-xs text-stone" role="status" data-added hidden>⟦Aggiunta alla tua borsa. Diventa tua quando completi l'ordine.‖Added to your bag. It becomes yours once you complete the order.⟧</p>
           </div>
         {%- else -%}

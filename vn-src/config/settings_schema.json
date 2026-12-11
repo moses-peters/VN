@@ -10,14 +10,493 @@
   {
     "name": "Brand",
     "settings": [
-      { "type": "text", "id": "vn_email", "label": "Contact email", "default": "info@villaniccolai.com" },
-      { "type": "text", "id": "vn_whatsapp", "label": "WhatsApp number (digits only)", "default": "393201710290" },
-      { "type": "text", "id": "vn_phone", "label": "Phone (as shown)", "default": "+39 320 171 0290" },
-      { "type": "url", "id": "vn_instagram", "label": "Instagram", "default": "https://www.instagram.com/villaniccolai_brand/" },
-      { "type": "text", "id": "vn_privacy", "label": "Privacy policy link", "default": "https://villaniccolaibrand.com/policies/privacy-policy" },
-      { "type": "text", "id": "vn_vat", "label": "Partita IVA (shown in the footer when set)" },
-      { "type": "checkbox", "id": "vn_international_shipping", "label": "Ships outside Italy", "default": false },
-      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+      {
+        "type": "text",
+        "id": "vn_email",
+        "label": "Contact email",
+        "default": "info@villaniccolai.com"
+      },
+      {
+        "type": "text",
+        "id": "vn_whatsapp",
+        "label": "WhatsApp number (digits only)",
+        "default": "393201710290"
+      },
+      {
+        "type": "text",
+        "id": "vn_phone",
+        "label": "Phone (as shown)",
+        "default": "+39 320 171 0290"
+      },
+      {
+        "type": "url",
+        "id": "vn_instagram",
+        "label": "Instagram",
+        "default": "https://www.instagram.com/villaniccolai_brand/"
+      },
+      {
+        "type": "text",
+        "id": "vn_privacy",
+        "label": "Privacy policy link",
+        "default": "https://villaniccolaibrand.com/policies/privacy-policy"
+      },
+      {
+        "type": "text",
+        "id": "vn_vat",
+        "label": "Partita IVA (shown in the footer when set)"
+      },
+      {
+        "type": "checkbox",
+        "id": "vn_international_shipping",
+        "label": "Ships outside Italy",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Brand fonts: Gill Sans for all text, Felix Titling for titles (in capitals). Apple devices, and Windows computers with Office, already have both and show them. Other devices show Cabin, the closest free font in Shopify's library (Shopify retired Gill Sans Nova from its library in 2025), until a web font is added below."
+      },
+      {
+        "type": "font_picker",
+        "id": "vn_font",
+        "label": "Font for devices without Gill Sans",
+        "default": "cabin_n4"
+      },
+      {
+        "type": "text",
+        "id": "vn_adobe_kit",
+        "label": "Adobe Fonts web project ID (Gill Sans Nova)",
+        "info": "Gill Sans Nova is in Adobe Fonts (with Creative Cloud). Create a web project with it at fonts.adobe.com and paste its ID, for example abc1def."
+      },
+      {
+        "type": "text",
+        "id": "vn_gill_file",
+        "label": "Gill Sans web font, regular (link to a .woff2 file)",
+        "info": "For a licensed web font file uploaded to Content → Files: paste its link."
+      },
+      {
+        "type": "text",
+        "id": "vn_gill_file_medium",
+        "label": "Gill Sans web font, medium (link to a .woff2 file)"
+      },
+      {
+        "type": "text",
+        "id": "vn_felix_file",
+        "label": "Felix Titling web font (link to a .woff2 file)"
+      }
+    ]
+  },
+  {
+    "name": "Photos · Our Story",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Upload or choose a photo to replace the built-in one. An empty slot keeps the built-in photo. Set each photo's focal point on the bag, so the crop keeps it."
+      },
+      {
+        "type": "image_picker",
+        "id": "os_1",
+        "label": "1 · Beside the first text"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_2",
+        "label": "2 · Full-width photo (horizontal)"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_2m",
+        "label": "2 · Full-width photo on phones (upright, optional)"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_3",
+        "label": "3 · Row of three, left"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_4",
+        "label": "4 · Row of three, middle"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_5",
+        "label": "5 · Row of three, right"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_6",
+        "label": "6 · Beside the materials text"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_7",
+        "label": "7 · Row of three, left"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_8",
+        "label": "8 · Row of three, middle"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_9",
+        "label": "9 · Row of three, right"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_10",
+        "label": "10 · Beside the nature text"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_11",
+        "label": "11 · Row of three, left"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_12",
+        "label": "12 · Row of three, middle"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_13",
+        "label": "13 · Row of three, right"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_14",
+        "label": "14 · Beside the handmade text"
+      },
+      {
+        "type": "image_picker",
+        "id": "os_15",
+        "label": "15 · Beside the last text"
+      }
+    ]
+  },
+  {
+    "name": "Photos · Gold Circle",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Upload or choose a photo to replace the built-in one. An empty slot keeps the built-in photo. Set each photo's focal point on the bag, so the crop keeps it."
+      },
+      {
+        "type": "image_picker",
+        "id": "gc_1",
+        "label": "1 · Beside the sign-up"
+      },
+      {
+        "type": "image_picker",
+        "id": "gc_2",
+        "label": "2 · Row of three, left"
+      },
+      {
+        "type": "image_picker",
+        "id": "gc_3",
+        "label": "3 · Row of three, middle"
+      },
+      {
+        "type": "image_picker",
+        "id": "gc_4",
+        "label": "4 · Row of three, right"
+      }
+    ]
+  },
+  {
+    "name": "Photos · Find your piece",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Upload or choose a photo to replace the built-in one. An empty slot keeps the built-in photo. Set each photo's focal point on the bag, so the crop keeps it."
+      },
+      {
+        "type": "image_picker",
+        "id": "fp_1",
+        "label": "1 · Beside the appointment form"
+      },
+      {
+        "type": "image_picker",
+        "id": "fp_2",
+        "label": "2 · Row of three, left"
+      },
+      {
+        "type": "image_picker",
+        "id": "fp_3",
+        "label": "3 · Row of three, middle"
+      },
+      {
+        "type": "image_picker",
+        "id": "fp_4",
+        "label": "4 · Row of three, right"
+      }
+    ]
+  },
+  {
+    "name": "Photos · Contact",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Upload or choose a photo to replace the built-in one. An empty slot keeps the built-in photo. Set each photo's focal point on the bag, so the crop keeps it."
+      },
+      {
+        "type": "image_picker",
+        "id": "ct_1",
+        "label": "1 · Beside the contact form"
+      },
+      {
+        "type": "image_picker",
+        "id": "ct_2",
+        "label": "2 · Row of three, left"
+      },
+      {
+        "type": "image_picker",
+        "id": "ct_3",
+        "label": "3 · Row of three, middle"
+      },
+      {
+        "type": "image_picker",
+        "id": "ct_4",
+        "label": "4 · Row of three, right"
+      }
+    ]
+  },
+  {
+    "name": "Photos · Press",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Upload or choose a photo to replace the built-in one. An empty slot keeps the built-in photo. Set each photo's focal point on the bag, so the crop keeps it."
+      },
+      {
+        "type": "image_picker",
+        "id": "pr_1",
+        "label": "1 · Beside the first article"
+      },
+      {
+        "type": "image_picker",
+        "id": "pr_2",
+        "label": "2 · Beside the second article"
+      },
+      {
+        "type": "image_picker",
+        "id": "pr_3",
+        "label": "3 · Full-width photo (horizontal)"
+      },
+      {
+        "type": "image_picker",
+        "id": "pr_3m",
+        "label": "3 · Full-width photo on phones (upright, optional)"
+      }
+    ]
+  },
+  {
+    "name": "Photos · Lookbook",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The lookbook's pages, in order. Upload or choose a photo to replace a page; an empty slot keeps the built-in photo. A horizontal photo runs across two facing pages on computers."
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_1",
+        "label": "Page 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_2",
+        "label": "Page 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_3",
+        "label": "Page 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_4",
+        "label": "Page 4"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_5",
+        "label": "Page 5"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_6",
+        "label": "Page 6"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_7",
+        "label": "Page 7"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_8",
+        "label": "Page 8"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_9",
+        "label": "Page 9"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_10",
+        "label": "Page 10"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_11",
+        "label": "Page 11"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_12",
+        "label": "Page 12"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_13",
+        "label": "Page 13"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_14",
+        "label": "Page 14"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_15",
+        "label": "Page 15"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_16",
+        "label": "Page 16"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_17",
+        "label": "Page 17"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_18",
+        "label": "Page 18"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_19",
+        "label": "Page 19"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_20",
+        "label": "Page 20"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_21",
+        "label": "Page 21"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_22",
+        "label": "Page 22"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_23",
+        "label": "Page 23"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_24",
+        "label": "Page 24"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_25",
+        "label": "Page 25"
+      }
+    ]
+  },
+  {
+    "name": "Photos · Menu, pop-up, sharing",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Upload or choose a photo to replace the built-in one. An empty slot keeps the built-in photo. Set each photo's focal point on the bag, so the crop keeps it."
+      },
+      {
+        "type": "image_picker",
+        "id": "menu_photo",
+        "label": "Shop menu photo (computer)"
+      },
+      {
+        "type": "url",
+        "id": "menu_photo_link",
+        "label": "Shop menu photo link"
+      },
+      {
+        "type": "image_picker",
+        "id": "popup_photo",
+        "label": "Gold Circle pop-up photo"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Image shown when a page is shared (social, messages)"
+      }
+    ]
+  },
+  {
+    "name": "Klaviyo",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Every form on the site sends to Klaviyo once the public key is here. In Klaviyo: Settings → Account → API keys for the public key (6 characters), and Lists & segments → open a list → Settings for its List ID. Empty fields change nothing: the forms keep reaching you by email as now."
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_key",
+        "label": "Public API key (Site ID)"
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_list_gold",
+        "label": "Gold Circle list ID",
+        "info": "Sign-ups from the pop-up, the Gold Circle page, the footer and the homepage, and anyone who ticks “add me to the Gold Circle” on a request."
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_list_contact",
+        "label": "Contact list ID",
+        "info": "Contact page and Get in touch panel. Everyone who writes is saved in Klaviyo with their message (activity “Contact Form Sent”); they join this list only if they tick “send me news”, as EU privacy rules require. Empty: they join the Gold Circle list."
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_list_appointments",
+        "label": "Appointments list ID",
+        "info": "Find your piece page and the Book panel. Every request is saved in Klaviyo (activity “Appointment Requested”, with day and time); people join this list only if they tick “send me news”. Empty: they join the Gold Circle list."
+      },
+      {
+        "type": "paragraph",
+        "content": "For browsing and bag reminders, install the Klaviyo app in Shopify, then turn on Klaviyo in this editor under App embeds."
+      }
     ]
   }
 ]

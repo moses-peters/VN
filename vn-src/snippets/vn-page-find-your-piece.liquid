@@ -1,19 +1,23 @@
 {%- comment -%} Find your piece: personal styling. The client books a virtual appointment in the showroom to see the
 pieces live (first name, surname, email, phone with country code, date and time). One text size, no titles.
-The form is Shopify's own contact form, so each booking arrives in the store's inbox. Editorial layout: text and form beside a
-large framed photo, then two photos at different heights. Photos: 1 Nov 2026 shoot (WEB_OK / ALTA_OK). {%- endcomment -%}
+The form is Shopify's own contact form, so each booking arrives in the store's inbox (and in Klaviyo when it is set up).
+Editorial mosaic with hairline gutters: text and form beside a photo half, then a row of three photos. Every photo can be
+replaced in the theme editor (Theme settings → Photos · Find your piece). {%- endcomment -%}
 {%- liquid
-  assign field = 'w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-[0.9375rem] outline-none transition-colors placeholder:text-stone focus:border-ink'
-  assign g = 'grid grid-cols-12 gap-x-4 px-6 md:gap-x-8 md:px-12 lg:px-16'
-  assign fr = 'relative overflow-hidden bg-tile'
-  assign alt_open = ⟪Una pochette ad arco in cocco blu su un piccolo divano giallo, contro un muro bianco‖An arched navy croc clutch on a small yellow sofa, against a white wall⟫
-  assign alt_1 = ⟪Una borsa in tessuto chiaro su una sedia antica‖A pale fabric bag on an antique chair⟫
-  assign alt_2 = ⟪Una borsa rossa in cocco su un divanetto a fiori‖A red croc bag on a small floral sofa⟫
-  assign today = 'now' | date: '%Y-%m-%d'
+  assign ph = 'relative aspect-[4/5] overflow-hidden bg-tile md:aspect-auto md:h-[calc(100svh-4rem)] md:min-h-[36rem] md:max-h-[62rem]'
+  assign tc = 'flex items-center px-6 py-14 sm:px-10 md:px-14 md:py-20 lg:px-24'
+  assign trio = 'mt-[3px] grid grid-cols-2 gap-[3px] md:grid-cols-3'
+  assign cell = 'relative aspect-[4/5] overflow-hidden bg-tile'
+  assign big = 'col-span-2 md:col-span-1'
+  assign half = '(min-width: 768px) 50vw, 100vw'
+  assign third = '(min-width: 768px) 33vw, 50vw'
+  assign third_big = '(min-width: 768px) 33vw, 100vw'
+  assign alt_3 = ⟪Una borsa in tessuto stampato su una poltrona antica‖A printed fabric bag on an antique armchair⟫
 -%}
-<div class="bg-ivory pb-28 text-ink md:pb-44" data-vn-styling>
-  <section class="{{ g }} pt-8 md:items-center md:pt-14">
-    <div class="order-2 col-span-12 mt-12 md:order-1 md:col-span-4 md:col-start-2 md:mt-0">
+<div class="bg-ivory text-ink" data-vn-styling>
+  <section class="grid md:grid-cols-2">
+    <figure class="{{ ph }} md:order-2">{% render 'vn-pic', img: settings.fp_1, n: '17161', alt: alt_open, sizes: half, eager: true %}</figure>
+    <div class="{{ tc }} md:order-1 md:justify-end"><div class="w-full max-w-[28rem]">
       <div class="text-[0.9375rem] leading-[1.8]">
         <h1 class="sr-only">⟦Trova il tuo pezzo‖Find your piece⟧</h1>
         <div class="space-y-5" data-styling-intro>
@@ -47,16 +51,20 @@ large framed photo, then two photos at different heights. Photos: 1 Nov 2026 sho
             <input type="checkbox" class="mt-1.5 accent-ink" required>
             <span>⟦Acconsento a essere contattata/o da Villa Niccolai per fissare l'appuntamento.‖I agree to be contacted by Villa Niccolai to arrange the appointment.⟧</span>
           </label>
+          <label class="col-span-2 flex items-start gap-2 pt-2 text-stone">
+            <input type="checkbox" name="contact[News]" value="Yes" class="mt-1.5 accent-ink">
+            <span>⟦Voglio ricevere novità e nuovi pezzi 48 ore prima di tutti (facoltativo). Posso disiscrivermi quando voglio.‖Send me news and new pieces 48 hours before anyone else (optional). Unsubscribe at any time.⟧</span>
+          </label>
           <div class="col-span-2 pt-5">
             <button type="submit" class="inline-flex items-center gap-3 bg-ink px-7 py-3.5 text-[0.9375rem] text-ivory transition-opacity hover:opacity-85">⟦Prenota l'appuntamento‖Book the appointment⟧{% render 'vn-icon', name: 'arrow-right', class: 'h-3.5 w-3.5', stroke: 1.25 %}</button>
           </div>
         {%- endform -%}
       </div>
-    </div>
-    <figure class="{{ fr }} order-1 col-span-12 aspect-[4/5] md:order-2 md:col-span-6 md:col-start-7">{% render 'vn-photo', n: '17161', alt: alt_open, sizes: '(min-width: 768px) 48vw, 100vw', eager: true %}</figure>
+    </div></div>
   </section>
-  <section class="{{ g }} mt-24 items-start md:mt-44">
-    <figure class="{{ fr }} col-span-6 aspect-[4/5] md:col-span-3 md:col-start-3">{% render 'vn-photo', n: '17170', alt: alt_1, sizes: '(min-width: 768px) 24vw, 50vw' %}</figure>
-    <figure class="{{ fr }} col-span-6 mt-20 aspect-[4/5] md:col-span-4 md:col-start-7 md:mt-36">{% render 'vn-photo', n: '17098', alt: alt_2, sizes: '(min-width: 768px) 32vw, 50vw' %}</figure>
+  <section class="{{ trio }}">
+    <figure class="{{ cell }} {{ big }}">{% render 'vn-pic', img: settings.fp_2, n: '17098', alt: alt_2, sizes: third_big %}</figure>
+    <figure class="{{ cell }}">{% render 'vn-pic', img: settings.fp_3, n: '17170', alt: alt_1, sizes: third %}</figure>
+    <figure class="{{ cell }}">{% render 'vn-pic', img: settings.fp_4, n: '17040', alt: alt_3, sizes: third %}</figure>
   </section>
 </div>

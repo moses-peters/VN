@@ -1,7 +1,13 @@
 <section class="grid items-center md:grid-cols-2">
   <div class="relative aspect-[4/5] overflow-hidden bg-tile">
     {%- assign alt = ⟪Una borsa Villa Niccolai fatta a mano‖A handmade Villa Niccolai bag⟫ -%}
-    {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/EmptyName_5_b549ed2a-cb76-49e2-bee0-9c3263a8452b.jpg?v=1764003912', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1400, sizes: '(min-width: 768px) 50vw, 100vw' %}
+    {%- liquid
+      assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/EmptyName_5_b549ed2a-cb76-49e2-bee0-9c3263a8452b.jpg?v=1764003912'
+      if section.settings.image != blank
+        assign src = section.settings.image | image_url
+      endif
+    -%}
+    {% render 'vn-img', src: src, alt: alt, class: 'absolute inset-0 h-full w-full', width: 1400, sizes: '(min-width: 768px) 50vw, 100vw' %}
   </div>
   <div class="reveal px-6 py-16 md:px-16 lg:px-24">
     <p class="eyebrow text-stone">⟦Perché ogni borsa è diversa‖Why every bag is different⟧</p>
@@ -17,5 +23,19 @@
   </div>
 </section>
 {% schema %}
-{ "name": "One fabric, one bag", "settings": [], "presets": [{ "name": "One fabric, one bag" }] }
+{
+  "name": "One fabric, one bag",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo (replaces the built-in one)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "One fabric, one bag"
+    }
+  ]
+}
 {% endschema %}

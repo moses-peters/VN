@@ -66,7 +66,10 @@
       <span class="text-stone">⟦Spedire in‖Ship to⟧ <span class="text-ink">Italia €</span></span>
       {% render 'vn-lang-switch', class: 'text-ink', en: en %}
     </div>
-    <p class="text-stone">© {{ 'now' | date: '%Y' }} Villa Niccolai{% if settings.vn_vat != blank %} · P.IVA {{ settings.vn_vat }}{% endif %}</p>
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+      {% render 'vn-pay-icons' %}
+      <p class="text-stone">© {{ 'now' | date: '%Y' }} Villa Niccolai{% if settings.vn_vat != blank %} · P.IVA {{ settings.vn_vat }}{% endif %}</p>
+    </div>
   </div>
 </footer>
 

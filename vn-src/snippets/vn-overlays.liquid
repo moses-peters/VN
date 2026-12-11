@@ -24,6 +24,7 @@
       </div>
       {% render 'vn-shipping-note' %}
       {% render 'vn-checkout-button' %}
+      {% render 'vn-pay-icons', class: 'justify-center' %}
       <p class="text-center text-xs text-destructive" data-vn-cart-allsold hidden>⟦I pezzi nella borsa hanno trovato casa.‖The pieces in your bag have found their home.⟧</p>
       <div class="flex items-center justify-between text-xs">
         <a href="{{ routes.cart_url }}" class="underline-offset-4 hover:underline">⟦Vedi la borsa‖View bag⟧</a>
@@ -66,6 +67,10 @@
           <input type="checkbox" name="consent" class="mt-1.5 accent-ink">
           <span>⟦Acconsento a essere contattata/o per fissare l'appuntamento.‖I agree to be contacted to arrange the appointment.⟧</span>
         </label>
+        <label class="col-span-2 flex items-start gap-2 pt-2 text-stone">
+          <input type="checkbox" name="news" class="mt-1.5 accent-ink">
+          <span>⟦Voglio ricevere novità e nuovi pezzi 48 ore prima di tutti (facoltativo). Posso disiscrivermi quando voglio.‖Send me news and new pieces 48 hours before anyone else (optional). Unsubscribe at any time.⟧</span>
+        </label>
         <p class="col-span-2 pt-2 text-destructive" role="alert" data-err hidden></p>
         <div class="col-span-2 pt-4">
           <button type="submit" class="inline-flex items-center gap-3 bg-ink px-6 py-3 text-[0.875rem] text-ivory transition-opacity hover:opacity-85"><span data-label>⟦Prenota‖Book⟧</span>{% render 'vn-icon', name: 'arrow-right', class: 'h-3.5 w-3.5', stroke: 1.25 %}</button>
@@ -94,6 +99,10 @@
           <input type="checkbox" name="consent" class="mt-1.5 accent-ink">
           <span>⟦Acconsento a essere ricontattata/o da Villa Niccolai.‖I agree to be contacted by Villa Niccolai.⟧</span>
         </label>
+        <label class="col-span-2 flex items-start gap-2 pt-2 text-stone">
+          <input type="checkbox" name="news" class="mt-1.5 accent-ink">
+          <span>⟦Voglio ricevere novità e nuovi pezzi 48 ore prima di tutti (facoltativo). Posso disiscrivermi quando voglio.‖Send me news and new pieces 48 hours before anyone else (optional). Unsubscribe at any time.⟧</span>
+        </label>
         <p class="col-span-2 pt-2 text-destructive" role="alert" data-err hidden></p>
         <div class="col-span-2 pt-4">
           <button type="submit" class="inline-flex items-center gap-3 bg-ink px-6 py-3 text-[0.875rem] text-ivory transition-opacity hover:opacity-85">⟦Invia‖Send⟧{% render 'vn-icon', name: 'arrow-right', class: 'h-3.5 w-3.5', stroke: 1.25 %}</button>
@@ -111,7 +120,8 @@
       {% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}
     </button>
     <div class="relative hidden bg-tile sm:block">
-      {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI__261101_VILLA_NICCOLAI_16942_phgianlucapezzato_rework_1110.jpg?v=1794406750', alt: '', class: 'absolute inset-0 h-full w-full', width: 900 %}
+      {%- comment -%} Theme settings → Photos · Menu, pop-up, sharing → Gold Circle pop-up photo; empty keeps the built-in one. {%- endcomment -%}
+      {% render 'vn-pic', img: settings.popup_photo, n: '16942', alt: '', sizes: '(min-width: 640px) 360px, 1px' %}
     </div>
     <div class="p-7 pt-12 sm:p-10 sm:pt-14">
       <p class="eyebrow">⟦Il Cerchio d'Oro‖The Gold Circle⟧</p>

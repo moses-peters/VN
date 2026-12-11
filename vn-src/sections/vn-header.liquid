@@ -51,12 +51,35 @@ dark photos, black over light photos, a white bar with black logo and text over 
 {%- endif -%}
 <header data-vn-header{% if template.name == 'index' %} data-hp-header{% endif %} class="border-b transition-colors duration-300 {{ head_class }}">
   <div class="relative flex h-14 items-center justify-between px-4 md:h-16 md:px-8">
-    <div class="flex items-center gap-6">
+    <div class="flex items-center gap-6 self-stretch">
       <button type="button" class="-ml-1.5 p-1.5 xl:hidden" aria-label="{{ ⟪Apri il menu‖Open menu⟫ }}" aria-expanded="false" data-vn-menu-open>
         {% render 'vn-icon', name: 'menu', class: 'h-5 w-5', stroke: 1.25 %}
       </button>
-      <nav class="hidden items-center gap-6 text-[0.6875rem] font-medium uppercase tracking-[0.1em] xl:flex" aria-label="{{ ⟪Principale‖Main⟫ }}">
-        <a href="{{ shop_url }}" class="link-underline"{% if template.name == 'collection' or template.name == 'product' %} aria-current="page"{% endif %}>Shop</a>
+      <nav class="hidden items-center gap-6 self-stretch text-[0.6875rem] font-medium uppercase tracking-[0.1em] xl:flex" aria-label="{{ ⟪Principale‖Main⟫ }}">
+        <div class="vn-mega flex h-full items-center">
+          <a href="{{ shop_url }}" class="link-underline" aria-haspopup="true"{% if template.name == 'collection' or template.name == 'product' %} aria-current="page"{% endif %}>Shop</a>
+          {%- comment -%} The Shop menu: the lines, the other ways in, and one photo (Theme settings → Photos · Menu). {%- endcomment -%}
+          <div class="vn-mega-panel absolute inset-x-0 top-full z-10 border-b border-border bg-ivory text-ink" data-vn-header-skip>
+            <div class="grid grid-cols-12 gap-x-8 px-8 pb-10 pt-9">
+              <ul class="col-span-2 space-y-3.5">
+                <li><a href="{{ shop_url }}" class="link-underline">⟦Tutte le borse‖All bags⟧</a></li>
+                {%- for line in lines -%}
+                  <li><a href="{{ shop_url }}?line={{ line | url_encode }}" class="link-underline">{%- assign k = 'line.' | append: line | append: '.anchor' -%}{% render 'vn-cat', k: k %}</a></li>
+                {%- endfor -%}
+              </ul>
+              <ul class="col-span-3 space-y-3.5">
+                <li><a href="{{ root }}pages/lookbook" class="link-underline">Lookbook</a></li>
+                <li><a href="{{ root }}pages/{{ find_h }}" class="link-underline">⟦Trova il tuo pezzo‖Find your piece⟧</a></li>
+                <li><a href="{{ root }}pages/{{ gold_handle }}" class="link-underline">⟦Il Cerchio d'Oro‖The Gold Circle⟧</a></li>
+                <li><a href="{{ root }}pages/{{ about_h }}" class="link-underline">⟦La nostra storia‖Our Story⟧</a></li>
+              </ul>
+              {%- assign menu_link = settings.menu_photo_link | default: shop_url -%}
+              <a href="{{ menu_link }}" class="relative col-span-5 col-start-8 block aspect-[16/9] overflow-hidden bg-tile" aria-label="{{ ⟪Scopri la collezione‖Discover the collection⟫ }}" tabindex="-1">
+                {% render 'vn-pic', img: settings.menu_photo, n: 'hz-17162', alt: '', sizes: '40vw' %}
+              </a>
+            </div>
+          </div>
+        </div>
         <a href="{{ root }}pages/lookbook" class="link-underline"{% if ph == 'lookbook' or template.suffix == 'lookbook' %} aria-current="page"{% endif %}>Lookbook</a>
         <a href="{{ root }}pages/{{ about_h }}" class="link-underline"{% if ph == about_h or template.suffix == 'our-story' %} aria-current="page"{% endif %}>⟦La nostra storia‖Our Story⟧</a>
       </nav>
@@ -68,6 +91,14 @@ dark photos, black over light photos, a white bar with black logo and text over 
       <a href="{{ root }}pages/{{ gold_handle }}" class="link-underline hidden xl:inline"{% if ph == gold_handle or template.suffix == 'gold-circle' %} aria-current="page"{% endif %}>⟦Il Cerchio d'Oro‖The Gold Circle⟧</a>
       <a href="{{ root }}pages/{{ contact_h }}" class="link-underline hidden xl:inline"{% if ph == contact_h or template.suffix == 'contact' %} aria-current="page"{% endif %}>⟦Contatti‖Contact⟧</a>
       {% render 'vn-lang-switch', class: 'hidden md:flex', en: en %}
+      <button type="button" class="p-1" aria-label="{{ ⟪Cerca‖Search⟫ }}" data-vn-search-open>
+        {% render 'vn-icon', name: 'search', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+      </button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="hidden p-1 sm:flex" aria-label="{% if customer %}{{ ⟪Il tuo account‖Your account⟫ }}{% else %}{{ ⟪Accedi‖Sign in⟫ }}{% endif %}">
+          {% render 'vn-icon', name: 'user', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+        </a>
+      {%- endif -%}
       <a href="{{ root }}pages/saved" class="relative hidden items-center gap-1 p-1 sm:flex" data-vn-saved-link data-label-it="Preferiti, " data-label-en="Saved pieces, " aria-label="{{ ⟪Preferiti, 0‖Saved pieces, 0⟫ }}">
         {% render 'vn-icon', name: 'heart', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
         <span class="text-[0.6875rem] tabular-nums" data-vn-saved-count hidden></span>
@@ -104,6 +135,10 @@ dark photos, black over light photos, a white bar with black logo and text over 
         <li><a href="{{ root }}pages/{{ gold_handle }}" class="font-display text-2xl">⟦Il Cerchio d'Oro‖The Gold Circle⟧</a></li>
       </ul>
       <ul class="mt-9 space-y-3 border-t border-border pt-9 text-sm">
+        <li><button type="button" class="inline-flex items-center gap-2" data-vn-search-open>{% render 'vn-icon', name: 'search', class: 'h-4 w-4', stroke: 1.25 %}⟦Cerca‖Search⟧</button></li>
+        {%- if shop.customer_accounts_enabled -%}
+          <li><a href="{{ routes.account_url }}">{% if customer %}⟦Il tuo account‖Your account⟧{% else %}⟦Accedi‖Sign in⟧{% endif %}</a></li>
+        {%- endif -%}
         <li><a href="{{ root }}pages/saved">⟦Preferiti‖Saved⟧<span data-vn-saved-paren></span></a></li>
         <li><a href="{{ root }}pages/{{ contact_h }}">⟦Contatti e appuntamenti‖Contact & appointments⟧</a></li>
         <li><a href="{{ root }}pages/{{ returns_h }}">⟦Spedizioni e resi‖Shipping & returns⟧</a></li>
@@ -115,6 +150,29 @@ dark photos, black over light photos, a white bar with black logo and text over 
       {% render 'vn-lang-switch', en: en %}
     </div>
   </aside>
+</div>
+
+{%- comment -%} Search: pieces appear as you type; Enter opens Shopify's search page. {%- endcomment -%}
+<div class="fixed inset-0 z-[62]" role="dialog" aria-modal="true" aria-label="{{ ⟪Cerca‖Search⟫ }}" data-vn-search hidden>
+  <button type="button" tabindex="-1" aria-hidden="true" class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></button>
+  <div class="animate-from-top absolute inset-x-0 top-0 max-h-full overflow-y-auto bg-ivory text-ink">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="flex h-14 items-center gap-3 border-b border-border px-4 md:h-16 md:px-8">
+      {% render 'vn-icon', name: 'search', class: 'h-[1.15rem] w-[1.15rem] shrink-0', stroke: 1.25 %}
+      <input type="search" name="q" autocomplete="off" enterkeyhint="search" class="min-w-0 flex-1 border-0 bg-transparent py-2 text-[0.9375rem] outline-none placeholder:text-stone" placeholder="{{ ⟪Cerca una borsa, un colore, una stoffa‖Search a bag, a colour, a fabric⟫ }}" aria-label="{{ ⟪Cerca‖Search⟫ }}" data-vn-search-input data-vn-focus>
+      <input type="hidden" name="type" value="product">
+      <button type="button" class="-mr-1.5 p-1.5" aria-label="{{ ⟪Chiudi‖Close⟫ }}" data-vn-close>{% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}</button>
+    </form>
+    <div class="px-4 pb-10 pt-7 md:px-8">
+      <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[0.6875rem] font-medium uppercase tracking-[0.1em]" data-vn-search-hints>
+        <li><a href="{{ shop_url }}" class="link-underline">⟦Tutte le borse‖All bags⟧</a></li>
+        {%- for line in lines -%}
+          <li><a href="{{ shop_url }}?line={{ line | url_encode }}" class="link-underline">{%- assign k = 'line.' | append: line | append: '.anchor' -%}{% render 'vn-cat', k: k %}</a></li>
+        {%- endfor -%}
+        <li><a href="{{ root }}pages/{{ find_h }}" class="link-underline">⟦Trova il tuo pezzo‖Find your piece⟧</a></li>
+      </ul>
+      <div data-vn-search-results hidden></div>
+    </div>
+  </div>
 </div>
 
 {% schema %}
