@@ -13,6 +13,10 @@
         else
           assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/14_260509_VILLA_NICCOLAI_SS26_ONMODEL_2554.jpg?v=1779209335'
       endcase
+      assign key = 'image_' | append: forloop.index
+      if section.settings[key] != blank
+        assign src = section.settings[key] | image_url
+      endif
       assign k = 'line.' | append: line | append: '.anchor'
       assign kt = 'lines.' | append: line | append: '.tagline'
     -%}
@@ -32,13 +36,69 @@
 {
   "name": "Two lines",
   "settings": [
-    { "type": "select", "id": "line_1", "label": "Left", "default": "Gioda Maxi", "options": [
-      { "value": "Gioda Maxi", "label": "Gioda Maxi" }, { "value": "Gioda Medium", "label": "Gioda Medium" },
-      { "value": "Domenica", "label": "Domenica" }, { "value": "Beatrice", "label": "Beatrice" } ] },
-    { "type": "select", "id": "line_2", "label": "Right", "default": "Gioda Medium", "options": [
-      { "value": "Gioda Maxi", "label": "Gioda Maxi" }, { "value": "Gioda Medium", "label": "Gioda Medium" },
-      { "value": "Domenica", "label": "Domenica" }, { "value": "Beatrice", "label": "Beatrice" } ] }
+    {
+      "type": "select",
+      "id": "line_1",
+      "label": "Left",
+      "default": "Gioda Maxi",
+      "options": [
+        {
+          "value": "Gioda Maxi",
+          "label": "Gioda Maxi"
+        },
+        {
+          "value": "Gioda Medium",
+          "label": "Gioda Medium"
+        },
+        {
+          "value": "Domenica",
+          "label": "Domenica"
+        },
+        {
+          "value": "Beatrice",
+          "label": "Beatrice"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "line_2",
+      "label": "Right",
+      "default": "Gioda Medium",
+      "options": [
+        {
+          "value": "Gioda Maxi",
+          "label": "Gioda Maxi"
+        },
+        {
+          "value": "Gioda Medium",
+          "label": "Gioda Medium"
+        },
+        {
+          "value": "Domenica",
+          "label": "Domenica"
+        },
+        {
+          "value": "Beatrice",
+          "label": "Beatrice"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo, first line (replaces the built-in one)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo, second line (replaces the built-in one)"
+    }
   ],
-  "presets": [{ "name": "Two lines" }]
+  "presets": [
+    {
+      "name": "Two lines"
+    }
+  ]
 }
 {% endschema %}

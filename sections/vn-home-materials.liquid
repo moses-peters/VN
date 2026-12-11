@@ -12,19 +12,61 @@
     <div class="grid grid-cols-3 gap-1 lg:col-span-8">
       <div class="relative aspect-[3/4] overflow-hidden bg-tile">
         {%- assign alt = 'vn.s.s1c59dc0a08_html' | t -%}
-        {% render 'vn-img', src: 'https://villaniccolai.com/media/guest-house/interiors-carousel/villa-niccolai-interior-tassel-detail.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 900, sizes: '(min-width: 1024px) 22vw, 33vw' %}
+        {%- liquid
+          assign src = 'https://villaniccolai.com/media/guest-house/interiors-carousel/villa-niccolai-interior-tassel-detail.webp'
+          if section.settings.image_1 != blank
+            assign src = section.settings.image_1 | image_url
+          endif
+        -%}
+        {% render 'vn-img', src: src, alt: alt, class: 'absolute inset-0 h-full w-full', width: 900, sizes: '(min-width: 1024px) 22vw, 33vw' %}
       </div>
       <div class="relative aspect-[3/4] overflow-hidden bg-tile">
         {%- assign alt = 'vn.s.sfb92151235_html' | t -%}
-        {% render 'vn-img', src: 'https://villaniccolai.com/media/roots-and-memories/full-carousel/villa-niccolai-pink-room-fireplace.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 900, sizes: '(min-width: 1024px) 22vw, 33vw' %}
+        {%- liquid
+          assign src = 'https://villaniccolai.com/media/roots-and-memories/full-carousel/villa-niccolai-pink-room-fireplace.webp'
+          if section.settings.image_2 != blank
+            assign src = section.settings.image_2 | image_url
+          endif
+        -%}
+        {% render 'vn-img', src: src, alt: alt, class: 'absolute inset-0 h-full w-full', width: 900, sizes: '(min-width: 1024px) 22vw, 33vw' %}
       </div>
       <div class="relative aspect-[3/4] overflow-hidden bg-tile">
         {%- assign alt = 'vn.s.sbd236be3af_html' | t -%}
-        {% render 'vn-img', src: 'https://villaniccolai.com/media/roots-and-memories/full-carousel/villa-niccolai-antique-chair-interior.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 900, sizes: '(min-width: 1024px) 22vw, 33vw' %}
+        {%- liquid
+          assign src = 'https://villaniccolai.com/media/roots-and-memories/full-carousel/villa-niccolai-antique-chair-interior.webp'
+          if section.settings.image_3 != blank
+            assign src = section.settings.image_3 | image_url
+          endif
+        -%}
+        {% render 'vn-img', src: src, alt: alt, class: 'absolute inset-0 h-full w-full', width: 900, sizes: '(min-width: 1024px) 22vw, 33vw' %}
       </div>
     </div>
   </div>
 </section>
 {% schema %}
-{ "name": "Materials", "settings": [], "presets": [{ "name": "Materials" }] }
+{
+  "name": "Materials",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo 1 (replaces the built-in one)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo 2 (replaces the built-in one)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo 3 (replaces the built-in one)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Materials"
+    }
+  ]
+}
 {% endschema %}

@@ -48,14 +48,16 @@
         assign n = a
         assign alt = alt_a
         assign tone = tone_a
+        assign img = section.settings.image_a
       else
         assign n = b
         assign alt = alt_b
         assign tone = tone_b
+        assign img = section.settings.image_b
       endif
     -%}
     <div data-hp-half data-tone="{{ tone }}" class="relative h-[100svh] min-h-[540px] overflow-hidden md:h-full md:min-h-0">
-      {%- if mood -%}{% render 'vn-mood', k: n, alt: alt %}{%- else -%}{% render 'vn-hp-img', n: n, alt: alt %}{%- endif -%}
+      {%- if img != blank -%}{% render 'vn-pic', img: img, n: n, alt: alt, sizes: '(min-width: 768px) 50vw, 100vw' %}{%- elsif mood -%}{% render 'vn-mood', k: n, alt: alt %}{%- else -%}{% render 'vn-hp-img', n: n, alt: alt %}{%- endif -%}
       {%- if tone == 'dark' -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>{%- endif -%}
     </div>
   {%- endfor -%}
@@ -76,7 +78,9 @@
         { "value": "p4", "label": "17069 and 17076" },
         { "value": "m1", "label": "Pink room and chair" }
       ]
-    }
+    },
+    { "type": "image_picker", "id": "image_a", "label": "Your photo, left (replaces the built-in one)" },
+    { "type": "image_picker", "id": "image_b", "label": "Your photo, right (replaces the built-in one)" }
   ],
   "presets": [{ "name": "Two photos" }]
 }

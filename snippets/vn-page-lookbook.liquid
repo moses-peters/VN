@@ -1,9 +1,46 @@
 {%- comment -%} Lookbook (page handle "lookbook"): every photo of the 1 Nov 2026 shoot in the Drive folder WEB_OK, once,
 as a book. Swipe, click a page or use the arrow keys and the page turns. Computer: two pages open side by side, and the
-two landscape photos run across both pages. Phone: one page at a time. Script: vn.js, "the lookbook book". {%- endcomment -%}
+two landscape photos run across both pages. Phone: one page at a time. Script: vn.js, "the lookbook book".
+Each page is a slot (Theme settings → Photos · Lookbook, lb_1 … lb_25): a photo chosen there, or the built-in one.
+On computers a horizontal photo runs across two facing pages; it needs a left-hand page (an even place in the
+book), otherwise it fills one page. {%- endcomment -%}
 {%- liquid
-  assign spread = 'title|16977|16942:a|16942:b|17003|17026|16967|17009|17036:a|17036:b|17040|17094|17114|16953|17068|17069|17076|17098|17129|17145|17150|17155|17157|17166|17161|17162|17163|17170' | split: '|'
-  assign single = 'title|16977|16942|17003|17026|16967|17009|17036|17040|17094|17114|16953|17068|17069|17076|17098|17129|17145|17150|17155|17157|17166|17161|17162|17163|17170' | split: '|'
+  assign defs = '16977|16942|17003|17026|16967|17009|17036|17040|17094|17114|16953|17068|17069|17076|17098|17129|17145|17150|17155|17157|17166|17161|17162|17163|17170' | split: '|'
+  assign seq = 'title'
+  assign one = 'title'
+  assign count = 1
+  for d in defs
+    assign key = 'lb_' | append: forloop.index
+    assign img = settings[key]
+    assign land = false
+    if img != blank
+      assign tok = 'u' | append: forloop.index
+      if img.aspect_ratio > 1.15
+        assign land = true
+      endif
+    else
+      assign tok = d
+      if d == '16942' or d == '17036'
+        assign land = true
+      endif
+    endif
+    assign one = one | append: '|' | append: tok
+    if land
+      assign par = count | modulo: 2
+      if par == 0
+        assign seq = seq | append: '|' | append: tok | append: ':a|' | append: tok | append: ':b'
+        assign count = count | plus: 2
+      else
+        assign seq = seq | append: '|' | append: tok | append: ':c'
+        assign count = count | plus: 1
+      endif
+    else
+      assign seq = seq | append: '|' | append: tok
+      assign count = count | plus: 1
+    endif
+  endfor
+  assign spread = seq | split: '|'
+  assign single = one | split: '|'
   assign alt = 'vn.s.s13edc92dea_html' | t
   assign leaves = spread.size | divided_by: 2
 -%}
@@ -47,8 +84,20 @@ two landscape photos run across both pages. Phone: one page at a time. Script: v
           endif
         -%}
         <div class="lb-leaf" data-leaf>
-          <div class="lb-face lb-front">{%- if fp[0] -%}{% render 'vn-lb-img', n: fp[0], half: fp[1], alt: alt, eager: eager %}{%- endif -%}</div>
-          <div class="lb-face lb-back">{%- if bp[0] -%}{% render 'vn-lb-img', n: bp[0], half: bp[1], alt: alt %}{%- endif -%}</div>
+          <div class="lb-face lb-front">{%- if fp[0] -%}{%- liquid
+            assign key = 'lb_none'
+            assign t0 = fp[0] | slice: 0, 1
+            if t0 == 'u'
+              assign key = fp[0] | replace: 'u', 'lb_'
+            endif
+          -%}{% render 'vn-lb-img', n: fp[0], img: settings[key], half: fp[1], alt: alt, eager: eager %}{%- endif -%}</div>
+          <div class="lb-face lb-back">{%- if bp[0] -%}{%- liquid
+            assign key = 'lb_none'
+            assign t0 = bp[0] | slice: 0, 1
+            if t0 == 'u'
+              assign key = bp[0] | replace: 'u', 'lb_'
+            endif
+          -%}{% render 'vn-lb-img', n: bp[0], img: settings[key], half: bp[1], alt: alt %}{%- endif -%}</div>
         </div>
       {%- endfor -%}
     </div>
@@ -63,10 +112,21 @@ two landscape photos run across both pages. Phone: one page at a time. Script: v
                 {% render 'vn-wordmark', class: 'block h-auto w-[62%]' %}
                 <p class="text-[0.8125rem] uppercase tracking-[0.2em]">Lookbook</p>
               </div>
-            {%- elsif p == '16942' or p == '17036' -%}
-              {% render 'vn-lb-img', n: p, fit: 'contain', alt: alt %}
             {%- else -%}
-              {% render 'vn-lb-img', n: p, alt: alt %}
+              {%- liquid
+                assign key = 'lb_none'
+                assign fit = ''
+                assign t0 = p | slice: 0, 1
+                if t0 == 'u'
+                  assign key = p | replace: 'u', 'lb_'
+                  if settings[key].aspect_ratio > 1.15
+                    assign fit = 'contain'
+                  endif
+                elsif p == '16942' or p == '17036'
+                  assign fit = 'contain'
+                endif
+              -%}
+              {% render 'vn-lb-img', n: p, img: settings[key], fit: fit, alt: alt %}
             {%- endif -%}
           </div>
           <div class="lb-face lb-back"></div>

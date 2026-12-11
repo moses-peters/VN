@@ -5,6 +5,8 @@
   endif
 -%}
 {%- comment -%} Page titles and descriptions as on the Lovable site: "Page | Villa Niccolai". {%- endcomment -%}
+{%- comment -%} Theme settings → Photos · Menu, pop-up, sharing → sharing image: used on every page that has no photo of
+its own (product pages keep the product's photo). {%- endcomment -%}
 {%- liquid
   assign t = ''
   assign d = ''
@@ -90,6 +92,9 @@
   endif
   if current_page != 1
     assign t = t | append: ' · ' | append: current_page
+  endif
+  if settings.share_image != blank and template.name != 'product'
+    assign image = settings.share_image | image_url: width: 1200 | prepend: 'https:'
   endif
 -%}
 <title>{{ t | escape }}</title>

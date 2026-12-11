@@ -52,7 +52,8 @@
     window.history.replaceState(window.history.state, '', u.toString());
   }
   var reduced = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
-  function lockScroll(on) { document.body.style.overflow = on ? 'hidden' : ''; }
+  // While a panel is open the page under it stays still, and the floating WhatsApp button steps aside.
+  function lockScroll(on) { document.body.style.overflow = on ? 'hidden' : ''; document.documentElement.classList.toggle('vn-locked', !!on); }
 
   // Image with a quiet grey fallback when it can't load.
   var FALLBACK = 'flex items-end overflow-hidden bg-[linear-gradient(160deg,oklch(0.93_0_0),oklch(0.86_0_0))]';
@@ -367,7 +368,7 @@
   document.addEventListener('click', function (e) {
     var c = e.target.closest && e.target.closest('[data-vn-close]');
     if (!c) return;
-    var layer = c.closest('[data-vn-menu],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup],[data-vn-notice],[data-vn-cookies],[data-vn-lightbox]');
+    var layer = c.closest('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup],[data-vn-notice],[data-vn-cookies],[data-vn-lightbox]');
     if (!layer) return;
     if (layer.hasAttribute('data-vn-cookies')) {
       try { window.localStorage.setItem('vn.cookies.ok', '1'); } catch (err) { /* ignore */ }
@@ -382,7 +383,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
-    var layer = a.closest('[data-vn-menu],[data-vn-cart]');
+    var layer = a.closest('[data-vn-menu],[data-vn-search],[data-vn-cart]');
     if (layer && a.target !== '_blank') close(layer);
   });
   var popupEl = $('[data-vn-popup]');
@@ -407,7 +408,7 @@
       var els = document.elementsFromPoint ? document.elementsFromPoint(xs[i], y) : [];
       for (var k = 0; k < els.length; k++) {
         var el = els[k];
-        if (header.contains(el) || el.contains(header) || el.closest('[data-vn-menu],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup],[data-vn-cookies],[data-vn-header-skip]')) continue;
+        if (header.contains(el) || el.contains(header) || el.closest('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup],[data-vn-cookies],[data-vn-header-skip]')) continue;
         var m = el.closest('[data-tone],[data-hero]');
         var tone = m ? (m.getAttribute('data-tone') || 'dark') : 'page';
         // Any dark photo under the bar wins (white text stays readable on it); then a light photo; else the page.
@@ -436,7 +437,7 @@
     var mq = window.matchMedia('(min-width: 768px)');
     var layers = [], cur = 0, hpBusy = 0, hpLast = 0, prevTimer = 0, tY = null, tIn = false;
     var overlayOpen = function () {
-      return $$('[data-vn-menu],[data-vn-cart],[data-vn-popup]').some(function (el) { return !el.hidden; });
+      return $$('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup]').some(function (el) { return !el.hidden; });
     };
     var hpShow = function (i) {
       var old = layers[cur];
@@ -550,6 +551,41 @@
   if (menuBtn) menuBtn.addEventListener('click', function () { menuBtn.setAttribute('aria-expanded', 'true'); open($('[data-vn-menu]')); });
   $$('[data-vn-cart-open]').forEach(function (b) { b.addEventListener('click', function () { openCart(); }); });
 
+  // ——— search (header): pieces appear as you type, from names, lines, colours and fabrics in both languages;
+  // Enter or "See all results" opens Shopify's own search page. ———
+  var searchEl = $('[data-vn-search]');
+  if (searchEl) {
+    var sIn = $('[data-vn-search-input]', searchEl), sRes = $('[data-vn-search-results]', searchEl), sHints = $('[data-vn-search-hints]', searchEl);
+    var fold = function (x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    var both = function (l) { return l ? [l.it, l.en].join(' ') : ''; };
+    var hayOf = function (p) { return fold([both(p.title), both(p.seoName), p.line, p.family, both(p.colour), both(p.material), p.shopTitle, p.handle.replace(/-/g, ' ')].join(' ')); };
+    var runSearch = function () {
+      var raw = sIn.value.trim(), words = fold(raw).split(/\s+/).filter(Boolean);
+      sHints.hidden = words.length > 0;
+      sRes.hidden = !words.length;
+      if (!words.length) { sRes.innerHTML = ''; return; }
+      var found = PRODUCTS.filter(function (p) { var h = hayOf(p); return words.every(function (w) { return h.indexOf(w) > -1; }); })
+        .sort(function (a, b) { return (b.available ? 1 : 0) - (a.available ? 1 : 0); });
+      var all = (VN.searchUrl || root + 'search') + '?type=product&q=' + encodeURIComponent(raw);
+      var cap = 'text-[0.6875rem] font-medium uppercase tracking-[0.1em]';
+      sRes.innerHTML = found.length
+        ? '<p class="' + cap + ' text-stone">' + found.length + ' ' + (found.length === 1 ? t('pezzo', 'piece') : t('pezzi', 'pieces')) + '</p>' +
+          '<div class="mt-5 grid grid-cols-2 gap-x-1 gap-y-6 md:grid-cols-4 xl:grid-cols-6">' + found.slice(0, 12).map(function (p) { return card(p); }).join('') + '</div>' +
+          '<p class="mt-8"><a class="link-underline ' + cap + '" href="' + esc(all) + '">' + t('Vedi tutti i risultati', 'See all results') + '</a></p>'
+        : '<p class="text-[0.9375rem]">' + t('Nessun pezzo per “', 'No piece for “') + esc(raw) + '”. <a class="underline underline-offset-4" href="' + esc(findUrl('')) + '">' + t('Lo cerchiamo noi per te', 'Let us find it for you') + '</a></p>';
+      renderWishes(sRes);
+      checkImages(sRes);
+    };
+    sIn.addEventListener('input', runSearch);
+    $$('[data-vn-search-open]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (openLayer && openLayer !== searchEl) close(openLayer);
+        open(searchEl);
+        runSearch();
+      });
+    });
+  }
+
   // Saved count and bag count in the header and menu.
   function renderCounts() {
     var saved = state.wish.length;
@@ -611,7 +647,7 @@
     'piece-question': 'Domanda su un pezzo', appointment: 'Appuntamento privato', contact: 'Messaggio dal sito'
   };
   function leadText(l) {
-    var rows = ['Tipo: ' + KIND_LABEL[l.kind], l.name && 'Nome: ' + l.name, 'Email: ' + l.email, l.phone && 'Telefono: ' + l.phone, l.handle && 'Pezzo: ' + l.handle]
+    var rows = ['Tipo: ' + KIND_LABEL[l.kind], l.name && 'Nome: ' + l.name, 'Email: ' + l.email, l.phone && 'Telefono: ' + l.phone, l.handle && 'Pezzo: ' + l.handle, l.news && 'Novità e nuovi pezzi via email: sì']
       .concat(Object.keys(l.fields || {}).map(function (k) { return k + ': ' + l.fields[k]; }))
       .concat([l.message && '\n' + l.message, '\nLingua: ' + (l.lang === 'it' ? 'italiano' : 'inglese'), l.page && 'Pagina: ' + l.page]);
     return rows.filter(Boolean).join('\n');
@@ -632,9 +668,124 @@
       if (l.phone) body.set('contact[phone]', l.phone);
       body.set('contact[body]', leadText(l));
     }
+    toKlaviyo(l);
     return fetch(root + 'contact', { method: 'POST', body: body, credentials: 'same-origin', keepalive: true }).catch(function () { /* ignore */ });
   }
   var markSubscribed = function () { try { window.localStorage.setItem('vn.subscribed', new Date().toISOString()); } catch (e) { /* ignore */ } };
+
+  // ——— Klaviyo (Theme settings → Klaviyo). With the public key set, every form also reaches Klaviyo:
+  // Gold Circle sign-ups join the Gold Circle list; a request (message, appointment, similar piece, question)
+  // is saved as an activity on the person's Klaviyo profile, and joins a list only when they tick "send me news"
+  // or "add me to the Gold Circle" (marketing needs its own, optional consent). The store's email keeps every request too. ———
+  var KV = VN.klaviyo || {};
+  var KV_LISTS = KV.lists || {};
+  var KV_METRIC = { contact: 'Contact Form Sent', appointment: 'Appointment Requested', 'similar-piece': 'Similar Piece Requested', 'piece-question': 'Piece Question Sent' };
+  var KV_SOURCE = {
+    popup: 'Gold Circle pop-up', footer: 'Footer', home: 'Homepage', 'gold-circle-page': 'Gold Circle page',
+    contact: 'Contact', appointment: 'Appointment', 'similar-piece': 'Similar piece request', 'piece-question': 'Question about a piece'
+  };
+  var KV_FIELD = { Tipo: 'Type', Giorno: 'Day', Ora: 'Time', Fonte: 'Source', Pezzo: 'Piece' };
+  // Klaviyo takes phone numbers in E.164 only (+39…); anything else stays in the activity's details.
+  function kvPhone(p) {
+    var s = String(p || '').trim(), m = s.match(/^\+(\d{1,4})\s+(.+)$/), out = '';
+    if (m) {
+      var nat = m[2].replace(/\D/g, '');
+      out = '+' + m[1] + (m[1] === '39' ? nat : nat.replace(/^0+/, ''));
+    } else if (s.charAt(0) === '+') out = '+' + s.slice(1).replace(/\D/g, '');
+    else if (/^00/.test(s.replace(/[^\d]/g, ''))) out = '+' + s.replace(/\D/g, '').slice(2);
+    return /^\+[1-9]\d{7,14}$/.test(out) ? out : '';
+  }
+  function kvProfile(l) {
+    var first = l.first, last = l.last;
+    if (!first && l.name) { var parts = String(l.name).trim().split(/\s+/); first = parts.shift(); last = parts.join(' '); }
+    var a = { email: String(l.email).trim() };
+    if (first) a.first_name = first;
+    if (last) a.last_name = last;
+    a.properties = { 'Site language': l.lang === 'it' ? 'Italiano' : 'English' };
+    return a;
+  }
+  function kvPost(path, data, retry) {
+    return fetch('https://a.klaviyo.com/client/' + path + '?company_id=' + encodeURIComponent(KV.key), {
+      method: 'POST', mode: 'cors', credentials: 'omit',
+      headers: { 'content-type': 'application/vnd.api+json', accept: 'application/vnd.api+json', revision: '2026-07-15' },
+      body: JSON.stringify({ data: data })
+    }).then(function (r) { if (!r.ok && retry) return retry(); }).catch(function () { /* the store's email still has it */ });
+  }
+  function kvSubscribe(l, list, source) {
+    if (!list) return Promise.resolve();
+    var a = kvProfile(l);
+    a.subscriptions = { email: { marketing: { consent: 'SUBSCRIBED' } } };
+    return kvPost('subscriptions', {
+      type: 'subscription',
+      attributes: { custom_source: 'Website · ' + source, profile: { data: { type: 'profile', attributes: a } } },
+      relationships: { list: { data: { type: 'list', id: list } } }
+    });
+  }
+  function kvEvent(l) {
+    var props = {};
+    Object.keys(l.fields || {}).forEach(function (k) {
+      props[KV_FIELD[k] || k] = String(l.fields[k]).replace('Appuntamento virtuale nello showroom', 'Virtual showroom appointment').replace('(ora italiana)', '(Italian time)');
+    });
+    if (l.message) props.Message = l.message;
+    if (l.phone) props.Phone = l.phone;
+    var piece = l.handle && byHandle(l.handle);
+    if (l.handle) props.Piece = piece ? tr(piece.title) : l.handle;
+    if (piece) props.PieceURL = location.origin + productUrl(piece.handle);
+    props.Page = l.page || location.href;
+    var a = kvProfile(l), ph = kvPhone(l.phone);
+    if (ph) a.phone_number = ph;
+    var ev = function () {
+      return { type: 'event', attributes: { properties: props, metric: { data: { type: 'metric', attributes: { name: KV_METRIC[l.kind] } } }, profile: { data: { type: 'profile', attributes: a } } } };
+    };
+    // A number Klaviyo refuses would lose the whole activity: send it again without the number.
+    return kvPost('events', ev(), ph ? function () { delete a.phone_number; return kvPost('events', ev()); } : null);
+  }
+  function kvIdentify(l) {
+    try {
+      var k = window.klaviyo, a = kvProfile(l), p = { email: a.email };
+      if (a.first_name) p.first_name = a.first_name;
+      if (a.last_name) p.last_name = a.last_name;
+      if (k && typeof k.identify === 'function') k.identify(p);
+      else if (k && typeof k.push === 'function') k.push(['identify', p]);
+    } catch (e) { /* ignore */ }
+  }
+  function toKlaviyo(l) {
+    if (!KV.key || !isEmail(l.email)) return Promise.resolve();
+    kvIdentify(l);
+    var from = (l.fields && l.fields.Fonte) || l.kind;
+    if (l.kind === 'gold-circle') return kvSubscribe(l, KV_LISTS.gold, KV_SOURCE[from] || from);
+    if (!KV_METRIC[l.kind]) return Promise.resolve();
+    var jobs = [kvEvent(l)];
+    if (l.news) jobs.push(kvSubscribe(l, (l.kind === 'contact' ? KV_LISTS.contact : l.kind === 'appointment' ? KV_LISTS.appointments : '') || KV_LISTS.gold, KV_SOURCE[l.kind]));
+    return Promise.all(jobs);
+  }
+  // The Contact and Find your piece pages post Shopify's own form and come back with contact_posted=true:
+  // keep the request for that moment, then send it to Klaviyo.
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!KV.key || !f || !f.id || (f.id !== 'vn-contact-form' && f.id !== 'vn-styling-form')) return;
+    var v = function (n) { var el = f.elements['contact[' + n + ']']; return el ? String(el.value || '').trim() : ''; };
+    var news = f.elements['contact[News]'];
+    var lead = { kind: f.id === 'vn-contact-form' ? 'contact' : 'appointment', first: v('First name'), last: v('Surname'), email: v('email'), lang: lang, page: location.href.split('?')[0], news: !!(news && news.checked) };
+    if (lead.kind === 'contact') lead.message = v('body');
+    else {
+      lead.phone = (v('Country code').split(' ')[0] + ' ' + v('Phone')).trim();
+      lead.fields = { Type: 'Virtual showroom appointment', Day: v('Date'), Time: v('Time') + ' (Italian time)' };
+    }
+    try { window.sessionStorage.setItem('vn.kv.pending', JSON.stringify({ at: Date.now(), lead: lead })); } catch (err) { /* ignore */ }
+  });
+  (function () {
+    var raw = null;
+    try { raw = window.sessionStorage.getItem('vn.kv.pending'); } catch (e) { return; }
+    if (!raw) return;
+    var item = null;
+    try { item = JSON.parse(raw); } catch (e) { /* ignore */ }
+    var fresh = item && item.lead && Date.now() - item.at < 30 * 60 * 1000;
+    if (!fresh) { try { window.sessionStorage.removeItem('vn.kv.pending'); } catch (e) { /* ignore */ } return; }
+    if (!/[?&]contact_posted=true/.test(location.search)) return;
+    try { window.sessionStorage.removeItem('vn.kv.pending'); } catch (e) { /* ignore */ }
+    toKlaviyo(item.lead);
+  })();
 
   // Gold Circle sign-up (snippets/vn-signup-form.liquid).
   document.addEventListener('submit', function (e) {
@@ -897,7 +1048,7 @@
     if (!f.consent.checked) return fail(t('Serve il tuo consenso per risponderti.', 'We need your consent to reply.'));
     err.hidden = true;
     var btn = $('button[type="submit"]', f); btn.disabled = true;
-    deliverLead({ kind: 'contact', name: (f.first.value.trim() + ' ' + f.last.value.trim()).trim(), email: f.email.value.trim(), message: f.message.value.trim(), lang: lang })
+    deliverLead({ kind: 'contact', name: (f.first.value.trim() + ' ' + f.last.value.trim()).trim(), first: f.first.value.trim(), last: f.last.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(), lang: lang, news: !!(f.news && f.news.checked) })
       .then(function () { btn.disabled = false; f.hidden = true; $('[data-contact-intro]', cd).hidden = true; $('[data-done]', cd).hidden = false; });
   });
   document.addEventListener('submit', function (e) {
@@ -914,7 +1065,7 @@
     err.hidden = true;
     var btn = $('button[type="submit"]', f); btn.disabled = true;
     deliverLead({
-      kind: 'appointment', name: f.first.value.trim() + ' ' + f.last.value.trim(), email: f.email.value.trim(),
+      kind: 'appointment', name: f.first.value.trim() + ' ' + f.last.value.trim(), first: f.first.value.trim(), last: f.last.value.trim(), email: f.email.value.trim(), news: !!(f.news && f.news.checked),
       phone: f.code.value.split(' ')[0] + ' ' + f.phone.value.trim(), handle: f.piece.value || undefined, lang: lang,
       fields: { Tipo: 'Appuntamento virtuale nello showroom', Giorno: f.date.value, Ora: f.time.value + ' (ora italiana)' }
     }).then(function () {
@@ -1224,7 +1375,7 @@
     document.addEventListener('keydown', function (e) {
       var tg = e.target;
       if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
-      if ($$('[data-vn-menu],[data-vn-cart],[data-vn-popup]').some(function (el) { return !el.hidden; })) return;
+      if ($$('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-popup]').some(function (el) { return !el.hidden; })) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); lbTurn(1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); lbTurn(-1); }
     });

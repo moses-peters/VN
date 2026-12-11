@@ -1,0 +1,34 @@
+{%- comment -%}no-prelude A full-width horizontal photo. img / img_m: photos chosen in the theme editor for computers
+(horizontal) and phones (upright, optional: without it phones show the computer photo cropped around its focal point).
+When img is empty, n is a built-in 16:9 crop around the bag (assets vn-hz-<n>-1280/1920/2560.jpg, upright phone crop
+vn-hz-<n>-m-750/1170.jpg). The frame sets the size.
+render 'vn-band', img: settings.os_2, img_m: settings.os_2m, n: '17163', alt: alt, eager: false {%- endcomment -%}
+{%- liquid
+  assign a = alt
+  if img != blank and img.alt != blank
+    assign a = img.alt
+  endif
+-%}
+<picture>
+  {%- if img_m != blank -%}
+    {%- assign fpm = img_m.presentation.focal_point | default: '50% 50%' -%}
+    <source media="(max-width: 767px)" srcset="{{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1170 }} 1170w, {{ img_m | image_url: width: 1500 }} 1500w" sizes="100vw">
+  {%- elsif img == blank -%}
+    {%- liquid
+      assign m1 = 'vn-hz-' | append: n | append: '-m-750.jpg' | asset_url
+      assign m2 = 'vn-hz-' | append: n | append: '-m-1170.jpg' | asset_url
+    -%}
+    <source media="(max-width: 767px)" srcset="{{ m1 }} 750w, {{ m2 }} 1170w" sizes="100vw">
+  {%- endif -%}
+  {%- if img != blank -%}
+    {%- assign fp = img.presentation.focal_point | default: '50% 50%' -%}
+    <img src="{{ img | image_url: width: 1920 }}" srcset="{{ img | image_url: width: 1280 }} 1280w, {{ img | image_url: width: 1920 }} 1920w, {{ img | image_url: width: 2560 }} 2560w, {{ img | image_url: width: 3200 }} 3200w" sizes="100vw" width="{{ img.width }}" height="{{ img.height }}" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover" style="--fp: {{ fp }};{% if img_m != blank %} --fpm: {{ fpm }};{% endif %}" decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  {%- else -%}
+    {%- liquid
+      assign d1 = 'vn-hz-' | append: n | append: '-1280.jpg' | asset_url
+      assign d2 = 'vn-hz-' | append: n | append: '-1920.jpg' | asset_url
+      assign d3 = 'vn-hz-' | append: n | append: '-2560.jpg' | asset_url
+    -%}
+    <img src="{{ d2 }}" srcset="{{ d1 }} 1280w, {{ d2 }} 1920w, {{ d3 }} 2560w" sizes="100vw" width="1920" height="1080" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover"{% if img_m != blank %} style="--fpm: {{ fpm }};"{% endif %} decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  {%- endif -%}
+</picture>

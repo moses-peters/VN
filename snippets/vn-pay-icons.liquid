@@ -1,0 +1,9 @@
+{%- comment -%}no-prelude The payment methods the store accepts (Settings → Payments), drawn by Shopify, in grey to suit the page.
+render 'vn-pay-icons', class: 'justify-center' {%- endcomment -%}
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <ul class="flex flex-wrap items-center gap-1.5 {{ class }}" aria-label="{{ 'vn.s.s66f62fea3f_html' | t | escape }}">
+    {%- for type in shop.enabled_payment_types -%}
+      <li class="opacity-75 grayscale">{{ type | payment_type_svg_tag: class: 'block h-[1.375rem] w-auto' }}</li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

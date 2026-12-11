@@ -1,4 +1,5 @@
-{%- comment -%} Homepage: Gioda Medium and Gioda Maxi side by side (one after the other on a phone), the only photos with words and links. {%- endcomment -%}
+{%- comment -%} Homepage: Gioda Medium and Gioda Maxi side by side (one after the other on a phone), the only photos with
+words and links. Both photos can be changed in the theme editor (this section's settings). {%- endcomment -%}
 {%- liquid
   assign shop_url = routes.all_products_collection_url
   assign alt_medium = 'vn.s.sb4ce554db7_html' | t
@@ -14,16 +15,22 @@
         assign n = '16977'
         assign alt = alt_medium
         assign cta = cta_medium
+        assign img = section.settings.image_medium
       else
         assign line = 'Gioda Maxi'
         assign n = '17114'
         assign alt = alt_maxi
         assign cta = cta_maxi
+        assign img = section.settings.image_maxi
       endif
     -%}
     <div data-hp-half data-tone="dark" class="relative h-[100svh] min-h-[540px] overflow-hidden text-ivory md:h-full md:min-h-0">
       <a href="{{ shop_url }}?line={{ line | url_encode }}" class="absolute inset-0 block" tabindex="-1" aria-hidden="true">
-        {% render 'vn-hp-img', n: n, alt: alt %}
+        {%- if img != blank -%}
+          {% render 'vn-pic', img: img, n: n, alt: alt, sizes: '(min-width: 768px) 50vw, 100vw', eager: true %}
+        {%- else -%}
+          {% render 'vn-hp-img', n: n, alt: alt %}
+        {%- endif -%}
       </a>
       <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/45 to-transparent"></div>
@@ -35,5 +42,13 @@
   {%- endfor -%}
 </section>
 {% schema %}
-{ "name": "Gioda Medium and Maxi", "settings": [], "presets": [{ "name": "Gioda Medium and Maxi" }] }
+{
+  "name": "Gioda Medium and Maxi",
+  "settings": [
+    { "type": "paragraph", "content": "Leave a photo empty to keep the built-in one. Set its focal point on the bag." },
+    { "type": "image_picker", "id": "image_medium", "label": "Gioda Medium photo (left)" },
+    { "type": "image_picker", "id": "image_maxi", "label": "Gioda Maxi photo (right)" }
+  ],
+  "presets": [{ "name": "Gioda Medium and Maxi" }]
+}
 {% endschema %}

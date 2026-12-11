@@ -22,9 +22,7 @@
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
     {%- endif -%}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500&display=swap">
+    {%- render 'vn-fonts' -%}
     {{ 'vn.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
     <script type="application/ld+json">
@@ -70,11 +68,20 @@
         shop: {{ shop.url | json }},
         template: {{ template.name | json }},
         suffix: {{ template.suffix | json }},
+        searchUrl: {{ routes.search_url | json }},
         email: {{ settings.vn_email | json }},
         whatsapp: {{ settings.vn_whatsapp | json }},
         instagram: {{ settings.vn_instagram | json }},
         privacy: {{ settings.vn_privacy | json }},
         internationalShipping: {{ settings.vn_international_shipping | json }},
+        klaviyo: {
+          key: {{ settings.klaviyo_key | strip | json }},
+          lists: {
+            gold: {{ settings.klaviyo_list_gold | strip | json }},
+            contact: {{ settings.klaviyo_list_contact | strip | json }},
+            appointments: {{ settings.klaviyo_list_appointments | strip | json }}
+          }
+        },
         pages: {
           shop: {{ root | append: 'collections/all' | json }},
           product: {{ root | append: 'products/' | json }},

@@ -1,0 +1,13 @@
+{%- comment -%}no-prelude One photo filling its frame (the frame sets the size: relative, with an aspect ratio or a height).
+img: a photo chosen in the theme editor (Theme settings → Photos …, or a section's photo setting); it keeps the focal
+point set in Shopify. When img is empty, n is the built-in photo: a shoot number, 'hz-<n>' or a mood key (vn-photo).
+render 'vn-pic', img: settings.os_1, n: '17009', alt: alt, sizes: '(min-width: 768px) 50vw, 100vw', eager: false {%- endcomment -%}
+{%- if img != blank -%}
+  {%- liquid
+    assign a = img.alt | default: alt
+    assign fp = img.presentation.focal_point | default: '50% 50%'
+  -%}
+  <img src="{{ img | image_url: width: 1300 }}" srcset="{{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 900 }} 900w, {{ img | image_url: width: 1300 }} 1300w, {{ img | image_url: width: 1800 }} 1800w, {{ img | image_url: width: 2400 }} 2400w" sizes="{{ sizes | default: '50vw' }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ a | escape }}" class="absolute inset-0 h-full w-full object-cover" style="object-position: {{ fp }}" decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+{%- else -%}
+  {% render 'vn-photo', n: n, alt: alt, sizes: sizes, eager: eager %}
+{%- endif -%}

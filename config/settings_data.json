@@ -5,7 +5,8 @@
     "vn_phone": "+39 320 171 0290",
     "vn_instagram": "https://www.instagram.com/villaniccolai_brand/",
     "vn_privacy": "https://villaniccolaibrand.com/policies/privacy-policy",
-    "vn_international_shipping": false
+    "vn_international_shipping": false,
+    "vn_font": "cabin_n4"
   },
   "presets": {}
 }

@@ -219,6 +219,7 @@
               <button type="button" data-vn-wish="{{ h }}" data-with-label class="inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'heart', class: 'h-[1.05rem] w-[1.05rem] transition', stroke: 1.25 %}<span class="eyebrow" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
               <a href="{{ ask }}" target="_blank" rel="noopener noreferrer" class="eyebrow inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4', stroke: 1.25 %} {{ 'vn.s.s48bd3d6993_html' | t }}</a>
             </div>
+            {% render 'vn-pay-icons', class: 'pt-2' %}
             <p class="pt-1 text-xs text-stone" role="status" data-added hidden>{{ 'vn.s.s930d327357_html' | t }}</p>
           </div>
         {%- else -%}

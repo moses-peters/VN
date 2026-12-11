@@ -58,12 +58,35 @@ dark photos, black over light photos, a white bar with black logo and text over 
 {%- endif -%}
 <header data-vn-header{% if template.name == 'index' %} data-hp-header{% endif %} class="border-b transition-colors duration-300 {{ head_class }}">
   <div class="relative flex h-14 items-center justify-between px-4 md:h-16 md:px-8">
-    <div class="flex items-center gap-6">
+    <div class="flex items-center gap-6 self-stretch">
       <button type="button" class="-ml-1.5 p-1.5 xl:hidden" aria-label="{{ 'vn.s.s2c77648763_html' | t | escape }}" aria-expanded="false" data-vn-menu-open>
         {% render 'vn-icon', name: 'menu', class: 'h-5 w-5', stroke: 1.25 %}
       </button>
-      <nav class="hidden items-center gap-6 text-[0.6875rem] font-medium uppercase tracking-[0.1em] xl:flex" aria-label="{{ 'vn.s.s954a46ea31_html' | t | escape }}">
-        <a href="{{ shop_url }}" class="link-underline"{% if template.name == 'collection' or template.name == 'product' %} aria-current="page"{% endif %}>Shop</a>
+      <nav class="hidden items-center gap-6 self-stretch text-[0.6875rem] font-medium uppercase tracking-[0.1em] xl:flex" aria-label="{{ 'vn.s.s954a46ea31_html' | t | escape }}">
+        <div class="vn-mega flex h-full items-center">
+          <a href="{{ shop_url }}" class="link-underline" aria-haspopup="true"{% if template.name == 'collection' or template.name == 'product' %} aria-current="page"{% endif %}>Shop</a>
+          {%- comment -%} The Shop menu: the lines, the other ways in, and one photo (Theme settings → Photos · Menu). {%- endcomment -%}
+          <div class="vn-mega-panel absolute inset-x-0 top-full z-10 border-b border-border bg-ivory text-ink" data-vn-header-skip>
+            <div class="grid grid-cols-12 gap-x-8 px-8 pb-10 pt-9">
+              <ul class="col-span-2 space-y-3.5">
+                <li><a href="{{ shop_url }}" class="link-underline">{{ 'vn.s.s0cd4716efe_html' | t }}</a></li>
+                {%- for line in lines -%}
+                  <li><a href="{{ shop_url }}?line={{ line | url_encode }}" class="link-underline">{%- assign k = 'line.' | append: line | append: '.anchor' -%}{% render 'vn-cat', k: k %}</a></li>
+                {%- endfor -%}
+              </ul>
+              <ul class="col-span-3 space-y-3.5">
+                <li><a href="{{ root }}pages/lookbook" class="link-underline">Lookbook</a></li>
+                <li><a href="{{ root }}pages/{{ find_h }}" class="link-underline">{{ 'vn.s.s226496377a_html' | t }}</a></li>
+                <li><a href="{{ root }}pages/{{ gold_handle }}" class="link-underline">{{ 'vn.s.s4528ca72c2_html' | t }}</a></li>
+                <li><a href="{{ root }}pages/{{ about_h }}" class="link-underline">{{ 'vn.s.s4209a6d199_html' | t }}</a></li>
+              </ul>
+              {%- assign menu_link = settings.menu_photo_link | default: shop_url -%}
+              <a href="{{ menu_link }}" class="relative col-span-5 col-start-8 block aspect-[16/9] overflow-hidden bg-tile" aria-label="{{ 'vn.s.sc1afcf41f2_html' | t | escape }}" tabindex="-1">
+                {% render 'vn-pic', img: settings.menu_photo, n: 'hz-17162', alt: '', sizes: '40vw' %}
+              </a>
+            </div>
+          </div>
+        </div>
         <a href="{{ root }}pages/lookbook" class="link-underline"{% if ph == 'lookbook' or template.suffix == 'lookbook' %} aria-current="page"{% endif %}>Lookbook</a>
         <a href="{{ root }}pages/{{ about_h }}" class="link-underline"{% if ph == about_h or template.suffix == 'our-story' %} aria-current="page"{% endif %}>{{ 'vn.s.s4209a6d199_html' | t }}</a>
       </nav>
@@ -75,6 +98,14 @@ dark photos, black over light photos, a white bar with black logo and text over 
       <a href="{{ root }}pages/{{ gold_handle }}" class="link-underline hidden xl:inline"{% if ph == gold_handle or template.suffix == 'gold-circle' %} aria-current="page"{% endif %}>{{ 'vn.s.s4528ca72c2_html' | t }}</a>
       <a href="{{ root }}pages/{{ contact_h }}" class="link-underline hidden xl:inline"{% if ph == contact_h or template.suffix == 'contact' %} aria-current="page"{% endif %}>{{ 'vn.s.s39633dcb8c_html' | t }}</a>
       {% render 'vn-lang-switch', class: 'hidden md:flex', en: en %}
+      <button type="button" class="p-1" aria-label="{{ 'vn.s.s103e02959a_html' | t | escape }}" data-vn-search-open>
+        {% render 'vn-icon', name: 'search', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+      </button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="hidden p-1 sm:flex" aria-label="{% if customer %}{{ 'vn.s.s5a50858a75_html' | t | escape }}{% else %}{{ 'vn.s.sc3d289ec84_html' | t | escape }}{% endif %}">
+          {% render 'vn-icon', name: 'user', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
+        </a>
+      {%- endif -%}
       <a href="{{ root }}pages/saved" class="relative hidden items-center gap-1 p-1 sm:flex" data-vn-saved-link data-label-it="Preferiti, " data-label-en="Saved pieces, " aria-label="{{ 'vn.s.s4a8c1dd74d_html' | t | escape }}">
         {% render 'vn-icon', name: 'heart', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
         <span class="text-[0.6875rem] tabular-nums" data-vn-saved-count hidden></span>
@@ -111,6 +142,10 @@ dark photos, black over light photos, a white bar with black logo and text over 
         <li><a href="{{ root }}pages/{{ gold_handle }}" class="font-display text-2xl">{{ 'vn.s.s4528ca72c2_html' | t }}</a></li>
       </ul>
       <ul class="mt-9 space-y-3 border-t border-border pt-9 text-sm">
+        <li><button type="button" class="inline-flex items-center gap-2" data-vn-search-open>{% render 'vn-icon', name: 'search', class: 'h-4 w-4', stroke: 1.25 %}{{ 'vn.s.s103e02959a_html' | t }}</button></li>
+        {%- if shop.customer_accounts_enabled -%}
+          <li><a href="{{ routes.account_url }}">{% if customer %}{{ 'vn.s.s5a50858a75_html' | t }}{% else %}{{ 'vn.s.sc3d289ec84_html' | t }}{% endif %}</a></li>
+        {%- endif -%}
         <li><a href="{{ root }}pages/saved">{{ 'vn.s.s419a786def_html' | t }}<span data-vn-saved-paren></span></a></li>
         <li><a href="{{ root }}pages/{{ contact_h }}">{{ 'vn.s.s7aa480922a_html' | t }}</a></li>
         <li><a href="{{ root }}pages/{{ returns_h }}">{{ 'vn.s.s5b1124eec2_html' | t }}</a></li>
@@ -122,6 +157,29 @@ dark photos, black over light photos, a white bar with black logo and text over 
       {% render 'vn-lang-switch', en: en %}
     </div>
   </aside>
+</div>
+
+{%- comment -%} Search: pieces appear as you type; Enter opens Shopify's search page. {%- endcomment -%}
+<div class="fixed inset-0 z-[62]" role="dialog" aria-modal="true" aria-label="{{ 'vn.s.s103e02959a_html' | t | escape }}" data-vn-search hidden>
+  <button type="button" tabindex="-1" aria-hidden="true" class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></button>
+  <div class="animate-from-top absolute inset-x-0 top-0 max-h-full overflow-y-auto bg-ivory text-ink">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="flex h-14 items-center gap-3 border-b border-border px-4 md:h-16 md:px-8">
+      {% render 'vn-icon', name: 'search', class: 'h-[1.15rem] w-[1.15rem] shrink-0', stroke: 1.25 %}
+      <input type="search" name="q" autocomplete="off" enterkeyhint="search" class="min-w-0 flex-1 border-0 bg-transparent py-2 text-[0.9375rem] outline-none placeholder:text-stone" placeholder="{{ 'vn.s.s66a5a24005_html' | t | escape }}" aria-label="{{ 'vn.s.s103e02959a_html' | t | escape }}" data-vn-search-input data-vn-focus>
+      <input type="hidden" name="type" value="product">
+      <button type="button" class="-mr-1.5 p-1.5" aria-label="{{ 'vn.s.sc5fe2601c1_html' | t | escape }}" data-vn-close>{% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}</button>
+    </form>
+    <div class="px-4 pb-10 pt-7 md:px-8">
+      <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[0.6875rem] font-medium uppercase tracking-[0.1em]" data-vn-search-hints>
+        <li><a href="{{ shop_url }}" class="link-underline">{{ 'vn.s.s0cd4716efe_html' | t }}</a></li>
+        {%- for line in lines -%}
+          <li><a href="{{ shop_url }}?line={{ line | url_encode }}" class="link-underline">{%- assign k = 'line.' | append: line | append: '.anchor' -%}{% render 'vn-cat', k: k %}</a></li>
+        {%- endfor -%}
+        <li><a href="{{ root }}pages/{{ find_h }}" class="link-underline">{{ 'vn.s.s226496377a_html' | t }}</a></li>
+      </ul>
+      <div data-vn-search-results hidden></div>
+    </div>
+  </div>
 </div>
 
 {% schema %}
