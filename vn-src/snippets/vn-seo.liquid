@@ -36,18 +36,18 @@
       assign t = ⟪Pagina non trovata‖Page not found⟫
     when 'page'
       case page.handle
-        when 'our-story'
+        when 'our-story', 'about-us'
           assign t = ⟪Chi siamo: Villa Niccolai, tra Milano e la Toscana‖About Villa Niccolai: designed in Milan, made in Tuscany⟫
-          assign d = ⟪Villa Niccolai: borse disegnate a Milano e fatte a mano in Toscana, dove la moda incontra l'interior design. Stoffe rare come il broccato di San Leucio, la tela di ginestra e il tessuto paracadute.‖Villa Niccolai: bags designed in Milan and handmade in Tuscany, where fashion meets interior design. Rare fabrics such as San Leucio brocade, broom canvas and parachute fabric.⟫
+          assign d = ⟪Villa Niccolai è un brand di accessori dal design innovativo e lusso anticonvenzionale, disegnato a Milano e prodotto a mano in Toscana. Tutti pezzi unici.‖Villa Niccolai is an accessories brand of innovative design and unconventional luxury, designed in Milan and handmade in Tuscany. Every piece is one of a kind.⟫
           assign exact = true
-          assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0659.jpg?v=1779209550'
-        when 'gold-circle'
+          assign image = 'vn-os-17036-1080.jpg' | asset_url | prepend: 'https:'
+        when 'gold-circle', 'golden-circle', 'the-gold-circle', 'the-golden-circle', 'cerchio-doro', 'il-cerchio-doro', 'cerchio-d-oro', 'il-cerchio-d-oro', 'circolo-doro'
           assign t = ⟪Il Cerchio d'Oro: i nuovi pezzi 48 ore prima‖The Gold Circle: new pieces 48 hours early⟫
           assign d = ⟪Il Cerchio d'Oro ti mostra le nuove borse Villa Niccolai 48 ore prima del sito, con l'invito agli appuntamenti privati a Milano. Gratuito, una o due lettere al mese.‖The Gold Circle shows you new Villa Niccolai bags 48 hours before the site, with an invitation to private appointments in Milan. Free, one or two letters a month.⟫
           assign image = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17026.jpg?v=1793963354'
-        when 'find-your-piece'
-          assign t = ⟪Trova il tuo pezzo: borse simili disponibili‖Find your piece: similar bags in stock⟫
-          assign d = ⟪Scegli forma, materiale, colori e budget: ti mostriamo subito le borse Villa Niccolai disponibili più vicine. Se non c'è, l'atelier la realizza per te.‖Choose shape, material, colours and budget to see the closest Villa Niccolai bags in stock right away. If it is not there yet, the atelier makes it for you.⟫
+        when 'find-your-piece', 'trova-il-tuo-pezzo', 'personal-styling', 'personal-shopping', 'virtual-appointment', 'book-an-appointment', 'appointment', 'styling'
+          assign t = ⟪Trova il tuo pezzo: appuntamento virtuale nello showroom‖Find your piece: a virtual appointment in our showroom⟫
+          assign d = ⟪Prenota un appuntamento virtuale nello showroom Villa Niccolai: in videochiamata ti mostriamo i pezzi dal vivo e ti aiutiamo a scegliere.‖Book a virtual appointment in the Villa Niccolai showroom: on a video call we show you the pieces live and help you choose.⟫
         when 'lookbook'
           assign t = ⟪Lookbook: le borse Villa Niccolai, una per una‖Lookbook: Villa Niccolai bags, one by one⟫
           assign d = ⟪Sfoglia le borse Villa Niccolai una per una: Gioda Maxi, Gioda Medium, Domenica e la pochette Beatrice, fatte a mano in Toscana. Disponibilità in tempo reale.‖Swipe through Villa Niccolai bags one by one: the Gioda Maxi, Gioda Medium, Domenica and the Beatrice clutch, handmade in Tuscany. Live availability.⟫

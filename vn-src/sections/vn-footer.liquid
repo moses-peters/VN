@@ -1,37 +1,62 @@
 {%- liquid
-  assign shop_url = routes.all_products_collection_url
-  assign wa_hello = ⟪Buongiorno Villa Niccolai, ‖Hello Villa Niccolai, ⟫
-  assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
-  assign col_ul = 'mt-5 space-y-3 text-[0.8125rem] text-stone [&_a:hover]:text-ink [&_a]:transition-colors'
+  assign gold_handles = 'gold-circle|golden-circle|the-gold-circle|the-golden-circle|cerchio-doro|il-cerchio-doro|cerchio-d-oro|il-cerchio-d-oro|circolo-doro' | split: '|'
+  assign on_gold = false
+  if template.name == 'page' and gold_handles contains page.handle or template.suffix == 'gold-circle'
+    assign on_gold = true
+  endif
 -%}
-{%- if template.name == 'index' -%}
-<footer class="snap-end border-t border-border bg-ivory text-ink" data-vn-footer>
+{%- comment -%} Page links follow the handle each page really has (snippet vn-handle). {%- endcomment -%}
+{%- capture about_h -%}{% render 'vn-handle', list: 'about-us,our-story,chi-siamo' %}{%- endcapture -%}
+{%- capture press_h -%}{% render 'vn-handle', list: 'press,stampa,rassegna-stampa' %}{%- endcapture -%}
+{%- capture returns_h -%}{% render 'vn-handle', list: 'shipping-returns,withdrawal-from-contract-returns,withdrawal-from-contract,withdrawal,recesso-dal-contratto-resi,recesso,diritto-di-recesso,returns,resi' %}{%- endcapture -%}
+{%- liquid
+  assign cookie_handles = 'cookie-policy|cookies|cookie' | split: '|'
+  assign col_ul = 'mt-5 space-y-3 normal-case tracking-normal text-[0.8125rem] text-stone [&_a:hover]:text-ink [&_button:hover]:text-ink [&_a]:transition-colors [&_button]:transition-colors'
+  assign cookie_url = root | append: 'policies/privacy-policy'
+  for x in cookie_handles
+    if pages[x].handle != blank
+      assign cookie_url = root | append: 'pages/' | append: x
+      break
+    endif
+  endfor
+-%}
+{%- comment -%} One footer on every page (the YSL-style one made for the homepage, Dec 2026). {%- endcomment -%}
+<footer class="border-t border-border bg-ivory text-ink" data-vn-footer>
   <div class="grid gap-10 px-4 py-12 text-[0.6875rem] uppercase tracking-[0.1em] md:grid-cols-12 md:px-8 md:py-16">
+    {%- comment -%} The Gold Circle page has its own sign-up, so the footer leaves it out there. {%- endcomment -%}
     <div class="md:col-span-5">
+      {%- unless on_gold -%}
       <p class="font-medium">⟦Iscriviti al Cerchio d'Oro‖Join the Gold Circle⟧</p>
       <div class="mt-5 max-w-sm normal-case tracking-normal">
         {% render 'vn-signup-form', source: 'footer', compact: true %}
       </div>
+      {%- endunless -%}
+    </div>
+    <div class="md:col-span-2">
+      <p class="font-medium">⟦Servizio clienti‖Client service⟧</p>
+      <ul class="{{ col_ul }}">
+        <li><a href="{{ root }}pages/{{ about_h }}">⟦Chi siamo‖About us⟧</a></li>
+        <li><a href="{{ root }}pages/{{ press_h }}">⟦Stampa‖Press⟧</a></li>
+      </ul>
     </div>
     <div class="md:col-span-3">
-      <p class="font-medium">⟦Servizio clienti‖Client service⟧</p>
-      <ul class="mt-5 space-y-3 text-stone [&_a:hover]:text-ink [&_a]:transition-colors">
-        <li><a href="{{ root }}pages/contact">⟦Contatti e appuntamenti‖Contact & appointments⟧</a></li>
-        <li><a href="{{ root }}pages/shipping-returns">⟦Spedizioni e resi‖Shipping & returns⟧</a></li>
-        <li><a href="{{ root }}pages/faq">⟦Domande frequenti‖FAQ⟧</a></li>
-        <li><a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hello | url_encode }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-      </ul>
-    </div>
-    <div class="md:col-span-2">
       <p class="font-medium">⟦Area legale‖Legal⟧</p>
-      <ul class="mt-5 space-y-3 text-stone [&_a:hover]:text-ink [&_a]:transition-colors">
-        <li><a href="{{ settings.vn_privacy }}" target="_blank" rel="noopener noreferrer">⟦Informativa sulla privacy‖Privacy policy⟧</a></li>
-        <li><a href="{{ root }}pages/shipping-returns">⟦Condizioni di vendita‖Terms of sale⟧</a></li>
+      <ul class="{{ col_ul }}">
+        <li><a href="{{ root }}policies/terms-of-service">⟦Condizioni di vendita‖Terms of Sale⟧</a></li>
+        <li><a href="{{ root }}policies/refund-policy">⟦Politica di reso e rimborso‖Returns and Refund Policy⟧</a></li>
+        <li><a href="{{ root }}pages/{{ returns_h }}">⟦Recesso dal contratto - Resi‖Withdrawal from contract - Returns⟧</a></li>
+        <li><a href="{{ root }}policies/shipping-policy">⟦Politica di spedizione‖Shipping Policy⟧</a></li>
+        <li><a href="{{ root }}policies/privacy-policy">⟦Informativa sulla privacy‖Privacy Policy⟧</a></li>
+        <li><a href="{{ cookie_url }}">⟦Cookie policy‖Cookie Policy⟧</a></li>
+        <li><button type="button" class="text-left" data-vn-cookie-settings>⟦Impostazioni cookie‖Cookie Settings⟧</button></li>
+        <li><a href="{{ root }}policies/legal-notice">⟦Note legali‖Legal Notice⟧</a></li>
       </ul>
     </div>
     <div class="md:col-span-2">
-      <p class="font-medium">⟦Seguici‖Follow us⟧</p>
-      <ul class="mt-5 space-y-3 text-stone [&_a:hover]:text-ink [&_a]:transition-colors">
+      <p class="font-medium">⟦Contattaci‖Contact us⟧</p>
+      <ul class="{{ col_ul }}">
+        <li><button type="button" class="text-left" data-vn-contact-open>⟦Scrivici‖Get in touch⟧</button></li>
+        <li><button type="button" class="text-left" data-vn-book-open="">⟦Parla con una stylist‖Talk to a stylist⟧</button></li>
         <li><a href="{{ settings.vn_instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
       </ul>
     </div>
@@ -44,72 +69,7 @@
     <p class="text-stone">© {{ 'now' | date: '%Y' }} Villa Niccolai{% if settings.vn_vat != blank %} · P.IVA {{ settings.vn_vat }}{% endif %}</p>
   </div>
 </footer>
-{%- else -%}
-<footer class="border-t border-border bg-ivory text-ink" data-vn-footer>
-  <div class="wrap">
-    <div class="grid gap-14 py-14 md:py-20 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <p class="eyebrow">⟦Il Cerchio d'Oro‖The Gold Circle⟧</p>
-        <p class="mt-4 max-w-sm font-display text-2xl leading-tight">⟦I nuovi pezzi, 48 ore prima che arrivino sul sito.‖New pieces, 48 hours before they reach the site.⟧</p>
-        <div class="mt-6 max-w-sm">
-          {% render 'vn-signup-form', source: 'footer', compact: true %}
-        </div>
-      </div>
-      <div class="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:col-span-7 lg:col-start-6">
-        <div>
-          <p class="eyebrow">⟦Collezione‖Collection⟧</p>
-          <ul class="{{ col_ul }}">
-            <li><a href="{{ shop_url }}">⟦Tutte le borse‖All bags⟧</a></li>
-            {%- for line in lines -%}
-              {%- assign k = 'line.' | append: line | append: '.anchor' -%}
-              <li><a href="{{ shop_url }}?line={{ line | url_encode }}">{% render 'vn-cat', k: k %}</a></li>
-            {%- endfor -%}
-            <li><a href="{{ root }}pages/lookbook">Lookbook</a></li>
-            <li><a href="{{ root }}pages/find-your-piece">⟦Trova il tuo pezzo‖Find your piece⟧</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="eyebrow">Villa Niccolai</p>
-          <ul class="{{ col_ul }}">
-            <li><a href="{{ root }}pages/our-story">⟦La storia‖Our story⟧</a></li>
-            <li><a href="{{ root }}pages/gold-circle">⟦Il Cerchio d'Oro‖The Gold Circle⟧</a></li>
-            <li><a href="{{ root }}pages/saved">⟦Preferiti‖Saved pieces⟧</a></li>
-            <li><a href="https://wumagazine.com/2026/10/28/villa-niccolai-il-brand-di-lusso-non-convenzional/" target="_blank" rel="noopener noreferrer">⟦Stampa‖Press⟧</a></li>
-            <li><a href="{{ settings.vn_instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="eyebrow">⟦Assistenza‖Client service⟧</p>
-          <ul class="{{ col_ul }}">
-            <li><a href="{{ root }}pages/contact">⟦Contatti e appuntamenti‖Contact & appointments⟧</a></li>
-            <li><a href="{{ root }}pages/shipping-returns">⟦Spedizioni e resi‖Shipping & returns⟧</a></li>
-            <li><a href="{{ root }}pages/faq">⟦Domande frequenti‖FAQ⟧</a></li>
-            <li><a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hello | url_encode }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-            <li><a href="mailto:{{ settings.vn_email }}" class="break-all">{{ settings.vn_email }}</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="flex flex-col gap-6 border-t border-border py-7 text-[0.6875rem] text-stone lg:flex-row lg:items-center lg:justify-between">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-        {% render 'vn-logo', class: 'text-[0.75rem] text-ink' %}
-        <p>
-          © {{ 'now' | date: '%Y' }} Villa Niccolai{% if settings.vn_vat != blank %} · P.IVA {{ settings.vn_vat }}{% endif %} ·
-          <a href="{{ settings.vn_privacy }}" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:text-ink hover:underline">⟦Informativa sulla privacy‖Privacy policy⟧</a>
-          · ⟦Foto di Gianluca Pezzato‖Photography by Gianluca Pezzato⟧
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-        {% render 'vn-lang-switch', class: 'text-ink' %}
-        <ul class="flex flex-wrap items-center gap-x-3 gap-y-1" aria-label="{{ ⟪Pagamenti accettati‖Accepted payments⟫ }}">
-          <li>Visa</li><li>Mastercard</li><li>Maestro</li><li>American Express</li><li>UnionPay</li>
-          <li>· ⟦Pagamento sicuro Shopify‖Secure Shopify checkout⟧</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</footer>
-{%- endif -%}
+
 
 {% schema %}
 {

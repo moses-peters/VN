@@ -1,37 +1,30 @@
+{%- comment -%} The Gold Circle (sign up for news and to see each new piece 48 hours before it goes live). One text size,
+no titles. Colours of the Lovable demo: white, near-black, grey tiles. Photos: 1 Nov 2026 shoot (WEB_OK). {%- endcomment -%}
 {%- liquid
-  assign eyebrow = ⟪Gratuito · Una o due lettere al mese‖Free · One or two letters a month⟫
-  assign title = ⟪Il Cerchio d'Oro‖The Gold Circle⟫
-  assign intro = ⟪Ogni nuova borsa nasce da una stoffa che non tornerà. Il Cerchio d'Oro è il modo in cui le nostre clienti e i nostri clienti la vedono per primi.‖Every new bag is born from a fabric that will not come back. The Gold Circle is how our clients see it first.⟫
+  assign alt_open = ⟪Una pochette ad arco in pitone su una sedia in velluto dorato‖An arched python clutch on a gold velvet chair⟫
+  assign alt_1 = ⟪Gioda Maxi con stampa equestre su un divano in damasco dorato‖Gioda Maxi with an equestrian print on a gold damask sofa⟫
+  assign alt_2 = ⟪Una borsa rossa lucida su una poltrona in velluto dorato‖A glossy red bag on a gold velvet armchair⟫
+  assign alt_3 = ⟪Una borsa verde appoggiata a una sedia antica‖A green bag resting on an antique chair⟫
+  assign alt_4 = ⟪Una borsa in montone riccio blu su una poltrona a righe e fiori‖A navy curly shearling bag on a striped floral armchair⟫
 -%}
-{% render 'vn-page-hero', image: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17026.jpg?v=1793963354', eyebrow: eyebrow, title: title, intro: intro %}
-
-<section class="wrap grid gap-14 py-16 md:grid-cols-12 md:gap-10 md:py-24">
-  <ul class="divide-y divide-border border-y border-border md:col-span-6">
-    <li class="py-6"><p class="eyebrow">⟦48 ore prima‖48 hours early⟧</p><p class="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-stone">⟦Ogni nuovo pezzo arriva a te due giorni prima di comparire sul sito. Rispondi alla lettera per riservarlo.‖Every new piece reaches you two days before it appears on the site. Reply to the letter to reserve it.⟧</p></li>
-    <li class="py-6"><p class="eyebrow">⟦Appuntamenti privati‖Private appointments⟧</p><p class="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-stone">⟦A Milano, per vedere e provare i pezzi con calma, con qualcuno dell'atelier.‖In Milan, to see and try the pieces at your own pace, with someone from the atelier.⟧</p></li>
-    <li class="py-6"><p class="eyebrow">⟦Una persona, non un call center‖A person, not a call centre⟧</p><p class="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-stone">⟦Ti risponde l'atelier, su WhatsApp o via email, e ricorda i tuoi gusti.‖The atelier answers you on WhatsApp or by email, and remembers what you like.⟧</p></li>
-    <li class="py-6"><p class="eyebrow">⟦Poche lettere, solo belle‖Few letters, only good ones⟧</p><p class="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-stone">⟦Una o due al mese, mai di più. Ti cancelli con un clic.‖One or two a month, never more. Leave with one click.⟧</p></li>
-  </ul>
-  <div class="md:col-span-5 md:col-start-8">
-    <div class="border border-ink p-6 sm:p-8 md:sticky md:top-24 md:p-10">
-      <p class="font-display text-3xl">⟦Entra nel Cerchio‖Join the Circle⟧</p>
-      <p class="mt-2 text-sm text-stone">⟦Gratuito. Ti cancelli quando vuoi.‖Free. Leave whenever you like.⟧</p>
-      <div class="mt-7">{% render 'vn-signup-form', source: 'gold-circle-page' %}</div>
+<div class="bg-ivory text-ink">
+  <section class="grid md:min-h-[calc(100svh-4rem)] md:grid-cols-2">
+    <div class="relative h-[62svh] min-h-[380px] overflow-hidden bg-ink md:h-auto md:min-h-0" data-tone="dark">
+      {% render 'vn-hp-img', n: '17069', alt: alt_open, sizes: '(min-width: 768px) 50vw, 100vw', eager: true %}
     </div>
-  </div>
-</section>
-
-<section class="border-t border-border">
-  <div class="wrap py-16 md:py-24">
-    <p class="eyebrow text-stone">⟦Come funziona‖How it works⟧</p>
-    <ol class="mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
-      <li class="border-t border-ink pt-5"><p class="eyebrow tabular-nums">01</p><p class="mt-4 font-display text-2xl">⟦Ti iscrivi‖You sign up⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Bastano il nome e l'email.‖Your name and email are all it takes.⟧</p></li>
-      <li class="border-t border-ink pt-5"><p class="eyebrow tabular-nums">02</p><p class="mt-4 font-display text-2xl">⟦Ricevi la lettera‖The letter arrives⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Foto, misure e prezzo di ogni nuovo pezzo, 48 ore prima del sito.‖Photos, size and price of each new piece, 48 hours before the site.⟧</p></li>
-      <li class="border-t border-ink pt-5"><p class="eyebrow tabular-nums">03</p><p class="mt-4 font-display text-2xl">⟦Lo riservi‖You reserve it⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Rispondi o scrivici su WhatsApp: il pezzo resta tuo.‖Reply, or message us on WhatsApp: the piece is held for you.⟧</p></li>
-    </ol>
-    <div class="mt-14 flex flex-wrap gap-2">
-      <a href="{{ routes.all_products_collection_url }}?show=available" class="btn-solid">⟦Intanto, le borse disponibili‖Meanwhile, the bags in stock⟧</a>
-      <a href="{{ root }}pages/lookbook" class="btn-line">⟦Sfoglia il lookbook‖Browse the lookbook⟧</a>
+    <div class="flex items-center px-6 py-16 md:px-16 md:py-20">
+      <div class="mx-auto w-full max-w-[27rem] space-y-6 text-[0.9375rem] leading-relaxed">
+        <h1 class="sr-only">⟦Il Cerchio d'Oro‖The Gold Circle⟧</h1>
+        <p>⟦Entra nel Cerchio d'Oro e scopri ogni nuovo pezzo Villa Niccolai 48 ore prima che arrivi sul sito.‖Join the Gold Circle and see each new Villa Niccolai piece 48 hours before it goes live.⟧</p>
+        <p>⟦Ogni borsa è un pezzo unico: chi è nel Cerchio la vede per primo, insieme alle nostre novità e agli inviti agli appuntamenti privati a Milano. Una o due lettere al mese, mai sconti.‖Every bag is one of a kind: members see it first, along with our news and invitations to private appointments in Milan. One or two letters a month, never discounts.⟧</p>
+        <div class="pt-4">{% render 'vn-signup-form', source: 'gold-circle-page', plain: true %}</div>
+      </div>
     </div>
+  </section>
+  <div class="grid grid-cols-2 gap-px md:grid-cols-4">
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-hp-img', n: '16953', alt: alt_1, sizes: '(min-width: 768px) 25vw, 50vw' %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-hp-img', n: '17003', alt: alt_2, sizes: '(min-width: 768px) 25vw, 50vw' %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-hp-img', n: '17157', alt: alt_3, sizes: '(min-width: 768px) 25vw, 50vw' %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-hp-img', n: '17076', alt: alt_4, sizes: '(min-width: 768px) 25vw, 50vw' %}</div>
   </div>
-</section>
+</div>

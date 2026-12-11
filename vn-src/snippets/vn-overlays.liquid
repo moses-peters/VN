@@ -35,6 +35,75 @@
   </aside>
 </div>
 
+{%- comment -%} Virtual showroom appointment: a short side panel, opened from a sold-out piece in the shop
+("Find a similar piece" → "Book a virtual showroom appointment"). Sent to the store's inbox by vn.js. {%- endcomment -%}
+{%- liquid
+  assign bf = 'border-0 border-b border-ink/30 bg-transparent px-0 py-2.5 text-[0.875rem] outline-none transition-colors placeholder:text-stone focus:border-ink'
+-%}
+<div class="fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label="{{ ⟪Appuntamento virtuale nello showroom‖Virtual showroom appointment⟫ }}" data-vn-book hidden>
+  <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
+  <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-sm flex-col overflow-y-auto bg-ivory text-[0.875rem] leading-relaxed text-ink">
+    <div class="flex h-14 shrink-0 items-center justify-end px-5 md:h-16 md:px-7">
+      <button type="button" class="-mr-1.5 p-1.5" aria-label="{{ ⟪Chiudi‖Close⟫ }}" data-vn-close data-vn-focus>{% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}</button>
+    </div>
+    <div class="px-5 pb-10 md:px-7">
+      <p data-book-intro>⟦Prenota un appuntamento virtuale nello showroom: in videochiamata ti mostriamo i pezzi dal vivo.‖Book a virtual showroom appointment: on a video call we show you the pieces live.⟧</p>
+      <form novalidate class="mt-6 grid grid-cols-2 gap-x-4 gap-y-1" data-vn-book-form>
+        <input type="hidden" name="piece" value="">
+        <input class="{{ bf }} w-full min-w-0" name="first" placeholder="{{ ⟪Nome‖First name⟫ }}" autocomplete="given-name" aria-label="{{ ⟪Nome‖First name⟫ }}">
+        <input class="{{ bf }} w-full min-w-0" name="last" placeholder="{{ ⟪Cognome‖Surname⟫ }}" autocomplete="family-name" aria-label="{{ ⟪Cognome‖Surname⟫ }}">
+        <input class="{{ bf }} col-span-2 w-full" type="email" name="email" placeholder="Email" autocomplete="email" inputmode="email" aria-label="Email">
+        <div class="col-span-2 flex gap-3">
+          <select class="{{ bf }} w-24 shrink-0 cursor-pointer appearance-none" name="code" aria-label="{{ ⟪Prefisso‖Country code⟫ }}" autocomplete="tel-country-code">{% render 'vn-phone-codes' %}</select>
+          <input class="{{ bf }} min-w-0 flex-1" type="tel" name="phone" placeholder="{{ ⟪Telefono‖Phone⟫ }}" autocomplete="tel-national" inputmode="tel" aria-label="{{ ⟪Telefono‖Phone⟫ }}">
+        </div>
+        <input class="{{ bf }} w-full min-w-0" type="date" name="date" aria-label="{{ ⟪Giorno‖Date⟫ }}" data-book-date>
+        <select class="{{ bf }} w-full min-w-0 cursor-pointer appearance-none" name="time" aria-label="{{ ⟪Ora (ora italiana)‖Time (Italian time)⟫ }}">
+          <option value="">⟦Ora‖Time⟧</option>
+          {%- for h in (10..18) -%}<option value="{{ h }}:00">{{ h }}:00</option><option value="{{ h }}:30">{{ h }}:30</option>{%- endfor -%}
+        </select>
+        <label class="col-span-2 flex items-start gap-2 pt-4 text-stone">
+          <input type="checkbox" name="consent" class="mt-1.5 accent-ink">
+          <span>⟦Acconsento a essere contattata/o per fissare l'appuntamento.‖I agree to be contacted to arrange the appointment.⟧</span>
+        </label>
+        <p class="col-span-2 pt-2 text-destructive" role="alert" data-err hidden></p>
+        <div class="col-span-2 pt-4">
+          <button type="submit" class="inline-flex items-center gap-3 bg-ink px-6 py-3 text-[0.875rem] text-ivory transition-opacity hover:opacity-85"><span data-label>⟦Prenota‖Book⟧</span>{% render 'vn-icon', name: 'arrow-right', class: 'h-3.5 w-3.5', stroke: 1.25 %}</button>
+        </div>
+      </form>
+      <p class="mt-6" role="status" data-done hidden>⟦Grazie. Ti confermiamo l'appuntamento via email.‖Thank you. We will confirm the appointment by email.⟧</p>
+    </div>
+  </aside>
+</div>
+
+{%- comment -%} Get in touch: the same short side panel, for a message (footer → Contact us). {%- endcomment -%}
+<div class="fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label="{{ ⟪Scrivici‖Get in touch⟫ }}" data-vn-write hidden>
+  <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
+  <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-sm flex-col overflow-y-auto bg-ivory text-[0.875rem] leading-relaxed text-ink">
+    <div class="flex h-14 shrink-0 items-center justify-end px-5 md:h-16 md:px-7">
+      <button type="button" class="-mr-1.5 p-1.5" aria-label="{{ ⟪Chiudi‖Close⟫ }}" data-vn-close data-vn-focus>{% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}</button>
+    </div>
+    <div class="px-5 pb-10 md:px-7">
+      <p data-contact-intro>⟦Scrivici: ti rispondiamo entro un giorno lavorativo.‖Write to us: we reply within one working day.⟧</p>
+      <form novalidate class="mt-6 grid grid-cols-2 gap-x-4 gap-y-1" data-vn-contact-form>
+        <input class="{{ bf }} w-full min-w-0" name="first" placeholder="{{ ⟪Nome‖First name⟫ }}" autocomplete="given-name" aria-label="{{ ⟪Nome‖First name⟫ }}">
+        <input class="{{ bf }} w-full min-w-0" name="last" placeholder="{{ ⟪Cognome‖Surname⟫ }}" autocomplete="family-name" aria-label="{{ ⟪Cognome‖Surname⟫ }}">
+        <input class="{{ bf }} col-span-2 w-full" type="email" name="email" placeholder="Email" autocomplete="email" inputmode="email" aria-label="Email">
+        <textarea class="{{ bf }} col-span-2 w-full resize-none" name="message" rows="4" placeholder="{{ ⟪Il tuo messaggio‖Your message⟫ }}" aria-label="{{ ⟪Il tuo messaggio‖Your message⟫ }}"></textarea>
+        <label class="col-span-2 flex items-start gap-2 pt-4 text-stone">
+          <input type="checkbox" name="consent" class="mt-1.5 accent-ink">
+          <span>⟦Acconsento a essere ricontattata/o da Villa Niccolai.‖I agree to be contacted by Villa Niccolai.⟧</span>
+        </label>
+        <p class="col-span-2 pt-2 text-destructive" role="alert" data-err hidden></p>
+        <div class="col-span-2 pt-4">
+          <button type="submit" class="inline-flex items-center gap-3 bg-ink px-6 py-3 text-[0.875rem] text-ivory transition-opacity hover:opacity-85">⟦Invia‖Send⟧{% render 'vn-icon', name: 'arrow-right', class: 'h-3.5 w-3.5', stroke: 1.25 %}</button>
+        </div>
+      </form>
+      <p class="mt-6" role="status" data-done hidden>⟦Grazie, ti rispondiamo presto.‖Thank you, we will reply soon.⟧</p>
+    </div>
+  </aside>
+</div>
+
 {%- comment -%} Gold Circle invitation: once per visitor, after 25 seconds, at 60% of a page, or on exit intent. {%- endcomment -%}
 <div class="animate-fade-in fixed inset-0 z-[70] flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4" data-vn-popup hidden>
   <div role="dialog" aria-modal="true" aria-labelledby="gc-title" class="animate-fade-up relative grid w-full max-w-3xl overflow-hidden bg-ivory text-ink sm:grid-cols-[1fr_1.1fr]" data-vn-stop>

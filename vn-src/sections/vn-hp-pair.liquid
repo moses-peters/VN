@@ -1,0 +1,83 @@
+{%- comment -%} Homepage: two photos side by side on a computer, one after the other on a phone. No words (editorial).
+"content" picks the pair: from the 1 Nov 2026 shoot, or (m1) two mood photos of interiors from the Lovable demo. {%- endcomment -%}
+{%- liquid
+  assign mood = false
+  case section.settings.content
+    when 'm1'
+      assign mood = true
+      assign tone_a = 'dark'
+      assign tone_b = 'dark'
+      assign a = 'pink-room'
+      assign alt_a = ⟪Un interno rosa con camino‖A pink interior with a fireplace⟫
+      assign b = 'antique-chair'
+      assign alt_b = ⟪Una sedia antica‖An antique chair⟫
+    when 'p2'
+      assign tone_a = 'dark'
+      assign tone_b = 'dark'
+      assign a = '17040'
+      assign alt_a = ⟪Una borsa con bordi rossi su un divano in damasco azzurro‖A bag with red edges on a pale blue damask sofa⟫
+      assign b = '17094'
+      assign alt_b = ⟪Una borsa in raso blu su una poltrona dorata‖A blue satin bag on a gold armchair⟫
+    when 'p3'
+      assign tone_a = 'light'
+      assign tone_b = 'light'
+      assign a = '17157'
+      assign alt_a = ⟪Una borsa verde su una sedia antica, contro un muro bianco‖A green bag on an antique chair, against a white wall⟫
+      assign b = '17150'
+      assign alt_b = ⟪Una borsa in cocco blu su una poltrona chiara‖A navy croc bag on a pale armchair⟫
+    when 'p4'
+      assign tone_a = 'dark'
+      assign tone_b = 'dark'
+      assign a = '17069'
+      assign alt_a = ⟪Una pochette ad arco in pitone su una sedia dorata‖An arched python clutch on a gold chair⟫
+      assign b = '17076'
+      assign alt_b = ⟪Una borsa in montone riccio blu su una poltrona a righe e fiori‖A navy curly shearling bag on a striped floral armchair⟫
+    else
+      assign tone_a = 'dark'
+      assign tone_b = 'dark'
+      assign a = '17003'
+      assign alt_a = ⟪Una borsa rossa lucida su una poltrona in velluto dorato‖A glossy red bag on a gold velvet armchair⟫
+      assign b = '17026'
+      assign alt_b = ⟪Gioda Medium in shearling bordeaux su una poltrona a fiori‖Gioda Medium in bordeaux shearling on a floral armchair⟫
+  endcase
+-%}
+<section data-hp-page data-hp-split data-tone="{{ tone_a }}" class="grid bg-ink md:h-[100svh] md:min-h-[540px] md:grid-cols-2">
+  {%- for i in (1..2) -%}
+    {%- liquid
+      if i == 1
+        assign n = a
+        assign alt = alt_a
+        assign tone = tone_a
+      else
+        assign n = b
+        assign alt = alt_b
+        assign tone = tone_b
+      endif
+    -%}
+    <div data-hp-half data-tone="{{ tone }}" class="relative h-[100svh] min-h-[540px] overflow-hidden md:h-full md:min-h-0">
+      {%- if mood -%}{% render 'vn-mood', k: n, alt: alt %}{%- else -%}{% render 'vn-hp-img', n: n, alt: alt %}{%- endif -%}
+      {%- if tone == 'dark' -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>{%- endif -%}
+    </div>
+  {%- endfor -%}
+</section>
+{% schema %}
+{
+  "name": "Two photos",
+  "settings": [
+    {
+      "type": "select",
+      "id": "content",
+      "label": "Photos",
+      "default": "p1",
+      "options": [
+        { "value": "p1", "label": "17003 and 17026" },
+        { "value": "p2", "label": "17040 and 17094" },
+        { "value": "p3", "label": "17157 and 17150" },
+        { "value": "p4", "label": "17069 and 17076" },
+        { "value": "m1", "label": "Pink room and chair" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Two photos" }]
+}
+{% endschema %}

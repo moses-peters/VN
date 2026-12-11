@@ -1,15 +1,15 @@
 <section class="mx-auto max-w-6xl px-4 py-14 md:px-8 md:py-20" data-vn-cart-page>
-  <h1 class="font-display text-4xl md:text-5xl">⟦La tua borsa‖Your bag⟧</h1>
+  <h1 class="text-[0.6875rem] uppercase tracking-[0.14em]">⟦La tua borsa‖Your bag⟧</h1>
   <div class="py-20 text-center" data-vn-cart-empty>
-    <p class="font-display text-2xl">⟦La borsa è vuota.‖Your bag is empty.⟧</p>
-    <a href="{{ routes.all_products_collection_url }}" class="btn-solid mt-6">⟦Scopri la collezione‖Discover the collection⟧</a>
+    <p class="text-[0.9375rem]">⟦La borsa è vuota.‖Your bag is empty.⟧</p>
+    <a href="{{ routes.all_products_collection_url }}" class="mt-3 inline-block text-[0.9375rem] underline underline-offset-4">⟦Scopri la collezione‖Discover the collection⟧</a>
   </div>
   <div class="mt-10 grid gap-10 md:grid-cols-[1.4fr_1fr]" data-vn-cart-full hidden>
     <ul class="divide-y divide-border border-y border-border" data-vn-cart-lines></ul>
     <aside class="h-fit space-y-4 bg-card p-6 ring-1 ring-border md:sticky md:top-24">
       <div class="flex items-baseline justify-between">
         <p>⟦Subtotale‖Subtotal⟧</p>
-        <p class="font-display text-3xl" data-vn-cart-subtotal></p>
+        <p class="text-[0.9375rem]" data-vn-cart-subtotal></p>
       </div>
       {% render 'vn-shipping-note' %}
       {% render 'vn-checkout-button' %}

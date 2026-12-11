@@ -1,36 +1,54 @@
+{%- comment -%} Contact (page with handle contact, or the "contact" template): one text size, no titles. A short note,
+Shopify's own contact form (so each message arrives in the store's inbox), the ways to reach the atelier, and a photo.
+After sending, Shopify reloads the page with contact_posted=true and vn.js shows the thank-you line. {%- endcomment -%}
 {%- liquid
-  assign eyebrow = ⟪Contatti‖Contact⟫
-  assign title = ⟪Parla con l'atelier.‖Talk to the atelier.⟫
-  assign intro = ⟪Per un ordine, uno sguardo più da vicino a un pezzo, un appuntamento privato o una collaborazione. Ti risponde una persona.‖For an order, a closer look at a piece, a private appointment or a collaboration. A person answers.⟫
+  assign field = 'w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-[0.9375rem] outline-none transition-colors placeholder:text-stone focus:border-ink'
   assign wa_hi = ⟪Buongiorno Villa Niccolai!‖Hello Villa Niccolai!⟫
-  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  assign alt_open = ⟪Un interno rosa con camino‖A pink interior with a fireplace⟫
+  assign alt_1 = ⟪Dettaglio di nappe d'arredo‖Detail of upholstery tassels⟫
+  assign alt_2 = ⟪Una borsa in raso blu su una poltrona dorata‖A blue satin bag on a gold armchair⟫
+  assign alt_3 = ⟪Una sedia antica‖An antique chair⟫
 -%}
-{% render 'vn-page-hero', eyebrow: eyebrow, title: title, intro: intro %}
-<div class="wrap grid gap-10 pb-24 md:grid-cols-[1fr_1.4fr]">
-  <div class="space-y-3">
-    <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hi | url_encode }}" target="_blank" rel="noopener noreferrer" class="flex gap-4 border border-border p-5 transition hover:border-ink">
-      {% render 'vn-icon', name: 'message-circle', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
-      <div class="min-w-0"><p class="break-words font-display text-lg">WhatsApp</p><p class="text-sm text-muted-foreground">⟦Il modo più veloce: foto, video e consigli.‖The quickest way: photos, videos and advice.⟧</p></div>
-    </a>
-    <a href="mailto:{{ settings.vn_email }}" class="flex gap-4 border border-border p-5 transition hover:border-ink">
-      {% render 'vn-icon', name: 'mail', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
-      <div class="min-w-0"><p class="break-words font-display text-lg">{{ settings.vn_email }}</p><p class="text-sm text-muted-foreground">⟦Ordini, vendite e stampa.‖Orders, sales and press.⟧</p></div>
-    </a>
-    <a href="{{ settings.vn_instagram }}" target="_blank" rel="noopener noreferrer" class="flex gap-4 border border-border p-5 transition hover:border-ink">
-      {% render 'vn-icon', name: 'instagram', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
-      <div class="min-w-0"><p class="break-words font-display text-lg">@villaniccolai_brand</p><p class="text-sm text-muted-foreground">⟦Seguici su Instagram.‖Follow us on Instagram.⟧</p></div>
-    </a>
-    <a href="https://maps.app.goo.gl/W78Sv61fNW5wStJx7" target="_blank" rel="noopener noreferrer" class="flex gap-4 border border-border p-5 transition hover:border-ink">
-      {% render 'vn-icon', name: 'map-pin', class: 'h-5 w-5 shrink-0', stroke: 1.5 %}
-      <div><p class="font-display text-lg">Milano</p><p class="text-sm text-muted-foreground">{% if today <= 20261130 %}⟦Pop-up in Via Santa Marta 3, Milano, da ottobre a novembre 2026. Visite private su appuntamento.‖Pop-up at Via Santa Marta 3, Milano, October to November 2026. Private visits by appointment.⟧{% else %}⟦Visite private su appuntamento.‖Private visits by appointment.⟧{% endif %}</p></div>
-    </a>
-    <p class="pt-2 text-sm text-muted-foreground">⟦Prima di scrivere, forse la risposta è già qui: ‖Before you write, the answer may already be here: ⟧<a href="{{ root }}pages/faq" class="underline">⟦domande frequenti‖FAQ⟧</a> · <a href="{{ root }}pages/shipping-returns" class="underline">⟦spedizioni e resi‖shipping and returns⟧</a>.</p>
-  </div>
-  <div class="border border-border bg-card p-5 sm:p-6 md:p-8" data-vn-contact>
-    <p class="eyebrow mb-3 text-stone">⟦Di cosa si tratta?‖What is it about?⟧</p>
-    <div class="mb-6 flex flex-wrap gap-2" role="radiogroup" aria-label="{{ ⟪Argomento‖Topic⟫ }}" data-topics></div>
-    <p class="mb-4 text-sm" data-piece hidden></p>
-    <p class="mb-4 text-xs text-muted-foreground" data-appointment-note hidden>⟦Gli appuntamenti privati si tengono a Milano: ti confermiamo luogo, giorno e ora.‖Private appointments take place in Milan: we confirm the place, day and time.⟧</p>
-    <div data-form></div>
+<div class="bg-ivory text-ink" data-vn-styling>
+  <section class="grid md:min-h-[calc(100svh-4rem)] md:grid-cols-2">
+    <div class="order-2 flex items-center px-6 py-14 md:order-1 md:px-16 md:py-20">
+      <div class="mx-auto w-full max-w-[30rem] text-[0.9375rem] leading-relaxed">
+        <h1 class="sr-only">⟦Contatti‖Contact⟧</h1>
+        <div class="space-y-5" data-styling-intro>
+          <p>⟦Scrivici per un ordine, per vedere un pezzo più da vicino o per una collaborazione. Ti risponde una persona dell'atelier, entro un giorno lavorativo.‖Write to us about an order, a closer look at a piece or a collaboration. A person from the atelier answers, within one working day.⟧</p>
+        </div>
+        <p class="hidden" role="status" data-styling-done>⟦Grazie, abbiamo ricevuto il tuo messaggio: ti rispondiamo presto.‖Thank you, we have your message and will reply soon.⟧</p>
+        {%- form 'contact', id: 'vn-contact-form', class: 'mt-8 grid grid-cols-2 gap-x-6 gap-y-2' -%}
+          {%- if form.errors -%}<div class="col-span-2 text-destructive">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <input type="hidden" name="contact[Request]" value="Contact page">
+          <input type="hidden" name="contact[Language]" value="{{ request.locale.iso_code }}">
+          <label class="col-span-1"><span class="sr-only">⟦Nome‖First name⟧</span><input class="{{ field }}" name="contact[First name]" placeholder="{{ ⟪Nome‖First name⟫ }}" autocomplete="given-name" required></label>
+          <label class="col-span-1"><span class="sr-only">⟦Cognome‖Surname⟧</span><input class="{{ field }}" name="contact[Surname]" placeholder="{{ ⟪Cognome‖Surname⟫ }}" autocomplete="family-name"></label>
+          <label class="col-span-2"><span class="sr-only">Email</span><input class="{{ field }}" type="email" name="contact[email]" placeholder="Email" autocomplete="email" inputmode="email" required></label>
+          <label class="col-span-2"><span class="sr-only">⟦Il tuo messaggio‖Your message⟧</span><textarea class="{{ field }} resize-none" name="contact[body]" rows="4" placeholder="{{ ⟪Il tuo messaggio‖Your message⟫ }}" required></textarea></label>
+          <label class="col-span-2 flex items-start gap-2 pt-4 text-stone">
+            <input type="checkbox" class="mt-1.5 accent-ink" required>
+            <span>⟦Acconsento a essere ricontattata/o da Villa Niccolai.‖I agree to be contacted by Villa Niccolai.⟧</span>
+          </label>
+          <div class="col-span-2 pt-5">
+            <button type="submit" class="inline-flex items-center gap-3 bg-ink px-7 py-3.5 text-[0.9375rem] text-ivory transition-opacity hover:opacity-85">⟦Invia‖Send⟧{% render 'vn-icon', name: 'arrow-right', class: 'h-3.5 w-3.5', stroke: 1.25 %}</button>
+          </div>
+        {%- endform -%}
+        <div class="mt-12 space-y-1.5 border-t border-border pt-8">
+          <p><a href="mailto:{{ settings.vn_email }}" class="underline-offset-4 hover:underline">{{ settings.vn_email }}</a></p>
+          <p><a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hi | url_encode }}" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">WhatsApp</a></p>
+          <p><a href="{{ settings.vn_instagram }}" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">Instagram</a></p>
+          <p class="text-stone">⟦Milano, visite private su appuntamento.‖Milan, private visits by appointment.⟧ <button type="button" class="text-ink underline underline-offset-4" data-vn-book-open="">⟦Prenota‖Book⟧</button></p>
+        </div>
+      </div>
+    </div>
+    <div class="relative order-1 h-[58svh] min-h-[360px] overflow-hidden bg-tile md:order-2 md:h-auto md:min-h-0">
+      {% render 'vn-mood', k: 'pink-room', alt: alt_open, eager: true %}
+    </div>
+  </section>
+  <div class="grid grid-cols-3 gap-px">
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-mood', k: 'tassels', alt: alt_1 %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-lb-img', n: '17094', alt: alt_2 %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-mood', k: 'antique-chair', alt: alt_3 %}</div>
   </div>
 </div>

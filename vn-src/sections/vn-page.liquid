@@ -1,20 +1,23 @@
-{%- comment -%} Pages made in Shopify (Online Store → Pages). The page's handle picks its design, so a page called
-"our-story", "lookbook", "find-your-piece", "gold-circle", "faq", "shipping-returns", "contact", "saved" or "selection"
-looks like the Lovable site without choosing a template. Any other page shows its own title and text. {%- endcomment -%}
+{%- comment -%} Pages made in Shopify (Online Store → Pages). Each design is also a template to pick (page.our-story,
+page.lookbook, page.gold-circle, page.find-your-piece, page.press, page.contact, page.shipping-returns, …); with the default
+template, the page's handle picks the design. Any other page shows its own text in one size, without a visible title. {%- endcomment -%}
 {%- case page.handle -%}
-  {%- when 'our-story' -%}{% render 'vn-page-our-story' %}
-  {%- when 'gold-circle' -%}{% render 'vn-page-gold-circle' %}
+  {%- when 'our-story', 'about-us' -%}{% render 'vn-page-our-story' %}
+  {%- when 'gold-circle', 'golden-circle', 'the-gold-circle', 'the-golden-circle', 'cerchio-doro', 'il-cerchio-doro', 'cerchio-d-oro', 'il-cerchio-d-oro', 'circolo-doro' -%}{% render 'vn-page-gold-circle' %}
   {%- when 'lookbook' -%}{% render 'vn-page-lookbook' %}
-  {%- when 'find-your-piece' -%}{% render 'vn-page-find-your-piece' %}
+  {%- when 'find-your-piece', 'trova-il-tuo-pezzo', 'personal-styling', 'personal-shopping', 'virtual-appointment', 'book-an-appointment', 'appointment', 'styling' -%}{% render 'vn-page-find-your-piece' %}
+  {%- when 'press', 'stampa', 'rassegna-stampa' -%}{% render 'vn-page-press' %}
   {%- when 'faq' -%}{% render 'vn-page-faq' %}
-  {%- when 'shipping-returns' -%}{% render 'vn-page-shipping-returns' %}
+  {%- when 'shipping-returns', 'withdrawal', 'withdrawal-from-contract', 'withdrawal-from-contract-returns', 'recesso', 'diritto-di-recesso', 'returns', 'resi' -%}{% render 'vn-page-shipping-returns' %}
   {%- when 'contact' -%}{% render 'vn-page-contact' %}
   {%- when 'saved' -%}{% render 'vn-page-saved' %}
   {%- when 'selection' -%}{% render 'vn-page-selection' %}
   {%- else -%}
-    {% render 'vn-page-hero', eyebrow: 'Villa Niccolai', title: page.title %}
-    <div class="wrap pb-24">
-      <div class="max-w-3xl space-y-4 text-sm leading-relaxed text-stone [&_a]:text-ink [&_a]:underline [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-ink [&_h3]:mt-6 [&_h3]:eyebrow [&_h3]:text-ink [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5">{{ page.content }}</div>
+    <div class="bg-ivory text-ink">
+      <div class="mx-auto max-w-[40rem] px-6 pb-28 pt-16 text-[0.9375rem] leading-[1.8] md:pt-24">
+        <h1 class="mb-10 text-[0.6875rem] uppercase tracking-[0.14em]">{{ page.title }}</h1>
+        <div class="vn-prose">{{ page.content }}</div>
+      </div>
     </div>
 {%- endcase -%}
 {% schema %}

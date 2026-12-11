@@ -1,31 +1,83 @@
-{%- assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|' -%}
-<div data-vn-lookbook-page>
-  <section class="pb-10 pt-6 md:pb-14 md:pt-8">
-    <div class="wrap flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-      <div>
-        <p class="eyebrow text-stone">Lookbook</p>
-        <h1 class="mt-3 font-display text-3xl leading-tight md:text-[2.25rem]">⟦Le borse, una per una.‖The bags, one by one.⟧</h1>
-        <p class="mt-2 text-xs text-stone" data-count></p>
+{%- comment -%} Lookbook (page handle "lookbook"): every photo of the 1 Nov 2026 shoot in the Drive folder WEB_OK, once,
+as a book. Swipe, click a page or use the arrow keys and the page turns. Computer: two pages open side by side, and the
+two landscape photos run across both pages. Phone: one page at a time. Script: vn.js, "the lookbook book". {%- endcomment -%}
+{%- liquid
+  assign spread = 'title|16977|16942:a|16942:b|17003|17026|16967|17009|17036:a|17036:b|17040|17094|17114|16953|17068|17069|17076|17098|17129|17145|17150|17155|17157|17166|17161|17162|17163|17170' | split: '|'
+  assign single = 'title|16977|16942|17003|17026|16967|17009|17036|17040|17094|17114|16953|17068|17069|17076|17098|17129|17145|17150|17155|17157|17166|17161|17162|17163|17170' | split: '|'
+  assign alt = ⟪Lookbook Villa Niccolai, borse fatte a mano su poltrone e divani antichi‖Villa Niccolai lookbook, handmade bags on antique armchairs and sofas⟫
+  assign leaves = spread.size | divided_by: 2
+-%}
+<style>
+  .lb-book{position:relative;perspective:2400px}
+  .lb-leaf{position:absolute;top:0;bottom:0;transform-style:preserve-3d;transform-origin:left center;transition:transform .95s cubic-bezier(.645,.045,.355,1),opacity .35s ease .6s}
+  .lb-spread .lb-leaf{left:50%;width:50%}
+  .lb-single .lb-leaf{left:0;width:100%}
+  .lb-leaf.is-flipped{transform:rotateY(-180deg)}
+  .lb-single .lb-leaf.is-flipped{opacity:0}
+  .lb-face{position:absolute;inset:0;overflow:hidden;background:var(--color-ivory,#fff);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  .lb-back{transform:rotateY(180deg)}
+  .lb-face::after{content:"";position:absolute;inset:0;pointer-events:none}
+  .lb-front::after{background:linear-gradient(to right,rgba(0,0,0,.22),rgba(0,0,0,.06) 3%,transparent 9%)}
+  .lb-back::after,.lb-base::after{background:linear-gradient(to left,rgba(0,0,0,.22),rgba(0,0,0,.06) 3%,transparent 9%)}
+  .lb-spread{width:min(92vw,calc((100svh - 10rem) * 1.6));aspect-ratio:8/5}
+  .lb-single{width:min(calc(100vw - 2.5rem),calc((100svh - 9rem) * .8));aspect-ratio:4/5}
+  @media (prefers-reduced-motion:reduce){.lb-leaf{transition-duration:.01s}}
+</style>
+<section class="overflow-hidden bg-ivory" data-vn-book-page>
+  <h1 class="sr-only">Lookbook</h1>
+  <div class="flex min-h-[calc(100svh-3.5rem)] flex-col items-center justify-center gap-6 py-6 md:min-h-[calc(100svh-4rem)] md:gap-8 md:py-8">
+
+    {%- comment -%} Computer: spreads. {%- endcomment -%}
+    <div class="lb-book lb-spread hidden select-none shadow-[0_30px_70px_-35px_rgba(0,0,0,.45)] md:block" data-lb="spread" role="region" aria-roledescription="{{ ⟪libro‖book⟫ }}" aria-label="{{ alt | escape }}">
+      <div class="lb-face lb-base absolute inset-y-0 left-0 w-1/2">
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-5 text-ink">
+          {% render 'vn-wordmark', class: 'block h-auto w-[46%]' %}
+          <p class="text-[0.8125rem] uppercase tracking-[0.2em]">Lookbook</p>
+        </div>
       </div>
-      <div class="no-scrollbar -mx-1 flex max-w-full gap-5 overflow-x-auto pl-1 pr-10 [mask-image:linear-gradient(to_left,transparent,#000_2.5rem)] md:gap-7 md:pr-1 md:[mask-image:none]" role="radiogroup" aria-label="{{ ⟪Linea‖Line⟫ }}">
-        <button type="button" role="radio" aria-checked="true" data-line-btn="" class="eyebrow shrink-0 border-b pb-1.5 transition-colors border-ink text-ink">⟦Tutte‖All⟧</button>
-        {%- for line in lines -%}
-          <button type="button" role="radio" aria-checked="false" data-line-btn="{{ line }}" class="eyebrow shrink-0 border-b pb-1.5 transition-colors border-transparent text-stone hover:text-ink">{{ line }}</button>
-        {%- endfor -%}
-      </div>
+      {%- for j in (1..leaves) -%}
+        {%- liquid
+          assign fi = forloop.index0 | times: 2 | plus: 1
+          assign bi = fi | plus: 1
+          assign fp = spread[fi] | split: ':'
+          assign bp = spread[bi] | split: ':'
+          assign eager = false
+          if forloop.index0 == 0
+            assign eager = true
+          endif
+        -%}
+        <div class="lb-leaf" data-leaf>
+          <div class="lb-face lb-front">{%- if fp[0] -%}{% render 'vn-lb-img', n: fp[0], half: fp[1], alt: alt, eager: eager %}{%- endif -%}</div>
+          <div class="lb-face lb-back">{%- if bp[0] -%}{% render 'vn-lb-img', n: bp[0], half: bp[1], alt: alt %}{%- endif -%}</div>
+        </div>
+      {%- endfor -%}
     </div>
-    <div class="mt-6 md:mt-8" data-mount></div>
-  </section>
-  <section class="border-t border-border">
-    <div class="wrap flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center md:py-16">
-      <div>
-        <p class="font-display text-2xl md:text-3xl">⟦Preferisci vederle tutte insieme?‖Prefer to see them all at once?⟧</p>
-        <p class="mt-3 max-w-xl text-sm leading-relaxed text-stone">⟦Nella collezione puoi filtrare per forma e materiale. Cerchi qualcosa di preciso? Ti aiutiamo a trovarlo.‖In the collection you can filter by shape and material. Looking for something specific? We will help you find it.⟧</p>
-      </div>
-      <div class="flex shrink-0 flex-wrap gap-2">
-        <a href="{{ routes.all_products_collection_url }}" class="btn-solid">⟦Vai alla collezione‖Go to the collection⟧</a>
-        <a href="{{ root }}pages/find-your-piece" class="btn-line">⟦Trova il tuo pezzo‖Find your piece⟧</a>
-      </div>
+
+    {%- comment -%} Phone: one page at a time. {%- endcomment -%}
+    <div class="lb-book lb-single select-none shadow-[0_24px_50px_-30px_rgba(0,0,0,.45)] md:hidden" data-lb="single" role="region" aria-roledescription="{{ ⟪libro‖book⟫ }}" aria-label="{{ alt | escape }}">
+      {%- for p in single -%}
+        <div class="lb-leaf" data-leaf>
+          <div class="lb-face lb-front">
+            {%- if p == 'title' -%}
+              <div class="absolute inset-0 flex flex-col items-center justify-center gap-5 text-ink">
+                {% render 'vn-wordmark', class: 'block h-auto w-[62%]' %}
+                <p class="text-[0.8125rem] uppercase tracking-[0.2em]">Lookbook</p>
+              </div>
+            {%- elsif p == '16942' or p == '17036' -%}
+              {% render 'vn-lb-img', n: p, fit: 'contain', alt: alt %}
+            {%- else -%}
+              {% render 'vn-lb-img', n: p, alt: alt %}
+            {%- endif -%}
+          </div>
+          <div class="lb-face lb-back"></div>
+        </div>
+      {%- endfor -%}
     </div>
-  </section>
-</div>
+
+    <div class="flex items-center gap-6 text-[0.8125rem] tracking-[0.08em] text-ink">
+      <button type="button" class="p-2 transition-opacity hover:opacity-60 disabled:opacity-25" aria-label="{{ ⟪Pagina precedente‖Previous page⟫ }}" data-lb-prev>{% render 'vn-icon', name: 'arrow-left', class: 'h-4 w-4', stroke: 1.25 %}</button>
+      <p class="min-w-[4.5rem] text-center tabular-nums" aria-live="polite" data-lb-count></p>
+      <button type="button" class="p-2 transition-opacity hover:opacity-60 disabled:opacity-25" aria-label="{{ ⟪Pagina successiva‖Next page⟫ }}" data-lb-next>{% render 'vn-icon', name: 'arrow-right', class: 'h-4 w-4', stroke: 1.25 %}</button>
+    </div>
+  </div>
+</section>

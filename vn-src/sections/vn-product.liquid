@@ -87,13 +87,10 @@
   assign url = shop.url | append: product.url
   assign ask_text = ⟪Buongiorno, vorrei sapere di più su "[name]" ([price]): [url]‖Hello, I would like to know more about "[name]" ([price]): [url]⟫
   assign ask_text = ask_text | replace: '[name]', title | replace: '[price]', price | replace: '[url]', url
-  assign video_text = ⟪Buongiorno, posso vedere "[name]" in videochiamata?‖Hello, could I see "[name]" on a video call?⟫
-  assign video_text = video_text | replace: '[name]', title
   assign worn = ⟪, indossata‖, worn⟫
   assign detail_word = ⟪, dettaglio ‖, detail ⟫
 -%}
 {%- capture ask -%}https://wa.me/{{ settings.vn_whatsapp }}?text={{ ask_text | url_encode }}{%- endcapture -%}
-{%- capture video -%}https://wa.me/{{ settings.vn_whatsapp }}?text={{ video_text | url_encode }}{%- endcapture -%}
 
 <div data-vn-product="{{ h }}">
   <nav class="wrap pt-5 text-[0.6875rem] text-stone md:pt-6" aria-label="Breadcrumb">
@@ -185,10 +182,25 @@
         </div>
         <p class="mt-1 text-[0.6875rem] text-stone">⟦IVA inclusa‖VAT included⟧</p>
         {%- if description != blank -%}<p class="mt-7 text-[0.875rem] leading-relaxed">{{ description }}</p>{%- endif -%}
-        <p class="mt-6 flex gap-3 border-l border-ink pl-4 text-[0.8125rem] leading-relaxed text-stone">
-          {% render 'vn-icon', name: 'scissors', class: 'mt-0.5 h-4 w-4 shrink-0 text-ink', stroke: 1.25 %}
-          <span>{%- if clutch -%}⟦Cucita a mano, una alla volta: questa pochette non verrà ripetuta. Quella nelle foto è esattamente quella che ricevi.‖Sewn by hand, one at a time: this clutch will not be made again. The one in the photos is exactly the one you receive.⟧{%- else -%}⟦Tagliata da un'unica pezza e cucita a mano: questa borsa non verrà ripetuta. Quella nelle foto è esattamente quella che ricevi.‖Cut from a single length and sewn by hand: this bag will not be made again. The one in the photos is exactly the one you receive.⟧{%- endif -%}</span>
-        </p>
+        {%- comment -%} Details, Size, Materials, Shipping and One fabric: a row of words; each opens the side panel below. {%- endcomment -%}
+        {%- liquid
+          assign w_details = ⟪Dettagli‖Details⟫
+          assign w_size = ⟪Misure‖Size⟫
+          assign w_care = ⟪Materiali e cura‖Materials & care⟫
+          assign w_ship = ⟪Spedizione e resi‖Shipping & returns⟫
+          assign w_fabric = ⟪Una stoffa, una borsa‖One fabric, one bag⟫
+          assign s_care = ⟪Materiali‖Materials⟫
+          assign s_ship = ⟪Spedizione‖Shipping⟫
+          assign word_cls = 'whitespace-nowrap uppercase tracking-[0.14em] underline-offset-[6px] decoration-[0.5px] hover:underline aria-[current=true]:underline'
+        -%}
+        {%- capture words -%}
+          {%- if details != blank -%}<button type="button" class="{{ word_cls }}" data-vn-info-open="details">{{ w_details }}</button>{%- endif -%}
+          <button type="button" class="{{ word_cls }}" data-vn-info-open="size">{{ w_size }}</button>
+          <button type="button" class="{{ word_cls }}" data-vn-info-open="care">{{ s_care }}</button>
+          <button type="button" class="{{ word_cls }}" data-vn-info-open="shipping">{{ s_ship }}</button>
+          <button type="button" class="{{ word_cls }}" data-vn-info-open="fabric">{{ w_fabric }}</button>
+        {%- endcapture -%}
+        <div class="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-[0.6875rem] uppercase tracking-[0.14em]">{{ words }}</div>
 
         {%- if available -%}
           <div class="mt-8 space-y-2">
@@ -217,70 +229,71 @@
           </div>
         {%- endif -%}
 
-        <ul class="mt-9 grid gap-3.5 text-[0.8125rem]">
-          <li class="flex gap-3">
-            {% render 'vn-icon', name: 'truck', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
-            <span><span data-deliver>⟦Consegna in Italia entro 7 giorni lavorativi‖Delivered in Italy within 7 working days⟧</span><span class="block text-xs text-stone">⟦Spedizione calcolata al checkout, con tracking.‖Shipping calculated at checkout, tracked.⟧</span></span>
-          </li>
-          <li class="flex gap-3">
-            {% render 'vn-icon', name: 'rotate-ccw', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
-            <span>⟦14 giorni per ripensarci, rimborso completo del prezzo.‖14 days to change your mind, full refund of the price.⟧</span>
-          </li>
-          <li class="flex gap-3">
-            {% render 'vn-icon', name: 'lock', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
-            <span>⟦Pagamento sicuro Shopify: ‖Secure Shopify checkout: ⟧Visa, Mastercard, Maestro, American Express, UnionPay.</span>
-          </li>
-          <li class="flex gap-3">
-            {% render 'vn-icon', name: 'video', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.25 %}
-            <a href="{{ video }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-60">⟦Vuoi vederla dal vivo? Videochiamata o appuntamento a Milano‖See it live: a video call or an appointment in Milan⟧</a>
-          </li>
-        </ul>
-
-        <div class="mt-9 border-t border-border">
-          {%- if details != blank -%}
-            {%- capture body -%}
-              <ul class="space-y-1.5">
-                {%- if reversible == 'true' -%}<li class="flex items-center gap-2 text-ink">{% render 'vn-icon', name: 'sparkles', class: 'h-3.5 w-3.5', stroke: 1.25 %} ⟦Due borse in una‖Two bags in one⟧</li>{%- endif -%}
-                {{ details }}
-                <li>· ⟦Disegnata a Milano, fatta a mano in Toscana‖Designed in Milan, handmade in Tuscany⟧</li>
-              </ul>
-            {%- endcapture -%}
-            {%- assign fold_title = ⟪Dettagli‖Details⟫ -%}
-          {% render 'vn-fold', title: fold_title, body: body, open: true %}
-          {%- endif -%}
-          {%- capture body -%}
-            {%- if dims != blank -%}<p>{{ dims }}</p>{%- else -%}<p>⟦Misure esatte su richiesta: ‖Exact measurements on request: ⟧<a class="text-ink underline underline-offset-2" href="{{ ask }}" target="_blank" rel="noopener noreferrer">⟦chiedi su WhatsApp‖ask on WhatsApp⟧</a>.</p>{%- endif -%}
-            {%- assign k = 'lines.' | append: line | append: '.text' -%}
-            <p class="mt-2">{% render 'vn-cat', k: k %}</p>
-          {%- endcapture -%}
-          {%- assign fold_title = ⟪Misure‖Size⟫ -%}
-          {% render 'vn-fold', title: fold_title, body: body %}
-          {%- capture body -%}
-            {%- if material != blank -%}<p>{{ material }}.</p>{%- endif -%}
-            {%- if colour != blank -%}<p class="mt-1">{{ colour }}.</p>{%- endif -%}
-            <p class="mt-2">{% render 'vn-cat', k: 'care' %}</p>
-          {%- endcapture -%}
-          {%- assign fold_title = ⟪Materiali e cura‖Materials & care⟫ -%}
-          {% render 'vn-fold', title: fold_title, body: body %}
-          {%- capture body -%}
-            <p>⟦Spediamo in Italia entro 7 giorni lavorativi dalla conferma dell'ordine, con codice di tracciamento via email. Il costo è calcolato al checkout. Hai 14 giorni dalla consegna per il recesso: il prezzo ti viene rimborsato per intero, la spedizione del reso è a tuo carico.‖We ship within Italy within 7 working days of order confirmation, with a tracking code by email. The cost is calculated at checkout. You have 14 days from delivery to withdraw: the price is refunded in full, return shipping is at your expense.⟧</p>
-            {%- unless settings.vn_international_shipping -%}
-              <p class="mt-2">⟦Fuori dall'Italia? ‖Outside Italy? ⟧<a class="text-ink underline underline-offset-2" href="{{ ask }}" target="_blank" rel="noopener noreferrer">⟦Scrivici e organizziamo la spedizione.‖Write to us and we will arrange delivery.⟧</a></p>
-            {%- endunless -%}
-            <a href="{{ root }}pages/shipping-returns" class="mt-2 inline-block text-ink underline underline-offset-2">⟦Tutte le condizioni‖Full policy⟧</a>
-          {%- endcapture -%}
-          {%- assign fold_title = ⟪Spedizione e resi‖Shipping & returns⟫ -%}
-          {% render 'vn-fold', title: fold_title, body: body %}
-          {%- capture body -%}
-            <p>⟦Ogni borsa Villa Niccolai nasce da una sola pezza: velluti da tappezzeria, sete jacquard, broccati, canvas stampati, pelli scelte. La tagliamo e la cuciamo a mano in Toscana, e quando la pezza finisce quella borsa non si ripete. Per questo ogni pezzo esiste una volta sola.‖Every Villa Niccolai bag comes from a single length: upholstery velvet, silk jacquard, brocade, printed canvas, chosen leathers. We cut and sew it by hand in Tuscany, and when the length runs out that bag is not made again. That is why each piece exists only once.⟧</p>
-            <a href="{{ root }}pages/our-story" class="mt-2 inline-block text-ink underline underline-offset-2">⟦La nostra storia‖Our story⟧</a>
-          {%- endcapture -%}
-          {%- assign fold_title = ⟪Una stoffa, una borsa‖One fabric, one bag⟫ -%}
-          {% render 'vn-fold', title: fold_title, body: body %}
-        </div>
+        <button type="button" class="mt-6 text-[0.8125rem] underline underline-offset-4 transition-opacity hover:opacity-60" data-vn-book-open="{{ h }}">⟦Prenota un appuntamento virtuale nello showroom‖Book a virtual showroom appointment⟧</button>
       </div>
     </div>
   </section>
+
+  {%- liquid
+    assign first_src = ''
+    if product.featured_image
+      assign first_src = product.featured_image | image_url | prepend: 'https:'
+    endif
+    assign part_cls = 'space-y-4'
+  -%}
+  <div class="fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label="{{ variant_name | default: title | escape }}" data-vn-info hidden>
+    <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
+    <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory text-ink">
+      <div class="flex h-14 shrink-0 items-center justify-between px-5 md:h-16 md:px-8">
+        <p class="text-[0.6875rem] uppercase tracking-[0.14em]" data-info-title>{{ w_details }}</p>
+        <button type="button" class="-mr-1.5 p-1.5" aria-label="{{ ⟪Chiudi‖Close⟫ }}" data-vn-close data-vn-focus>{% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}</button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-5 pb-10 md:px-8" data-info-scroll>
+        <div class="flex items-center gap-4 border-y border-border py-4">
+          <div class="relative aspect-[4/5] w-14 shrink-0 overflow-hidden bg-tile">{% render 'vn-img', src: first_src, alt: '', class: 'h-full w-full', width: 200, sizes: '56px' %}</div>
+          <div class="min-w-0 text-[0.8125rem] leading-relaxed">
+            <p class="truncate">{{ variant_name | default: title }}</p>
+            <p class="text-stone">{% if available %}{{ price }}{% else %}⟦Ha trovato casa‖Found its home⟧{% endif %}</p>
+          </div>
+        </div>
+        <div class="pt-8 text-[0.875rem] leading-[1.75]">
+          {%- if details != blank -%}
+            <div class="{{ part_cls }}" data-info-part="details" data-info-name="{{ w_details | escape }}">
+              <ul class="space-y-1.5">
+                {%- if reversible == 'true' -%}<li>⟦Due borse in una‖Two bags in one⟧</li>{%- endif -%}
+                {{ details | replace: '<li>· ', '<li>' }}
+                <li>⟦Disegnata a Milano, fatta a mano in Toscana‖Designed in Milan, handmade in Tuscany⟧</li>
+              </ul>
+            </div>
+          {%- endif -%}
+          <div class="{{ part_cls }}" data-info-part="size" data-info-name="{{ w_size | escape }}" hidden>
+            {%- if dims != blank -%}<p>{{ dims }}</p>{%- else -%}<p>⟦Misure esatte su richiesta: ‖Exact measurements on request: ⟧<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">⟦chiedi su WhatsApp‖ask on WhatsApp⟧</a>.</p>{%- endif -%}
+            {%- assign k = 'lines.' | append: line | append: '.text' -%}
+            <p>{% render 'vn-cat', k: k %}</p>
+          </div>
+          <div class="{{ part_cls }}" data-info-part="care" data-info-name="{{ w_care | escape }}" hidden>
+            {%- if material != blank -%}<p>{{ material }}.{% if colour != blank %} {{ colour }}.{% endif %}</p>{%- endif -%}
+            <p>{% render 'vn-cat', k: 'care' %}</p>
+          </div>
+          <div class="{{ part_cls }}" data-info-part="shipping" data-info-name="{{ w_ship | escape }}" hidden>
+            <p>⟦Spediamo in Italia entro 7 giorni lavorativi dalla conferma dell'ordine, con codice di tracciamento via email. Il costo è calcolato al checkout.‖We ship within Italy within 7 working days of order confirmation, with a tracking code by email. The cost is calculated at checkout.⟧</p>
+            <p>⟦Hai 14 giorni dalla consegna per il recesso: il prezzo ti viene rimborsato per intero, la spedizione del reso è a tuo carico.‖You have 14 days from delivery to withdraw: the price is refunded in full, return shipping is at your expense.⟧</p>
+            <p>⟦Pagamento sicuro con Shopify: Visa, Mastercard, Maestro, American Express, UnionPay.‖Secure Shopify checkout: Visa, Mastercard, Maestro, American Express, UnionPay.⟧</p>
+            {%- unless settings.vn_international_shipping -%}
+              <p>⟦Fuori dall'Italia? ‖Outside Italy? ⟧<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">⟦Scrivici e organizziamo la spedizione.‖Write to us and we will arrange delivery.⟧</a></p>
+            {%- endunless -%}
+            <p><a href="{{ root }}pages/shipping-returns" class="underline underline-offset-4">⟦Tutte le condizioni‖Full policy⟧</a></p>
+          </div>
+          <div class="{{ part_cls }}" data-info-part="fabric" data-info-name="{{ w_fabric | escape }}" hidden>
+            <p>{%- if clutch -%}⟦Cucita a mano, una alla volta: questa pochette non verrà ripetuta. Quella nelle foto è esattamente quella che ricevi.‖Sewn by hand, one at a time: this clutch will not be made again. The one in the photos is exactly the one you receive.⟧{%- else -%}⟦Tagliata da un'unica pezza e cucita a mano: questa borsa non verrà ripetuta. Quella nelle foto è esattamente quella che ricevi.‖Cut from a single length and sewn by hand: this bag will not be made again. The one in the photos is exactly the one you receive.⟧{%- endif -%}</p>
+            <p>⟦Ogni borsa Villa Niccolai nasce da una sola pezza: velluti da tappezzeria, sete jacquard, broccati, canvas stampati, pelli scelte. La tagliamo e la cuciamo a mano in Toscana, e quando la pezza finisce quella borsa non si ripete.‖Every Villa Niccolai bag comes from a single length: upholstery velvet, silk jacquard, brocade, printed canvas, chosen leathers. We cut and sew it by hand in Tuscany, and when the length runs out that bag is not made again.⟧</p>
+            <p><a href="{{ root }}pages/about-us" class="underline underline-offset-4">⟦La nostra storia‖Our Story⟧</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-x-5 gap-y-2.5 border-t border-border px-5 py-5 text-[0.6875rem] uppercase tracking-[0.14em] md:px-8">{{ words }}</div>
+    </aside>
+  </div>
 
   {%- if available -%}
     <section class="wrap border-t border-border py-16 md:py-20">

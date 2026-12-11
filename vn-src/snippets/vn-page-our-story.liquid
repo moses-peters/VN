@@ -1,179 +1,85 @@
+{%- comment -%} Our Story (the page with handle about-us, or our-story): the brand text Moses wrote, all in one size and
+without titles, one paragraph between each photo: the 1 Nov 2026 shoot (Drive folders WEB_OK and ALTA_OK) and the
+Lovable demo's mood photos of interiors (snippet vn-mood). {%- endcomment -%}
 {%- liquid
-  assign eyebrow = ⟪La nostra storia‖Our story⟫
-  assign title = ⟪Villa Niccolai, tra Milano e la Toscana.‖Villa Niccolai, between Milan and Tuscany.⟫
-  assign intro = ⟪Un brand di accessori dal design innovativo e dal lusso non convenzionale. Le nostre borse sono disegnate a Milano e realizzate interamente a mano in Toscana, da artigiani che conoscono le stoffe come un ebanista conosce il legno.‖An accessories brand of innovative design and unconventional luxury. Our bags are designed in Milan and made entirely by hand in Tuscany, by artisans who know fabric the way a cabinet-maker knows wood.⟫
-  assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
+  assign tx = 'mx-auto max-w-[40rem] space-y-7 px-6 py-20 text-[1.0625rem] leading-[1.75] md:py-32 md:text-[1.1875rem]'
+  assign alt_chair_a = ⟪Una poltrona in damasco lilla‖A lilac damask armchair⟫
+  assign alt_chair_b = ⟪Una poltrona in tessuto a fiori‖An armchair in a floral fabric⟫
+  assign alt_sofa = ⟪Una borsa con bordi rossi su un divano azzurro, tra poltrone antiche‖A bag with red edges on a pale blue sofa, among antique armchairs⟫
+  assign alt_black = ⟪Una borsa in pelle nera lucida su un tavolino antico, contro un muro bianco‖A glossy black leather bag on an antique side table, against a white wall⟫
+  assign alt_navy = ⟪Una borsa in cocco blu su una poltrona in seta chiara‖A navy croc bag on a pale silk armchair⟫
+  assign alt_green = ⟪Una borsa verde appoggiata a una sedia antica‖A green bag resting on an antique chair⟫
+  assign alt_red = ⟪Una borsa rossa lucida su una sedia in legno‖A glossy red bag on a wooden chair⟫
+  assign alt_s1 = ⟪Una pochette ad arco in cocco blu su un piccolo divano giallo‖An arched navy croc clutch on a small yellow sofa⟫
+  assign alt_s2 = ⟪Una pochette ad arco in cocco rosso su un piccolo divano giallo‖An arched red croc clutch on a small yellow sofa⟫
+  assign alt_pink = ⟪Un interno rosa con camino‖A pink interior with a fireplace⟫
+  assign alt_tassels = ⟪Dettaglio di nappe d'arredo‖Detail of upholstery tassels⟫
+  assign alt_stairs = ⟪Una scalinata‖A staircase⟫
+  assign alt_objects = ⟪Oggetti e libri‖Objects and books⟫
+  assign alt_fire = ⟪Un camino antico‖An old fireplace⟫
+  assign alt_s3 = ⟪Due pochette ad arco su un piccolo divano giallo‖Two arched clutches on a small yellow sofa⟫
 -%}
-{% render 'vn-page-hero', image: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/03_260509_VILLA_NICCOLAI_SS26_ONMODEL_0659.jpg?v=1779209550', eyebrow: eyebrow, title: title, intro: intro %}
+<div class="bg-ivory text-ink">
+  <section data-hero data-tone="dark" class="relative -mt-14 grid h-[100svh] min-h-[540px] overflow-hidden bg-ink md:-mt-16 md:grid-cols-2">
+    <h1 class="sr-only">⟦Chi siamo‖About us⟧</h1>
+    <div class="relative overflow-hidden">{% render 'vn-os-pic', a: '16967', aw: '600,864', alt: alt_chair_a, sizes: '(min-width: 768px) 50vw, 100vw', eager: true %}</div>
+    <div class="relative hidden overflow-hidden md:block">{% render 'vn-os-pic', a: '17009', aw: '600,864', alt: alt_chair_b, sizes: '50vw', eager: true %}</div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>
+  </section>
 
-<section class="grid items-center md:grid-cols-2">
-  <div class="relative aspect-[4/5] overflow-hidden bg-tile">
-    {%- assign alt = ⟪Una borsa Gioda indossata‖A Gioda bag, worn⟫ -%}
-    {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/04_260509_VILLA_NICCOLAI_SS26_ONMODEL_0929.jpg?v=1779209500', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1400, sizes: '(min-width: 768px) 50vw, 100vw' %}
+  <div class="{{ tx }}">
+    <p>⟦Villa Niccolai è un brand di accessori dal design innovativo e lusso anticonvenzionale.‖Villa Niccolai is an accessories brand of innovative design and unconventional luxury.⟧</p>
   </div>
-  <div class="reveal px-6 py-16 md:px-16 lg:px-24">
-    <p class="eyebrow text-stone">⟦Il nostro approccio‖Our approach⟧</p>
-    <h2 class="mt-5 max-w-md font-display text-4xl leading-[1.04] md:text-[3.25rem]">⟦Dove la moda incontra l'interior design.‖Where fashion meets interior design.⟧</h2>
-    <p class="mt-6 max-w-md text-[0.9375rem] leading-relaxed text-stone">⟦Prendiamo stoffe nate per l'arredamento, velluti da tappezzeria, sete jacquard, broccati, tele tessute a mano, e le portiamo nella moda, accanto a materiali che nessuno si aspetta su una borsa, come il tessuto paracadute.‖We take fabrics made for interiors, upholstery velvets, silk jacquards, brocades, hand-woven canvas, and bring them into fashion, next to materials nobody expects on a bag, such as parachute fabric.⟧</p>
-    <p class="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-stone">⟦Lavoriamo con lentezza e precisione: l'amore per la natura, la cura del dettaglio, il gusto per il design e un impegno concreto verso la sostenibilità e la slow fashion.‖We work slowly and precisely: a love of nature, care for detail, a feeling for design and a real commitment to sustainability and slow fashion.⟧</p>
-  </div>
-</section>
 
-<section class="wrap py-20 md:py-28">
-  <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-    <div>
-      <p class="eyebrow text-stone">⟦L'ispirazione‖The inspiration⟧</p>
-      <h2 class="mt-4 max-w-xl font-display text-3xl leading-[1.08] md:text-[2.75rem]">⟦Stoffe d'arredo, portate nella moda.‖Interior fabrics, brought into fashion.⟧</h2>
-    </div>
-    <p class="max-w-sm text-sm leading-relaxed text-stone">⟦Velluti, nappe, passamanerie, i colori della campagna: le nostre borse partono dal mondo dell'arredo e ne portano la cura del dettaglio.‖Velvets, tassels, trims, the colours of the countryside: our bags start from the world of interiors and carry its care for detail.⟧</p>
+  <div class="px-6 md:px-8">
+    <div class="relative mx-auto aspect-[3/2] max-w-[1080px] overflow-hidden bg-tile">{% render 'vn-os-pic', a: '17036', aw: '720,1080', alt: alt_sofa, sizes: '(min-width: 1144px) 1080px, 100vw' %}</div>
   </div>
-  <div class="mt-10 grid grid-cols-2 gap-1 md:grid-cols-12">
-    <div class="relative overflow-hidden bg-tile col-span-2 aspect-[4/3] md:col-span-7">
-      {%- assign alt = ⟪Un interno rosa con camino‖A pink interior with a fireplace⟫ -%}
-      {% render 'vn-img', src: 'https://villaniccolai.com/media/roots-and-memories/full-carousel/villa-niccolai-pink-room-fireplace.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1200, sizes: '(min-width: 768px) 40vw, 50vw' %}
-    </div>
-    <div class="relative overflow-hidden bg-tile aspect-[3/4] md:col-span-5 md:aspect-auto">
-      {%- assign alt = ⟪Dettaglio di nappe d'arredo‖Detail of upholstery tassels⟫ -%}
-      {% render 'vn-img', src: 'https://villaniccolai.com/media/guest-house/interiors-carousel/villa-niccolai-interior-tassel-detail.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1200, sizes: '(min-width: 768px) 40vw, 50vw' %}
-    </div>
-    <div class="relative overflow-hidden bg-tile aspect-[3/4] md:col-span-4">
-      {%- assign alt = ⟪Una scalinata‖A staircase⟫ -%}
-      {% render 'vn-img', src: 'https://villaniccolai.com/media/film-location/main-carousel/film-production-location-08.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1200, sizes: '(min-width: 768px) 40vw, 50vw' %}
-    </div>
-    <div class="relative overflow-hidden bg-tile aspect-[3/4] md:col-span-4">
-      {%- assign alt = ⟪Oggetti e libri‖Objects and books⟫ -%}
-      {% render 'vn-img', src: 'https://villaniccolai.com/media/film-location/main-carousel/film-production-location-11.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1200, sizes: '(min-width: 768px) 40vw, 50vw' %}
-    </div>
-    <div class="relative overflow-hidden bg-tile aspect-[3/4] md:col-span-4">
-      {%- assign alt = ⟪Un camino antico‖An old fireplace⟫ -%}
-      {% render 'vn-img', src: 'https://villaniccolai.com/media/roots-and-memories/gallery/villa-niccolai-historic-kitchen-fireplace.webp', alt: alt, class: 'absolute inset-0 h-full w-full', width: 1200, sizes: '(min-width: 768px) 40vw, 50vw' %}
-    </div>
-  </div>
-</section>
 
-<section class="border-y border-border">
-  <blockquote class="reveal mx-auto max-w-4xl px-5 py-20 text-center md:py-28">
-    <p class="font-display text-3xl leading-[1.15] md:text-[2.75rem]">⟦«Ogni borsa nasce da una sola pezza di stoffa. Quando la pezza finisce, la borsa non si ripete.»‖“Each bag is born from a single length of fabric. When the length runs out, the bag is not made again.”⟧</p>
-    <footer class="eyebrow mt-7 text-stone">Villa Niccolai</footer>
-  </blockquote>
-</section>
-
-<section class="wrap py-20 md:py-28">
-  <p class="eyebrow text-stone">⟦Come nasce una borsa‖How a bag is made⟧</p>
-  <h2 class="mt-4 max-w-3xl font-display text-3xl leading-[1.08] md:text-[2.75rem]">⟦Quattro passaggi, nessuna scorciatoia.‖Four steps, no shortcuts.⟧</h2>
-  <ol class="mt-12 grid gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-8">
-    <li class="reveal border-t border-ink pt-5"><p class="eyebrow tabular-nums">01</p><p class="mt-4 font-display text-2xl">Milano</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦La forma si disegna e la stoffa si sceglie, una pezza alla volta.‖The shape is drawn and the fabric chosen, one length at a time.⟧</p></li>
-    <li class="reveal border-t border-ink pt-5"><p class="eyebrow tabular-nums">02</p><p class="mt-4 font-display text-2xl">⟦Toscana‖Tuscany⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Artigiani esperti tagliano, cuciono e bordano ogni borsa a mano.‖Expert artisans cut, sew and edge every bag by hand.⟧</p></li>
-    <li class="reveal border-t border-ink pt-5"><p class="eyebrow tabular-nums">03</p><p class="mt-4 font-display text-2xl">⟦Una stoffa, una borsa‖One fabric, one bag⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Le stoffe arrivano in pezze limitate: quando la pezza finisce, quella borsa non si ripete.‖Fabrics come in limited lengths: when a length runs out, that bag is not made again.⟧</p></li>
-    <li class="reveal border-t border-ink pt-5"><p class="eyebrow tabular-nums">04</p><p class="mt-4 font-display text-2xl">⟦A casa tua‖To your door⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Spedita con tracking e consegnata in Italia entro 7 giorni lavorativi.‖Shipped with tracking and delivered within Italy in 7 working days.⟧</p></li>
-  </ol>
-  <div class="mt-16 grid gap-1 md:grid-cols-2">
-    <div class="bg-tile p-6 md:p-10">
-      <p class="eyebrow">⟦I dettagli‖The details⟧</p>
-      <ul class="mt-5 space-y-2.5 text-sm">
-        <li class="flex gap-3"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink"></span> ⟦Laccio portachiavi interno‖Inner key-ring lace⟧</li>
-        <li class="flex gap-3"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink"></span> ⟦Logo stampato a mano su etichetta in gros grain‖Logo hand-printed on a grosgrain label⟧</li>
-        <li class="flex gap-3"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink"></span> ⟦Bordi in velluto o gros grain, cuciti a mano‖Velvet or grosgrain edges, sewn by hand⟧</li>
-        <li class="flex gap-3"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink"></span> ⟦Molte Gioda sono double-face: si portano anche à l'envers‖Many Giodas are double-faced: wear them à l'envers too⟧</li>
-      </ul>
-    </div>
-    <div class="bg-tile p-6 md:p-10">
-      <p class="eyebrow">⟦Cura‖Care⟧</p>
-      <p class="mt-5 text-sm leading-relaxed">{% render 'vn-cat', k: 'care' %}</p>
-      <p class="mt-3 text-sm leading-relaxed text-stone">⟦Conservala al riparo dalla luce diretta e dall'umidità. Per qualsiasi dubbio scrivici: ti rispondiamo noi, non un call center.‖Store it away from direct light and damp. If in doubt, write to us: you will hear from us, not a call centre.⟧</p>
-    </div>
+  <div class="{{ tx }}">
+    <p>⟦Prende il suo nome da un'antica Villa nella campagna toscana, un luogo che ispira lo stile del brand e la sua filosofia. Disegnato a Milano e prodotto a mano in Toscana da artigiani esperti, Villa Niccolai nasce da una profonda conoscenza dei tessuti e dei materiali e la passione per la ricerca.‖It takes its name from an old villa in the Tuscan countryside, a place that inspires the brand's style and its philosophy. Designed in Milan and handmade in Tuscany by skilled artisans, Villa Niccolai grows from a deep knowledge of fabrics and materials and a passion for research.⟧</p>
   </div>
-</section>
 
-<section id="materials" class="scroll-mt-24 border-t border-border">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow text-stone">⟦I materiali‖The materials⟧</p>
-    <h2 class="mt-4 font-display text-3xl leading-[1.08] md:text-[2.75rem]">⟦Dall'inaspettato al prezioso.‖From the unexpected to the precious.⟧</h2>
-    <ul class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">⟦Velluti, broccati e sete jacquard‖Velvets, brocades and silk jacquard⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Stoffe nate per l'arredo, portate nella moda: velluti d'imbottito, jacquard, il broccato di seta di San Leucio.‖Fabrics made for interiors, brought into fashion: upholstery velvets, jacquards, San Leucio silk brocade.⟧</p><a href="{{ routes.all_products_collection_url }}?family=velvet" class="link-cta mt-5">⟦Vedi le borse‖See the bags⟧</a></li>
-      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">⟦Tela toscana di ginestra‖Tuscan broom canvas⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Tela tessuta con la fibra della ginestra, la pianta che a maggio colora di giallo le colline toscane.‖Canvas woven from the fibre of broom, the plant that turns the Tuscan hills yellow every May.⟧</p><a href="{{ routes.all_products_collection_url }}?family=tuscan" class="link-cta mt-5">⟦Vedi le borse‖See the bags⟧</a></li>
-      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">⟦Canvas e cotoni stampati‖Printed canvas and cotton⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Francobolli, cavalli, circo, impero: stampe bordate in velluto, spesso foderate in tela toscana.‖Stamps, horses, circus, Empire: prints edged in velvet, often lined in Tuscan canvas.⟧</p><a href="{{ routes.all_products_collection_url }}?family=printed" class="link-cta mt-5">⟦Vedi le borse‖See the bags⟧</a></li>
-      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">⟦Pelli, cavallino e shearling‖Leather, pony hair and shearling⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Per l'inverno: naplak lucido, cavallino, shearling bordeaux, con interni in seta stampata.‖For winter: glossy patent naplak, pony hair and bordeaux shearling, lined in printed silk.⟧</p><a href="{{ routes.all_products_collection_url }}?family=leather" class="link-cta mt-5">⟦Vedi le borse‖See the bags⟧</a></li>
-      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">⟦Tessuto paracadute‖Parachute fabric⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Leggerissimo e tecnico, bordato in gros grain: il lato più inaspettato della collezione.‖Featherlight and technical, bound in grosgrain: the most unexpected side of the collection.⟧</p><a href="{{ routes.all_products_collection_url }}?family=technical" class="link-cta mt-5">⟦Vedi le borse‖See the bags⟧</a></li>
-      <li class="reveal border-t border-border pt-5"><p class="font-display text-xl">⟦Paillettes reversibili‖Reversible sequins⟧</p><p class="mt-2 text-sm leading-relaxed text-stone">⟦Cucite a mano una per una sulla pochette Beatrice, cambiano colore al passaggio della mano.‖Sewn by hand one by one on the Beatrice clutch, they change colour as you brush them.⟧</p><a href="{{ routes.all_products_collection_url }}?family=sequins" class="link-cta mt-5">⟦Vedi le borse‖See the bags⟧</a></li>
-    </ul>
-    <div class="mt-16 grid grid-cols-2 gap-1 md:grid-cols-4">
-      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
-        {%- assign alt = ⟪Borse Villa Niccolai, Autunno-Inverno 26‖Villa Niccolai bags, Autumn-Winter 26⟫ -%}
-        {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI_17026.jpg?v=1793963354', alt: alt, class: 'absolute inset-0 h-full w-full', width: 700, sizes: '(min-width: 768px) 25vw, 50vw' %}
-      </div>
-      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
-        {%- assign alt = ⟪Una borsa Gioda Maxi indossata‖A Gioda Maxi bag, worn⟫ -%}
-        {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/251025_VILLANICCOLAI_ONMODEL_6163.jpg?v=1779209377', alt: alt, class: 'absolute inset-0 h-full w-full', width: 700, sizes: '(min-width: 768px) 25vw, 50vw' %}
-      </div>
-      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
-        {%- assign alt = ⟪La borsa Domenica indossata‖The Domenica bag, worn⟫ -%}
-        {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/13_260509_VILLA_NICCOLAI_SS26_ONMODEL_2475.jpg?v=1779209359', alt: alt, class: 'absolute inset-0 h-full w-full', width: 700, sizes: '(min-width: 768px) 25vw, 50vw' %}
-      </div>
-      <div class="relative aspect-[3/4] overflow-hidden bg-tile">
-        {%- assign alt = ⟪Dettaglio di una borsa Villa Niccolai‖Detail of a Villa Niccolai bag⟫ -%}
-        {% render 'vn-img', src: 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/EmptyName-4.jpg?v=1761749302', alt: alt, class: 'absolute inset-0 h-full w-full', width: 700, sizes: '(min-width: 768px) 25vw, 50vw' %}
-      </div>
-    </div>
+  <div class="grid grid-cols-12 gap-y-10 px-6 md:px-8">
+    <div class="relative col-span-12 aspect-[4/3] overflow-hidden bg-tile md:col-span-7">{% render 'vn-mood', k: 'pink-room', alt: alt_pink %}</div>
+    <div class="relative col-span-7 col-start-6 aspect-[3/4] overflow-hidden bg-tile md:col-span-4 md:col-start-9 md:mt-32">{% render 'vn-mood', k: 'tassels', alt: alt_tassels %}</div>
   </div>
-</section>
 
-<section class="border-t border-border">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow text-stone">⟦Le linee‖The lines⟧</p>
-    <h2 class="mt-4 font-display text-3xl leading-[1.08] md:text-[2.75rem]">⟦Quattro forme, mai due uguali.‖Four shapes, never two alike.⟧</h2>
-    <ul class="mt-12 grid grid-cols-2 gap-x-1 gap-y-10 md:gap-x-1.5 lg:grid-cols-4">
-      {%- for line in lines -%}
-        {%- liquid
-          case line
-            when 'Gioda Maxi'
-              assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/251025_VILLANICCOLAI_ONMODEL_6163.jpg?v=1779209377'
-            when 'Gioda Medium'
-              assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/261101_VILLA_NICCOLAI_16977.jpg?v=1793963925'
-            when 'Domenica'
-              assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/13_260509_VILLA_NICCOLAI_SS26_ONMODEL_2475.jpg?v=1779209359'
-            else
-              assign src = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/collections/14_260509_VILLA_NICCOLAI_SS26_ONMODEL_2554.jpg?v=1779209335'
-          endcase
-          assign kh = 'line.' | append: line | append: '.h1'
-          assign kt = 'lines.' | append: line | append: '.tagline'
-        -%}
-        {%- capture alt -%}{% render 'vn-cat', k: kh %}{%- endcapture -%}
-        <li class="reveal">
-          <a href="{{ routes.all_products_collection_url }}?line={{ line | url_encode }}" class="group block">
-            <div class="relative aspect-[3/4] overflow-hidden bg-tile">
-              {% render 'vn-img', src: src, alt: alt, class: 'absolute inset-0 h-full w-full transition duration-[1.4s] ease-out group-hover:scale-[1.02]', width: 700, sizes: '(min-width: 1024px) 25vw, 50vw' %}
-            </div>
-            <p class="eyebrow mt-4">{{ line }}</p>
-            <p class="mt-1.5 text-[0.8125rem] text-stone">{% render 'vn-cat', k: kt %}</p>
-            <p class="mt-1 text-[0.8125rem]" data-vn-from="{{ line }}">&nbsp;</p>
-          </a>
-        </li>
-      {%- endfor -%}
-    </ul>
+  <div class="{{ tx }}">
+    <p>⟦Ogni materiale bello e ricercato può ispirare una creazione Villa Niccolai: da tessuti che abbelliscono un complemento d'arredo sino ad arrivare a scelte meno convenzionali come la tela paracadute, i velluti broccati e le tele toscane in ginestra.‖Any beautiful, carefully sought material can inspire a Villa Niccolai creation: from the fabrics that dress a piece of furniture to less conventional choices such as parachute canvas, brocade velvets and Tuscan broom canvas.⟧</p>
   </div>
-</section>
 
-<section class="bg-tile">
-  <div class="wrap py-16 md:py-24">
-    <p class="eyebrow text-stone">⟦Dicono di noi‖Press⟧</p>
-    <div class="mt-8 grid gap-12 md:grid-cols-2 md:gap-16">
-      <figure>
-        <blockquote class="max-w-lg font-display text-xl leading-snug md:text-2xl">⟦«Ogni creazione è un pezzo irripetibile, unico.»‖“Every creation is a one-of-a-kind, unique piece.”⟧</blockquote>
-        <figcaption class="eyebrow mt-5 text-stone"><a href="https://wumagazine.com/2026/10/28/villa-niccolai-il-brand-di-lusso-non-convenzional/" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:text-ink hover:underline">WU Magazine · ⟦28 ottobre 2026‖28 October 2026⟧</a></figcaption>
-      </figure>
-      <figure>
-        <blockquote class="max-w-lg font-display text-xl leading-snug md:text-2xl">⟦«Villa Niccolai crea accessori artigianali tra broccati e ginestra.»‖“Villa Niccolai makes artisan accessories from brocade and broom.”⟧</blockquote>
-        <figcaption class="eyebrow mt-5 text-stone"><a href="https://www.lamiafinanza.it/2026/10/villa-niccolai-crea-accessori-artigianali-tra-broccati-e-ginestra-a-milano-inaugurazione-in-via-santa-marta/" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:text-ink hover:underline">LaMiaFinanza · ⟦24 ottobre 2026‖24 October 2026⟧</a></figcaption>
-      </figure>
-    </div>
+  <div class="grid md:grid-cols-2" data-tone="light">
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-os-pic', a: '17129', aw: '700,1200', alt: alt_black, sizes: '(min-width: 768px) 50vw, 100vw' %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-os-pic', a: '17145', aw: '700,1200', alt: alt_navy, sizes: '(min-width: 768px) 50vw, 100vw' %}</div>
   </div>
-</section>
 
-<section class="wrap py-16 md:py-20">
-  {% render 'vn-trust-row' %}
-  <div class="mt-14 flex flex-wrap justify-center gap-2">
-    <a href="{{ routes.all_products_collection_url }}" class="btn-solid">⟦Scopri la collezione‖Discover the collection⟧</a>
-    <a href="{{ root }}pages/find-your-piece" class="btn-line">⟦Trova il tuo pezzo‖Find your piece⟧</a>
+  <div class="{{ tx }}">
+    <p>⟦All'amore per la natura, per la vita lenta e per i dettagli si uniscono il gusto, la conoscenza del design e una particolare attenzione alla sostenibilità.‖A love of nature, of slow living and of detail comes together with taste, a knowledge of design and a particular care for sustainability.⟧</p>
+    <p>⟦La passione per l'estetica spazia dal fashion all'interior design, rendendo gli accessori di Villa Niccolai contemporanei, oltre che di grande pregio.‖A passion for aesthetics that ranges from fashion to interior design makes Villa Niccolai's accessories contemporary as well as precious.⟧</p>
   </div>
-</section>
+
+  <div class="grid grid-cols-2 gap-1 md:grid-cols-3">
+    <div class="relative aspect-[3/4] overflow-hidden bg-tile">{% render 'vn-mood', k: 'staircase', alt: alt_stairs %}</div>
+    <div class="relative hidden aspect-[3/4] overflow-hidden bg-tile md:block">{% render 'vn-mood', k: 'objects', alt: alt_objects %}</div>
+    <div class="relative aspect-[3/4] overflow-hidden bg-tile">{% render 'vn-mood', k: 'kitchen-fireplace', alt: alt_fire %}</div>
+  </div>
+
+  <div class="{{ tx }}">
+    <p>⟦Interamente prodotti a mano in Italia sono tutti pezzi unici, dettaglio che sigilla la loro originalità e l'attenzione dei founder per l'ambiente.‖Entirely handmade in Italy, every piece is one of a kind, a detail that seals its originality and the founders' care for the environment.⟧</p>
+  </div>
+
+  <div class="grid grid-cols-12 gap-y-10 px-6 md:px-8">
+    <div class="relative col-span-8 aspect-[4/5] overflow-hidden bg-tile md:col-span-4 md:col-start-2 md:mt-40">{% render 'vn-os-pic', a: '17155', aw: '600,864', alt: alt_green, sizes: '(min-width: 768px) 34vw, 67vw' %}</div>
+    <div class="relative col-span-10 col-start-3 aspect-[4/5] overflow-hidden bg-tile md:col-span-5 md:col-start-7">{% render 'vn-os-pic', a: '17166', aw: '600,864', alt: alt_red, sizes: '(min-width: 768px) 42vw, 84vw' %}</div>
+  </div>
+
+  <div class="{{ tx }}">
+    <p>⟦Come un pezzo d'arredo che viene scelto con cura ed attenzione per arricchire gli spazi quotidiani, i nostri accessori sono ideati per vivere in un lusso meditato e oltre il tempo.‖Like a piece of furniture chosen with care to enrich the spaces of every day, our accessories are designed for a considered luxury that lasts beyond time.⟧</p>
+  </div>
+
+  <div class="grid gap-1 pb-1 md:grid-cols-3" data-tone="light">
+    <div class="relative hidden aspect-[4/5] overflow-hidden bg-tile md:block">{% render 'vn-os-pic', a: '17161', aw: '600,1000', alt: alt_s1, sizes: '33vw' %}</div>
+    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-os-pic', a: '17162', aw: '700,1200', alt: alt_s2, sizes: '(min-width: 768px) 33vw, 100vw' %}</div>
+    <div class="relative hidden aspect-[4/5] overflow-hidden bg-tile md:block">{% render 'vn-os-pic', a: '17163', aw: '600,1000', alt: alt_s3, sizes: '33vw' %}</div>
+  </div>
+</div>

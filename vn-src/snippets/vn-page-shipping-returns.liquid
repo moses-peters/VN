@@ -1,47 +1,32 @@
+{%- comment -%} Withdrawal from contract and returns, with shipping (page with handle shipping-returns, or the
+"shipping-returns" template). One text size, no titles. If the page in Shopify has its own text, that text is shown
+instead of the text below. {%- endcomment -%}
 {%- liquid
-  assign eyebrow = ⟪Spedizioni e resi‖Shipping and returns⟫
-  assign title = ⟪Dalla Toscana a casa tua.‖From Tuscany to your door.⟫
-  assign intro = ⟪Ogni pezzo viaggia con tracking. E se non è quello giusto, hai 14 giorni per ripensarci.‖Every piece travels with tracking. And if it is not the one, you have 14 days to change your mind.⟫
   assign return_text = ⟪Buongiorno, vorrei fare un reso. Numero d'ordine: ‖Hello, I would like to make a return. Order number: ⟫
   assign return_subject = ⟪Richiesta di reso‖Return request⟫
+  assign h1 = ⟪Recesso e resi‖Withdrawal and returns⟫
+  if page.title != blank
+    assign h1 = page.title
+  endif
 -%}
-{% render 'vn-page-hero', eyebrow: eyebrow, title: title, intro: intro %}
-<div class="wrap pb-24">
-  <div class="max-w-3xl">
-    <ul class="grid gap-px bg-border sm:grid-cols-3">
-      <li class="bg-ivory p-5">{% render 'vn-icon', name: 'truck', class: 'h-5 w-5', stroke: 1.4 %}<p class="mt-2 font-display text-lg">⟦7 giorni lavorativi‖7 working days⟧</p><p class="text-xs text-muted-foreground">⟦Per la consegna in Italia‖For delivery in Italy⟧</p></li>
-      <li class="bg-ivory p-5">{% render 'vn-icon', name: 'package', class: 'h-5 w-5', stroke: 1.4 %}<p class="mt-2 font-display text-lg">⟦Tracking via email‖Tracking by email⟧</p><p class="text-xs text-muted-foreground">⟦Appena il pezzo parte‖As soon as the piece ships⟧</p></li>
-      <li class="bg-ivory p-5">{% render 'vn-icon', name: 'rotate-ccw', class: 'h-5 w-5', stroke: 1.4 %}<p class="mt-2 font-display text-lg">⟦14 giorni‖14 days⟧</p><p class="text-xs text-muted-foreground">⟦Per il reso, con rimborso‖To return it, with a refund⟧</p></li>
-    </ul>
-    <h2 class="mt-14 font-display text-3xl">⟦Spedizione‖Delivery⟧</h2>
-    <table class="mt-6 w-full text-left text-sm">
-      <thead><tr class="border-b border-border text-muted-foreground"><th class="py-3 font-normal">⟦Destinazione‖Destination⟧</th><th class="py-3 font-normal">⟦Tempi‖Time⟧</th></tr></thead>
-      <tbody>
-        <tr class="border-b border-border"><td class="py-3">⟦Italia‖Italy⟧</td><td class="py-3 text-muted-foreground">⟦Entro 7 giorni lavorativi‖Within 7 working days⟧</td></tr>
-        <tr class="border-b border-border"><td class="py-3">⟦Estero‖Abroad⟧</td><td class="py-3 text-muted-foreground">{% if settings.vn_international_shipping %}⟦Entro 15 giorni lavorativi‖Within 15 working days⟧{% else %}⟦Su richiesta: scrivici‖On request: write to us⟧{% endif %}</td></tr>
-      </tbody>
-    </table>
-    <div class="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
-      <p>⟦Il costo della spedizione viene calcolato al checkout, in base all'indirizzo, prima che tu paghi.‖The shipping cost is calculated at checkout, based on your address, before you pay.⟧</p>
+<div class="bg-ivory text-ink">
+  <div class="mx-auto max-w-[40rem] space-y-5 px-6 pb-28 pt-16 text-[0.9375rem] leading-[1.8] md:pt-24">
+    <h1 class="sr-only">{{ h1 }}</h1>
+    {%- if page.content != blank -%}
+      <div class="vn-prose">{{ page.content }}</div>
+    {%- else -%}
+      <p>⟦Puoi recedere dall'acquisto entro 14 giorni dalla consegna, come previsto dal Codice del Consumo (D.Lgs. 206/2005), senza dover dare una motivazione, e ricevere il rimborso del prezzo.‖You can withdraw from your purchase within 14 days of delivery, as set out in the Italian Consumer Code (Legislative Decree 206/2005), without giving a reason, and get a refund of the price.⟧</p>
+      <p>⟦Per recedere scrivici a ‖To withdraw, write to ⟧<a class="underline underline-offset-4" href="mailto:{{ settings.vn_email }}?subject={{ return_subject | url_encode }}&body={{ return_text | url_encode }}">{{ settings.vn_email }}</a>⟦ con il numero d'ordine, oppure su ‖ with your order number, or on ⟧<a class="underline underline-offset-4" href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ return_text | url_encode }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+      <p>⟦Rispedisci il pezzo integro e non usato, con le sue etichette, entro 14 giorni dalla tua comunicazione. Le spese di reso sono a tuo carico.‖Send the piece back undamaged and unused, with its labels, within 14 days of telling us. Return shipping is at your expense.⟧</p>
+      <p>⟦Ti rimborsiamo il prezzo entro 14 giorni, con lo stesso metodo di pagamento, una volta ricevuto il pezzo.‖We refund the price within 14 days, to the same payment method, once we have the piece back.⟧</p>
+      <p class="pt-6">⟦Spediamo in Italia entro 7 giorni lavorativi dalla conferma dell'ordine. Il costo della spedizione viene calcolato al checkout, in base all'indirizzo, prima che tu paghi.‖We ship within Italy within 7 working days of order confirmation. The shipping cost is calculated at checkout, based on your address, before you pay.⟧</p>
       <p>⟦Quando il pezzo parte ricevi un'email con il codice di tracking per seguirlo fino a casa.‖When the piece ships you get an email with the tracking code, to follow it to your door.⟧</p>
-      {%- unless settings.vn_international_shipping -%}<p>⟦Per ora gli ordini online si spediscono in Italia. Vivi all'estero? Scrivici: troviamo insieme il modo.‖For now, online orders ship within Italy. Live abroad? Write to us and we will find a way together.⟧</p>{%- endunless -%}
-    </div>
-    <h2 class="mt-14 font-display text-3xl">⟦Resi‖Returns⟧</h2>
-    <div class="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
-      <p>⟦Puoi recedere dall'acquisto entro <strong class="text-foreground">14 giorni</strong> dalla consegna, come previsto dal Codice del Consumo (D.Lgs. 206/2005), e ricevere il rimborso del prezzo.‖You can withdraw from your purchase within <strong class="text-foreground">14 days</strong> of delivery, as set out in the Italian Consumer Code (Legislative Decree 206/2005), and get a refund of the price.⟧</p>
-      <ol class="list-decimal space-y-2 pl-5">
-        <li>⟦Scrivici a ‖Write to ⟧<a href="mailto:{{ settings.vn_email }}" class="text-foreground underline">{{ settings.vn_email }}</a>⟦ con il numero d'ordine.‖ with your order number.⟧</li>
-        <li>⟦Rispedisci il pezzo integro e non usato. Le spese di reso sono a tuo carico.‖Send the piece back undamaged and unused. Return shipping is at your cost.⟧</li>
-        <li>⟦Ti rimborsiamo il prezzo entro 14 giorni, con lo stesso metodo di pagamento.‖We refund the price within 14 days, to the same payment method.⟧</li>
-      </ol>
-      <div class="flex flex-wrap gap-2 pt-2">
-        <a href="mailto:{{ settings.vn_email }}?subject={{ return_subject | url_encode }}&body={{ return_text | url_encode }}" class="btn-solid">{% render 'vn-icon', name: 'mail', class: 'h-4 w-4' %} ⟦Inizia un reso‖Start a return⟧</a>
-        <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ return_text | url_encode }}" target="_blank" rel="noopener noreferrer" class="btn-line">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4' %} WhatsApp</a>
-      </div>
-    </div>
-    <div class="mt-14 flex flex-wrap gap-3 border-t border-border pt-8">
-      <a href="{{ root }}pages/faq" class="btn-line">⟦Altre risposte‖More answers⟧</a>
-      <a href="{{ root }}pages/contact" class="btn-line">⟦Contattaci‖Contact us⟧</a>
-    </div>
+      {%- if settings.vn_international_shipping -%}
+        <p>⟦All'estero consegniamo entro 15 giorni lavorativi.‖Abroad, we deliver within 15 working days.⟧</p>
+      {%- else -%}
+        <p>⟦Per ora gli ordini online si spediscono in Italia. Vivi all'estero? Scrivici: troviamo insieme il modo.‖For now, online orders ship within Italy. Live abroad? Write to us and we will find a way together.⟧</p>
+      {%- endif -%}
+      <p class="pt-6 text-stone [&_a]:underline [&_a]:underline-offset-4"><a href="{{ root }}policies/refund-policy" class="text-ink">⟦Politica di reso e rimborso‖Returns and refund policy⟧</a> · <a href="{{ root }}policies/shipping-policy" class="text-ink">⟦Politica di spedizione‖Shipping policy⟧</a> · <a href="{{ root }}policies/terms-of-service" class="text-ink">⟦Condizioni di vendita‖Terms of sale⟧</a></p>
+    {%- endif -%}
   </div>
 </div>

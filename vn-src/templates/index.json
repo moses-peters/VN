@@ -1,11 +1,12 @@
 {
   "sections": {
-    "hero": { "type": "vn-hp-panel", "settings": { "content": "hero" } },
-    "double": { "type": "vn-hp-double", "settings": {} },
-    "lookbook": { "type": "vn-hp-panel", "settings": { "content": "lookbook" } },
-    "story": { "type": "vn-hp-panel", "settings": { "content": "story" } },
-    "finder": { "type": "vn-hp-panel", "settings": { "content": "finder" } },
-    "gold": { "type": "vn-hp-panel", "settings": { "content": "gold" } }
+    "opening": { "type": "vn-hp-opening", "settings": {} },
+    "gioda": { "type": "vn-hp-gioda", "settings": {} },
+    "pair-1": { "type": "vn-hp-pair", "settings": { "content": "p1" } },
+    "pair-2": { "type": "vn-hp-pair", "settings": { "content": "p2" } },
+    "pair-3": { "type": "vn-hp-pair", "settings": { "content": "p3" } },
+    "pair-4": { "type": "vn-hp-pair", "settings": { "content": "p4" } },
+    "mood": { "type": "vn-hp-pair", "settings": { "content": "m1" } }
   },
-  "order": ["hero", "double", "lookbook", "story", "finder", "gold"]
+  "order": ["opening", "gioda", "pair-1", "pair-2", "mood", "pair-3", "pair-4"]
 }

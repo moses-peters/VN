@@ -1,0 +1,26 @@
+{%- comment -%}no-prelude A mood photo from the Lovable demo (interiors and details, no bags), never captioned.
+They are served from the guest house site, as in the Lovable demo (src/lib/brand.ts, MOOD.img).
+render 'vn-mood', k: 'pink-room', alt: alt, eager: false {%- endcomment -%}
+{%- liquid
+  case k
+    when 'pink-room'
+      assign path = 'roots-and-memories/full-carousel/villa-niccolai-pink-room-fireplace.webp'
+    when 'tassels'
+      assign path = 'guest-house/interiors-carousel/villa-niccolai-interior-tassel-detail.webp'
+    when 'staircase'
+      assign path = 'film-location/main-carousel/film-production-location-08.webp'
+    when 'objects'
+      assign path = 'film-location/main-carousel/film-production-location-11.webp'
+    when 'kitchen-fireplace'
+      assign path = 'roots-and-memories/gallery/villa-niccolai-historic-kitchen-fireplace.webp'
+    when 'antique-chair'
+      assign path = 'roots-and-memories/full-carousel/villa-niccolai-antique-chair-interior.webp'
+    when 'iron-bed'
+      assign path = 'roots-and-memories/full-carousel/villa-niccolai-wrought-iron-bed-detail.webp'
+    when 'historic-bedroom'
+      assign path = 'film-location/main-carousel/film-production-location-09.webp'
+    when 'artwork-wall'
+      assign path = 'film-location/header-carousel/villa-niccolai-artwork-wall.webp'
+  endcase
+-%}
+<img src="https://villaniccolai.com/media/{{ path }}" alt="{{ alt | escape }}" width="1200" height="1500" class="absolute inset-0 h-full w-full object-cover" decoding="async" data-vn-img{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>

@@ -340,3 +340,24 @@
 /* Shopify theme additions */
 .shopify-challenge__container { padding-block: 4rem; }
 [hidden] { display: none !important; }
+
+/* Text written in Shopify (pages and policies): one size, no big titles, kept light. */
+.vn-prose > * + * { margin-top: 1.25rem; }
+.vn-prose :is(h1, h2, h3, h4, h5, h6) { font: inherit; letter-spacing: inherit; text-transform: none; margin-top: 2.25rem; }
+.vn-prose :is(strong, b) { font-weight: 500; }
+.vn-prose a { text-decoration: underline; text-underline-offset: 4px; }
+.vn-prose ul { list-style: disc; padding-left: 1.25rem; }
+.vn-prose ol { list-style: decimal; padding-left: 1.25rem; }
+.vn-prose li + li { margin-top: 0.5rem; }
+.vn-prose table { width: 100%; border-collapse: collapse; }
+.vn-prose :is(td, th) { border-bottom: 1px solid var(--color-border); padding: 0.5rem 1rem 0.5rem 0; text-align: left; font-weight: inherit; vertical-align: top; }
+.shopify-policy__container { max-width: 40rem !important; margin: 0 auto; padding: 4rem 1.5rem 7rem; font-size: 0.9375rem; line-height: 1.8; }
+@media (min-width: 768px) { .shopify-policy__container { padding-top: 6rem; } }
+.shopify-policy__title { text-align: left; margin-bottom: 2.5rem; }
+.shopify-policy__title h1 { font: inherit; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.6875rem; }
+.shopify-policy__body .rte > * + * { margin-top: 1.25rem; }
+.shopify-policy__body :is(h1, h2, h3, h4, h5, h6) { font: inherit; margin-top: 2.25rem; }
+.shopify-policy__body :is(strong, b) { font-weight: 500; }
+.shopify-policy__body a { text-decoration: underline; text-underline-offset: 4px; }
+.shopify-policy__body ul { list-style: disc; padding-left: 1.25rem; }
+.shopify-policy__body ol { list-style: decimal; padding-left: 1.25rem; }

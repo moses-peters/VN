@@ -367,7 +367,7 @@
   document.addEventListener('click', function (e) {
     var c = e.target.closest && e.target.closest('[data-vn-close]');
     if (!c) return;
-    var layer = c.closest('[data-vn-menu],[data-vn-cart],[data-vn-popup],[data-vn-notice],[data-vn-cookies],[data-vn-lightbox]');
+    var layer = c.closest('[data-vn-menu],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup],[data-vn-notice],[data-vn-cookies],[data-vn-lightbox]');
     if (!layer) return;
     if (layer.hasAttribute('data-vn-cookies')) {
       try { window.localStorage.setItem('vn.cookies.ok', '1'); } catch (err) { /* ignore */ }
@@ -388,49 +388,160 @@
   var popupEl = $('[data-vn-popup]');
   if (popupEl) popupEl.addEventListener('click', function (e) { if (!e.target.closest('[data-vn-stop]')) close(popupEl); });
 
-  // ——— header: on the photo in white until the photo scrolls away ———
+  // ——— header: its logo and text follow what is under it ———
+  // Over a dark photo (data-tone="dark", or an opening photo marked data-hero): see-through, white logo and text.
+  // Over a light photo (data-tone="light"): see-through, black logo and text.
+  // Over the page itself (white background, products, text): white bar, black logo and text.
   var header = $('[data-vn-header]');
-  var OVER = (header && header.hasAttribute('data-hp-header') ? 'bg-transparent text-ivory' : 'bg-transparent text-ivory hover:bg-ivory hover:text-ink focus-within:bg-ivory focus-within:text-ink').split(' ');
-  var SOLID = 'border-b border-border bg-ivory text-ink'.split(' ');
+  var TONES = {
+    dark: 'bg-transparent text-ivory border-transparent',
+    light: 'bg-transparent text-ink border-transparent',
+    page: 'bg-ivory text-ink border-border'
+  };
+  var ALL_TONE = 'bg-transparent bg-ivory text-ivory text-ink border-transparent border-border'.split(' ');
+  var curTone = '';
+  function toneUnder() {
+    var bar = header.offsetHeight || 64, y = Math.max(1, Math.round(bar / 2));
+    var xs = [window.innerWidth * 0.25, window.innerWidth * 0.5, window.innerWidth * 0.75], best = 'page';
+    for (var i = 0; i < xs.length; i++) {
+      var els = document.elementsFromPoint ? document.elementsFromPoint(xs[i], y) : [];
+      for (var k = 0; k < els.length; k++) {
+        var el = els[k];
+        if (header.contains(el) || el.contains(header) || el.closest('[data-vn-menu],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup],[data-vn-cookies],[data-vn-header-skip]')) continue;
+        var m = el.closest('[data-tone],[data-hero]');
+        var tone = m ? (m.getAttribute('data-tone') || 'dark') : 'page';
+        // Any dark photo under the bar wins (white text stays readable on it); then a light photo; else the page.
+        if (tone === 'dark') return 'dark';
+        if (tone === 'light') best = 'light';
+        break;
+      }
+    }
+    return best;
+  }
   function heroCheck() {
     if (!header) return;
-    var hero = $('[data-hero]');
-    var bar = header.offsetHeight || 64;
-    var over = hero ? hero.getBoundingClientRect().bottom > bar : false;
-    if (header.hasAttribute('data-hp-header')) {
-      // Homepage: white over every photo, solid once the footer reaches the bar.
-      var foot = $('[data-vn-footer]');
-      over = foot ? foot.getBoundingClientRect().top > bar : true;
-    }
-    OVER.forEach(function (c) { header.classList.toggle(c, over); });
-    SOLID.forEach(function (c) { header.classList.toggle(c, !over); });
+    var tone = toneUnder();
+    if (tone === curTone) return;
+    curTone = tone;
+    ALL_TONE.forEach(function (c) { header.classList.remove(c); });
+    TONES[tone].split(' ').forEach(function (c) { header.classList.add(c); });
+    header.setAttribute('data-tone-now', tone);
   }
-  // Homepage: one full screen per scroll, like the YSL homepage. Phones use the CSS snap points;
-  // with a mouse or trackpad each wheel gesture moves exactly one screen.
-  if ($('[data-hp-page]') && window.matchMedia('(pointer: fine)').matches) {
-    var hpBusy = 0, hpLast = 0;
-    var hpStops = function () {
-      var ys = $$('[data-hp-page], [data-hp-page] > div').filter(function (el) {
-        return getComputedStyle(el).scrollSnapAlign.indexOf('start') !== -1;
-      }).map(function (el) { return Math.round(el.getBoundingClientRect().top + window.scrollY); });
-      ys.push(document.documentElement.scrollHeight - window.innerHeight);
-      return ys.filter(function (y, i) { return ys.indexOf(y) === i; }).sort(function (a, b) { return a - b; });
+  // Homepage: the photos fade one into the next instead of scrolling (one wheel turn, swipe or
+  // arrow key = one screen). Computer: one layer per section. Phone: the two photos of a pair are
+  // two layers. After the last photo the footer slides up. Without this script the page scrolls.
+  var hpPages = $$('[data-hp-page]');
+  if (hpPages.length) {
+    var htmlEl = document.documentElement, foot = $('[data-vn-footer]');
+    var mq = window.matchMedia('(min-width: 768px)');
+    var layers = [], cur = 0, hpBusy = 0, hpLast = 0, prevTimer = 0, tY = null, tIn = false;
+    var overlayOpen = function () {
+      return $$('[data-vn-menu],[data-vn-cart],[data-vn-popup]').some(function (el) { return !el.hidden; });
     };
+    var hpShow = function (i) {
+      var old = layers[cur];
+      clearTimeout(prevTimer);
+      layers.forEach(function (el) { el.classList.remove('is-prev'); });
+      if (old && i !== cur) {
+        old.classList.add('is-prev');
+        prevTimer = setTimeout(function () { old.classList.remove('is-prev'); }, 1150);
+      }
+      cur = i;
+      layers.forEach(function (el, k) {
+        el.classList.toggle('is-on', k === i);
+        el.classList.toggle('is-near', Math.abs(k - i) <= 1 || el.classList.contains('is-prev'));
+      });
+      if (typeof recheck === 'function') recheck();
+    };
+    var hpBuild = function () {
+      var keep = layers[cur];
+      layers.forEach(function (el) { el.classList.remove('hp-layer', 'is-on', 'is-near', 'is-prev'); });
+      layers = [];
+      hpPages.forEach(function (sec) {
+        if (!mq.matches && sec.hasAttribute('data-hp-split')) layers = layers.concat($$('[data-hp-half]', sec));
+        else layers.push(sec);
+      });
+      layers.forEach(function (el) { el.classList.add('hp-layer'); });
+      var i = layers.indexOf(keep);
+      if (i < 0 && keep) i = layers.findIndex(function (el) { return el.contains(keep) || keep.contains(el); });
+      cur = Math.max(0, i);
+      // No fade or slide while the page is being set up (or rebuilt after a rotation).
+      htmlEl.classList.add('hp-fade', 'hp-init');
+      window.scrollTo(0, 0);
+      hpShow(cur);
+      heroCheck();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { htmlEl.classList.remove('hp-init'); }); });
+    };
+    var settle = 0;
+    var recheck = function () { heroCheck(); clearTimeout(settle); settle = setTimeout(heroCheck, 900); };
+    var setFoot = function (on) { htmlEl.classList.toggle('hp-foot', on); recheck(); };
+    var hpStep = function (dir) {
+      var footOn = htmlEl.classList.contains('hp-foot');
+      if (dir > 0) {
+        if (cur < layers.length - 1) hpShow(cur + 1);
+        else if (foot && !footOn) setFoot(true);
+        else return false;
+      } else {
+        if (footOn) setFoot(false);
+        else if (cur > 0) hpShow(cur - 1);
+        else return false;
+      }
+      return true;
+    };
+    // Inside the open footer, let it scroll itself until it reaches its top.
+    var footScrolls = function (target, dir) {
+      if (!foot || !htmlEl.classList.contains('hp-foot') || !foot.contains(target)) return false;
+      if (foot.scrollHeight <= foot.clientHeight + 1) return false;
+      return dir > 0 || foot.scrollTop > 0;
+    };
+    hpBuild();
+    if (mq.addEventListener) mq.addEventListener('change', hpBuild);
     window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if ($$('[data-vn-menu],[data-vn-cart],[data-vn-popup]').some(function (el) { return !el.hidden; })) return;
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || overlayOpen()) return;
+      var dir = e.deltaY > 0 ? 1 : -1;
+      if (footScrolls(e.target, dir)) return;
       e.preventDefault();
       var now = performance.now(), gap = now - hpLast;
       hpLast = now;
+      // A trackpad keeps sending small wheel events after one swipe: let them run out first.
       if (now < hpBusy) { if (gap < 140) hpBusy = Math.max(hpBusy, now + 140); return; }
       if (Math.abs(e.deltaY) < 3) return;
-      var stops = hpStops(), y = window.scrollY, i = 0;
-      for (var k = 0; k < stops.length; k++) if (Math.abs(stops[k] - y) < Math.abs(stops[i] - y)) i = k;
-      var next = stops[i + (e.deltaY > 0 ? 1 : -1)];
-      if (next === undefined) return;
-      hpBusy = now + 850;
-      window.scrollTo({ top: next, behavior: 'smooth' });
+      if (hpStep(dir)) hpBusy = now + 1100;
     }, { passive: false });
+    window.addEventListener('touchstart', function (e) {
+      tY = e.touches.length === 1 ? e.touches[0].clientY : null;
+      tIn = !!(foot && foot.contains(e.target));
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (overlayOpen() || (tIn && htmlEl.classList.contains('hp-foot'))) return;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    window.addEventListener('touchend', function (e) {
+      if (tY === null || overlayOpen()) return;
+      var dy = tY - e.changedTouches[0].clientY;
+      tY = null;
+      if (Math.abs(dy) < 40) return;
+      var dir = dy > 0 ? 1 : -1;
+      if (tIn && footScrolls(e.target, dir)) return;
+      var now = performance.now();
+      if (now < hpBusy) return;
+      if (hpStep(dir)) hpBusy = now + 700;
+    }, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (e.altKey || e.ctrlKey || e.metaKey || overlayOpen()) return;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))) return;
+      var k = e.key, dir = 0;
+      if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) dir = 1;
+      else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) dir = -1;
+      else if (k === 'Home') { e.preventDefault(); setFoot(false); hpShow(0); return; }
+      else if (k === 'End') { e.preventDefault(); hpShow(layers.length - 1); setFoot(true); return; }
+      if (!dir || footScrolls(t, dir)) return;
+      e.preventDefault();
+      var now = performance.now();
+      if (now < hpBusy) return;
+      if (hpStep(dir)) hpBusy = now + 700;
+    });
   }
   window.addEventListener('scroll', heroCheck, { passive: true });
   window.addEventListener('resize', heroCheck);
@@ -684,9 +795,136 @@
       (o.note ? '<p class="mt-1.5 text-[0.6875rem] text-stone">' + esc(o.note) + '</p>' : '') + '</div></a>' +
       wishButton(p.handle, 'absolute right-1.5 top-1.5 p-1.5 text-ink transition-opacity hover:opacity-60 sm:right-2.5 sm:top-2.5') + '</div>';
   }
+  // Shop grid (Prada style): photo on a grey tile, then the name and the price, nothing else.
+  // A sold-out piece adds "Find a similar piece": it shows two similar pieces in stock over its photo, and a small
+  // link that opens the virtual showroom appointment panel ([data-vn-book], snippets/vn-overlays.liquid).
+  function shopCard(p, o) {
+    o = o || {};
+    var first = p.images[0];
+    return '<div class="group relative bg-ivory text-[0.8125rem] leading-snug" data-card="' + esc(p.handle) + '"><a href="' + esc(productUrl(p.handle)) + '" class="block">' +
+      '<div class="relative aspect-[4/5] overflow-hidden bg-tile">' +
+      imgTag(first, first ? imageAlt(p, first, 0) : tr(p.title), 'h-full w-full ' + (p.available ? '' : 'opacity-80'), 900, { eager: o.priority, sizes: '(min-width: 1024px) 25vw, 50vw' }) +
+      (p.images[1] ? imgTag(p.images[1], '', 'absolute inset-0 hidden h-full w-full opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:block', 900, { sizes: '25vw' }) : '') +
+      '</div>' +
+      '<div class="px-3 pr-10 pt-4 md:px-4 md:pt-5"><p>' + esc(tr(p.title)) + '</p>' +
+      '<p class="mt-1 text-stone">' + eur(p.price) + '</p></div></a>' +
+      '<div class="px-3 pb-9 md:px-4 md:pb-12">' + (p.available ? '' :
+        '<button type="button" class="mt-1 underline underline-offset-4 transition-opacity hover:opacity-60" aria-expanded="false" data-vn-similar="' + esc(p.handle) + '">' + t('Trova un pezzo simile', 'Find a similar piece') + '</button>') + '</div>' +
+      (p.available ? '' : '<div class="absolute inset-x-0 top-0 flex aspect-[4/5] flex-col bg-ivory/95 p-3 md:p-4" data-similar-panel hidden></div>') +
+      wishButton(p.handle, 'absolute right-2 top-2 p-1.5 text-ink transition-opacity hover:opacity-60 md:right-3 md:top-3') + '</div>';
+  }
+  function similarPanel(p) {
+    var list = similarTo(p, PRODUCTS, 2, true);
+    return '<div class="flex items-center justify-between"><p>' + t('Pezzi simili', 'Similar pieces') + '</p>' +
+      '<button type="button" class="-mr-1 p-1" aria-label="' + esc(t('Chiudi', 'Close')) + '" data-similar-close>' + icon('x', 'h-4 w-4', 1.25) + '</button></div>' +
+      '<div class="mt-3 grid min-h-0 flex-1 grid-cols-2 gap-2">' + list.map(function (x) {
+        return '<a href="' + esc(productUrl(x.handle)) + '" class="flex min-h-0 flex-col transition-opacity hover:opacity-80">' +
+          '<div class="relative min-h-0 flex-1 overflow-hidden bg-tile">' + imgTag(x.images[0], tr(x.title), 'absolute inset-0 h-full w-full', 500, { sizes: '(min-width: 1024px) 12vw, 25vw' }) + '</div>' +
+          '<p class="mt-2 line-clamp-2">' + esc(tr(x.title)) + '</p><p class="text-stone">' + eur(x.price) + '</p></a>';
+      }).join('') + '</div>' +
+      '<button type="button" class="mt-3 self-start text-left underline underline-offset-4 transition-opacity hover:opacity-60" data-vn-book-open="' + esc(p.handle) + '">' + t('Prenota un appuntamento virtuale nello showroom', 'Book a virtual showroom appointment') + '</button>';
+  }
+  document.addEventListener('click', function (e) {
+    var sim = e.target.closest && e.target.closest('[data-vn-similar]');
+    if (sim) {
+      var cardEl = sim.closest('[data-card]'), panel = $('[data-similar-panel]', cardEl);
+      var p = PRODUCTS.filter(function (x) { return x.handle === sim.getAttribute('data-vn-similar'); })[0];
+      if (!panel || !p) return;
+      if (!panel.innerHTML) { panel.innerHTML = similarPanel(p); checkImages(panel); }
+      panel.hidden = !panel.hidden;
+      sim.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+      return;
+    }
+    var shut = e.target.closest && e.target.closest('[data-similar-close]');
+    if (shut) {
+      var pn = shut.closest('[data-similar-panel]'); pn.hidden = true;
+      var sb = $('[data-vn-similar]', pn.closest('[data-card]')); if (sb) { sb.setAttribute('aria-expanded', 'false'); sb.focus(); }
+      return;
+    }
+    var bk = e.target.closest && e.target.closest('[data-vn-book-open]');
+    if (bk) {
+      var drawer = $('[data-vn-book]');
+      if (!drawer) return;
+      var f = $('[data-vn-book-form]', drawer);
+      f.hidden = false; $('[data-done]', drawer).hidden = true; $('[data-book-intro]', drawer).hidden = false; $('[data-err]', drawer).hidden = true;
+      f.piece.value = bk.getAttribute('data-vn-book-open') || '';
+      var d0 = new Date(), dIn = $('[data-book-date]', drawer);
+      if (dIn) dIn.min = d0.getFullYear() + '-' + ('0' + (d0.getMonth() + 1)).slice(-2) + '-' + ('0' + d0.getDate()).slice(-2);
+      open(drawer);
+    }
+  });
+  // Product page: Details, Size, Materials, Shipping, One fabric: one side panel, one part at a time.
+  document.addEventListener('click', function (e) {
+    var w = e.target.closest && e.target.closest('[data-vn-info-open]');
+    if (!w) return;
+    var panel = $('[data-vn-info]');
+    if (!panel) return;
+    var key = w.getAttribute('data-vn-info-open'), title = $('[data-info-title]', panel);
+    $$('[data-info-part]', panel).forEach(function (part) {
+      part.hidden = part.getAttribute('data-info-part') !== key;
+      if (!part.hidden && title) title.textContent = part.getAttribute('data-info-name');
+    });
+    $$('[data-vn-info-open]', panel).forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-vn-info-open') === key ? 'true' : 'false'); });
+    var sc = $('[data-info-scroll]', panel);
+    if (sc) sc.scrollTop = 0;
+    if (panel.hidden) open(panel);
+  });
+  // Footer: Get in touch (side panel) and Cookie settings (shows the cookie notice again).
+  document.addEventListener('click', function (e) {
+    var co = e.target.closest && e.target.closest('[data-vn-contact-open]');
+    if (co) {
+      var cd = $('[data-vn-write]');
+      if (!cd) return;
+      $('[data-vn-contact-form]', cd).hidden = false; $('[data-done]', cd).hidden = true; $('[data-contact-intro]', cd).hidden = false; $('[data-err]', cd).hidden = true;
+      open(cd);
+      return;
+    }
+    var cs = e.target.closest && e.target.closest('[data-vn-cookie-settings]');
+    if (cs) {
+      try { window.localStorage.removeItem('vn.cookies.ok'); } catch (err) { /* ignore */ }
+      var banner = $('[data-vn-cookies]'); if (banner) banner.hidden = false;
+    }
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest && e.target.closest('[data-vn-contact-form]');
+    if (!f) return;
+    e.preventDefault();
+    var cd = f.closest('[data-vn-write]'), err = $('[data-err]', cd);
+    var fail = function (m) { err.textContent = m; err.hidden = false; };
+    if (!f.first.value.trim()) return fail(t('Inserisci il tuo nome.', 'Please enter your name.'));
+    if (!isEmail(f.email.value)) return fail(t('Inserisci un indirizzo email valido.', 'Please enter a valid email.'));
+    if (f.message.value.trim().length < 2) return fail(t('Scrivi il tuo messaggio.', 'Please write your message.'));
+    if (!f.consent.checked) return fail(t('Serve il tuo consenso per risponderti.', 'We need your consent to reply.'));
+    err.hidden = true;
+    var btn = $('button[type="submit"]', f); btn.disabled = true;
+    deliverLead({ kind: 'contact', name: (f.first.value.trim() + ' ' + f.last.value.trim()).trim(), email: f.email.value.trim(), message: f.message.value.trim(), lang: lang })
+      .then(function () { btn.disabled = false; f.hidden = true; $('[data-contact-intro]', cd).hidden = true; $('[data-done]', cd).hidden = false; });
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest && e.target.closest('[data-vn-book-form]');
+    if (!f) return;
+    e.preventDefault();
+    var drawer = f.closest('[data-vn-book]'), err = $('[data-err]', drawer);
+    var fail = function (m) { err.textContent = m; err.hidden = false; };
+    if (!f.first.value.trim() || !f.last.value.trim()) return fail(t('Inserisci nome e cognome.', 'Please enter your first name and surname.'));
+    if (!isEmail(f.email.value)) return fail(t('Inserisci un indirizzo email valido.', 'Please enter a valid email.'));
+    if (!/\d{5,}/.test(f.phone.value.replace(/\D/g, ''))) return fail(t('Inserisci il numero di telefono.', 'Please enter your phone number.'));
+    if (!f.date.value || !f.time.value) return fail(t('Scegli il giorno e l’ora.', 'Please choose the day and time.'));
+    if (!f.consent.checked) return fail(t('Serve il tuo consenso per contattarti.', 'We need your consent to contact you.'));
+    err.hidden = true;
+    var btn = $('button[type="submit"]', f); btn.disabled = true;
+    deliverLead({
+      kind: 'appointment', name: f.first.value.trim() + ' ' + f.last.value.trim(), email: f.email.value.trim(),
+      phone: f.code.value.split(' ')[0] + ' ' + f.phone.value.trim(), handle: f.piece.value || undefined, lang: lang,
+      fields: { Tipo: 'Appuntamento virtuale nello showroom', Giorno: f.date.value, Ora: f.time.value + ' (ora italiana)' }
+    }).then(function () {
+      btn.disabled = false;
+      f.hidden = true; $('[data-book-intro]', drawer).hidden = true; $('[data-done]', drawer).hidden = false;
+    });
+  });
   function fillGrid(el, list, opts) {
     opts = opts || {};
-    el.innerHTML = list.map(function (p, i) { return card(p, { priority: opts.priority && i < 4, note: opts.note ? opts.note(p) : undefined }); }).join('');
+    el.innerHTML = list.map(function (p, i) { return (opts.shop ? shopCard : card)(p, { priority: opts.priority && i < 4, note: opts.note ? opts.note(p) : undefined }); }).join('');
     renderWishes(el);
     checkImages(el);
   }
@@ -888,9 +1126,7 @@
         return newestFirst(a, b);
       });
       var inStock = list.filter(function (p) { return p.available; }).length;
-      $('[data-count]', shop).textContent = t(
-        list.length + ' ' + (list.length === 1 ? 'borsa' : 'borse') + ' · ' + inStock + ' ' + (inStock === 1 ? 'disponibile' : 'disponibili'),
-        list.length + ' ' + (list.length === 1 ? 'bag' : 'bags') + ' · ' + inStock + ' in stock');
+      $('[data-count]', shop).textContent = t(list.length + ' ' + (list.length === 1 ? 'prodotto' : 'prodotti'), list.length + ' ' + (list.length === 1 ? 'product' : 'products'));
       $$('[data-line-variant]', shop).forEach(function (el) { el.hidden = el.getAttribute('data-line-variant') !== (line || 'all'); });
       $$('[data-line-btn]', shop).forEach(function (b) {
         var on = b.getAttribute('data-line-btn') === line;
@@ -908,8 +1144,9 @@
       if (line) fq.set('line', line);
       if (family) fq.set('family', family);
       $('[data-empty-find]', shop).href = findUrl(fq.toString());
-      $('[data-lookbook-link]', shop).href = (P.lookbook || root + 'pages/lookbook') + (line ? '?line=' + encodeURIComponent(line) : '');
-      fillGrid(grid, list, { priority: true });
+      var lbLink = $('[data-lookbook-link]', shop);
+      if (lbLink) lbLink.href = (P.lookbook || root + 'pages/lookbook') + (line ? '?line=' + encodeURIComponent(line) : '');
+      fillGrid(grid, list, { priority: true, shop: true });
       if (line && D.LINE_COPY[line]) document.title = tr(D.LINE_COPY[line].title) + ' | Villa Niccolai';
       else if (shop.getAttribute('data-title')) document.title = shop.getAttribute('data-title');
     };
@@ -922,6 +1159,78 @@
   }
 
   // Lookbook page.
+  // ——— the lookbook book: pages turn like a book (swipe, click a page, arrow keys) ———
+  var bookPage = $('[data-vn-book-page]');
+  if (bookPage) {
+    var books = $$('[data-lb]', bookPage), prevBtn = $('[data-lb-prev]', bookPage), nextBtn = $('[data-lb-next]', bookPage), countEl = $('[data-lb-count]', bookPage);
+    var pad2 = function (x) { return (x < 10 ? '0' : '') + x; };
+    var lbBooks = books.map(function (b) { return { el: b, leaves: $$('[data-leaf]', b), s: 0, timer: 0 }; });
+    var lbVisible = function () { return lbBooks.filter(function (st) { return st.el.offsetParent !== null; })[0]; };
+    var eagerNear = function (st) {
+      st.leaves.forEach(function (l, j) {
+        if (Math.abs(j - st.s) <= 2) $$('img[loading="lazy"]', l).forEach(function (im) { im.loading = 'eager'; });
+      });
+    };
+    var lbLayout = function (st, active) {
+      var n = st.leaves.length;
+      st.leaves.forEach(function (l, j) {
+        var flipped = j < st.s;
+        l.classList.toggle('is-flipped', flipped);
+        l.style.zIndex = j === active ? n + 2 : (flipped ? j + 1 : n - j);
+        l.setAttribute('aria-hidden', (j === st.s || j === st.s - 1) ? 'false' : 'true');
+      });
+    };
+    var lbPaint = function () {
+      var st = lbVisible();
+      if (!st) return;
+      var n = st.leaves.length;
+      countEl.textContent = pad2(st.s + 1) + ' / ' + pad2(n);
+      prevBtn.disabled = st.s <= 0;
+      nextBtn.disabled = st.s >= n - 1;
+    };
+    var lbTurn = function (d) {
+      var st = lbVisible();
+      if (!st) return;
+      var ns = st.s + d;
+      if (ns < 0 || ns > st.leaves.length - 1) return;
+      var active = d > 0 ? st.s : st.s - 1;
+      st.s = ns;
+      lbLayout(st, active);
+      eagerNear(st);
+      clearTimeout(st.timer);
+      st.timer = setTimeout(function () { lbLayout(st, -1); }, 1000);
+      lbPaint();
+    };
+    lbBooks.forEach(function (st) {
+      lbLayout(st, -1);
+      eagerNear(st);
+      // Click or tap: the right part of the book turns forward, the left part back.
+      st.el.addEventListener('click', function (e) {
+        var r = st.el.getBoundingClientRect();
+        var split = st.el.getAttribute('data-lb') === 'spread' ? 0.5 : 0.33;
+        lbTurn(e.clientX - r.left > r.width * split ? 1 : -1);
+      });
+      var sx = null, sy = null;
+      st.el.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+      st.el.addEventListener('touchend', function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); lbTurn(dx < 0 ? 1 : -1); }
+      });
+    });
+    prevBtn.addEventListener('click', function () { lbTurn(-1); });
+    nextBtn.addEventListener('click', function () { lbTurn(1); });
+    document.addEventListener('keydown', function (e) {
+      var tg = e.target;
+      if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
+      if ($$('[data-vn-menu],[data-vn-cart],[data-vn-popup]').some(function (el) { return !el.hidden; })) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); lbTurn(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); lbTurn(-1); }
+    });
+    window.addEventListener('resize', lbPaint);
+    lbPaint();
+  }
   var lb = $('[data-vn-lookbook-page]');
   if (lb) {
     var renderLb = function () {
@@ -951,7 +1260,7 @@
       $('[data-empty]', saved).hidden = list.length > 0;
       var g = $('[data-vn-grid]', saved);
       g.hidden = list.length === 0;
-      fillGrid(g, list);
+      fillGrid(g, list, { shop: true });
     };
     onState(renderSaved);
     renderSaved();
@@ -1090,6 +1399,17 @@
     show();
   }
 
+  // Find your piece: after Shopify's contact form is sent the page comes back with contact_posted=true.
+  var styling = $('[data-vn-styling]');
+  if (styling) {
+    if (/[?&]contact_posted=true/.test(location.search)) {
+      $('[data-styling-intro]', styling).hidden = true;
+      var done = $('[data-styling-done]', styling); done.classList.remove('hidden');
+      var sf = $('form', styling); if (sf) sf.hidden = true;
+    }
+    var dateIn = $('[data-styling-date]', styling);
+    if (dateIn) { var dd = new Date(); dateIn.min = dd.getFullYear() + '-' + ('0' + (dd.getMonth() + 1)).slice(-2) + '-' + ('0' + dd.getDate()).slice(-2); }
+  }
   // Find your piece (find-your-piece.tsx).
   var finder = $('[data-vn-finder]');
   if (finder) {

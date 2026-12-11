@@ -89,7 +89,13 @@ async function page(url) {
     template = { name: 'product', suffix: null }; file = 'product.json';
     scope.product = products.find((x) => x.handle === p.split('/')[2]);
     if (!scope.product) return null;
-  } else if (p.startsWith('/pages/')) { const s = p.split('/')[2]; template = { name: 'page', suffix: null }; file = 'page.json'; scope.page = { handle: s, title: s, content: '<p>Text</p>' }; }
+  } else if (p.startsWith('/pages/')) {
+    // ?tpl=press renders templates/page.press.json (a template picked in Shopify); ?content=0 leaves the page text empty.
+    const s = p.split('/')[2], tpl = u.searchParams.get('tpl');
+    template = { name: 'page', suffix: tpl || null }; file = tpl ? `page.${tpl}.json` : 'page.json';
+    const text = u.searchParams.get('content') === '0' ? '' : '<h2>A heading the client wrote</h2><p>Text written in Shopify, with <strong>bold</strong> and a <a href="#">link</a>.</p><ul><li>One</li><li>Two</li></ul>';
+    scope.page = { handle: s, title: s, content: text };
+  }
   else if (p === '/cart') { template = { name: 'cart', suffix: null }; file = 'cart.json'; }
   else if (p !== '/') { template = { name: '404', suffix: null }; file = '404.json'; }
   const base = {

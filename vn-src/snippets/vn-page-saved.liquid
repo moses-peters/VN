@@ -1,13 +1,13 @@
-{%- liquid
-  assign eyebrow = ⟪Preferiti‖Saved⟫
-  assign title = ⟪I pezzi che ami‖The pieces you love⟫
-  assign intro = ⟪Sono salvati su questo dispositivo. Se uno trova casa, nella sua pagina ti mostriamo i pezzi più simili disponibili.‖They are saved on this device. If one finds its home, its page shows you the most similar pieces in stock.⟫
--%}
-{% render 'vn-page-hero', eyebrow: eyebrow, title: title, intro: intro %}
-<section class="wrap pb-20" data-vn-saved>
-  <div class="py-16 text-center" data-empty>
-    <p class="font-display text-2xl">⟦Nessun pezzo salvato, per ora.‖No saved pieces yet.⟧</p>
-    <a href="{{ routes.all_products_collection_url }}" class="btn-solid mt-6">⟦Scopri la collezione‖Discover the collection⟧</a>
+{%- comment -%} Saved pieces (page with handle saved): the same grid as the shop, one text size, no titles. {%- endcomment -%}
+<div class="bg-ivory text-ink" data-vn-saved>
+  <h1 class="sr-only">⟦Preferiti‖Saved⟧</h1>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-5 text-[0.8125rem] md:px-8">
+    <p>⟦Preferiti‖Saved⟧</p>
+    <p class="text-stone">⟦Salvati su questo dispositivo.‖Saved on this device.⟧</p>
   </div>
-  <div class="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 lg:grid-cols-4" data-vn-grid hidden></div>
-</section>
+  <div class="mx-auto max-w-[40rem] px-6 pb-32 pt-16 text-center text-[0.9375rem] leading-[1.8]" data-empty>
+    <p>⟦Nessun pezzo salvato, per ora.‖No saved pieces yet.⟧</p>
+    <p class="mt-3"><a href="{{ routes.all_products_collection_url }}" class="underline underline-offset-4">⟦Scopri la collezione‖Discover the collection⟧</a></p>
+  </div>
+  <div class="grid grid-cols-2 gap-px border-y border-ivory bg-ivory lg:grid-cols-4" data-vn-grid hidden></div>
+</div>
