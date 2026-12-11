@@ -2,7 +2,7 @@
 {%- assign wa_hello = ⟪Buongiorno Villa Niccolai, ‖Hello Villa Niccolai, ⟫ -%}
 
 {%- comment -%} Bag drawer {%- endcomment -%}
-<div class="fixed inset-0 z-[65]" role="dialog" aria-modal="true" aria-label="{{ ⟪La tua borsa‖Your bag⟫ }}" data-vn-cart hidden>
+<div class="fixed inset-0 z-[65]" role="dialog" aria-modal="true" aria-label="{{ ⟪La tua borsa‖Your bag⟫ }}" data-vn-cart data-lenis-prevent hidden>
   <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
   <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory">
     <div class="flex h-14 shrink-0 items-center justify-between border-b border-border px-5 md:h-16 md:px-8">
@@ -41,7 +41,7 @@
 {%- liquid
   assign bf = 'border-0 border-b border-ink/30 bg-transparent px-0 py-2.5 text-[0.875rem] outline-none transition-colors placeholder:text-stone focus:border-ink'
 -%}
-<div class="fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label="{{ ⟪Appuntamento virtuale nello showroom‖Virtual showroom appointment⟫ }}" data-vn-book hidden>
+<div class="fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label="{{ ⟪Appuntamento virtuale nello showroom‖Virtual showroom appointment⟫ }}" data-vn-book data-lenis-prevent hidden>
   <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
   <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-sm flex-col overflow-y-auto bg-ivory text-[0.875rem] leading-relaxed text-ink">
     <div class="flex h-14 shrink-0 items-center justify-end px-5 md:h-16 md:px-7">
@@ -82,7 +82,7 @@
 </div>
 
 {%- comment -%} Get in touch: the same short side panel, for a message (footer → Contact us). {%- endcomment -%}
-<div class="fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label="{{ ⟪Scrivici‖Get in touch⟫ }}" data-vn-write hidden>
+<div class="fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label="{{ ⟪Scrivici‖Get in touch⟫ }}" data-vn-write data-lenis-prevent hidden>
   <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
   <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-sm flex-col overflow-y-auto bg-ivory text-[0.875rem] leading-relaxed text-ink">
     <div class="flex h-14 shrink-0 items-center justify-end px-5 md:h-16 md:px-7">
@@ -114,7 +114,7 @@
 </div>
 
 {%- comment -%} Gold Circle invitation: once per visitor, after 25 seconds, at 60% of a page, or on exit intent. {%- endcomment -%}
-<div class="animate-fade-in fixed inset-0 z-[70] flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4" data-vn-popup hidden>
+<div class="animate-fade-in fixed inset-0 z-[70] flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4" data-vn-popup data-lenis-prevent hidden>
   <div role="dialog" aria-modal="true" aria-labelledby="gc-title" class="animate-fade-up relative grid w-full max-w-3xl overflow-hidden bg-ivory text-ink sm:grid-cols-[1fr_1.1fr]" data-vn-stop>
     <button aria-label="{{ ⟪Chiudi‖Close⟫ }}" type="button" class="absolute right-3 top-3 z-10 p-1.5 hover:opacity-60" data-vn-close data-vn-focus>
       {% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}

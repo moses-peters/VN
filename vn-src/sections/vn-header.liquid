@@ -111,7 +111,7 @@ dark photos, black over light photos, a white bar with black logo and text over 
   </div>
 </header>
 
-<div class="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Menu" data-vn-menu hidden>
+<div class="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Menu" data-vn-menu data-lenis-prevent hidden>
   <button type="button" tabindex="-1" aria-hidden="true" class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></button>
   <aside class="animate-from-left absolute inset-y-0 left-0 flex w-full max-w-[27rem] flex-col overflow-y-auto bg-ivory text-ink">
     <div class="flex h-14 shrink-0 items-center px-5 md:h-16 md:px-10">
@@ -153,7 +153,7 @@ dark photos, black over light photos, a white bar with black logo and text over 
 </div>
 
 {%- comment -%} Search: pieces appear as you type; Enter opens Shopify's search page. {%- endcomment -%}
-<div class="fixed inset-0 z-[62]" role="dialog" aria-modal="true" aria-label="{{ ⟪Cerca‖Search⟫ }}" data-vn-search hidden>
+<div class="fixed inset-0 z-[62]" role="dialog" aria-modal="true" aria-label="{{ ⟪Cerca‖Search⟫ }}" data-vn-search data-lenis-prevent hidden>
   <button type="button" tabindex="-1" aria-hidden="true" class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></button>
   <div class="animate-from-top absolute inset-x-0 top-0 max-h-full overflow-y-auto bg-ivory text-ink">
     <form action="{{ routes.search_url }}" method="get" role="search" class="flex h-14 items-center gap-3 border-b border-border px-4 md:h-16 md:px-8">

@@ -242,7 +242,7 @@
     endif
     assign part_cls = 'space-y-4'
   -%}
-  <div class="fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label="{{ variant_name | default: title | escape }}" data-vn-info hidden>
+  <div class="fixed inset-0 z-[66]" role="dialog" aria-modal="true" aria-label="{{ variant_name | default: title | escape }}" data-vn-info data-lenis-prevent hidden>
     <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
     <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory text-ink">
       <div class="flex h-14 shrink-0 items-center justify-between px-5 md:h-16 md:px-8">

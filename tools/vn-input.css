@@ -336,8 +336,18 @@
     }
   }
 }
+/* Smooth scrolling on computers (Lenis, see vn.js): its own rules. */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+/* A photo still loading when it comes near the screen waits on its grey tile, then fades in (vn.js). */
+@keyframes vn-img-in { from { opacity: 0; } }
+img.vn-wait { opacity: 0; }
+img.vn-in { animation: vn-img-in 0.6s ease backwards; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  img.vn-in { animation: none; }
   .animate-fade-up, .animate-fade-in, .animate-from-left, .animate-from-right { animation: none; }
 }
 

@@ -53,7 +53,14 @@
   }
   var reduced = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
   // While a panel is open the page under it stays still, and the floating WhatsApp button steps aside.
-  function lockScroll(on) { document.body.style.overflow = on ? 'hidden' : ''; document.documentElement.classList.toggle('vn-locked', !!on); }
+  // Smooth scrolling on computers (Lenis, started further down): it pauses while a panel is open.
+  var smooth = null, panelClosedAt = 0;
+  function lockScroll(on) {
+    document.body.style.overflow = on ? 'hidden' : '';
+    document.documentElement.classList.toggle('vn-locked', !!on);
+    if (!on) panelClosedAt = Date.now();
+    if (smooth) { if (on) smooth.stop(); else smooth.start(); }
+  }
 
   // Image with a quiet grey fallback when it can't load.
   var FALLBACK = 'flex items-end overflow-hidden bg-[linear-gradient(160deg,oklch(0.93_0_0),oklch(0.86_0_0))]';
@@ -544,9 +551,75 @@
       if (hpStep(dir)) hpBusy = now + 700;
     });
   }
-  window.addEventListener('scroll', heroCheck, { passive: true });
+  // Pages with no photo under the header keep the white bar: nothing to look at while scrolling.
+  var toned = !!$('[data-tone],[data-hero]'), toneQueued = false;
+  window.addEventListener('scroll', function () {
+    if (!toned || toneQueued) return;
+    toneQueued = true;
+    requestAnimationFrame(function () { toneQueued = false; heroCheck(); });
+  }, { passive: true });
   window.addEventListener('resize', heroCheck);
   heroCheck();
+
+  // ——— smooth scrolling on computers: the mouse wheel and the trackpad glide instead of jumping in steps.
+  // Not on the homepage (its photos fade instead of scrolling), not on phones and tablets (their own
+  // scrolling already glides), not in the theme editor, not for visitors who ask their device for less motion.
+  // Panels, the bag and the pop-up scroll on their own (data-lenis-prevent). ———
+  (function () {
+    var mm = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+    if (typeof window.Lenis !== 'function' || hpPages.length || (window.Shopify && window.Shopify.designMode)) return;
+    if (!mm('(hover: hover) and (pointer: fine)') || mm('(prefers-reduced-motion: reduce)')) return;
+    try {
+      smooth = new window.Lenis({
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false,
+        autoRaf: true,
+        allowNestedScroll: true,
+        stopInertiaOnNavigate: true,
+        prevent: function (node) { return /^(TEXTAREA|SELECT)$/.test(node.tagName); }
+      });
+    } catch (e) { smooth = null; return; }
+    if (openLayer) smooth.stop();
+    window.VNSmooth = smooth;
+  })();
+
+  // ——— photos: each one starts loading about two screens before it comes into view, so it is there when
+  // the visitor reaches it; one that is still on its way fades in softly instead of popping in.
+  // (The lookbook loads its own pages as they turn.) ———
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var ahead = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var im = en.target;
+        ahead.unobserve(im);
+        if (!(im.complete && im.naturalWidth) && !/\bopacity-0\b/.test(im.className)) im.classList.add('vn-wait');
+        im.loading = 'eager';
+      });
+    }, { rootMargin: '200% 0px 200% 0px' });
+    var watch = function (im) {
+      if (im._vnAhead || im.getAttribute('loading') !== 'lazy' || im.closest('[data-lb]')) return;
+      im._vnAhead = 1;
+      ahead.observe(im);
+    };
+    var scan = function (root) {
+      if (root.tagName === 'IMG') watch(root);
+      else if (root.querySelectorAll) $$('img[loading="lazy"]', root).forEach(watch);
+    };
+    scan(document.body);
+    new MutationObserver(function (list) {
+      list.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) scan(n); }); });
+    }).observe(document.body, { childList: true, subtree: true });
+    var arrived = function (e) {
+      var im = e.target;
+      if (!im || im.tagName !== 'IMG' || !im.classList.contains('vn-wait')) return;
+      im.classList.remove('vn-wait');
+      if (e.type === 'load') im.classList.add('vn-in');
+    };
+    document.addEventListener('load', arrived, true);
+    document.addEventListener('error', arrived, true);
+  })();
   var menuBtn = $('[data-vn-menu-open]');
   if (menuBtn) menuBtn.addEventListener('click', function () { menuBtn.setAttribute('aria-expanded', 'true'); open($('[data-vn-menu]')); });
   $$('[data-vn-cart-open]').forEach(function (b) { b.addEventListener('click', function () { openCart(); }); });
@@ -1513,6 +1586,7 @@
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', alt);
     el.setAttribute('data-vn-lightbox', '');
+    el.setAttribute('data-lenis-prevent', '');
     el.innerHTML = '<img class="max-h-[92vh] max-w-[94vw] object-contain" data-big alt="">' +
       '<button type="button" class="absolute right-4 top-4 p-2 text-ink" aria-label="' + t('Chiudi', 'Close') + '" data-vn-close>' + icon('x', 'h-6 w-6', 1.25) + '</button>' +
       (n > 1 ? '<button type="button" class="absolute left-2 top-1/2 -translate-y-1/2 p-3 text-ink/70 hover:text-ink" aria-label="' + t('Foto precedente', 'Previous photo') + '" data-go="-1">' + icon('chevron-left', 'h-7 w-7', 1) + '</button>' +
@@ -1716,9 +1790,13 @@
       if (!skip) skip = Date.now() - Number(window.localStorage.getItem('vn.popup.seen') || 0) < 7 * 864e5;
     } catch (e) { skip = true; }
     if (skip) return;
-    var fired = false, timer;
+    // It never opens in the middle of a scroll, nor right after a panel closes: it waits until the visitor
+    // has stopped scrolling for a moment (1.5 seconds) and no panel has been open for 3 seconds.
+    var fired = false, timer, lastScroll = 0;
     var fire = function () {
-      if (fired || openLayer) return;
+      if (fired) return;
+      var now = Date.now(), wait = Math.max(lastScroll + 1500 - now, panelClosedAt + 3000 - now);
+      if (openLayer || wait > 0) { clearTimeout(timer); timer = setTimeout(fire, openLayer ? 2000 : wait + 50); return; }
       fired = true;
       clearTimeout(timer);
       try { window.sessionStorage.setItem('vn.popup.seen', '1'); window.localStorage.setItem('vn.popup.seen', String(Date.now())); } catch (e) { /* ignore */ }
@@ -1726,8 +1804,9 @@
     };
     timer = setTimeout(fire, 25000);
     window.addEventListener('scroll', function () {
+      lastScroll = Date.now();
       var h = document.documentElement;
-      if (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) > 0.6) fire();
+      if (!fired && h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) > 0.6) { clearTimeout(timer); timer = setTimeout(fire, 1550); }
     }, { passive: true });
     document.addEventListener('mouseleave', function (e) { if (e.clientY <= 0 && window.innerWidth >= 1024) fire(); });
   })();
