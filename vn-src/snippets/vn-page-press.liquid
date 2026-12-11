@@ -1,40 +1,37 @@
-{%- comment -%} Press (page with handle press, or the "press" template): what magazines wrote, each beside a photo.
-One text size, no titles. Photos: 1 Nov 2026 shoot and the Lovable demo's mood photos. {%- endcomment -%}
+{%- comment -%} Press (page with handle press, or the "press" template): what magazines wrote, each beside a framed photo on
+a 12-column grid, then the press contact and one full-width horizontal photo. One text size, no titles. Photos: 1 Nov
+2026 shoot and the Lovable demo's mood photos. {%- endcomment -%}
 {%- liquid
   assign tx = 'text-[1.0625rem] leading-[1.75] md:text-[1.1875rem]'
+  assign g = 'grid grid-cols-12 gap-x-4 px-6 md:gap-x-8 md:px-12 lg:px-16'
+  assign fr = 'relative overflow-hidden bg-tile'
   assign alt_1 = ⟪Gioda Medium in shearling bordeaux su una poltrona a fiori‖Gioda Medium in bordeaux shearling on a floral armchair⟫
   assign alt_2 = ⟪Un interno rosa con camino‖A pink interior with a fireplace⟫
-  assign alt_3 = ⟪Una borsa in cocco blu su una poltrona chiara‖A navy croc bag on a pale armchair⟫
-  assign alt_4 = ⟪Oggetti e libri‖Objects and books⟫
+  assign alt_3 = ⟪Una borsa in pelle nera lucida su un tavolino antico‖A glossy black leather bag on an antique side table⟫
 -%}
 <div class="bg-ivory text-ink">
   <h1 class="sr-only">⟦Stampa‖Press⟧</h1>
-  <section class="grid md:grid-cols-2">
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile md:aspect-auto md:min-h-[calc(100svh-4rem)]">{% render 'vn-hp-img', n: '17026', alt: alt_1, sizes: '(min-width: 768px) 50vw, 100vw', eager: true %}</div>
-    <figure class="flex items-center px-6 py-20 md:px-16">
-      <div class="mx-auto max-w-[30rem] space-y-6 {{ tx }}">
-        <blockquote>⟦«Ogni creazione è un pezzo irripetibile, unico.»‖“Every creation is a one-of-a-kind, unique piece.”⟧</blockquote>
-        <figcaption class="text-stone">WU Magazine, ⟦28 ottobre 2026‖28 October 2026⟧. <a href="https://wumagazine.com/2026/10/28/villa-niccolai-il-brand-di-lusso-non-convenzional/" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-4 hover:opacity-60">⟦Leggi‖Read⟧</a></figcaption>
-      </div>
+  <section class="{{ g }} pt-8 md:items-center md:pt-14">
+    <figure class="{{ fr }} col-span-11 aspect-[4/5] md:col-span-5 md:col-start-2">{% render 'vn-photo', n: '17026', alt: alt_1, sizes: '(min-width: 768px) 40vw, 92vw', eager: true %}</figure>
+    <figure class="col-span-11 col-start-2 mt-10 space-y-6 {{ tx }} md:col-span-4 md:col-start-8 md:mt-0">
+      <blockquote>⟦«Ogni creazione è un pezzo irripetibile, unico.»‖“Every creation is a one-of-a-kind, unique piece.”⟧</blockquote>
+      <figcaption class="text-stone">WU Magazine, ⟦28 ottobre 2026‖28 October 2026⟧. <a href="https://wumagazine.com/2026/10/28/villa-niccolai-il-brand-di-lusso-non-convenzional/" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-4 hover:opacity-60">⟦Leggi‖Read⟧</a></figcaption>
     </figure>
   </section>
-  <section class="grid md:grid-cols-2">
-    <figure class="order-2 flex items-center px-6 py-20 md:order-1 md:px-16">
-      <div class="mx-auto max-w-[30rem] space-y-6 {{ tx }}">
-        <blockquote>⟦«Villa Niccolai crea accessori artigianali tra broccati e ginestra.»‖“Villa Niccolai makes artisan accessories from brocade and broom.”⟧</blockquote>
-        <figcaption class="text-stone">LaMiaFinanza, ⟦24 ottobre 2026‖24 October 2026⟧. <a href="https://www.lamiafinanza.it/2026/10/villa-niccolai-crea-accessori-artigianali-tra-broccati-e-ginestra-a-milano-inaugurazione-in-via-santa-marta/" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-4 hover:opacity-60">⟦Leggi‖Read⟧</a></figcaption>
-      </div>
+  <section class="{{ g }} mt-24 md:mt-44 md:items-center">
+    <figure class="{{ fr }} col-span-11 col-start-2 aspect-[4/5] md:col-span-5 md:col-start-7">{% render 'vn-photo', n: 'pink-room', alt: alt_2 %}</figure>
+    <figure class="col-span-11 mt-10 space-y-6 {{ tx }} md:col-span-4 md:col-start-2 md:row-start-1 md:mt-0">
+      <blockquote>⟦«Villa Niccolai crea accessori artigianali tra broccati e ginestra.»‖“Villa Niccolai makes artisan accessories from brocade and broom.”⟧</blockquote>
+      <figcaption class="text-stone">LaMiaFinanza, ⟦24 ottobre 2026‖24 October 2026⟧. <a href="https://www.lamiafinanza.it/2026/10/villa-niccolai-crea-accessori-artigianali-tra-broccati-e-ginestra-a-milano-inaugurazione-in-via-santa-marta/" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-4 hover:opacity-60">⟦Leggi‖Read⟧</a></figcaption>
     </figure>
-    <div class="relative order-1 aspect-[4/5] overflow-hidden bg-tile md:order-2 md:aspect-auto md:min-h-[calc(100svh-4rem)]">{% render 'vn-mood', k: 'pink-room', alt: alt_2 %}</div>
   </section>
   {%- if page.content != blank -%}
-    <div class="vn-prose mx-auto max-w-[40rem] px-6 py-20 {{ tx }}">{{ page.content }}</div>
+    <div class="{{ g }} mt-24 md:mt-44">
+      <div class="vn-prose col-span-12 {{ tx }} md:col-span-6 md:col-start-4">{{ page.content }}</div>
+    </div>
   {%- endif -%}
-  <div class="mx-auto max-w-[40rem] px-6 py-20 text-center {{ tx }}">
-    <p>⟦Per la stampa: ‖For press: ⟧<a href="mailto:{{ settings.vn_email }}" class="underline underline-offset-4 hover:opacity-60">{{ settings.vn_email }}</a></p>
+  <div class="{{ g }} mt-24 md:mt-44">
+    <p class="col-span-12 text-center {{ tx }} md:col-span-6 md:col-start-4">⟦Per la stampa: ‖For press: ⟧<a href="mailto:{{ settings.vn_email }}" class="underline underline-offset-4 hover:opacity-60">{{ settings.vn_email }}</a></p>
   </div>
-  <div class="grid grid-cols-2 gap-px">
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-os-pic', a: '17145', aw: '700,1200', alt: alt_3, sizes: '50vw' %}</div>
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-mood', k: 'objects', alt: alt_4 %}</div>
-  </div>
+  <div class="{{ fr }} mt-24 aspect-[4/5] md:mt-44 md:aspect-[16/9]" data-tone="light">{% render 'vn-hz-img', n: '17129', alt: alt_3, sizes: '100vw' %}</div>
 </div>

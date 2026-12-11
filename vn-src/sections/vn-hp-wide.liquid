@@ -1,0 +1,38 @@
+{%- comment -%} Homepage: one horizontal photo, full screen, no words. The 16:9 crops are cut around the bag from the
+full-size ALTA_OK files (1 Nov 2026 shoot); phones get an upright crop of the same photo, also centred on the bag. {%- endcomment -%}
+{%- liquid
+  case section.settings.photo
+    when '17150'
+      assign alt = ⟪Una grande borsa in cocco blu lucido su una poltrona in seta chiara‖A large glossy navy croc bag on a pale silk armchair⟫
+    when '17162'
+      assign alt = ⟪Una pochette ad arco in cocco rosso su un piccolo divano giallo‖An arched red croc clutch on a small yellow sofa⟫
+    when '17163'
+      assign alt = ⟪Due pochette ad arco su un piccolo divano giallo‖Two arched clutches on a small yellow sofa⟫
+    else
+      assign alt = ⟪Una borsa in pelle nera lucida su un tavolino antico‖A glossy black leather bag on an antique side table⟫
+  endcase
+  assign n = section.settings.photo | default: '17129'
+-%}
+<section data-hp-page data-tone="light" class="relative h-[100svh] min-h-[540px] overflow-hidden bg-[#e8e3df]">
+  {% render 'vn-hz-img', n: n, alt: alt, sizes: '100vw' %}
+</section>
+{% schema %}
+{
+  "name": "Horizontal photo",
+  "settings": [
+    {
+      "type": "select",
+      "id": "photo",
+      "label": "Photo",
+      "default": "17129",
+      "options": [
+        { "value": "17129", "label": "17129 black bag" },
+        { "value": "17150", "label": "17150 navy croc bag" },
+        { "value": "17162", "label": "17162 red clutch" },
+        { "value": "17163", "label": "17163 two clutches" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Horizontal photo" }]
+}
+{% endschema %}

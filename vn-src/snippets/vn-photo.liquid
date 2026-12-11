@@ -1,0 +1,48 @@
+{%- comment -%}no-prelude One photo, filling its frame (the frame sets the size: relative, with an aspect ratio).
+n: a shoot number from the 1 Nov 2026 shoot ('17069'), 'hz-17163' for a 16:9 crop around the bag, or a mood photo key
+from the Lovable demo ('pink-room', see vn-mood). The six photos with a full-size file (17129, 17145, 17150, 17161,
+17162, 17163) come at 800/1600 px; the others at the size of their WEB_OK file.
+render 'vn-photo', n: '17069', alt: alt, sizes: '(min-width: 768px) 40vw, 90vw', eager: false {%- endcomment -%}
+{%- liquid
+  assign first = n | slice: 0, 1
+  assign kind = 'shoot'
+  if n contains 'hz-'
+    assign kind = 'hz'
+  elsif first != '1'
+    assign kind = 'mood'
+  endif
+-%}
+{%- if kind == 'hz' -%}
+  {%- assign hn = n | remove: 'hz-' -%}
+  {% render 'vn-hz-img', n: hn, alt: alt, sizes: sizes, eager: eager, phone: false %}
+{%- elsif kind == 'mood' -%}
+  {% render 'vn-mood', k: n, alt: alt, eager: eager %}
+{%- else -%}
+  {%- liquid
+    case n
+      when '17129', '17145', '17150', '17161', '17162', '17163'
+        assign pre = 'vn-pt-'
+        assign w1 = '800'
+        assign w2 = '1600'
+      when '16942', '17068', '17098', '17170'
+        assign pre = 'vn-lb-'
+      when '16967', '17009', '17036', '17155', '17166'
+        assign pre = 'vn-os-'
+      else
+        assign pre = 'vn-hp-'
+    endcase
+    if pre != 'vn-pt-'
+      case n
+        when '16942', '17036'
+          assign w1 = '720'
+          assign w2 = '1080'
+        else
+          assign w1 = '600'
+          assign w2 = '864'
+      endcase
+    endif
+    assign u1 = pre | append: n | append: '-' | append: w1 | append: '.jpg' | asset_url
+    assign u2 = pre | append: n | append: '-' | append: w2 | append: '.jpg' | asset_url
+  -%}
+  <img src="{{ u2 }}" srcset="{{ u1 }} {{ w1 }}w, {{ u2 }} {{ w2 }}w" sizes="{{ sizes | default: '50vw' }}" width="{{ w1 }}" height="750" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover" decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+{%- endif -%}
