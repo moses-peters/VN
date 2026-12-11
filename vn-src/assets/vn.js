@@ -397,28 +397,40 @@
     var hero = $('[data-hero]');
     var bar = header.offsetHeight || 64;
     var over = hero ? hero.getBoundingClientRect().bottom > bar : false;
+    if (header.hasAttribute('data-hp-header')) {
+      // Homepage: white over every photo, solid once the footer reaches the bar.
+      var foot = $('[data-vn-footer]');
+      over = foot ? foot.getBoundingClientRect().top > bar : true;
+    }
     OVER.forEach(function (c) { header.classList.toggle(c, over); });
     SOLID.forEach(function (c) { header.classList.toggle(c, !over); });
   }
-  // Homepage: the logo starts across the full width over the first photo and shrinks into the bar as the page scrolls.
-  var hpLogo = $('[data-hp-logo]');
-  function hpLogoFit() {
-    var vw = document.documentElement.clientWidth;
-    var mobile = vw < 768;
-    var small = mobile ? 136 : 208;
-    var big = Math.max(small, vw - (mobile ? 32 : 64));
-    var bar = header ? header.offsetHeight || (mobile ? 56 : 64) : 64;
-    var bigTop = bar + (mobile ? 4 : 8);
-    var smallTop = (bar - small * 378 / 4000) / 2;
-    var p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight * 0.35)));
-    var e = 1 - (1 - p) * (1 - p);
-    hpLogo.style.setProperty('--hp-w', (big + (small - big) * e).toFixed(1) + 'px');
-    hpLogo.style.setProperty('--hp-top', (bigTop + (smallTop - bigTop) * e).toFixed(1) + 'px');
-  }
-  if (hpLogo) {
-    window.addEventListener('scroll', hpLogoFit, { passive: true });
-    window.addEventListener('resize', hpLogoFit);
-    hpLogoFit();
+  // Homepage: one full screen per scroll, like the YSL homepage. Phones use the CSS snap points;
+  // with a mouse or trackpad each wheel gesture moves exactly one screen.
+  if ($('[data-hp-page]') && window.matchMedia('(pointer: fine)').matches) {
+    var hpBusy = 0, hpLast = 0;
+    var hpStops = function () {
+      var ys = $$('[data-hp-page], [data-hp-page] > div').filter(function (el) {
+        return getComputedStyle(el).scrollSnapAlign.indexOf('start') !== -1;
+      }).map(function (el) { return Math.round(el.getBoundingClientRect().top + window.scrollY); });
+      ys.push(document.documentElement.scrollHeight - window.innerHeight);
+      return ys.filter(function (y, i) { return ys.indexOf(y) === i; }).sort(function (a, b) { return a - b; });
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if ($$('[data-vn-menu],[data-vn-cart],[data-vn-popup]').some(function (el) { return !el.hidden; })) return;
+      e.preventDefault();
+      var now = performance.now(), gap = now - hpLast;
+      hpLast = now;
+      if (now < hpBusy) { if (gap < 140) hpBusy = Math.max(hpBusy, now + 140); return; }
+      if (Math.abs(e.deltaY) < 3) return;
+      var stops = hpStops(), y = window.scrollY, i = 0;
+      for (var k = 0; k < stops.length; k++) if (Math.abs(stops[k] - y) < Math.abs(stops[i] - y)) i = k;
+      var next = stops[i + (e.deltaY > 0 ? 1 : -1)];
+      if (next === undefined) return;
+      hpBusy = now + 850;
+      window.scrollTo({ top: next, behavior: 'smooth' });
+    }, { passive: false });
   }
   window.addEventListener('scroll', heroCheck, { passive: true });
   window.addEventListener('resize', heroCheck);
