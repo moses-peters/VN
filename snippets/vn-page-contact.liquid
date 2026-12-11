@@ -1,18 +1,21 @@
 {%- comment -%} Contact (page with handle contact, or the "contact" template): one text size, no titles. A short note,
-Shopify's own contact form (so each message arrives in the store's inbox), the ways to reach the atelier, and a photo.
+Shopify's own contact form (so each message arrives in the store's inbox) and the ways to reach the atelier, beside a large
+framed photo, then two photos at different heights (editorial grid).
 After sending, Shopify reloads the page with contact_posted=true and vn.js shows the thank-you line. {%- endcomment -%}
 {%- liquid
   assign field = 'w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-[0.9375rem] outline-none transition-colors placeholder:text-stone focus:border-ink'
   assign wa_hi = 'vn.s.s3733c865f1_html' | t
+  assign g = 'grid grid-cols-12 gap-x-4 px-6 md:gap-x-8 md:px-12 lg:px-16'
+  assign fr = 'relative overflow-hidden bg-tile'
   assign alt_open = 'vn.s.sfb92151235_html' | t
   assign alt_1 = 'vn.s.s1c59dc0a08_html' | t
   assign alt_2 = 'vn.s.s5be36b6acd_html' | t
-  assign alt_3 = 'vn.s.sbd236be3af_html' | t
 -%}
-<div class="bg-ivory text-ink" data-vn-styling>
-  <section class="grid md:min-h-[calc(100svh-4rem)] md:grid-cols-2">
-    <div class="order-2 flex items-center px-6 py-14 md:order-1 md:px-16 md:py-20">
-      <div class="mx-auto w-full max-w-[30rem] text-[0.9375rem] leading-relaxed">
+<div class="bg-ivory pb-28 text-ink md:pb-44" data-vn-styling>
+  <section class="{{ g }} pt-8 md:items-center md:pt-14">
+    <figure class="{{ fr }} col-span-12 aspect-[4/5] md:col-span-5 md:col-start-2">{% render 'vn-photo', n: 'pink-room', alt: alt_open, eager: true %}</figure>
+    <div class="col-span-12 mt-12 md:col-span-4 md:col-start-8 md:mt-0">
+      <div class="text-[0.9375rem] leading-[1.8]">
         <h1 class="sr-only">{{ 'vn.s.s39633dcb8c_html' | t }}</h1>
         <div class="space-y-5" data-styling-intro>
           <p>{{ 'vn.s.s4438b8a053_html' | t }}</p>
@@ -42,13 +45,9 @@ After sending, Shopify reloads the page with contact_posted=true and vn.js shows
         </div>
       </div>
     </div>
-    <div class="relative order-1 h-[58svh] min-h-[360px] overflow-hidden bg-tile md:order-2 md:h-auto md:min-h-0">
-      {% render 'vn-mood', k: 'pink-room', alt: alt_open, eager: true %}
-    </div>
   </section>
-  <div class="grid grid-cols-3 gap-px">
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-mood', k: 'tassels', alt: alt_1 %}</div>
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-lb-img', n: '17094', alt: alt_2 %}</div>
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-mood', k: 'antique-chair', alt: alt_3 %}</div>
-  </div>
+  <section class="{{ g }} mt-24 items-start md:mt-44">
+    <figure class="{{ fr }} col-span-7 aspect-[4/5] md:col-span-4 md:col-start-3">{% render 'vn-photo', n: '17094', alt: alt_2, sizes: '(min-width: 768px) 32vw, 58vw' %}</figure>
+    <figure class="{{ fr }} col-span-5 mt-24 aspect-[3/4] md:col-span-3 md:col-start-9 md:mt-40">{% render 'vn-photo', n: 'tassels', alt: alt_1 %}</figure>
+  </section>
 </div>

@@ -1,0 +1,19 @@
+{%- comment -%}no-prelude A horizontal 16:9 photo cropped around the bag from the full-size ALTA_OK file (assets
+vn-hz-<n>-1280/1920/2560.jpg), with an upright phone crop (vn-hz-<n>-m-750/1170.jpg) unless phone: false.
+render 'vn-hz-img', n: '17129', alt: alt, sizes: '100vw', eager: false, phone: true {%- endcomment -%}
+{%- liquid
+  assign d1 = 'vn-hz-' | append: n | append: '-1280.jpg' | asset_url
+  assign d2 = 'vn-hz-' | append: n | append: '-1920.jpg' | asset_url
+  assign d3 = 'vn-hz-' | append: n | append: '-2560.jpg' | asset_url
+  assign sz = sizes | default: '100vw'
+-%}
+<picture>
+  {%- unless phone == false -%}
+    {%- liquid
+      assign m1 = 'vn-hz-' | append: n | append: '-m-750.jpg' | asset_url
+      assign m2 = 'vn-hz-' | append: n | append: '-m-1170.jpg' | asset_url
+    -%}
+    <source media="(max-width: 767px)" srcset="{{ m1 }} 750w, {{ m2 }} 1170w" sizes="100vw">
+  {%- endunless -%}
+  <img src="{{ d2 }}" srcset="{{ d1 }} 1280w, {{ d2 }} 1920w, {{ d3 }} 2560w" sizes="{{ sz }}" width="1920" height="1080" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover" decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+</picture>

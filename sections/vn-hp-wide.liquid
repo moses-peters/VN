@@ -1,0 +1,38 @@
+{%- comment -%} Homepage: one horizontal photo, full screen, no words. The 16:9 crops are cut around the bag from the
+full-size ALTA_OK files (1 Nov 2026 shoot); phones get an upright crop of the same photo, also centred on the bag. {%- endcomment -%}
+{%- liquid
+  case section.settings.photo
+    when '17150'
+      assign alt = 'vn.s.s681b72be06_html' | t
+    when '17162'
+      assign alt = 'vn.s.s72ee9c5440_html' | t
+    when '17163'
+      assign alt = 'vn.s.sddf2a109da_html' | t
+    else
+      assign alt = 'vn.s.s820e558e19_html' | t
+  endcase
+  assign n = section.settings.photo | default: '17129'
+-%}
+<section data-hp-page data-tone="light" class="relative h-[100svh] min-h-[540px] overflow-hidden bg-[#e8e3df]">
+  {% render 'vn-hz-img', n: n, alt: alt, sizes: '100vw' %}
+</section>
+{% schema %}
+{
+  "name": "Horizontal photo",
+  "settings": [
+    {
+      "type": "select",
+      "id": "photo",
+      "label": "Photo",
+      "default": "17129",
+      "options": [
+        { "value": "17129", "label": "17129 black bag" },
+        { "value": "17150", "label": "17150 navy croc bag" },
+        { "value": "17162", "label": "17162 red clutch" },
+        { "value": "17163", "label": "17163 two clutches" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Horizontal photo" }]
+}
+{% endschema %}

@@ -1,18 +1,20 @@
 {%- comment -%} Find your piece: personal styling. The client books a virtual appointment in the showroom to see the
 pieces live (first name, surname, email, phone with country code, date and time). One text size, no titles.
-The form is Shopify's own contact form, so each booking arrives in the store's inbox. Photos: 1 Nov 2026 shoot (WEB_OK / ALTA_OK). {%- endcomment -%}
+The form is Shopify's own contact form, so each booking arrives in the store's inbox. Editorial layout: text and form beside a
+large framed photo, then two photos at different heights. Photos: 1 Nov 2026 shoot (WEB_OK / ALTA_OK). {%- endcomment -%}
 {%- liquid
   assign field = 'w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-[0.9375rem] outline-none transition-colors placeholder:text-stone focus:border-ink'
-  assign alt_open = 'vn.s.sf245b09cc6_html' | t
+  assign g = 'grid grid-cols-12 gap-x-4 px-6 md:gap-x-8 md:px-12 lg:px-16'
+  assign fr = 'relative overflow-hidden bg-tile'
+  assign alt_open = 'vn.s.s723f271ebf_html' | t
   assign alt_1 = 'vn.s.scd0d68a956_html' | t
   assign alt_2 = 'vn.s.s1ee805873e_html' | t
-  assign alt_3 = 'vn.s.sb67e2dab27_html' | t
   assign today = 'now' | date: '%Y-%m-%d'
 -%}
-<div class="bg-ivory text-ink" data-vn-styling>
-  <section class="grid md:min-h-[calc(100svh-4rem)] md:grid-cols-2">
-    <div class="order-2 flex items-center px-6 py-14 md:order-1 md:px-16 md:py-20">
-      <div class="mx-auto w-full max-w-[30rem] text-[0.9375rem] leading-relaxed">
+<div class="bg-ivory pb-28 text-ink md:pb-44" data-vn-styling>
+  <section class="{{ g }} pt-8 md:items-center md:pt-14">
+    <div class="order-2 col-span-12 mt-12 md:order-1 md:col-span-4 md:col-start-2 md:mt-0">
+      <div class="text-[0.9375rem] leading-[1.8]">
         <h1 class="sr-only">{{ 'vn.s.s226496377a_html' | t }}</h1>
         <div class="space-y-5" data-styling-intro>
           <p>{{ 'vn.s.s7985b1917e_html' | t }}</p>
@@ -51,13 +53,10 @@ The form is Shopify's own contact form, so each booking arrives in the store's i
         {%- endform -%}
       </div>
     </div>
-    <div class="relative order-1 h-[58svh] min-h-[360px] overflow-hidden bg-tile md:order-2 md:h-auto md:min-h-0" data-tone="light">
-      {% render 'vn-os-pic', a: '17163', aw: '600,1000', alt: alt_open, sizes: '(min-width: 768px) 50vw, 100vw', eager: true %}
-    </div>
+    <figure class="{{ fr }} order-1 col-span-12 aspect-[4/5] md:order-2 md:col-span-6 md:col-start-7">{% render 'vn-photo', n: '17161', alt: alt_open, sizes: '(min-width: 768px) 48vw, 100vw', eager: true %}</figure>
   </section>
-  <div class="grid grid-cols-3 gap-px">
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-lb-img', n: '17170', alt: alt_1 %}</div>
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-lb-img', n: '17098', alt: alt_2 %}</div>
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-lb-img', n: '17068', alt: alt_3 %}</div>
-  </div>
+  <section class="{{ g }} mt-24 items-start md:mt-44">
+    <figure class="{{ fr }} col-span-6 aspect-[4/5] md:col-span-3 md:col-start-3">{% render 'vn-photo', n: '17170', alt: alt_1, sizes: '(min-width: 768px) 24vw, 50vw' %}</figure>
+    <figure class="{{ fr }} col-span-6 mt-20 aspect-[4/5] md:col-span-4 md:col-start-7 md:mt-36">{% render 'vn-photo', n: '17098', alt: alt_2, sizes: '(min-width: 768px) 32vw, 50vw' %}</figure>
+  </section>
 </div>

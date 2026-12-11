@@ -1,8 +1,12 @@
-{%- comment -%} Our Story (the page with handle about-us, or our-story): the brand text Moses wrote, all in one size and
-without titles, one paragraph between each photo: the 1 Nov 2026 shoot (Drive folders WEB_OK and ALTA_OK) and the
-Lovable demo's mood photos of interiors (snippet vn-mood). {%- endcomment -%}
+{%- comment -%} Our Story (the page with handle about-us, or the our-story template): the brand text Moses wrote, all in one
+size and without titles, set like a magazine story: photos of different sizes placed off-centre on a 12-column grid with
+white space, a paragraph beside or between them, and two full-width horizontal photos. Photos: 1 Nov 2026 shoot (Drive
+WEB_OK and ALTA_OK) and the Lovable demo's mood photos of interiors. Only full-width photos carry data-tone, so the
+header stays solid white over the framed ones. {%- endcomment -%}
 {%- liquid
-  assign tx = 'mx-auto max-w-[40rem] space-y-7 px-6 py-20 text-[1.0625rem] leading-[1.75] md:py-32 md:text-[1.1875rem]'
+  assign tx = 'text-[1.0625rem] leading-[1.75] md:text-[1.1875rem]'
+  assign g = 'grid grid-cols-12 gap-x-4 px-6 md:gap-x-8 md:px-12 lg:px-16'
+  assign fr = 'relative overflow-hidden bg-tile'
   assign alt_chair_a = 'vn.s.s956c31da16_html' | t
   assign alt_chair_b = 'vn.s.s8718c51830_html' | t
   assign alt_sofa = 'vn.s.s3d48ee9e7c_html' | t
@@ -10,7 +14,6 @@ Lovable demo's mood photos of interiors (snippet vn-mood). {%- endcomment -%}
   assign alt_navy = 'vn.s.s0350d82865_html' | t
   assign alt_green = 'vn.s.s0636babdf8_html' | t
   assign alt_red = 'vn.s.s7b887be427_html' | t
-  assign alt_s1 = 'vn.s.s7f993eecd4_html' | t
   assign alt_s2 = 'vn.s.s72ee9c5440_html' | t
   assign alt_pink = 'vn.s.sfb92151235_html' | t
   assign alt_tassels = 'vn.s.s1c59dc0a08_html' | t
@@ -19,67 +22,70 @@ Lovable demo's mood photos of interiors (snippet vn-mood). {%- endcomment -%}
   assign alt_fire = 'vn.s.s97e1d874f0_html' | t
   assign alt_s3 = 'vn.s.sddf2a109da_html' | t
 -%}
-<div class="bg-ivory text-ink">
-  <section data-hero data-tone="dark" class="relative -mt-14 grid h-[100svh] min-h-[540px] overflow-hidden bg-ink md:-mt-16 md:grid-cols-2">
-    <h1 class="sr-only">{{ 'vn.s.s5955fde75e_html' | t }}</h1>
-    <div class="relative overflow-hidden">{% render 'vn-os-pic', a: '16967', aw: '600,864', alt: alt_chair_a, sizes: '(min-width: 768px) 50vw, 100vw', eager: true %}</div>
-    <div class="relative hidden overflow-hidden md:block">{% render 'vn-os-pic', a: '17009', aw: '600,864', alt: alt_chair_b, sizes: '50vw', eager: true %}</div>
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>
+<div class="bg-ivory pb-28 text-ink md:pb-44">
+  <h1 class="sr-only">{{ 'vn.s.s5955fde75e_html' | t }}</h1>
+
+  <section class="{{ g }} pt-8 md:items-end md:pt-14">
+    <figure class="{{ fr }} col-span-10 aspect-[4/5] md:col-span-5">{% render 'vn-photo', n: '17009', alt: alt_chair_b, sizes: '(min-width: 768px) 40vw, 85vw', eager: true %}</figure>
+    <div class="col-span-10 col-start-3 mt-10 {{ tx }} md:col-span-4 md:col-start-8 md:mt-0 md:pb-4">
+      <p>{{ 'vn.s.s6a6034b84c_html' | t }}</p>
+    </div>
   </section>
 
-  <div class="{{ tx }}">
-    <p>{{ 'vn.s.s6a6034b84c_html' | t }}</p>
+  <div class="{{ fr }} mt-24 aspect-[4/5] md:mt-44 md:aspect-[16/9]" data-tone="light">{% render 'vn-hz-img', n: '17163', alt: alt_s3, sizes: '100vw' %}</div>
+
+  <section class="{{ g }} mt-24 md:mt-44 md:items-start">
+    <div class="col-span-11 {{ tx }} md:col-span-4 md:col-start-2 md:pt-28">
+      <p>{{ 'vn.s.s434ee0ad84_html' | t }}</p>
+    </div>
+    <figure class="{{ fr }} col-span-8 col-start-5 mt-12 aspect-[4/5] md:col-span-4 md:col-start-8 md:mt-0">{% render 'vn-photo', n: '16967', alt: alt_chair_a, sizes: '(min-width: 768px) 32vw, 66vw' %}</figure>
+  </section>
+
+  <section class="{{ g }} mt-24 md:mt-44 md:items-end">
+    <figure class="{{ fr }} col-span-12 aspect-[4/3] md:col-span-7">{% render 'vn-photo', n: 'pink-room', alt: alt_pink %}</figure>
+    <figure class="{{ fr }} col-span-6 col-start-7 mt-4 aspect-[3/4] md:col-span-3 md:col-start-10 md:mt-0">{% render 'vn-photo', n: 'tassels', alt: alt_tassels %}</figure>
+  </section>
+
+  <div class="{{ g }} mt-24 md:mt-44">
+    <div class="col-span-12 {{ tx }} md:col-span-6 md:col-start-4">
+      <p>{{ 'vn.s.s576c6c1206_html' | t }}</p>
+    </div>
   </div>
 
-  <div class="px-6 md:px-8">
-    <div class="relative mx-auto aspect-[3/2] max-w-[1080px] overflow-hidden bg-tile">{% render 'vn-os-pic', a: '17036', aw: '720,1080', alt: alt_sofa, sizes: '(min-width: 1144px) 1080px, 100vw' %}</div>
-  </div>
+  <section class="{{ g }} mt-24 md:mt-44 md:items-start">
+    <figure class="{{ fr }} col-span-11 aspect-[4/5] md:col-span-5 md:col-start-2">{% render 'vn-photo', n: '17129', alt: alt_black, sizes: '(min-width: 768px) 40vw, 92vw' %}</figure>
+    <figure class="{{ fr }} col-span-7 col-start-6 mt-6 aspect-[4/5] md:col-span-3 md:col-start-9 md:mt-48">{% render 'vn-photo', n: '17145', alt: alt_navy, sizes: '(min-width: 768px) 24vw, 58vw' %}</figure>
+  </section>
 
-  <div class="{{ tx }}">
-    <p>{{ 'vn.s.s434ee0ad84_html' | t }}</p>
-  </div>
+  <section class="{{ g }} mt-24 md:mt-44 md:items-center">
+    <figure class="{{ fr }} col-span-12 aspect-[3/2] md:col-span-6">{% render 'vn-photo', n: '17036', alt: alt_sofa, sizes: '(min-width: 768px) 48vw, 100vw' %}</figure>
+    <div class="col-span-11 col-start-2 mt-10 space-y-7 {{ tx }} md:col-span-4 md:col-start-8 md:mt-0">
+      <p>{{ 'vn.s.sd2c02eb918_html' | t }}</p>
+      <p>{{ 'vn.s.s36d70bebe9_html' | t }}</p>
+    </div>
+  </section>
 
-  <div class="grid grid-cols-12 gap-y-10 px-6 md:px-8">
-    <div class="relative col-span-12 aspect-[4/3] overflow-hidden bg-tile md:col-span-7">{% render 'vn-mood', k: 'pink-room', alt: alt_pink %}</div>
-    <div class="relative col-span-7 col-start-6 aspect-[3/4] overflow-hidden bg-tile md:col-span-4 md:col-start-9 md:mt-32">{% render 'vn-mood', k: 'tassels', alt: alt_tassels %}</div>
-  </div>
+  <section class="{{ g }} mt-24 items-start md:mt-44">
+    <figure class="{{ fr }} col-span-6 aspect-[3/4] md:col-span-3 md:col-start-2">{% render 'vn-photo', n: 'staircase', alt: alt_stairs %}</figure>
+    <figure class="{{ fr }} col-span-6 mt-16 aspect-[3/4] md:col-span-3 md:col-start-6 md:mt-28">{% render 'vn-photo', n: 'objects', alt: alt_objects %}</figure>
+    <figure class="{{ fr }} col-span-7 col-start-3 mt-6 aspect-[3/4] md:col-span-3 md:col-start-10 md:mt-12">{% render 'vn-photo', n: 'kitchen-fireplace', alt: alt_fire %}</figure>
+  </section>
 
-  <div class="{{ tx }}">
-    <p>{{ 'vn.s.s576c6c1206_html' | t }}</p>
-  </div>
+  <section class="{{ g }} mt-24 md:mt-44 md:items-end">
+    <figure class="{{ fr }} col-span-10 col-start-3 aspect-[4/5] md:order-2 md:col-span-4 md:col-start-8">{% render 'vn-photo', n: '17166', alt: alt_red, sizes: '(min-width: 768px) 32vw, 80vw' %}</figure>
+    <div class="col-span-11 mt-10 {{ tx }} md:order-1 md:col-span-4 md:col-start-2 md:row-start-1 md:mt-0 md:pb-8">
+      <p>{{ 'vn.s.sf9fd142e93_html' | t }}</p>
+    </div>
+  </section>
 
-  <div class="grid md:grid-cols-2" data-tone="light">
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-os-pic', a: '17129', aw: '700,1200', alt: alt_black, sizes: '(min-width: 768px) 50vw, 100vw' %}</div>
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-os-pic', a: '17145', aw: '700,1200', alt: alt_navy, sizes: '(min-width: 768px) 50vw, 100vw' %}</div>
-  </div>
+  <section class="{{ g }} mt-24 md:mt-44 md:items-start">
+    <figure class="{{ fr }} col-span-9 aspect-[4/5] md:col-span-4 md:col-start-3">{% render 'vn-photo', n: '17155', alt: alt_green, sizes: '(min-width: 768px) 32vw, 72vw' %}</figure>
+    <div class="col-span-11 col-start-2 mt-10 {{ tx }} md:col-span-4 md:col-start-8 md:mt-40">
+      <p>{{ 'vn.s.sdf4c35a4af_html' | t }}</p>
+    </div>
+  </section>
 
-  <div class="{{ tx }}">
-    <p>{{ 'vn.s.sd2c02eb918_html' | t }}</p>
-    <p>{{ 'vn.s.s36d70bebe9_html' | t }}</p>
-  </div>
-
-  <div class="grid grid-cols-2 gap-1 md:grid-cols-3">
-    <div class="relative aspect-[3/4] overflow-hidden bg-tile">{% render 'vn-mood', k: 'staircase', alt: alt_stairs %}</div>
-    <div class="relative hidden aspect-[3/4] overflow-hidden bg-tile md:block">{% render 'vn-mood', k: 'objects', alt: alt_objects %}</div>
-    <div class="relative aspect-[3/4] overflow-hidden bg-tile">{% render 'vn-mood', k: 'kitchen-fireplace', alt: alt_fire %}</div>
-  </div>
-
-  <div class="{{ tx }}">
-    <p>{{ 'vn.s.sf9fd142e93_html' | t }}</p>
-  </div>
-
-  <div class="grid grid-cols-12 gap-y-10 px-6 md:px-8">
-    <div class="relative col-span-8 aspect-[4/5] overflow-hidden bg-tile md:col-span-4 md:col-start-2 md:mt-40">{% render 'vn-os-pic', a: '17155', aw: '600,864', alt: alt_green, sizes: '(min-width: 768px) 34vw, 67vw' %}</div>
-    <div class="relative col-span-10 col-start-3 aspect-[4/5] overflow-hidden bg-tile md:col-span-5 md:col-start-7">{% render 'vn-os-pic', a: '17166', aw: '600,864', alt: alt_red, sizes: '(min-width: 768px) 42vw, 84vw' %}</div>
-  </div>
-
-  <div class="{{ tx }}">
-    <p>{{ 'vn.s.sdf4c35a4af_html' | t }}</p>
-  </div>
-
-  <div class="grid gap-1 pb-1 md:grid-cols-3" data-tone="light">
-    <div class="relative hidden aspect-[4/5] overflow-hidden bg-tile md:block">{% render 'vn-os-pic', a: '17161', aw: '600,1000', alt: alt_s1, sizes: '33vw' %}</div>
-    <div class="relative aspect-[4/5] overflow-hidden bg-tile">{% render 'vn-os-pic', a: '17162', aw: '700,1200', alt: alt_s2, sizes: '(min-width: 768px) 33vw, 100vw' %}</div>
-    <div class="relative hidden aspect-[4/5] overflow-hidden bg-tile md:block">{% render 'vn-os-pic', a: '17163', aw: '600,1000', alt: alt_s3, sizes: '33vw' %}</div>
+  <div class="{{ g }} mt-24 md:mt-44">
+    <figure class="{{ fr }} col-span-8 col-start-3 aspect-[4/5] md:col-span-4 md:col-start-5">{% render 'vn-photo', n: '17162', alt: alt_s2, sizes: '(min-width: 768px) 32vw, 66vw' %}</figure>
   </div>
 </div>

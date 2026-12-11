@@ -17,7 +17,7 @@ The other page links follow the handle each page really has too (snippet vn-hand
   if template.name == 'page'
     assign ph = page.handle
   endif
-  if template.name == 'index' or ph == 'our-story' or ph == 'about-us' or ph == about_h or template.suffix == 'our-story'
+  if template.name == 'index'
     assign hero_page = true
   endif
   assign shop_url = routes.all_products_collection_url
