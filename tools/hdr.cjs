@@ -54,9 +54,18 @@ const A = '/home/claude/vn-src/assets/';
       if (name === 'm') {
         await p.click('[data-vn-menu-open]'); await p.waitForTimeout(600);
         await p.screenshot({ path: `/tmp/pc/hdr-menu-m-${slug}.png` });
-        await p.click('[data-vn-menu] [data-vn-search-open]'); await p.waitForTimeout(500);
-        out['m-' + slug + '-menu-to-search'] = await p.evaluate(() => ({ menu: document.querySelector('[data-vn-menu]').hidden, search: document.querySelector('[data-vn-search]').hidden }));
-        await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+        // the phone menu shows the header's own links (Shop, Lookbook, Our Story, Gold Circle, Contact), EN / IT, account and saved
+        const menu = await p.evaluate(() => {
+          const m = document.querySelector('[data-vn-menu]');
+          const vis = (el) => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+          const head = [...document.querySelectorAll('[data-vn-header] nav[aria-label] > a, [data-vn-header] nav[aria-label] > .vn-mega > a, [data-vn-header] a.link-underline.xl\\:inline')].map((a) => new URL(a.href).pathname);
+          return { links: [...m.querySelectorAll('nav a')].filter(vis).map((a) => new URL(a.href).pathname), head, langs: m.querySelectorAll('[data-vn-lang]').length, icons: [...m.querySelectorAll('a[aria-label]')].filter(vis).map((a) => a.getAttribute('aria-label')) };
+        });
+        out['m-' + slug + '-menu'] = menu;
+        if (JSON.stringify(menu.links) !== JSON.stringify(menu.head)) errs.push('phone menu links differ from the header: ' + JSON.stringify(menu));
+        await p.click('[data-vn-menu] nav a >> nth=1'); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300);
+        out['m-' + slug + '-menu-link'] = new URL(p.url()).pathname;
+        await p.goBack(); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300);
       }
       await p.screenshot({ path: `/tmp/pc/hdr-top-${name}-${slug}.png` });
     }

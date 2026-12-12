@@ -283,7 +283,9 @@
     padding-bottom: 2px;
   }
   .link-underline:hover,
-  .link-underline[aria-current="page"] {
+  .link-underline[aria-current="page"],
+  a:hover > .link-underline,
+  a[aria-current="page"] > .link-underline {
     background-size: 100% 1px;
   }
   .no-scrollbar {
