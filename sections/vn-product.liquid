@@ -144,29 +144,29 @@
       </div>
     </div>
 
-    {%- comment -%} The words beside the photos, centred (Moses, 14 Dec, 10:54): the bag's name at the size of the header
-    links, its colour at 80% of that, then price, description, the row of words, and the two ways to buy, centred side
-    by side as underlined words. On a computer this column stays in the middle of the screen while the photos fade. {%- endcomment -%}
-    <div class="px-6 md:px-0">
-      <div class="mx-auto flex max-w-[26rem] flex-col items-center text-center md:sticky md:top-[5.5rem] md:min-h-[calc(100svh-9rem)] md:justify-center md:py-6">
+    {%- comment -%} The words beside the photos (Moses, 14 Dec, 11:24): one aligned column, the description justified; the
+    bag's name at the size of the header links, its colour at 80% of that; Add to bag and Buy now as black-bordered boxes
+    (Add to bag filled), then Details, Size, Materials, Shipping and Product care in one row between two fine lines, each
+    opening the side panel; Save and Questions; the appointment link. On a computer the column stays in the middle of the
+    screen while the photos fade. {%- endcomment -%}
+    <div class="px-5 md:px-0">
+      <div class="mx-auto w-full max-w-[27rem] md:sticky md:top-[5.5rem] md:flex md:min-h-[calc(100svh-9rem)] md:flex-col md:justify-center md:py-6">
         <h1 class="text-[0.6875rem] font-medium uppercase leading-snug tracking-[0.12em]">
           <span class="block">{{ line }}</span>
           {%- if variant_name -%}
             <span class="mt-1.5 block text-[0.55rem] font-normal tracking-[0.14em] text-stone">{{ variant_name }}</span>
           {%- endif -%}
         </h1>
-        {%- if material != blank -%}<p class="mt-4 text-[0.75rem] text-stone">{{ material }}</p>{%- endif -%}
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-          <p class="text-[0.75rem] {% unless available %}text-stone{% endunless %}">{{ price }}</p>
+        <div class="mt-5 flex items-baseline justify-between gap-4">
+          <p class="text-[0.8125rem] {% unless available %}text-stone{% endunless %}">{{ price }} <span class="ml-1 text-[0.625rem] text-stone">{{ 'vn.s.s95c59a3dd4_html' | t }}</span></p>
           {%- if available -%}
             {% render 'vn-stock-tag', available: true %}
           {%- else -%}
             <a href="#similar" class="transition hover:opacity-80" data-next-step>{% render 'vn-stock-tag', available: false %}</a>
           {%- endif -%}
         </div>
-        <p class="mt-1 text-[0.625rem] text-stone">{{ 'vn.s.s95c59a3dd4_html' | t }}</p>
-        {%- if description != blank -%}<p class="mt-6 text-[0.75rem] leading-relaxed">{{ description }}</p>{%- endif -%}
-        {%- comment -%} Details, Size, Materials, Shipping and Product care: a row of words; each opens the side panel below. {%- endcomment -%}
+        {%- if material != blank -%}<p class="mt-5 text-[0.75rem] text-stone">{{ material }}</p>{%- endif -%}
+        {%- if description != blank -%}<p class="mt-3 text-justify text-[0.75rem] leading-[1.7] hyphens-auto">{{ description }}</p>{%- endif -%}
         {%- liquid
           assign w_details = 'vn.s.s3ca4ea3b31_html' | t
           assign w_size = 'vn.s.sc0a100ba2a_html' | t
@@ -175,8 +175,7 @@
           assign w_care = 'vn.s.s5ce3e6038f_html' | t
           assign s_care = 'vn.s.sae8bdace28_html' | t
           assign s_ship = 'vn.s.sfb53c2fa97_html' | t
-          assign word_cls = 'whitespace-nowrap uppercase tracking-[0.14em] underline-offset-[6px] decoration-[0.5px] hover:underline aria-[current=true]:underline'
-          assign act = 'text-[0.6875rem] font-medium uppercase tracking-[0.16em] underline decoration-1 underline-offset-[7px] transition-opacity hover:opacity-60 disabled:opacity-40'
+          assign word_cls = 'whitespace-nowrap py-1 uppercase tracking-[0.12em] underline-offset-[6px] decoration-[0.5px] transition-colors hover:text-ink hover:underline aria-[current=true]:text-ink aria-[current=true]:underline'
         -%}
         {%- capture words -%}
           {%- if details != blank -%}<button type="button" class="{{ word_cls }}" data-vn-info-open="details">{{ w_details }}</button>{%- endif -%}
@@ -185,40 +184,34 @@
           <button type="button" class="{{ word_cls }}" data-vn-info-open="shipping">{{ s_ship }}</button>
           <button type="button" class="{{ word_cls }}" data-vn-info-open="care">{{ w_care }}</button>
         {%- endcapture -%}
-        <div class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-3 text-[0.625rem] uppercase tracking-[0.14em] text-stone">{{ words }}</div>
 
         {%- if available -%}
-          <div class="mt-10 flex w-full flex-col items-center">
-            <div class="flex items-center justify-center gap-7">
-              <button type="button" class="{{ act }}" data-vn-open-cart data-in-cart hidden>{{ 'vn.s.s53b59dcc6a_html' | t }}</button>
-              <button type="button" class="{{ act }}" data-vn-add data-not-in-cart>{{ 'vn.s.s2f577ad00f_html' | t }}</button>
-              <span class="h-3 w-px bg-ink/25" aria-hidden="true"></span>
-              {%- assign buy = 'vn.s.saab0306918_html' | t -%}
-              <button type="button" class="{{ act }}" data-vn-checkout data-handle="{{ h }}" data-label="{{ buy | escape }}" data-busy="{{ 'vn.s.s4ef5ad399f_html' | t | escape }}"><span data-label>{{ buy }}</span></button>
-            </div>
-            <p class="mt-4 text-xs text-stone" role="status" data-added hidden>{{ 'vn.s.s930d327357_html' | t }}</p>
-            <div class="mt-8 flex items-center justify-center gap-7 text-stone">
-              <button type="button" data-vn-wish="{{ h }}" data-with-label class="inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'heart', class: 'h-[0.95rem] w-[0.95rem] transition', stroke: 1.25 %}<span class="text-[0.625rem] uppercase tracking-[0.14em]" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
-              <a href="{{ ask }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[0.625rem] uppercase tracking-[0.14em] hover:opacity-60">{% render 'vn-icon', name: 'message-circle', class: 'h-[0.95rem] w-[0.95rem]', stroke: 1.25 %} {{ 'vn.s.s48bd3d6993_html' | t }}</a>
-            </div>
+          <div class="mt-8 grid gap-2.5">
+            <button type="button" class="btn-solid w-full" data-vn-open-cart data-in-cart hidden>{% render 'vn-icon', name: 'check', class: 'h-3.5 w-3.5', stroke: 1.5 %} {{ 'vn.s.s2d1b9c34c3_html' | t }}</button>
+            <button type="button" class="btn-solid w-full" data-vn-add data-not-in-cart>{{ 'vn.s.s2f577ad00f_html' | t }}</button>
+            {%- assign buy = 'vn.s.saab0306918_html' | t -%}
+            <button type="button" class="btn-line w-full" data-vn-checkout data-handle="{{ h }}" data-label="{{ buy | escape }}" data-busy="{{ 'vn.s.s4ef5ad399f_html' | t | escape }}"><span data-label>{{ buy }}</span></button>
           </div>
+          <p class="mt-3 text-xs text-stone" role="status" data-added hidden>{{ 'vn.s.s930d327357_html' | t }}</p>
         {%- else -%}
-          <div class="mt-8 flex flex-col items-center">
-            <p class="text-[0.75rem]">{%- if clutch -%}{{ 'vn.s.s14a5bac6e0_html' | t }}{%- else -%}{{ 'vn.s.sd6bd9c2819_html' | t }}{%- endif -%}</p>
-            <p class="mt-2 text-[0.75rem] leading-relaxed text-stone">
-              <span data-has-similar>{{ 'vn.s.s265485f971_html' | t }}</span>
-              <span data-no-similar hidden>{{ 'vn.s.sa27576e184_html' | t }}</span>
-            </p>
-            <div class="mt-8 flex items-center justify-center gap-7">
-              <a href="#similar" class="{{ act }}" data-has-similar>{{ 'vn.s.s08debb3053_html' | t }}</a>
-              <span class="h-3 w-px bg-ink/25" aria-hidden="true" data-has-similar></span>
-              <a href="#request" class="{{ act }}" data-request-btn>{{ 'vn.s.s5e95d0f17f_html' | t }}</a>
-            </div>
-            <button type="button" data-vn-wish="{{ h }}" data-with-label class="mt-8 inline-flex items-center gap-2 text-stone hover:opacity-60">{% render 'vn-icon', name: 'heart', class: 'h-[0.95rem] w-[0.95rem] transition', stroke: 1.25 %}<span class="text-[0.625rem] uppercase tracking-[0.14em]" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
+          <p class="mt-7 text-[0.75rem]">{%- if clutch -%}{{ 'vn.s.s14a5bac6e0_html' | t }}{%- else -%}{{ 'vn.s.sd6bd9c2819_html' | t }}{%- endif -%}</p>
+          <p class="mt-1.5 text-justify text-[0.75rem] leading-[1.7] text-stone hyphens-auto">
+            <span data-has-similar>{{ 'vn.s.s265485f971_html' | t }}</span>
+            <span data-no-similar hidden>{{ 'vn.s.sa27576e184_html' | t }}</span>
+          </p>
+          <div class="mt-6 grid gap-2.5">
+            <a href="#similar" class="btn-solid w-full" data-has-similar>{{ 'vn.s.s08debb3053_html' | t }}</a>
+            <a href="#request" class="btn-line w-full" data-request-btn>{{ 'vn.s.s5e95d0f17f_html' | t }}</a>
           </div>
         {%- endif -%}
 
-        <button type="button" class="mt-6 text-[0.6875rem] text-stone underline underline-offset-4 transition-opacity hover:opacity-60" data-vn-book-open="{{ h }}">{{ 'vn.s.sbbb5480f8c_html' | t }}</button>
+        <div class="mt-7 flex flex-wrap justify-between gap-x-4 gap-y-1 border-y border-border py-3 text-[0.625rem] text-stone">{{ words }}</div>
+
+        <div class="mt-5 flex items-center justify-between gap-4 text-stone">
+          <button type="button" data-vn-wish="{{ h }}" data-with-label class="inline-flex items-center gap-2 transition-colors hover:text-ink">{% render 'vn-icon', name: 'heart', class: 'h-[0.95rem] w-[0.95rem] transition', stroke: 1.25 %}<span class="text-[0.625rem] uppercase tracking-[0.12em]" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
+          <a href="{{ ask }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[0.625rem] uppercase tracking-[0.12em] transition-colors hover:text-ink">{% render 'vn-icon', name: 'message-circle', class: 'h-[0.95rem] w-[0.95rem]', stroke: 1.25 %} {{ 'vn.s.s48bd3d6993_html' | t }}</a>
+        </div>
+        <button type="button" class="mt-5 self-start text-left text-[0.6875rem] text-stone underline underline-offset-4 transition-colors hover:text-ink" data-vn-book-open="{{ h }}">{{ 'vn.s.sbbb5480f8c_html' | t }}</button>
       </div>
     </div>
   </section>
@@ -320,7 +313,7 @@
   {%- comment -%} Mobile: price and the main action always in reach. {%- endcomment -%}
   <div class="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-border bg-ivory px-4 py-3 md:hidden">
     <div class="min-w-0 flex-1">
-      <p class="truncate text-[0.8125rem]">{{ variant_name | default: title }}</p>
+      <p class="truncate text-[0.6875rem] font-medium uppercase tracking-[0.12em]">{{ line }}{% if variant_name %} <span class="font-normal text-stone">· {{ variant_name }}</span>{% endif %}</p>
       <p class="text-xs text-stone">{% if available %}{{ price }}{% else %}{{ 'vn.s.sd5ccb944ad_html' | t }}{% endif %}</p>
     </div>
     {%- if available -%}

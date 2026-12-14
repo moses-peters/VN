@@ -435,6 +435,44 @@
     TONES[tone].split(' ').forEach(function (c) { header.classList.add(c); });
     header.setAttribute('data-tone-now', tone);
   }
+  // Our Story bag photos (Moses, 14 Dec): each full-screen photo zooms in on its bag. The screen is always
+  // filled (no black bands), the bag is never cut and sits clear of the header. data-bag (computer) and
+  // data-bag-m (phone, the upright photo): left top right bottom of the bag as fractions, then width / height.
+  var bagImgs = $$('img[data-bag]');
+  if (bagImgs.length) {
+    var bagPhone = window.matchMedia('(max-width: 767px)');
+    var bagFit = function () {
+      bagImgs.forEach(function (img) {
+        var s = img.style, box = img.getAttribute(bagPhone.matches ? 'data-bag-m' : 'data-bag');
+        var fr = img.closest('[data-hp-page]') || img.offsetParent;
+        if (!box || !fr) { s.width = s.height = s.left = s.top = s.right = s.bottom = s.maxWidth = s.objectPosition = ''; return; }
+        var b = box.split(' ').map(Number), ar = b[4], w = fr.clientWidth, h = fr.clientHeight;
+        if (!w || !h || !ar) return;
+        var head = bagPhone.matches ? 56 : 64, m = Math.max(12, h * 0.04);
+        var bw = b[2] - b[0], bh = b[3] - b[1];
+        var cover = Math.max(w, h * ar);
+        // As large as the bag can go: inside the margins, under the header, at most 80% of the screen's height.
+        var fit = Math.min((w - 2 * m) / bw, Math.min(h - head - 2 * m, h * 0.8) / bh * ar);
+        var W;
+        if (fit >= cover) W = Math.min(fit, cover * 1.35);
+        else W = Math.min(cover, (w - 4) / bw, (h - 4) / bh * ar);
+        var H = W / ar, L = w / 2 - (b[0] + b[2]) / 2 * W, T = (head + h) / 2 - (b[1] + b[3]) / 2 * H;
+        L = W >= w ? Math.min(0, Math.max(w - W, L)) : (w - W) / 2;
+        T = H >= h ? Math.min(0, Math.max(h - H, T)) : (h - H) / 2;
+        s.maxWidth = 'none'; s.right = s.bottom = 'auto'; s.objectPosition = '50% 50%';
+        s.width = W.toFixed(1) + 'px'; s.height = H.toFixed(1) + 'px';
+        s.left = L.toFixed(1) + 'px'; s.top = T.toFixed(1) + 'px';
+      });
+    };
+    bagFit();
+    if (window.ResizeObserver) {
+      var bagRo = new ResizeObserver(function () { bagFit(); });
+      // A fade screen is hidden until it is next: it gets its size, and its photo, when it shows.
+      bagImgs.forEach(function (img) { var fr = img.closest('[data-hp-page]') || img.offsetParent; if (fr) bagRo.observe(fr); });
+    }
+    window.addEventListener('resize', bagFit);
+    if (bagPhone.addEventListener) bagPhone.addEventListener('change', bagFit);
+  }
   // Homepage: the photos fade one into the next instead of scrolling (one wheel turn, swipe or
   // arrow key = one screen). Computer: one layer per section. Phone: the two photos of a pair are
   // two layers. After the last photo the footer slides up. Without this script the page scrolls.
@@ -1526,6 +1564,8 @@
       $$('[data-next-step]').forEach(function (a) { a.setAttribute('href', nextStep); });
       $$('[data-has-similar]').forEach(function (el) { el.hidden = similar.length === 0; });
       $$('[data-no-similar]').forEach(function (el) { el.hidden = similar.length > 0; });
+      // with nothing similar in stock, asking the atelier becomes the main (filled) action
+      $$('[data-request-btn]').forEach(function (el) { if (similar.length === 0 && el.classList.contains('btn-line')) { el.classList.remove('btn-line'); el.classList.add('btn-solid'); } });
       var simGrid = $('[data-vn-grid="similar"]');
       if (simGrid) {
         if (similar.length) fillGrid(simGrid, similar, { note: p.available ? null : function (x) { return whyOf(p, x); } });
