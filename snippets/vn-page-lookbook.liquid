@@ -1,129 +1,76 @@
-{%- comment -%} Lookbook (page handle "lookbook", or the lookbook template), Moses's brief of 14 Dec: like a photographer's
-portfolio (nikkimcclarron.com). One photo at a time, whole, as large as the screen allows; on a computer the left half of
-the photo area goes back and the right half forward (the arrow follows the pointer), on a phone swipe or tap a side.
-A small line at the bottom: prev / next, the count, show all. "Show all" lays every photo out small and whole; a click
-opens it big. Text at the size of the header links. Photos: the Drive folders WEB_OK (1 Nov 2026 shoot) and Add Ons
-(14 Dec), 50 in all, never cut. Each place is a slot (Theme settings → Photos · Lookbook, lb_1 … lb_50): a photo chosen
-there replaces the built-in one. Script: vn.js, "the lookbook gallery". {%- endcomment -%}
+{%- comment -%} Lookbook (page handle "lookbook", or the lookbook template). Moses's brief of 14 Dec, after nikkimcclarron.com:
+the page opens on a loose editorial grid of every photo, rows of three places, each holding one photo or two (a large one
+beside a small one, or a pair), in mixed sizes, with white space between rows; not a perfect grid. The row of five orange
+bags sits in it like the reference's apples. A click opens the photo whole and large; at the bottom left, PREV / NEXT and
+SHOW ALL (back to the grid), at the size of the header links. Photos: the Drive folders WEB_OK (1 Nov 2026 shoot) and Add
+Ons, never cut. Each photo is a slot in Theme settings → Photos · Lookbook (lb_1 … lb_51, in grid order): a photo chosen
+there replaces the built-in one. One photo: snippet vn-lb-item. Script: vn.js, "the lookbook". Sizes: vn-input.css.
+
+Layout: rows split by ";", places by ",", photos in a place by "+", each photo "name:size" (L large, M medium, S small,
+W horizontal, X the strip of orange bags); "-" is an empty place (computers only). {%- endcomment -%}
 {%- liquid
-  assign order = 'a21|16977|a11|a01|a19|17166|a12|17003|a06|a20|16942|a15|17129|a24|17069|a04|17162|a13|a22|17026|a02|17150|a16|17114|a07|17163|a18|17036|a09|16953|a17|17145|a25|17040|a03|17094|a10|17157|a23|17076|a05|17155|a08|17161|a14|17009|16967|17068|17098|17170' | split: '|'
-  assign aos = 'a01:1061:1600:318:480|a02:1061:1600:318:480|a03:1600:1061:480:318|a04:1600:1061:480:318|a05:1061:1600:318:480|a06:1061:1600:318:480|a07:1024:1280:384:480|a08:1280:853:480:320|a09:1025:1280:384:480|a10:1025:1280:384:480|a11:1024:1280:384:480|a12:1024:1280:384:480|a13:1024:1280:384:480|a14:1280:1600:384:480|a15:1280:1600:384:480|a16:1067:1600:320:480|a17:1280:1600:384:480|a18:1280:1600:384:480|a19:1280:1600:384:480|a20:1280:1600:384:480|a21:1280:1600:384:480|a22:1280:1600:384:480|a23:1280:1600:384:480|a24:1280:1600:384:480|a25:1280:1600:384:480' | split: '|'
+  assign layout = 'a21:M+16977:M,strip:X,a11:L+a01:S;a19:L,16942:W,17166:L;a12:M,17003:L,a06:L;a20:L+17129:S,a15:L,a24:L+17069:S;a04:W,17162:M+a13:M,a22:L;17026:L,a02:L,17150:M;a16:L,17114:M+a07:M,17163:L;a18:L,17036:W,a09:M;16953:L+a17:S,17145:L,a25:L;17040:M,a03:W,17094:L+a10:S;17157:L,a23:L,17076:L;a05:L+17155:S,a08:W,17161:L;a14:M+17009:M,16967:L,17068:S;17098:L,-,17170:M' | split: ';'
+  assign total = 51
   assign alt_base = 'vn.s.s1a424b75db_html' | t
-  assign total = order.size
+  assign alt_strip = 'vn.s.s03be93483e_html' | t
   assign nav = 'text-[0.6875rem] font-medium uppercase tracking-[0.1em]'
-  assign btn = 'transition-opacity hover:opacity-60 disabled:pointer-events-none disabled:opacity-30'
+  assign btn = 'uppercase tracking-[0.1em] transition-opacity hover:opacity-60'
+  assign first_src = 'vn-ao-21.jpg' | asset_url
+  assign i = 0
 -%}
-{%- capture items -%}
-      {%- for k in order -%}
-        {%- liquid
-          assign i = forloop.index
-          assign slot = 'lb_' | append: i
-          assign img = settings[slot]
-          assign alt = alt_base | replace: '[n]', i | replace: '[t]', total
-          assign first = k | slice: 0, 1
-          if img != blank
-            if img.alt != blank
-              assign alt = img.alt
-            endif
-            assign thumb = img | image_url: width: 480
-            assign full = img | image_url: width: 1600
-            assign full2 = img | image_url: width: 2400
-            assign fw = img.width
-            assign fh = img.height
-            assign srcset = img | image_url: width: 900 | append: ' 900w, ' | append: full | append: ' 1600w, ' | append: full2 | append: ' 2400w'
-          elsif first == 'a'
-            for a in aos
-              assign f = a | split: ':'
-              if f[0] == k
-                assign fw = f[1]
-                assign fh = f[2]
-                break
-              endif
-            endfor
-            assign num = k | remove: 'a'
-            assign tn = 'vn-ao-' | append: num | append: '-480.jpg'
-            assign fn = 'vn-ao-' | append: num | append: '.jpg'
-            assign thumb = tn | asset_url
-            assign full = fn | asset_url
-            assign srcset = ''
-          else
-            case k
-              when '16942', '17068', '17098', '17170'
-                assign pre = 'vn-lb-'
-              when '16967', '17009', '17036', '17129', '17145', '17155', '17166', '17161', '17162', '17163'
-                assign pre = 'vn-os-'
-              else
-                assign pre = 'vn-hp-'
-            endcase
-            case k
-              when '16942', '17036'
-                assign w1 = '720'
-                assign w2 = '1080'
-                assign fh = 720
-              when '17129', '17145', '17162'
-                assign w1 = '700'
-                assign w2 = '1200'
-                assign fh = 1500
-              when '17161', '17163'
-                assign w1 = '600'
-                assign w2 = '1000'
-                assign fh = 1250
-              else
-                assign w1 = '600'
-                assign w2 = '864'
-                assign fh = 1080
-            endcase
-            assign fw = w2
-            assign tn = pre | append: k | append: '-' | append: w1 | append: '.jpg'
-            assign fn = pre | append: k | append: '-' | append: w2 | append: '.jpg'
-            assign thumb = tn | asset_url
-            assign full = fn | asset_url
-            assign srcset = ''
-          endif
-        -%}
-        {%- if forloop.first -%}
-          {%- liquid
-            assign g_full = full
-            assign g_srcset = srcset
-            assign g_w = fw
-            assign g_h = fh
-            assign g_alt = alt
-          -%}
-        {%- endif -%}
-        <li>
-          <button type="button" class="flex aspect-square w-full items-center justify-center transition-opacity hover:opacity-75" data-g-thumb="{{ forloop.index0 }}" data-full="{{ full }}" data-srcset="{{ srcset }}" data-w="{{ fw }}" data-h="{{ fh }}" data-alt="{{ alt | escape }}" aria-label="{{ alt | escape }}">
-            <img src="{{ thumb }}" alt="" width="{{ fw }}" height="{{ fh }}" class="block h-auto max-h-full w-auto max-w-full" loading="lazy" decoding="async">
-          </button>
-        </li>
-      {%- endfor -%}
-{%- endcapture -%}
 <div class="bg-ivory text-ink" data-vn-gallery-page>
   <h1 class="sr-only">Lookbook</h1>
 
-  {%- comment -%} One photo at a time {%- endcomment -%}
-  <section class="flex h-[calc(100svh-3.5rem)] min-h-[26rem] flex-col md:h-[calc(100svh-4rem)]" data-g-show aria-roledescription="{{ 'vn.s.sd510b3c63c_html' | t | escape }}" aria-label="Lookbook">
-    <div class="relative min-h-0 flex-1 select-none px-4 pt-5 md:px-10 md:pt-8" data-g-stage>
+  {%- comment -%} The grid: what the page opens on {%- endcomment -%}
+  <section class="px-[3vw] pb-[16vw] pt-[9vw] md:px-[5vw] md:pb-[7vw] md:pt-[4.5vw]" data-g-grid aria-label="Lookbook">
+    <div class="space-y-[11vw] md:space-y-[5.2vw]">
+      {%- for row in layout -%}
+        {%- assign places = row | split: ',' -%}
+        <div class="flex flex-wrap items-center justify-around gap-y-[11vw] md:grid md:grid-cols-3 md:gap-x-[2.5vw] md:gap-y-0">
+          {%- for place in places -%}
+            {%- if place == '-' -%}
+              <div class="hidden md:block" aria-hidden="true"></div>
+            {%- else -%}
+              {%- liquid
+                assign photos = place | split: '+'
+                assign two = false
+                if photos.size > 1
+                  assign two = true
+                endif
+                assign basis = 'basis-1/2'
+                if place contains 'strip'
+                  assign basis = 'basis-full'
+                endif
+              -%}
+              <div class="flex min-w-0 {{ basis }} items-center justify-center gap-[3vw] md:basis-auto md:gap-[2.2vw]">
+                {%- for ph in photos -%}
+                  {%- liquid
+                    assign bits = ph | split: ':'
+                    assign i = i | plus: 1
+                  -%}
+                  {% render 'vn-lb-item', k: bits[0], size: bits[1], i: i, total: total, two: two, alt_base: alt_base, alt_strip: alt_strip %}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  {%- comment -%} One photo, opened from the grid {%- endcomment -%}
+  <section class="flex h-[calc(100svh-3.5rem)] min-h-[26rem] flex-col md:h-[calc(100svh-4rem)]" data-g-show hidden aria-roledescription="{{ 'vn.s.sd510b3c63c_html' | t | escape }}" aria-label="Lookbook">
+    <div class="relative min-h-0 flex-1 select-none px-4 pt-6 md:px-10 md:pt-10" data-g-stage>
       <div class="flex h-full w-full items-center justify-center">
-        <img src="{{ g_full }}"{% if g_srcset != blank %} srcset="{{ g_srcset }}" sizes="(min-width: 768px) 80vw, 100vw"{% endif %} alt="{{ g_alt | escape }}" width="{{ g_w }}" height="{{ g_h }}" class="block h-auto max-h-full w-auto max-w-full object-contain" fetchpriority="high" data-g-big>
+        <img src="{{ first_src }}" alt="" width="1280" height="1600" class="block h-auto max-h-full w-auto max-w-full object-contain" loading="lazy" data-g-big>
       </div>
       <button type="button" class="absolute inset-y-0 left-0 w-1/2" data-g-zone="-1" aria-label="{{ 'vn.s.s2ac172469d_html' | t | escape }}"></button>
       <button type="button" class="absolute inset-y-0 right-0 w-1/2" data-g-zone="1" aria-label="{{ 'vn.s.s3dade8e463_html' | t | escape }}"></button>
     </div>
-    <nav class="flex items-center justify-between px-4 py-4 md:px-10 md:py-5 {{ nav }}" aria-label="{{ 'vn.s.s63965a0e5a_html' | t | escape }}">
-      <p class="flex items-center gap-2"><button type="button" class="{{ btn }}" data-g-go="-1">{{ 'vn.s.s6693ca4a1f_html' | t }}</button><span aria-hidden="true">/</span><button type="button" class="{{ btn }}" data-g-go="1">{{ 'vn.s.s121e101cfa_html' | t }}</button></p>
-      <p class="tabular-nums" aria-live="polite" data-g-count>01 / {{ total }}</p>
-      <button type="button" class="{{ btn }}" data-g-all>{{ 'vn.s.sef1ca412f6_html' | t }}</button>
-    </nav>
-  </section>
-
-  {%- comment -%} Show all: every photo small and whole; a click opens it big {%- endcomment -%}
-  <section class="px-4 pb-6 pt-6 md:px-10 md:pt-10" data-g-grid hidden>
-    <ul class="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 md:grid-cols-6 md:gap-x-6 md:gap-y-9 lg:grid-cols-8">
-      {{- items -}}
-    </ul>
-    <nav class="mt-10 flex items-center justify-between py-4 md:mt-14 {{ nav }}" aria-label="{{ 'vn.s.s63965a0e5a_html' | t | escape }}">
-      <p class="tabular-nums">{{ total }} {{ 'vn.s.s6cad6febf9_html' | t }}</p>
-      <button type="button" class="{{ btn }}" data-g-one>{{ 'vn.s.s20b1606aab_html' | t }}</button>
+    <nav class="flex flex-col items-start gap-2 px-4 pb-5 pt-4 md:px-10 md:pb-7 md:pt-5 {{ nav }}" aria-label="{{ 'vn.s.s63965a0e5a_html' | t | escape }}">
+      <p class="flex items-center gap-1.5 font-semibold"><button type="button" class="font-semibold {{ btn }}" data-g-go="-1">{{ 'vn.s.s6693ca4a1f_html' | t }}</button><span aria-hidden="true">/</span><button type="button" class="font-semibold {{ btn }}" data-g-go="1">{{ 'vn.s.s121e101cfa_html' | t }}</button></p>
+      <button type="button" class="text-stone {{ btn }}" data-g-all>{{ 'vn.s.sef1ca412f6_html' | t }}</button>
+      <p class="sr-only" aria-live="polite" data-g-count></p>
     </nav>
   </section>
 </div>

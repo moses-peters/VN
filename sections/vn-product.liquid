@@ -61,24 +61,10 @@
   assign title = title | strip
   assign line = line | strip
   assign parts = title | split: ' · '
-  assign line_name = parts[0]
   assign variant_name = parts[1]
   assign clutch = false
   if line == 'Beatrice'
     assign clutch = true
-  endif
-  if en
-    if clutch
-      assign kind = line | append: ' clutch'
-    else
-      assign kind = line | append: ' bag'
-    endif
-  else
-    if clutch
-      assign kind = 'Pochette ' | append: line
-    else
-      assign kind = 'Borsa ' | append: line
-    endif
   endif
   assign available = product.available
   capture price
@@ -103,17 +89,25 @@
     </ol>
   </nav>
 
-  <section class="wrap grid gap-8 pb-16 pt-4 max-md:px-0 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-12 md:pt-6 lg:gap-20">
-    {%- comment -%} Product photos, never cut (Moses, 14 Dec). Phone: swipe, each photo whole. Computer: one under
-    another in the left column, each one fitted whole to the height of the screen. Tap or click: full-screen view. {%- endcomment -%}
+  <section class="wrap grid gap-8 pb-16 pt-4 max-md:px-0 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-12 md:pt-6 lg:gap-20" data-vn-pp-main>
+    {%- comment -%} Product photos, never cut (Moses, 14 Dec), changing with the homepage's fade (Moses, 14 Dec, 10:54).
+    Computer: the photo frame stays on screen while the page scrolls past it, and each turn of the scroll fades one photo
+    into the next (75% of a screen per photo); the short lines at its left side show where you are and jump to a photo.
+    Phone: swipe, or tap the lines below, and the photos fade into each other. Each photo fits the frame whole. Tap or
+    click: full-screen view. Script: vn.js, "product photos fade". {%- endcomment -%}
     {%- capture images_json -%}[{%- for im in product.images -%}{{ im | image_url | prepend: 'https:' | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endcapture -%}
     {%- liquid
       assign ratio = product.featured_image.aspect_ratio | default: 0.8
       assign strip_h = 100 | divided_by: ratio | round: 2
+      assign n_imgs = product.images.size
+      assign extra = n_imgs | minus: 1
+      if extra < 0
+        assign extra = 0
+      endif
     -%}
     <div data-vn-gallery data-images="{{ images_json | escape }}" data-alt="{{ seo_name | strip | escape }}" class="min-w-0">
-      <div class="relative md:hidden">
-        <div class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto" data-strip>
+      <div class="relative md:h-[var(--pf-h)]" style="--pf-h: calc(100svh - 9rem + {{ extra }} * 75svh);" data-pf>
+        <div class="relative h-[var(--pf-mh)] md:sticky md:top-[5.5rem] md:h-[calc(100svh-9rem)]" style="--pf-mh: min({{ strip_h }}vw, calc(100svh - 9rem));" data-pf-frame>
           {%- for im in product.images -%}
             {%- liquid
               assign src = im | image_url | prepend: 'https:'
@@ -123,71 +117,55 @@
               elsif forloop.index0 > 0
                 assign alt = alt | append: detail_word | append: forloop.index0
               endif
-              assign eager = false
-              if forloop.first
-                assign eager = true
+              assign iw = im.width | default: 1600
+              assign ih = im.height | default: 2000
+              assign joiner = '?'
+              if src contains '?'
+                assign joiner = '&'
               endif
             -%}
-            <button type="button" class="relative w-full shrink-0 snap-center" style="height: min({{ strip_h }}vw, calc(100svh - 9rem));" data-zoom="{{ forloop.index0 }}" aria-label="{{ 'vn.s.sb964874680_html' | t | replace: '[n]', forloop.index }}">
-              {% render 'vn-img', src: src, alt: alt, class: 'h-full w-full !object-contain', width: 1200, eager: eager, sizes: '100vw' %}
+            <button type="button" data-zoom="{{ forloop.index0 }}" data-pf-layer class="absolute inset-0 block w-full cursor-zoom-in{% if forloop.first %} is-on{% endif %}" aria-label="{{ 'vn.s.sb964874680_html' | t | replace: '[n]', forloop.index }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>
+              <img src="{{ src }}{{ joiner }}width=1600" srcset="{{ src }}{{ joiner }}width=900 900w, {{ src }}{{ joiner }}width=1300 1300w, {{ src }}{{ joiner }}width=1800 1800w, {{ src }}{{ joiner }}width=2400 2400w" sizes="(min-width: 1024px) 55vw, (min-width: 768px) 60vw, 100vw" width="{{ iw }}" height="{{ ih }}" alt="{{ alt | escape }}" class="block h-full w-full object-contain" decoding="async" data-vn-img{% if forloop.first %} fetchpriority="high"{% endif %}>
             </button>
           {%- else -%}
-            <div class="relative aspect-[4/5] w-full shrink-0 bg-tile"></div>
+            <div class="absolute inset-0 bg-tile"></div>
           {%- endfor -%}
+          {%- if n_imgs > 1 -%}
+            <div class="absolute left-0 top-1/2 hidden -translate-y-1/2 flex-col gap-2.5 md:flex" role="group" aria-label="{{ 'vn.s.s624d95c8cb_html' | t | escape }}">
+              {%- for im in product.images -%}<button type="button" class="-mx-2 block px-2 py-1" data-pf-dot="{{ forloop.index0 }}" aria-label="{{ 'vn.s.s1eb6406906_html' | t | replace: '[n]', forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}><span class="block h-px w-5 transition-colors {% if forloop.first %}bg-ink{% else %}bg-ink/20{% endif %}"></span></button>{%- endfor -%}
+            </div>
+          {%- endif -%}
         </div>
-        {%- if product.images.size > 1 -%}
-          <div class="pointer-events-none mx-4 mt-3 flex gap-1" aria-hidden="true">
-            {%- for im in product.images -%}<span data-dot class="h-[2px] flex-1 transition-colors {% if forloop.first %}bg-ink{% else %}bg-ink/15{% endif %}"></span>{%- endfor -%}
+        {%- if n_imgs > 1 -%}
+          <div class="mx-4 mt-3 flex gap-1 md:hidden" role="group" aria-label="{{ 'vn.s.s624d95c8cb_html' | t | escape }}">
+            {%- for im in product.images -%}<button type="button" class="flex-1 py-2" data-pf-dot="{{ forloop.index0 }}" aria-label="{{ 'vn.s.s1eb6406906_html' | t | replace: '[n]', forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}><span class="block h-[2px] w-full transition-colors {% if forloop.first %}bg-ink{% else %}bg-ink/20{% endif %}"></span></button>{%- endfor -%}
           </div>
         {%- endif -%}
       </div>
-      <div class="hidden space-y-1 md:block">
-        {%- for im in product.images -%}
-          {%- liquid
-            assign src = im | image_url | prepend: 'https:'
-            assign alt = seo_name | strip
-            if src contains 'ONMODEL'
-              assign alt = alt | append: worn
-            elsif forloop.index0 > 0
-              assign alt = alt | append: detail_word | append: forloop.index0
-            endif
-            assign iw = im.width | default: 1600
-            assign ih = im.height | default: 2000
-            assign joiner = '?'
-            if src contains '?'
-              assign joiner = '&'
-            endif
-          -%}
-          <button type="button" data-zoom="{{ forloop.index0 }}" class="block w-full cursor-zoom-in" aria-label="{{ 'vn.s.sb964874680_html' | t | replace: '[n]', forloop.index }}">
-            <img src="{{ src }}{{ joiner }}width=1600" srcset="{{ src }}{{ joiner }}width=900 900w, {{ src }}{{ joiner }}width=1300 1300w, {{ src }}{{ joiner }}width=1800 1800w, {{ src }}{{ joiner }}width=2400 2400w" sizes="(min-width: 1024px) 50vw, 60vw" width="{{ iw }}" height="{{ ih }}" alt="{{ alt | escape }}" class="block h-auto max-h-[calc(100svh-5rem)] w-full object-contain" decoding="async" data-vn-img{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
-          </button>
-        {%- else -%}
-          <div class="relative aspect-[4/5] bg-tile"></div>
-        {%- endfor -%}
-      </div>
     </div>
 
-    <div class="px-4 md:px-0">
-      <div class="md:sticky md:top-24 md:pt-6">
-        <h1 class="text-[0.8125rem] font-medium uppercase leading-relaxed tracking-[0.12em]">
+    {%- comment -%} The words beside the photos, centred (Moses, 14 Dec, 10:54): the bag's name at the size of the header
+    links, its colour at 80% of that, then price, description, the row of words, and the two ways to buy, centred side
+    by side as underlined words. On a computer this column stays in the middle of the screen while the photos fade. {%- endcomment -%}
+    <div class="px-6 md:px-0">
+      <div class="mx-auto flex max-w-[26rem] flex-col items-center text-center md:sticky md:top-[5.5rem] md:min-h-[calc(100svh-9rem)] md:justify-center md:py-6">
+        <h1 class="text-[0.6875rem] font-medium uppercase leading-snug tracking-[0.12em]">
+          <span class="block">{{ line }}</span>
           {%- if variant_name -%}
-            <span class="block">{{ variant_name }}</span>
-            <span class="block font-normal text-stone">{{ kind }}</span>
-          {%- else -%}
-            <span class="block">{{ line_name }}</span>
+            <span class="mt-1.5 block text-[0.55rem] font-normal tracking-[0.14em] text-stone">{{ variant_name }}</span>
           {%- endif -%}
         </h1>
-        {%- if material != blank -%}<p class="mt-2 text-[0.8125rem] text-stone">{{ material }}</p>{%- endif -%}
-        <div class="mt-5 flex flex-wrap items-center gap-3">
-          <p class="text-[0.8125rem] {% unless available %}text-stone{% endunless %}">{{ price }}</p>
+        {%- if material != blank -%}<p class="mt-4 text-[0.75rem] text-stone">{{ material }}</p>{%- endif -%}
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <p class="text-[0.75rem] {% unless available %}text-stone{% endunless %}">{{ price }}</p>
           {%- if available -%}
             {% render 'vn-stock-tag', available: true %}
           {%- else -%}
             <a href="#similar" class="transition hover:opacity-80" data-next-step>{% render 'vn-stock-tag', available: false %}</a>
           {%- endif -%}
         </div>
-        <p class="mt-1 text-[0.6875rem] text-stone">{{ 'vn.s.s95c59a3dd4_html' | t }}</p>
-        {%- if description != blank -%}<p class="mt-7 text-[0.8125rem] leading-relaxed">{{ description }}</p>{%- endif -%}
+        <p class="mt-1 text-[0.625rem] text-stone">{{ 'vn.s.s95c59a3dd4_html' | t }}</p>
+        {%- if description != blank -%}<p class="mt-6 text-[0.75rem] leading-relaxed">{{ description }}</p>{%- endif -%}
         {%- comment -%} Details, Size, Materials, Shipping and Product care: a row of words; each opens the side panel below. {%- endcomment -%}
         {%- liquid
           assign w_details = 'vn.s.s3ca4ea3b31_html' | t
@@ -198,6 +176,7 @@
           assign s_care = 'vn.s.sae8bdace28_html' | t
           assign s_ship = 'vn.s.sfb53c2fa97_html' | t
           assign word_cls = 'whitespace-nowrap uppercase tracking-[0.14em] underline-offset-[6px] decoration-[0.5px] hover:underline aria-[current=true]:underline'
+          assign act = 'text-[0.6875rem] font-medium uppercase tracking-[0.16em] underline decoration-1 underline-offset-[7px] transition-opacity hover:opacity-60 disabled:opacity-40'
         -%}
         {%- capture words -%}
           {%- if details != blank -%}<button type="button" class="{{ word_cls }}" data-vn-info-open="details">{{ w_details }}</button>{%- endif -%}
@@ -206,37 +185,40 @@
           <button type="button" class="{{ word_cls }}" data-vn-info-open="shipping">{{ s_ship }}</button>
           <button type="button" class="{{ word_cls }}" data-vn-info-open="care">{{ w_care }}</button>
         {%- endcapture -%}
-        <div class="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-[0.6875rem] uppercase tracking-[0.14em]">{{ words }}</div>
+        <div class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-3 text-[0.625rem] uppercase tracking-[0.14em] text-stone">{{ words }}</div>
 
         {%- if available -%}
-          <div class="mt-8 space-y-2">
-            <button type="button" class="btn-solid w-full" data-vn-open-cart data-in-cart hidden>{% render 'vn-icon', name: 'check', class: 'h-4 w-4', stroke: 1.5 %} {{ 'vn.s.s2d1b9c34c3_html' | t }}</button>
-            <button type="button" class="btn-solid w-full" data-vn-add data-not-in-cart>{{ 'vn.s.s2f577ad00f_html' | t }}</button>
-            {%- assign buy = 'vn.s.saab0306918_html' | t -%}
-            <button type="button" class="btn-line w-full" data-vn-checkout data-handle="{{ h }}" data-label="{{ buy | escape }}" data-busy="{{ 'vn.s.s4ef5ad399f_html' | t | escape }}">{% render 'vn-icon', name: 'lock', class: 'h-3.5 w-3.5', stroke: 1.5 %}<span data-label>{{ buy }}</span></button>
-            <div class="flex items-center justify-between pt-3">
-              <button type="button" data-vn-wish="{{ h }}" data-with-label class="inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'heart', class: 'h-[1.05rem] w-[1.05rem] transition', stroke: 1.25 %}<span class="eyebrow" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
-              <a href="{{ ask }}" target="_blank" rel="noopener noreferrer" class="eyebrow inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4', stroke: 1.25 %} {{ 'vn.s.s48bd3d6993_html' | t }}</a>
+          <div class="mt-10 flex w-full flex-col items-center">
+            <div class="flex items-center justify-center gap-7">
+              <button type="button" class="{{ act }}" data-vn-open-cart data-in-cart hidden>{{ 'vn.s.s53b59dcc6a_html' | t }}</button>
+              <button type="button" class="{{ act }}" data-vn-add data-not-in-cart>{{ 'vn.s.s2f577ad00f_html' | t }}</button>
+              <span class="h-3 w-px bg-ink/25" aria-hidden="true"></span>
+              {%- assign buy = 'vn.s.saab0306918_html' | t -%}
+              <button type="button" class="{{ act }}" data-vn-checkout data-handle="{{ h }}" data-label="{{ buy | escape }}" data-busy="{{ 'vn.s.s4ef5ad399f_html' | t | escape }}"><span data-label>{{ buy }}</span></button>
             </div>
-            {% render 'vn-pay-icons', class: 'pt-2' %}
-            <p class="pt-1 text-xs text-stone" role="status" data-added hidden>{{ 'vn.s.s930d327357_html' | t }}</p>
+            <p class="mt-4 text-xs text-stone" role="status" data-added hidden>{{ 'vn.s.s930d327357_html' | t }}</p>
+            <div class="mt-8 flex items-center justify-center gap-7 text-stone">
+              <button type="button" data-vn-wish="{{ h }}" data-with-label class="inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'heart', class: 'h-[0.95rem] w-[0.95rem] transition', stroke: 1.25 %}<span class="text-[0.625rem] uppercase tracking-[0.14em]" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
+              <a href="{{ ask }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[0.625rem] uppercase tracking-[0.14em] hover:opacity-60">{% render 'vn-icon', name: 'message-circle', class: 'h-[0.95rem] w-[0.95rem]', stroke: 1.25 %} {{ 'vn.s.s48bd3d6993_html' | t }}</a>
+            </div>
           </div>
         {%- else -%}
-          <div class="mt-8">
-            <p class="text-[0.8125rem]">{%- if clutch -%}{{ 'vn.s.s14a5bac6e0_html' | t }}{%- else -%}{{ 'vn.s.sd6bd9c2819_html' | t }}{%- endif -%}</p>
-            <p class="mt-2 text-[0.8125rem] leading-relaxed text-stone">
+          <div class="mt-8 flex flex-col items-center">
+            <p class="text-[0.75rem]">{%- if clutch -%}{{ 'vn.s.s14a5bac6e0_html' | t }}{%- else -%}{{ 'vn.s.sd6bd9c2819_html' | t }}{%- endif -%}</p>
+            <p class="mt-2 text-[0.75rem] leading-relaxed text-stone">
               <span data-has-similar>{{ 'vn.s.s265485f971_html' | t }}</span>
               <span data-no-similar hidden>{{ 'vn.s.sa27576e184_html' | t }}</span>
             </p>
-            <div class="mt-5 flex flex-wrap gap-x-8 gap-y-3">
-              <a href="#similar" class="btn-solid" data-has-similar>{{ 'vn.s.s08debb3053_html' | t }}</a>
-              <a href="#request" class="btn-line" data-request-btn>{{ 'vn.s.s5e95d0f17f_html' | t }}</a>
+            <div class="mt-8 flex items-center justify-center gap-7">
+              <a href="#similar" class="{{ act }}" data-has-similar>{{ 'vn.s.s08debb3053_html' | t }}</a>
+              <span class="h-3 w-px bg-ink/25" aria-hidden="true" data-has-similar></span>
+              <a href="#request" class="{{ act }}" data-request-btn>{{ 'vn.s.s5e95d0f17f_html' | t }}</a>
             </div>
-            <button type="button" data-vn-wish="{{ h }}" data-with-label class="mt-4 inline-flex items-center gap-2 hover:opacity-60">{% render 'vn-icon', name: 'heart', class: 'h-[1.05rem] w-[1.05rem] transition', stroke: 1.25 %}<span class="eyebrow" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
+            <button type="button" data-vn-wish="{{ h }}" data-with-label class="mt-8 inline-flex items-center gap-2 text-stone hover:opacity-60">{% render 'vn-icon', name: 'heart', class: 'h-[0.95rem] w-[0.95rem] transition', stroke: 1.25 %}<span class="text-[0.625rem] uppercase tracking-[0.14em]" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
           </div>
         {%- endif -%}
 
-        <button type="button" class="mt-6 text-[0.8125rem] underline underline-offset-4 transition-opacity hover:opacity-60" data-vn-book-open="{{ h }}">{{ 'vn.s.sbbb5480f8c_html' | t }}</button>
+        <button type="button" class="mt-6 text-[0.6875rem] text-stone underline underline-offset-4 transition-opacity hover:opacity-60" data-vn-book-open="{{ h }}">{{ 'vn.s.sbbb5480f8c_html' | t }}</button>
       </div>
     </div>
   </section>

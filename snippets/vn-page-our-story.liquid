@@ -6,59 +6,52 @@
 -%}
 {%- comment -%} Our Story (the page with handle about-us, or the our-story template), Moses's layout of 14 Dec: the screens fade
 one into the next like the homepage (header vn-header outputs the fade CSS on this page, vn.js runs it on [data-hp-page]):
-1 a photo across the screen, 2 the brand text set like page 01 of the brand book (red number, red initial, two justified
-columns, the rosette), 3 the closing text set like page 07 (two short columns and a small photo below), 4 two small
-photos, 5 a photo across the screen. On a phone the two columns of screen 2 are two screens. The text is Moses's own
-about text. Photos: his 14 Dec uploads (27 Nov film shoot and Add Ons), never cut except to fill a full screen; each can
-be replaced in the theme editor (Theme settings → Photos · Our Story). {%- endcomment -%}
+1 a photo across the screen (the rose-print bag), 2 the brand text set like page 01 of the brand book (red initial, two
+justified columns), 3 the closing text set like page 07 (two short columns and a small photo below), 4 two small photos,
+5 a photo across the screen (the equestrian bag). 14 Dec, 10:54: first and last photos swapped, no numbers, no rosette,
+smaller text, bags never cut. On a phone the two columns of screen 2 are two screens. The text is Moses's own about text.
+Photos: his 14 Dec uploads (27 Nov film shoot and Add Ons); each can be replaced in the theme editor (Theme settings →
+Photos · Our Story, by screen). {%- endcomment -%}
 {%- liquid
-  assign red = 'text-[#FF3812]'
-  assign tx = 'text-justify text-[0.875rem] leading-[1.65] hyphens-auto md:text-[0.9375rem] md:leading-[1.7]'
-  assign num = 'font-display text-[2.75rem] leading-none md:text-[3.75rem]'
+  assign tx = 'text-justify text-[0.8125rem] leading-[1.75] hyphens-auto'
   assign alt_hero = 'vn.s.saef6f52957_html' | t
   assign alt_pink = 'vn.s.scede4cce91_html' | t
   assign alt_stand = 'vn.s.saaecd08aad_html' | t
   assign alt_green = 'vn.s.sab40807c18_html' | t
   assign alt_rose = 'vn.s.s0e41315159_html' | t
-  assign rosette = 'vn-rosette.png' | asset_url
 -%}
 <div class="bg-ivory text-ink" lang="{% if en %}en{% else %}it{% endif %}">
   <h1 class="sr-only">{{ 'vn.s.s5955fde75e_html' | t }}</h1>
 
-  {%- comment -%} 1 · Opening photo {%- endcomment -%}
+  {%- comment -%} 1 · Opening photo: the rose-print bag {%- endcomment -%}
   <section data-hp-page data-hero data-tone="dark" class="relative -mt-14 h-[100svh] min-h-[540px] overflow-hidden bg-ink md:-mt-16">
-    {% render 'vn-story-photo', k: 'horse', img: settings.os_1, img_m: settings.os_2, alt: alt_hero, eager: true %}
+    {% render 'vn-story-photo', k: 'rose', img: settings.os_1, img_m: settings.os_2, alt: alt_rose, eager: true %}
     <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>
   </section>
 
-  {%- comment -%} 2 · Page 01 of the brand book: the brand text in two justified columns {%- endcomment -%}
+  {%- comment -%} 2 · Page 01 of the brand book: the brand text in two justified columns, a red initial {%- endcomment -%}
   <section data-hp-page data-hp-split data-tone="light" class="relative bg-ivory md:flex md:h-[100svh] md:min-h-[540px] md:items-center md:justify-center">
     <div class="md:grid md:w-full md:max-w-[62rem] md:grid-cols-2 md:gap-x-14 md:px-10 lg:gap-x-16">
       <div data-hp-half data-tone="light" class="flex min-h-[100svh] flex-col justify-center bg-ivory px-7 pb-10 pt-20 sm:px-12 md:block md:min-h-0 md:p-0">
-        <p class="{{ num }} {{ red }}" aria-hidden="true">01</p>
-        <div class="mt-8 space-y-4 md:mt-12 {{ tx }}">
-          <p class="first-letter:float-left first-letter:mr-2 first-letter:mt-[0.12em] first-letter:font-display first-letter:text-[3.6em] first-letter:leading-[0.78] first-letter:text-[#FF3812]">{{ 'vn.s.s1bf2df868d_html' | t }}</p>
+        <div class="space-y-4 {{ tx }}">
+          <p class="first-letter:float-left first-letter:mr-2 first-letter:mt-[0.12em] first-letter:font-display first-letter:text-[3.3em] first-letter:leading-[0.78] first-letter:text-[#FF3812]">{{ 'vn.s.s1bf2df868d_html' | t }}</p>
           <p>{{ 'vn.s.sa72744f83c_html' | t }}</p>
           <p>{{ 'vn.s.s576c6c1206_html' | t }}</p>
         </div>
       </div>
       <div data-hp-half data-tone="light" class="relative flex min-h-[100svh] flex-col justify-center bg-ivory px-7 pb-24 pt-20 sm:px-12 md:block md:min-h-0 md:p-0">
-        <p class="{{ num }} hidden opacity-0 md:block" aria-hidden="true">01</p>
-        <div class="space-y-4 md:mt-12 {{ tx }}">
+        <div class="space-y-4 {{ tx }}">
           <p>{{ 'vn.s.sd2c02eb918_html' | t }}</p>
           <p>{{ 'vn.s.s36d70bebe9_html' | t }}</p>
         </div>
-        <img src="{{ rosette }}" alt="" width="226" height="240" class="absolute bottom-20 right-7 w-12 md:hidden" loading="lazy">
       </div>
     </div>
-    <img src="{{ rosette }}" alt="" width="226" height="240" class="absolute bottom-24 right-8 hidden w-14 md:block lg:right-12 lg:w-16" loading="lazy">
   </section>
 
   {%- comment -%} 3 · Page 07 of the brand book: two short columns, a small photo below {%- endcomment -%}
   <section data-hp-page data-tone="light" class="relative flex min-h-[100svh] flex-col justify-center bg-ivory px-7 pb-20 pt-20 sm:px-12 md:h-[100svh] md:min-h-[540px] md:items-center md:px-10 md:pb-16">
     <div class="w-full md:max-w-[62rem]">
-      <p class="{{ num }} {{ red }}" aria-hidden="true">02</p>
-      <div class="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-x-14 lg:gap-x-16 {{ tx }}">
+      <div class="grid gap-4 md:grid-cols-2 md:gap-x-14 lg:gap-x-16 {{ tx }}">
         <p>{{ 'vn.s.sf9fd142e93_html' | t }}</p>
         <p>{{ 'vn.s.sdf4c35a4af_html' | t }}</p>
       </div>
@@ -66,7 +59,6 @@ be replaced in the theme editor (Theme settings → Photos · Our Story). {%- en
         {% render 'vn-story-photo', k: 'pink', img: settings.os_3, alt: alt_pink, sizes: '(min-width: 768px) 13vw, 46vw' %}
       </figure>
     </div>
-    <img src="{{ rosette }}" alt="" width="226" height="240" class="absolute bottom-20 right-7 w-12 md:bottom-24 md:right-8 md:w-14 lg:right-12 lg:w-16" loading="lazy">
   </section>
 
   {%- comment -%} 4 · Two small photos {%- endcomment -%}
@@ -81,9 +73,12 @@ be replaced in the theme editor (Theme settings → Photos · Our Story). {%- en
     </div>
   </section>
 
-  {%- comment -%} 5 · Closing photo {%- endcomment -%}
+  {%- comment -%} 5 · Closing photo: the equestrian bag {%- endcomment -%}
   <section data-hp-page data-tone="dark" class="relative h-[100svh] min-h-[540px] overflow-hidden bg-ink">
-    {% render 'vn-story-photo', k: 'rose', img: settings.os_6, img_m: settings.os_7, alt: alt_rose %}
+    {%- comment -%} The equestrian bag sits high in its photo: the photo starts under the header, so the logo never covers it. {%- endcomment -%}
+    <div class="absolute inset-x-0 bottom-0 top-14 md:top-16">
+      {% render 'vn-story-photo', k: 'horse', img: settings.os_6, img_m: settings.os_7, alt: alt_hero %}
+    </div>
     <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>
   </section>
 </div>
