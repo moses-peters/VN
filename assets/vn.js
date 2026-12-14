@@ -542,17 +542,33 @@
     };
     hpBuild();
     if (mq.addEventListener) mq.addEventListener('change', hpBuild);
+    // Wheel: one gesture = one screen. While a screen fades in (0.9 s) the wheel moves nothing more, but a new
+    // gesture made after its first quarter second is kept and runs when the fade is done. A new gesture is: a wheel event after
+    // a pause, a trackpad flick that speeds up again while the last flick's momentum is still dying away, or another
+    // mouse-wheel notch. Momentum only ever slows down, so it never moves a screen by itself, and it never holds
+    // the page either (14 Dec: quick flicks and a rolling wheel used to stop after the first screen).
+    var wHist = [], wNext = 0, wTimer = 0, HP_LOCK = 900;
+    var wAvg = function (a, b) { var s = 0, n = 0; for (var i = a; i < b; i++) if (wHist[i] !== undefined) { s += wHist[i]; n++; } return n ? s / n : 0; };
+    var wRun = function (dir, now) { if (hpStep(dir)) hpBusy = now + HP_LOCK; };
     window.addEventListener('wheel', function (e) {
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || overlayOpen()) return;
       var dir = e.deltaY > 0 ? 1 : -1;
       if (footScrolls(e.target, dir)) return;
       e.preventDefault();
       var now = performance.now(), gap = now - hpLast;
+      var d = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1), prev = wHist.length ? wHist[wHist.length - 1] : 0;
       hpLast = now;
-      // A trackpad keeps sending small wheel events after one swipe: let them run out first.
-      if (now < hpBusy) { if (gap < 140) hpBusy = Math.max(hpBusy, now + 140); return; }
-      if (Math.abs(e.deltaY) < 3) return;
-      if (hpStep(dir)) hpBusy = now + 1100;
+      if (gap > 160) wHist = [];
+      wHist.push(d);
+      if (wHist.length > 6) wHist.shift();
+      if (d < 3) return;
+      var n = wHist.length, late = wAvg(n - 3, n), early = wAvg(n - 6, n - 3);
+      var fresh = gap > 160 || (n >= 4 && late >= 10 && late > early * 1.5) || (d >= 50 && gap >= 35 && d >= prev);
+      if (!fresh) return;
+      if (now >= hpBusy) { clearTimeout(wTimer); wNext = 0; wRun(dir, now); return; }
+      if (now - (hpBusy - HP_LOCK) < 250 || wNext) return;
+      wNext = dir;
+      wTimer = setTimeout(function () { var d2 = wNext; wNext = 0; if (d2 && !overlayOpen()) wRun(d2, performance.now()); }, hpBusy - now + 10);
     }, { passive: false });
     window.addEventListener('touchstart', function (e) {
       tY = e.touches.length === 1 ? e.touches[0].clientY : null;
@@ -1883,6 +1899,11 @@
       open(popupEl);
     };
     timer = setTimeout(fire, 25000);
+    // The homepage and Our Story move with the wheel, a swipe or the arrow keys, not by scrolling: that counts too.
+    var moved = function () { lastScroll = Date.now(); };
+    window.addEventListener('wheel', moved, { passive: true });
+    window.addEventListener('touchmove', moved, { passive: true });
+    document.addEventListener('keydown', moved);
     window.addEventListener('scroll', function () {
       lastScroll = Date.now();
       var h = document.documentElement;
