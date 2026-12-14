@@ -1,22 +1,19 @@
-{%- comment -%} Contact (page with handle contact, or the "contact" template): one text size, no titles. A short note,
-Shopify's own contact form (so each message arrives in the store's inbox, and in Klaviyo when it is set up) and the ways to
-reach the atelier, beside a photo half; then a row of three photos. Hairline gutters, no empty space. Every photo can be
-replaced in the theme editor (Theme settings → Photos · Contact). After sending, Shopify reloads the page with
-contact_posted=true and vn.js shows the thank-you line. {%- endcomment -%}
+{%- comment -%} Contact (page with handle contact, or the "contact" template): one text size, no titles. One photo (17069,
+Moses 14 Dec), shown whole at the height of the screen, beside a short note, Shopify's own contact form (so each message
+arrives in the store's inbox, and in Klaviyo when it is set up) and the ways to reach the atelier. The photo can be
+replaced in the theme editor (Theme settings → Photos · Contact, first slot). After sending, Shopify reloads the page
+with contact_posted=true and vn.js shows the thank-you line. {%- endcomment -%}
 {%- liquid
-  assign ph = 'relative aspect-[4/5] overflow-hidden bg-tile md:aspect-auto md:h-[calc(100svh-4rem)] md:min-h-[36rem] md:max-h-[62rem]'
-  assign tc = 'flex items-center px-6 py-14 sm:px-10 md:px-14 md:py-20 lg:px-24'
-  assign trio = 'mt-[3px] grid grid-cols-2 gap-[3px] md:grid-cols-3'
-  assign cell = 'relative aspect-[4/5] overflow-hidden bg-tile'
-  assign big = 'col-span-2 md:col-span-1'
+  assign ph = 'relative aspect-[4/5] overflow-hidden bg-tile md:h-[min(calc(100svh-4rem),75vw)] md:w-auto md:self-start'
+  assign tc = 'flex items-center px-6 py-14 sm:px-10 md:px-14 md:py-16 lg:px-24'
   assign half = '(min-width: 768px) 50vw, 100vw'
-  assign third = '(min-width: 768px) 33vw, 50vw'
-  assign third_big = '(min-width: 768px) 33vw, 100vw'
-  assign alt_3 = 'vn.s.sf0bf9f7717_html' | t
+  assign field = 'w-full border-0 border-b border-ink/40 bg-transparent px-0 py-3 text-[0.9375rem] outline-none transition-colors placeholder:text-stone focus:border-ink'
+  assign alt_open = 'vn.s.s5292996956_html' | t
+  assign wa_hi = 'vn.s.sd752898d43_html' | t
 -%}
 <div class="bg-ivory text-ink" data-vn-styling>
-  <section class="grid md:grid-cols-2">
-    <figure class="{{ ph }}">{% render 'vn-pic', img: settings.ct_1, n: 'pink-room', alt: alt_open, sizes: half, eager: true %}</figure>
+  <section class="grid md:grid-cols-[auto_minmax(0,1fr)]">
+    <figure class="{{ ph }}">{% render 'vn-pic', img: settings.ct_1, n: '17069', alt: alt_open, sizes: half, eager: true %}</figure>
     <div class="{{ tc }}"><div class="w-full max-w-[28rem]">
       <div class="text-[0.9375rem] leading-[1.8]">
         <h1 class="sr-only">{{ 'vn.s.s39633dcb8c_html' | t }}</h1>
@@ -52,10 +49,5 @@ contact_posted=true and vn.js shows the thank-you line. {%- endcomment -%}
         </div>
       </div>
     </div></div>
-  </section>
-  <section class="{{ trio }}">
-    <figure class="{{ cell }} {{ big }}">{% render 'vn-pic', img: settings.ct_2, n: '17094', alt: alt_2, sizes: third_big %}</figure>
-    <figure class="{{ cell }}">{% render 'vn-pic', img: settings.ct_3, n: 'tassels', alt: alt_1, sizes: third %}</figure>
-    <figure class="{{ cell }}">{% render 'vn-pic', img: settings.ct_4, n: '17114', alt: alt_3, sizes: third %}</figure>
   </section>
 </div>

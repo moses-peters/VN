@@ -1,0 +1,52 @@
+{%- comment -%}no-prelude An Our Story photo filling its frame. k: the built-in photo, from Moses's 14 Dec uploads: 'horse'
+and 'rose' fill a whole screen (horizontal on computers, upright on phones: assets vn-st-<k>-1280/1920/2560.jpg and
+vn-st-<k>-m-750/1170.jpg); 'pink', 'stand' and 'green' are small photos shown whole (vn-st-<k>-600/1000.jpg). img / img_m:
+photos chosen in the theme editor (img_m, phones, only for the full-screen ones); each keeps its focal point.
+render 'vn-story-photo', k: 'horse', img: settings.os_1, img_m: settings.os_2, alt: alt, sizes: '100vw', eager: false {%- endcomment -%}
+{%- liquid
+  assign full = false
+  if k == 'horse' or k == 'rose'
+    assign full = true
+  endif
+  assign a = alt
+  if img != blank and img.alt != blank
+    assign a = img.alt
+  endif
+  assign pre = 'vn-st-' | append: k
+-%}
+{%- if full -%}
+  <picture>
+    {%- if img_m != blank -%}
+      <source media="(max-width: 767px)" srcset="{{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1170 }} 1170w, {{ img_m | image_url: width: 1500 }} 1500w" sizes="100vw">
+    {%- elsif img == blank -%}
+      {%- liquid
+        assign m1 = pre | append: '-m-750.jpg' | asset_url
+        assign m2 = pre | append: '-m-1170.jpg' | asset_url
+      -%}
+      <source media="(max-width: 767px)" srcset="{{ m1 }} 750w, {{ m2 }} 1170w" sizes="100vw">
+    {%- endif -%}
+    {%- if img != blank -%}
+      {%- liquid
+        assign fp = img.presentation.focal_point | default: '50% 50%'
+        assign fpm = img_m.presentation.focal_point | default: fp
+      -%}
+      <img src="{{ img | image_url: width: 1920 }}" srcset="{{ img | image_url: width: 1280 }} 1280w, {{ img | image_url: width: 1920 }} 1920w, {{ img | image_url: width: 2560 }} 2560w" sizes="100vw" width="{{ img.width }}" height="{{ img.height }}" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover" style="--fp: {{ fp }}; --fpm: {{ fpm }};" decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    {%- else -%}
+      {%- liquid
+        assign d1 = pre | append: '-1280.jpg' | asset_url
+        assign d2 = pre | append: '-1920.jpg' | asset_url
+        assign d3 = pre | append: '-2560.jpg' | asset_url
+      -%}
+      <img src="{{ d2 }}" srcset="{{ d1 }} 1280w, {{ d2 }} 1920w, {{ d3 }} 2560w" sizes="100vw" width="1920" height="1273" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover"{% if img_m != blank %} style="--fpm: {{ img_m.presentation.focal_point | default: '50% 50%' }};"{% endif %} decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    {%- endif -%}
+  </picture>
+{%- elsif img != blank -%}
+  {%- assign fp = img.presentation.focal_point | default: '50% 50%' -%}
+  <img src="{{ img | image_url: width: 1000 }}" srcset="{{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 1000 }} 1000w, {{ img | image_url: width: 1500 }} 1500w" sizes="{{ sizes | default: '30vw' }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ a | escape }}" class="absolute inset-0 h-full w-full object-cover" style="object-position: {{ fp }}" decoding="async" loading="lazy">
+{%- else -%}
+  {%- liquid
+    assign u1 = pre | append: '-600.jpg' | asset_url
+    assign u2 = pre | append: '-1000.jpg' | asset_url
+  -%}
+  <img src="{{ u2 }}" srcset="{{ u1 }} 600w, {{ u2 }} 1000w" sizes="{{ sizes | default: '30vw' }}" width="1000" height="1250" alt="{{ a | escape }}" class="absolute inset-0 h-full w-full object-cover" decoding="async" loading="lazy">
+{%- endif -%}

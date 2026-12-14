@@ -1,30 +1,20 @@
 {%- comment -%} The Gold Circle (sign up for news and to see each new piece 48 hours before it goes live). One text size,
-no titles. Colours of the Lovable demo: white, near-black, grey tiles. Editorial mosaic with hairline gutters: a photo
-half beside the text and sign-up, then a row of three product photos. Every photo can be replaced in the theme editor
-(Theme settings → Photos · Gold Circle); an empty slot keeps the built-in photo (1 Nov 2026 shoot). {%- endcomment -%}
+no titles. One photo (16967, Moses 14 Dec), shown whole at the height of the screen, beside the text and the sign-up.
+The photo can be replaced in the theme editor (Theme settings → Photos · Gold Circle, first slot). {%- endcomment -%}
 {%- liquid
-  assign ph = 'relative aspect-[4/5] overflow-hidden bg-tile md:aspect-auto md:h-[calc(100svh-4rem)] md:min-h-[36rem] md:max-h-[62rem]'
-  assign tc = 'flex items-center px-6 py-14 sm:px-10 md:px-14 md:py-20 lg:px-24'
-  assign trio = 'mt-[3px] grid grid-cols-2 gap-[3px] md:grid-cols-3'
-  assign cell = 'relative aspect-[4/5] overflow-hidden bg-tile'
-  assign big = 'col-span-2 md:col-span-1'
+  assign ph = 'relative aspect-[4/5] overflow-hidden bg-tile md:h-[min(calc(100svh-4rem),75vw)] md:w-auto md:self-start'
+  assign tc = 'flex items-center px-6 py-14 sm:px-10 md:px-14 md:py-16 lg:px-24'
   assign half = '(min-width: 768px) 50vw, 100vw'
-  assign third = '(min-width: 768px) 33vw, 50vw'
-  assign third_big = '(min-width: 768px) 33vw, 100vw'
+  assign alt_open = 'vn.s.s956c31da16_html' | t
 -%}
 <div class="bg-ivory text-ink">
   <h1 class="sr-only">{{ 'vn.s.s4528ca72c2_html' | t }}</h1>
-  <section class="grid md:grid-cols-2">
-    <figure class="{{ ph }}">{% render 'vn-pic', img: settings.gc_1, n: '17069', alt: alt_open, sizes: half, eager: true %}</figure>
+  <section class="grid md:grid-cols-[auto_minmax(0,1fr)]">
+    <figure class="{{ ph }}">{% render 'vn-pic', img: settings.gc_1, n: '16967', alt: alt_open, sizes: half, eager: true %}</figure>
     <div class="{{ tc }}"><div class="w-full max-w-[28rem] space-y-6 text-[0.9375rem] leading-[1.8]">
       <p>{{ 'vn.s.sc5eae39d84_html' | t }}</p>
       <p>{{ 'vn.s.s779149e3e3_html' | t }}</p>
       <div class="pt-4">{% render 'vn-signup-form', source: 'gold-circle-page', plain: true %}</div>
     </div></div>
-  </section>
-  <section class="{{ trio }}">
-    <figure class="{{ cell }} {{ big }}">{% render 'vn-pic', img: settings.gc_2, n: '16953', alt: alt_1, sizes: third_big %}</figure>
-    <figure class="{{ cell }}">{% render 'vn-pic', img: settings.gc_3, n: '17003', alt: alt_2, sizes: third %}</figure>
-    <figure class="{{ cell }}">{% render 'vn-pic', img: settings.gc_4, n: '17076', alt: alt_4, sizes: third %}</figure>
   </section>
 </div>

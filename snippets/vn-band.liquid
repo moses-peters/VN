@@ -1,8 +1,10 @@
 {%- comment -%}no-prelude A full-width horizontal photo. img / img_m: photos chosen in the theme editor for computers
 (horizontal) and phones (upright, optional: without it phones show the computer photo cropped around its focal point).
 When img is empty, n is a built-in 16:9 crop around the bag (assets vn-hz-<n>-1280/1920/2560.jpg, upright phone crop
-vn-hz-<n>-m-750/1170.jpg). The frame sets the size.
-render 'vn-band', img: settings.os_2, img_m: settings.os_2m, n: '17163', alt: alt, eager: false {%- endcomment -%}
+vn-hz-<n>-m-750/1170.jpg; 17166 has a tall phone version, vn-tl-17166-750.jpg, with the wall and floor continued, so it
+fills a phone screen uncut). The frame sets the size. In full-screen homepage and Our Story layers, phones show a photo whole
+(contain) unless it carries vn-fill-m (see vn-input.css).
+render 'vn-band', img: settings.pr_3, img_m: settings.pr_3m, n: '17163', alt: alt, eager: false {%- endcomment -%}
 {%- liquid
   assign a = alt
   if img != blank and img.alt != blank
@@ -14,11 +16,16 @@ render 'vn-band', img: settings.os_2, img_m: settings.os_2m, n: '17163', alt: al
     {%- assign fpm = img_m.presentation.focal_point | default: '50% 50%' -%}
     <source media="(max-width: 767px)" srcset="{{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1170 }} 1170w, {{ img_m | image_url: width: 1500 }} 1500w" sizes="100vw">
   {%- elsif img == blank -%}
-    {%- liquid
-      assign m1 = 'vn-hz-' | append: n | append: '-m-750.jpg' | asset_url
-      assign m2 = 'vn-hz-' | append: n | append: '-m-1170.jpg' | asset_url
-    -%}
-    <source media="(max-width: 767px)" srcset="{{ m1 }} 750w, {{ m2 }} 1170w" sizes="100vw">
+    {%- if n == '17166' -%}
+      {%- assign m1 = 'vn-tl-17166-750.jpg' | asset_url -%}
+      <source media="(max-width: 767px)" srcset="{{ m1 }} 750w" sizes="100vw">
+    {%- else -%}
+      {%- liquid
+        assign m1 = 'vn-hz-' | append: n | append: '-m-750.jpg' | asset_url
+        assign m2 = 'vn-hz-' | append: n | append: '-m-1170.jpg' | asset_url
+      -%}
+      <source media="(max-width: 767px)" srcset="{{ m1 }} 750w, {{ m2 }} 1170w" sizes="100vw">
+    {%- endif -%}
   {%- endif -%}
   {%- if img != blank -%}
     {%- assign fp = img.presentation.focal_point | default: '50% 50%' -%}
@@ -29,6 +36,6 @@ render 'vn-band', img: settings.os_2, img_m: settings.os_2m, n: '17163', alt: al
       assign d2 = 'vn-hz-' | append: n | append: '-1920.jpg' | asset_url
       assign d3 = 'vn-hz-' | append: n | append: '-2560.jpg' | asset_url
     -%}
-    <img src="{{ d2 }}" srcset="{{ d1 }} 1280w, {{ d2 }} 1920w, {{ d3 }} 2560w" sizes="100vw" width="1920" height="1080" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover"{% if img_m != blank %} style="--fpm: {{ fpm }};"{% endif %} decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    <img src="{{ d2 }}" srcset="{{ d1 }} 1280w, {{ d2 }} 1920w, {{ d3 }} 2560w" sizes="100vw" width="1920" height="1080" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover{% if n == '17166' %} vn-fill-m{% endif %}"{% if img_m != blank %} style="--fpm: {{ fpm }};"{% endif %} decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
   {%- endif -%}
 </picture>

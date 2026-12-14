@@ -6,7 +6,8 @@
   endif
 -%}
 {%- comment -%} gold_handle: the Gold Circle page is the first of these handles that exists in Online Store → Pages.
-The other page links follow the handle each page really has too (snippet vn-handle). {%- endcomment -%}
+The other page links follow the handle each page really has too (snippet vn-handle). fade_page: the pages whose photos
+fade one into the next instead of scrolling, the homepage and Our Story (Moses, 14 Dec). {%- endcomment -%}
 {%- capture about_h -%}{% render 'vn-handle', list: 'about-us,our-story,chi-siamo' %}{%- endcapture -%}
 {%- capture find_h -%}{% render 'vn-handle', list: 'find-your-piece,trova-il-tuo-pezzo,personal-styling,virtual-appointment,book-an-appointment' %}{%- endcapture -%}
 {%- capture contact_h -%}{% render 'vn-handle', list: 'contact,contact-us,contatti,contattaci' %}{%- endcapture -%}
@@ -16,7 +17,15 @@ The other page links follow the handle each page really has too (snippet vn-hand
   if template.name == 'page'
     assign ph = page.handle
   endif
-  if template.name == 'index'
+  assign fade_page = false
+  if template.name == 'index' or template.suffix == 'our-story'
+    assign fade_page = true
+  elsif template.name == 'page' and template.suffix == blank
+    if page.handle == 'about-us' or page.handle == 'our-story'
+      assign fade_page = true
+    endif
+  endif
+  if fade_page
     assign hero_page = true
   endif
   assign shop_url = routes.all_products_collection_url
@@ -40,7 +49,7 @@ dark photos, black over light photos, a white bar with black logo and text over 
     assign head_class = 'bg-ivory text-ink border-border'
   endif
 -%}
-{%- if template.name == 'index' -%}
+{%- if fade_page -%}
 <style>
   html.hp-fade,html.hp-fade body{height:100%;overflow:hidden;overscroll-behavior:none}
   html.hp-fade .hp-layer{position:fixed!important;inset:0;width:100%;height:100%!important;min-height:0!important;margin:0!important;opacity:0;visibility:hidden;z-index:0;transition:opacity 1.1s ease,visibility 0s linear 1.1s}
@@ -54,7 +63,7 @@ dark photos, black over light photos, a white bar with black logo and text over 
   @media (prefers-reduced-motion:reduce){html.hp-fade .hp-layer,html.hp-fade .hp-layer.is-on,html.hp-fade [data-vn-footer]{transition-duration:.01s}}
 </style>
 {%- endif -%}
-<header data-vn-header{% if template.name == 'index' %} data-hp-header{% endif %} class="border-b transition-colors duration-300 {{ head_class }}">
+<header data-vn-header{% if fade_page %} data-hp-header{% endif %} class="border-b transition-colors duration-300 {{ head_class }}">
   <div class="relative flex h-14 items-center justify-between px-4 md:h-16 md:px-8">
     <div class="flex items-center gap-6 self-stretch">
       <button type="button" class="-ml-1.5 p-1.5 xl:hidden" aria-label="{{ 'vn.s.s2c77648763_html' | t | escape }}" aria-expanded="false" data-vn-menu-open>

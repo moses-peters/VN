@@ -100,87 +100,42 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Upload or choose a photo to replace the built-in one. An empty slot keeps the built-in photo. Set each photo's focal point on the bag, so the crop keeps it."
+        "content": "Our Story fades from screen to screen like the homepage. Upload or choose a photo to replace a built-in one; an empty slot keeps the built-in photo. Set the focal point on the bag: the opening and closing photos fill the screen."
       },
       {
         "type": "image_picker",
         "id": "os_1",
-        "label": "1 · Beside the first text"
+        "label": "Screen 1 · Opening photo (horizontal)"
       },
       {
         "type": "image_picker",
         "id": "os_2",
-        "label": "2 · Full-width photo (horizontal)"
-      },
-      {
-        "type": "image_picker",
-        "id": "os_2m",
-        "label": "2 · Full-width photo on phones (upright, optional)"
+        "label": "Screen 1 · Opening photo on phones (upright, optional)"
       },
       {
         "type": "image_picker",
         "id": "os_3",
-        "label": "3 · Row of three, left"
+        "label": "Screen 3 · Small photo under the closing text"
       },
       {
         "type": "image_picker",
         "id": "os_4",
-        "label": "4 · Row of three, middle"
+        "label": "Screen 4 · Two small photos, left"
       },
       {
         "type": "image_picker",
         "id": "os_5",
-        "label": "5 · Row of three, right"
+        "label": "Screen 4 · Two small photos, right"
       },
       {
         "type": "image_picker",
         "id": "os_6",
-        "label": "6 · Beside the materials text"
+        "label": "Screen 5 · Closing photo (horizontal)"
       },
       {
         "type": "image_picker",
         "id": "os_7",
-        "label": "7 · Row of three, left"
-      },
-      {
-        "type": "image_picker",
-        "id": "os_8",
-        "label": "8 · Row of three, middle"
-      },
-      {
-        "type": "image_picker",
-        "id": "os_9",
-        "label": "9 · Row of three, right"
-      },
-      {
-        "type": "image_picker",
-        "id": "os_10",
-        "label": "10 · Beside the nature text"
-      },
-      {
-        "type": "image_picker",
-        "id": "os_11",
-        "label": "11 · Row of three, left"
-      },
-      {
-        "type": "image_picker",
-        "id": "os_12",
-        "label": "12 · Row of three, middle"
-      },
-      {
-        "type": "image_picker",
-        "id": "os_13",
-        "label": "13 · Row of three, right"
-      },
-      {
-        "type": "image_picker",
-        "id": "os_14",
-        "label": "14 · Beside the handmade text"
-      },
-      {
-        "type": "image_picker",
-        "id": "os_15",
-        "label": "15 · Beside the last text"
+        "label": "Screen 5 · Closing photo on phones (upright, optional)"
       }
     ]
   },
@@ -189,27 +144,12 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Upload or choose a photo to replace the built-in one. An empty slot keeps the built-in photo. Set each photo's focal point on the bag, so the crop keeps it."
+        "content": "Upload or choose a photo to replace the built-in one (16967). An empty slot keeps the built-in photo. It is shown whole, beside the sign-up."
       },
       {
         "type": "image_picker",
         "id": "gc_1",
-        "label": "1 · Beside the sign-up"
-      },
-      {
-        "type": "image_picker",
-        "id": "gc_2",
-        "label": "2 · Row of three, left"
-      },
-      {
-        "type": "image_picker",
-        "id": "gc_3",
-        "label": "3 · Row of three, middle"
-      },
-      {
-        "type": "image_picker",
-        "id": "gc_4",
-        "label": "4 · Row of three, right"
+        "label": "Photo beside the sign-up"
       }
     ]
   },
@@ -247,27 +187,12 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Upload or choose a photo to replace the built-in one. An empty slot keeps the built-in photo. Set each photo's focal point on the bag, so the crop keeps it."
+        "content": "Upload or choose a photo to replace the built-in one (17069). An empty slot keeps the built-in photo. It is shown whole, beside the contact form."
       },
       {
         "type": "image_picker",
         "id": "ct_1",
-        "label": "1 · Beside the contact form"
-      },
-      {
-        "type": "image_picker",
-        "id": "ct_2",
-        "label": "2 · Row of three, left"
-      },
-      {
-        "type": "image_picker",
-        "id": "ct_3",
-        "label": "3 · Row of three, middle"
-      },
-      {
-        "type": "image_picker",
-        "id": "ct_4",
-        "label": "4 · Row of three, right"
+        "label": "Photo beside the contact form"
       }
     ]
   },
@@ -305,132 +230,257 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "The lookbook's pages, in order. Upload or choose a photo to replace a page; an empty slot keeps the built-in photo. A horizontal photo runs across two facing pages on computers."
+        "content": "The lookbook's 50 photos, in order (WEB_OK and Add Ons). Upload or choose a photo to replace one; an empty slot keeps the built-in photo. Photos are always shown whole, never cut."
       },
       {
         "type": "image_picker",
         "id": "lb_1",
-        "label": "Page 1"
+        "label": "Photo 1"
       },
       {
         "type": "image_picker",
         "id": "lb_2",
-        "label": "Page 2"
+        "label": "Photo 2"
       },
       {
         "type": "image_picker",
         "id": "lb_3",
-        "label": "Page 3"
+        "label": "Photo 3"
       },
       {
         "type": "image_picker",
         "id": "lb_4",
-        "label": "Page 4"
+        "label": "Photo 4"
       },
       {
         "type": "image_picker",
         "id": "lb_5",
-        "label": "Page 5"
+        "label": "Photo 5"
       },
       {
         "type": "image_picker",
         "id": "lb_6",
-        "label": "Page 6"
+        "label": "Photo 6"
       },
       {
         "type": "image_picker",
         "id": "lb_7",
-        "label": "Page 7"
+        "label": "Photo 7"
       },
       {
         "type": "image_picker",
         "id": "lb_8",
-        "label": "Page 8"
+        "label": "Photo 8"
       },
       {
         "type": "image_picker",
         "id": "lb_9",
-        "label": "Page 9"
+        "label": "Photo 9"
       },
       {
         "type": "image_picker",
         "id": "lb_10",
-        "label": "Page 10"
+        "label": "Photo 10"
       },
       {
         "type": "image_picker",
         "id": "lb_11",
-        "label": "Page 11"
+        "label": "Photo 11"
       },
       {
         "type": "image_picker",
         "id": "lb_12",
-        "label": "Page 12"
+        "label": "Photo 12"
       },
       {
         "type": "image_picker",
         "id": "lb_13",
-        "label": "Page 13"
+        "label": "Photo 13"
       },
       {
         "type": "image_picker",
         "id": "lb_14",
-        "label": "Page 14"
+        "label": "Photo 14"
       },
       {
         "type": "image_picker",
         "id": "lb_15",
-        "label": "Page 15"
+        "label": "Photo 15"
       },
       {
         "type": "image_picker",
         "id": "lb_16",
-        "label": "Page 16"
+        "label": "Photo 16"
       },
       {
         "type": "image_picker",
         "id": "lb_17",
-        "label": "Page 17"
+        "label": "Photo 17"
       },
       {
         "type": "image_picker",
         "id": "lb_18",
-        "label": "Page 18"
+        "label": "Photo 18"
       },
       {
         "type": "image_picker",
         "id": "lb_19",
-        "label": "Page 19"
+        "label": "Photo 19"
       },
       {
         "type": "image_picker",
         "id": "lb_20",
-        "label": "Page 20"
+        "label": "Photo 20"
       },
       {
         "type": "image_picker",
         "id": "lb_21",
-        "label": "Page 21"
+        "label": "Photo 21"
       },
       {
         "type": "image_picker",
         "id": "lb_22",
-        "label": "Page 22"
+        "label": "Photo 22"
       },
       {
         "type": "image_picker",
         "id": "lb_23",
-        "label": "Page 23"
+        "label": "Photo 23"
       },
       {
         "type": "image_picker",
         "id": "lb_24",
-        "label": "Page 24"
+        "label": "Photo 24"
       },
       {
         "type": "image_picker",
         "id": "lb_25",
-        "label": "Page 25"
+        "label": "Photo 25"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_26",
+        "label": "Photo 26"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_27",
+        "label": "Photo 27"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_28",
+        "label": "Photo 28"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_29",
+        "label": "Photo 29"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_30",
+        "label": "Photo 30"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_31",
+        "label": "Photo 31"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_32",
+        "label": "Photo 32"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_33",
+        "label": "Photo 33"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_34",
+        "label": "Photo 34"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_35",
+        "label": "Photo 35"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_36",
+        "label": "Photo 36"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_37",
+        "label": "Photo 37"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_38",
+        "label": "Photo 38"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_39",
+        "label": "Photo 39"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_40",
+        "label": "Photo 40"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_41",
+        "label": "Photo 41"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_42",
+        "label": "Photo 42"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_43",
+        "label": "Photo 43"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_44",
+        "label": "Photo 44"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_45",
+        "label": "Photo 45"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_46",
+        "label": "Photo 46"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_47",
+        "label": "Photo 47"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_48",
+        "label": "Photo 48"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_49",
+        "label": "Photo 49"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_50",
+        "label": "Photo 50"
       }
     ]
   },
