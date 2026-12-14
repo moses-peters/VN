@@ -55,8 +55,8 @@ const PAGES = ['/en', '/en/collections/all', '/en/pages/about-us', '/en/pages/lo
         console.log(name, kind, 'word', words[i], JSON.stringify(st));
         if (i === 0) await p.screenshot({ path: `${OUT}/panel-${kind}-${name}.png` });
         if (i === 1) { // switch inside the panel
-          await p.locator('[data-vn-info] [data-vn-info-open="fabric"]').click(); await p.waitForTimeout(200);
-          console.log(name, kind, 'switch inside ->', await p.textContent('[data-vn-info] [data-info-title]'), await p.locator('[data-vn-info] [data-info-part="fabric"]:not([hidden])').count());
+          await p.locator('[data-vn-info] [data-vn-info-open="care"]').click(); await p.waitForTimeout(200);
+          console.log(name, kind, 'switch inside ->', await p.textContent('[data-vn-info] [data-info-title]'), await p.locator('[data-vn-info] [data-info-part="care"]:not([hidden])').count());
         }
         await p.keyboard.press('Escape'); await p.waitForTimeout(200);
         if (!(await p.locator('[data-vn-info][hidden]').count())) console.log(name, kind, 'PANEL DID NOT CLOSE');

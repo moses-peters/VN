@@ -222,6 +222,28 @@
     opacity: 0.45;
     cursor: not-allowed;
   }
+  /* The product page has no framed buttons (Moses, 14 Dec): its actions are underlined words. */
+  .vn-plain .btn-solid,
+  .vn-plain .btn-line,
+  .vn-plain .btn-light {
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 0.35rem 0;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-size: 0.75rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.5em;
+    transition: opacity 0.2s ease;
+  }
+  .vn-plain .btn-solid:hover,
+  .vn-plain .btn-line:hover,
+  .vn-plain .btn-light:hover {
+    background: transparent;
+    opacity: 0.6;
+  }
   /* A text link set as a call to action: uppercase, underlined. */
   .link-cta {
     display: inline-flex;
@@ -398,3 +420,19 @@ img.vn-in { animation: vn-img-in 0.6s ease backwards; }
 [data-vn-search-input]::-webkit-search-cancel-button { display: none; }
 
 .vn-locked [data-vn-wa-float] { opacity: 0 !important; pointer-events: none !important; }
+
+/* Lookbook gallery: the pointer shows which way a click goes (an arrow left or right). */
+[data-vn-gallery-page] [data-g-zone="-1"]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24' viewBox='0 0 40 24'%3E%3Cpath d='M38 12H3M12 3l-9 9 9 9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M38 12H3M12 3l-9 9 9 9' fill='none' stroke='%23111' stroke-width='1.2'/%3E%3C/svg%3E") 4 12,w-resize}
+[data-vn-gallery-page] [data-g-zone="1"]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24' viewBox='0 0 40 24'%3E%3Cpath d='M2 12h35M28 3l9 9-9 9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M2 12h35M28 3l9 9-9 9' fill='none' stroke='%23111' stroke-width='1.2'/%3E%3C/svg%3E") 36 12,e-resize}
+[data-g-big]{transition:opacity .35s ease}
+[data-g-big].is-loading{opacity:0}
+@media (prefers-reduced-motion:reduce){[data-g-big]{transition:none}}
+
+/* Phones: a full-screen homepage or Our Story photo is shown whole, never cut (Moses, 14 Dec), on its section's own
+   colour. Photos made tall enough to fill a phone uncut (the wall continued) carry vn-fill-m and keep filling the screen. */
+@media (max-width: 767.98px) {
+  [data-hp-page] img:not(.vn-fill-m) { object-fit: contain; object-position: 50% 50%; }
+}
+
+/* The lookbook keeps its bottom line (prev / next, count, show all) clear: no floating chat button there. */
+body:has([data-vn-gallery-page]) [data-vn-wa-float] { display: none; }

@@ -1,8 +1,13 @@
 {%- comment -%} Homepage: one horizontal photo, full screen, no words. A photo chosen in the theme editor replaces the
-built-in one (16:9 crops cut around the bag from the full-size ALTA_OK files, 1 Nov 2026 shoot; phones get an upright crop
-of the same photo). With a link set, the whole photo leads there (for example to the bag it shows). {%- endcomment -%}
+built-in one. Built-in photos are never cut around the bag (Moses, 14 Dec): 17166 is widened to 16:9 by continuing its
+plain wall and floor at the sides (phones show the upright photo); 17036 is shown as taken, 3:2. The older 16:9 crops
+(17129, 17150, 17162, 17163) stay available. With a link set, the whole photo leads there. {%- endcomment -%}
 {%- liquid
   case section.settings.photo
+    when '17166'
+      assign alt = ⟪Una borsa in cocco rosso lucido su una sedia in mogano, contro un muro bianco‖A glossy red croc bag on a mahogany chair, against a white wall⟫
+    when '17036'
+      assign alt = ⟪Una borsa a rose con bordi rossi su un divano in damasco argento, tra poltrone antiche‖A rose-print bag with red edges on a silver damask sofa, among antique armchairs⟫
     when '17150'
       assign alt = ⟪Una grande borsa in cocco blu lucido su una poltrona in seta chiara‖A large glossy navy croc bag on a pale silk armchair⟫
     when '17162'
@@ -12,15 +17,24 @@ of the same photo). With a link set, the whole photo leads there (for example to
     else
       assign alt = ⟪Una borsa in pelle nera lucida su un tavolino antico‖A glossy black leather bag on an antique side table⟫
   endcase
-  assign n = section.settings.photo | default: '17129'
+  assign n = section.settings.photo | default: '17166'
 -%}
 {%- liquid
   assign tone = section.settings.tone | default: 'light'
   assign link = section.settings.link
+  assign img = section.settings.image
 -%}
 <section data-hp-page data-tone="{{ tone }}" class="relative h-[100svh] min-h-[540px] overflow-hidden {% if tone == 'dark' %}bg-ink{% else %}bg-[#e8e3df]{% endif %}">
   {%- if link != blank -%}<a href="{{ link }}" class="absolute inset-0 block" aria-label="{{ alt | escape }}">{%- endif -%}
-  {% render 'vn-band', img: section.settings.image, img_m: section.settings.image_m, n: n, alt: alt %}
+  {%- if img == blank and n == '17036' -%}
+    {%- liquid
+      assign u1 = 'vn-os-17036-720.jpg' | asset_url
+      assign u2 = 'vn-os-17036-1080.jpg' | asset_url
+    -%}
+    <img src="{{ u2 }}" srcset="{{ u1 }} 720w, {{ u2 }} 1080w" sizes="100vw" width="1080" height="720" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover object-[56%_50%]" decoding="async" loading="lazy">
+  {%- else -%}
+    {% render 'vn-band', img: img, img_m: section.settings.image_m, n: n, alt: alt %}
+  {%- endif -%}
   {%- if link != blank -%}</a>{%- endif -%}
   {%- if tone == 'dark' -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>{%- endif -%}
 </section>
@@ -32,8 +46,10 @@ of the same photo). With a link set, the whole photo leads there (for example to
       "type": "select",
       "id": "photo",
       "label": "Built-in photo",
-      "default": "17129",
+      "default": "17166",
       "options": [
+        { "value": "17166", "label": "17166 red bag, widened" },
+        { "value": "17036", "label": "17036 rose bag on sofa" },
         { "value": "17129", "label": "17129 black bag" },
         { "value": "17150", "label": "17150 navy croc bag" },
         { "value": "17162", "label": "17162 red clutch" },

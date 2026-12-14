@@ -1,4 +1,5 @@
 // Smooth scrolling check (Lenis on computers, native on phones), panels, pop-up pause and photo look-ahead.
+// Our Story (about-us) is a fade page since 14 Dec, like the homepage: no gliding there, so the long page used here is Press.
 // Run with the preview on :4321: node smooth-check.cjs
 const { chromium, devices } = require('playwright');
 const A = '/home/claude/vn-src/assets/';
@@ -38,7 +39,7 @@ const steps = (ys) => ys.filter((y, i) => i && y !== ys[i - 1]).length;
   const ctx = await context(b, { viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errors.push('pageerror ' + e.message));
-  for (const u of ['/en/pages/about-us', '/en/pages/press', '/en/pages/gold-circle', '/en/pages/find-your-piece', '/en/pages/contact', '/en/pages/lookbook', '/en/collections/all', PRODUCT]) {
+  for (const u of ['/en/pages/press', '/en/pages/gold-circle', '/en/pages/find-your-piece', '/en/pages/contact', '/en/pages/lookbook', '/en/collections/all', PRODUCT]) {
     await go(p, u);
     const s = await p.evaluate(() => ({ smooth: !!window.VNSmooth, cls: document.documentElement.className }));
     ok(s.smooth && /\blenis\b/.test(s.cls), u + ': smooth scrolling not started ' + JSON.stringify(s));
@@ -58,7 +59,7 @@ const steps = (ys) => ys.filter((y, i) => i && y !== ys[i - 1]).length;
   }
 
   // panels: the page holds still, the panel scrolls itself, then the page glides again
-  await go(p, '/en/pages/about-us');
+  await go(p, '/en/pages/press');
   await p.mouse.move(720, 500);
   for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, 200); await p.waitForTimeout(30); }
   await p.waitForTimeout(1200);
@@ -133,7 +134,7 @@ const steps = (ys) => ys.filter((y, i) => i && y !== ys[i - 1]).length;
   ok(layer === 1, 'homepage: wheel did not move to the second photo (' + layer + ')');
 
   // photos: loading starts two screens ahead; far photos wait; none stays hidden
-  await go(p, '/en/pages/about-us');
+  await go(p, '/en/pages/press');
   const ph = await p.evaluate(() => {
     const all = [...document.querySelectorAll('main img')];
     const vh = innerHeight;
@@ -171,14 +172,14 @@ const steps = (ys) => ys.filter((y, i) => i && y !== ys[i - 1]).length;
   // ——— computer, visitor who asks for less motion: native scrolling ———
   const rctx = await context(b, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const rp = await rctx.newPage();
-  await go(rp, '/en/pages/about-us');
+  await go(rp, '/en/pages/press');
   ok(!(await rp.evaluate(() => !!window.VNSmooth)), 'reduced motion: smooth scrolling should stay off');
   await rctx.close();
 
   // ——— theme editor: native scrolling ———
   const ectx = await context(b, { viewport: { width: 1440, height: 900 } }, { designMode: true });
   const ep = await ectx.newPage();
-  await go(ep, '/en/pages/about-us');
+  await go(ep, '/en/pages/press');
   ok(!(await ep.evaluate(() => !!window.VNSmooth)), 'theme editor: smooth scrolling should stay off');
   await ectx.close();
 
@@ -186,7 +187,7 @@ const steps = (ys) => ys.filter((y, i) => i && y !== ys[i - 1]).length;
   const mctx = await context(b, { ...devices['iPhone 13'] });
   const mp = await mctx.newPage();
   mp.on('pageerror', (e) => errors.push('phone pageerror ' + e.message));
-  for (const u of ['/en/pages/about-us', '/en/collections/all', PRODUCT]) {
+  for (const u of ['/en/pages/press', '/en/collections/all', PRODUCT]) {
     await go(mp, u);
     const r = await mp.evaluate(() => ({ smooth: !!window.VNSmooth, lenis: document.documentElement.classList.contains('lenis'), waiting: document.querySelectorAll('img.vn-wait').length }));
     ok(!r.smooth && !r.lenis, 'phone ' + u + ': smooth scrolling should stay off ' + JSON.stringify(r));
@@ -199,7 +200,7 @@ const steps = (ys) => ys.filter((y, i) => i && y !== ys[i - 1]).length;
   // ——— Gold Circle pop-up: waits for a pause in scrolling ———
   const pctx = await context(b, { viewport: { width: 1440, height: 900 } }, { popup: true });
   const pp = await pctx.newPage();
-  await go(pp, '/en/pages/about-us');
+  await go(pp, '/en/pages/press');
   await pp.mouse.move(720, 500);
   const H = await pp.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   let seenWhileScrolling = false, t0 = Date.now();

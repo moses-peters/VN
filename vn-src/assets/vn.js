@@ -977,7 +977,7 @@
     if (available) {
       return '<span class="' + base + ' ' + (tone === 'dark' ? 'bg-ink/80 text-ivory' : 'bg-ivory text-ink') + ' ' + (cls || '') + '"><span class="h-[5px] w-[5px] rounded-full ' + (tone === 'dark' ? 'bg-ivory' : 'bg-ink') + '" aria-hidden="true"></span>' + t('Disponibile', 'In stock') + '</span>';
     }
-    return '<span class="' + base + ' ' + (tone === 'dark' ? 'bg-ivory text-ink' : 'bg-ink text-ivory') + ' ' + (cls || '') + '">' + t('Trova un pezzo simile', 'Find something similar') + '</span>';
+    return '<span class="' + base + ' ' + (tone === 'dark' ? 'bg-ivory text-ink' : 'bg-ink text-ivory') + ' ' + (cls || '') + '">' + t('Venduta', 'Sold') + '</span>';
   }
   function wishButton(h, cls, label) {
     return '<button type="button" data-vn-wish="' + esc(h) + '"' + (label ? ' data-with-label' : '') + ' class="inline-flex items-center gap-2 ' + (cls || '') + '">' +
@@ -1382,100 +1382,77 @@
     renderShop();
   }
 
-  // Lookbook page.
-  // ——— the lookbook book: pages turn like a book (swipe, click a page, arrow keys) ———
-  var bookPage = $('[data-vn-book-page]');
-  if (bookPage) {
-    var books = $$('[data-lb]', bookPage), prevBtn = $('[data-lb-prev]', bookPage), nextBtn = $('[data-lb-next]', bookPage), countEl = $('[data-lb-count]', bookPage);
-    var pad2 = function (x) { return (x < 10 ? '0' : '') + x; };
-    var lbBooks = books.map(function (b) { return { el: b, leaves: $$('[data-leaf]', b), s: 0, timer: 0 }; });
-    var lbVisible = function () { return lbBooks.filter(function (st) { return st.el.offsetParent !== null; })[0]; };
-    var eagerNear = function (st) {
-      st.leaves.forEach(function (l, j) {
-        if (Math.abs(j - st.s) <= 2) $$('img[loading="lazy"]', l).forEach(function (im) { im.loading = 'eager'; });
-      });
-    };
-    var lbLayout = function (st, active) {
-      var n = st.leaves.length;
-      st.leaves.forEach(function (l, j) {
-        var flipped = j < st.s;
-        l.classList.toggle('is-flipped', flipped);
-        l.style.zIndex = j === active ? n + 2 : (flipped ? j + 1 : n - j);
-        l.setAttribute('aria-hidden', (j === st.s || j === st.s - 1) ? 'false' : 'true');
-      });
-    };
-    var lbPaint = function () {
-      var st = lbVisible();
-      if (!st) return;
-      var n = st.leaves.length;
-      countEl.textContent = pad2(st.s + 1) + ' / ' + pad2(n);
-      prevBtn.disabled = st.s <= 0;
-      nextBtn.disabled = st.s >= n - 1;
-    };
-    var lbTurn = function (d) {
-      var st = lbVisible();
-      if (!st) return;
-      var ns = st.s + d;
-      if (ns < 0 || ns > st.leaves.length - 1) return;
-      var active = d > 0 ? st.s : st.s - 1;
-      st.s = ns;
-      lbLayout(st, active);
-      eagerNear(st);
-      clearTimeout(st.timer);
-      st.timer = setTimeout(function () { lbLayout(st, -1); }, 1000);
-      lbPaint();
-    };
-    lbBooks.forEach(function (st) {
-      lbLayout(st, -1);
-      eagerNear(st);
-      // Click or tap: the right part of the book turns forward, the left part back.
-      st.el.addEventListener('click', function (e) {
-        var r = st.el.getBoundingClientRect();
-        var split = st.el.getAttribute('data-lb') === 'spread' ? 0.5 : 0.33;
-        lbTurn(e.clientX - r.left > r.width * split ? 1 : -1);
-      });
-      var sx = null, sy = null;
-      st.el.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
-      st.el.addEventListener('touchend', function (e) {
-        if (sx === null) return;
-        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-        sx = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); lbTurn(dx < 0 ? 1 : -1); }
-      });
+  // ——— the lookbook gallery (Moses, 14 Dec: like a photographer's portfolio) ———
+  // One photo at a time, whole. Computer: the left half of the photo area goes back, the right half forward, and the
+  // pointer shows the way. Phone: swipe, or tap a side. Arrow keys too. "Show all" lays every photo out small; a click
+  // opens it big. The photos next to the one on screen load ahead, so the next one appears at once.
+  var gPage = $('[data-vn-gallery-page]');
+  if (gPage) {
+    var gShow = $('[data-g-show]', gPage), gGrid = $('[data-g-grid]', gPage), gBig = $('[data-g-big]', gPage), gCount = $('[data-g-count]', gPage);
+    var gItems = $$('[data-g-thumb]', gPage).map(function (b) {
+      return { full: b.getAttribute('data-full'), srcset: b.getAttribute('data-srcset') || '', w: +b.getAttribute('data-w') || 0, h: +b.getAttribute('data-h') || 0, alt: b.getAttribute('data-alt') || '' };
     });
-    prevBtn.addEventListener('click', function () { lbTurn(-1); });
-    nextBtn.addEventListener('click', function () { lbTurn(1); });
+    var gN = gItems.length, gI = 0, gWarm = {};
+    var gPad = function (x) { return (x < 10 ? '0' : '') + x; };
+    var gWarmUp = function (k) {
+      var it = gItems[(k + gN) % gN];
+      if (!it || gWarm[it.full]) return;
+      gWarm[it.full] = 1;
+      var im = new Image();
+      if (it.srcset) { im.sizes = '100vw'; im.srcset = it.srcset; }
+      im.src = it.full;
+    };
+    var gShowAt = function (k) {
+      if (!gN) return;
+      gI = (k + gN) % gN;
+      var it = gItems[gI];
+      gBig.classList.add('is-loading');
+      gBig.onload = function () { gBig.classList.remove('is-loading'); };
+      gBig.removeAttribute('srcset');
+      if (it.srcset) { gBig.sizes = '(min-width: 768px) 80vw, 100vw'; gBig.srcset = it.srcset; }
+      if (it.w && it.h) { gBig.width = it.w; gBig.height = it.h; }
+      gBig.src = it.full;
+      gBig.alt = it.alt;
+      if (gBig.complete && gBig.naturalWidth) gBig.classList.remove('is-loading');
+      gCount.textContent = gPad(gI + 1) + ' / ' + gPad(gN);
+      gWarmUp(gI + 1); gWarmUp(gI - 1); gWarmUp(gI + 2);
+      try { history.replaceState(null, '', '#' + (gI + 1)); } catch (err) { /* ignore */ }
+    };
+    var gView = function (all) {
+      gGrid.hidden = !all;
+      gShow.hidden = all;
+      window.scrollTo(0, 0);
+      if (all) $$('img', gGrid).forEach(function (im) { im.loading = 'eager'; });
+    };
+    $$('[data-g-zone],[data-g-go]', gPage).forEach(function (b) {
+      b.addEventListener('click', function () { gShowAt(gI + Number(b.getAttribute('data-g-zone') || b.getAttribute('data-g-go'))); });
+    });
+    $('[data-g-all]', gPage).addEventListener('click', function () { gView(true); });
+    $('[data-g-one]', gPage).addEventListener('click', function () { gView(false); });
+    $$('[data-g-thumb]', gPage).forEach(function (b) {
+      b.addEventListener('click', function () { gShowAt(Number(b.getAttribute('data-g-thumb'))); gView(false); });
+    });
+    var gx = null, gy = null;
+    var gStage = $('[data-g-stage]', gPage);
+    gStage.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { gx = e.touches[0].clientX; gy = e.touches[0].clientY; } }, { passive: true });
+    gStage.addEventListener('touchend', function (e) {
+      if (gx === null) return;
+      var dx = e.changedTouches[0].clientX - gx, dy = e.changedTouches[0].clientY - gy;
+      gx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); gShowAt(gI + (dx < 0 ? 1 : -1)); }
+    });
     document.addEventListener('keydown', function (e) {
       var tg = e.target;
       if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
       if ($$('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-popup]').some(function (el) { return !el.hidden; })) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); lbTurn(1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); lbTurn(-1); }
+      if (e.key === 'Escape' && !gGrid.hidden) { gView(false); return; }
+      if (gShow.hidden) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); gShowAt(gI + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); gShowAt(gI - 1); }
     });
-    window.addEventListener('resize', lbPaint);
-    lbPaint();
+    var gStart = parseInt((location.hash || '').slice(1), 10);
+    gShowAt(gStart >= 1 && gStart <= gN ? gStart - 1 : 0);
   }
-  var lb = $('[data-vn-lookbook-page]');
-  if (lb) {
-    var renderLb = function () {
-      var line = LINE_KEYS.indexOf(params().get('line')) > -1 ? params().get('line') : '';
-      var list = PRODUCTS.filter(function (p) { return !line || p.line === line; }).sort(function (a, b) {
-        return a.available !== b.available ? (a.available ? -1 : 1) : newestFirst(a, b);
-      });
-      var inStock = list.filter(function (p) { return p.available; }).length;
-      $('[data-count]', lb).textContent = t(inStock + ' disponibili ora · Scorri o usa le frecce', inStock + ' in stock now · Swipe or use the arrows');
-      $$('[data-line-btn]', lb).forEach(function (b) {
-        var on = b.getAttribute('data-line-btn') === line;
-        b.setAttribute('aria-checked', on ? 'true' : 'false');
-        b.classList.toggle('border-ink', on); b.classList.toggle('text-ink', on);
-        b.classList.toggle('border-transparent', !on); b.classList.toggle('text-stone', !on);
-      });
-      lookbook($('[data-mount]', lb), list, { keyboard: true, label: t('Lookbook Villa Niccolai', 'Villa Niccolai lookbook') });
-    };
-    $$('[data-line-btn]', lb).forEach(function (b) { b.addEventListener('click', function () { setParams({ line: b.getAttribute('data-line-btn') }); renderLb(); }); });
-    renderLb();
-  }
-
   // Saved pieces.
   var saved = $('[data-vn-saved]');
   if (saved) {
@@ -1526,7 +1503,7 @@
       $$('[data-has-similar]').forEach(function (el) { el.hidden = similar.length === 0; });
       $$('[data-no-similar]').forEach(function (el) { el.hidden = similar.length > 0; });
       var reqBtn = $('[data-request-btn]');
-      if (reqBtn && similar.length === 0) reqBtn.className = 'btn-solid sm:col-span-2';
+      if (reqBtn && similar.length === 0) reqBtn.className = 'btn-solid';
       var simGrid = $('[data-vn-grid="similar"]');
       if (simGrid) {
         if (similar.length) fillGrid(simGrid, similar, { note: p.available ? null : function (x) { return whyOf(p, x); } });

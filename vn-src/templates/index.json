@@ -1,11 +1,40 @@
 {
   "sections": {
-    "opening": { "type": "vn-hp-opening", "settings": {} },
-    "gioda": { "type": "vn-hp-gioda", "settings": {} },
-    "wide-1": { "type": "vn-hp-wide", "settings": { "photo": "17129" } },
-    "wide-2": { "type": "vn-hp-wide", "settings": { "photo": "17162" } },
-    "wide-3": { "type": "vn-hp-wide", "settings": { "photo": "17150" } },
-    "wide-4": { "type": "vn-hp-wide", "settings": { "photo": "17163" } }
+    "opening": {
+      "type": "vn-hp-opening",
+      "settings": {}
+    },
+    "gioda": {
+      "type": "vn-hp-gioda",
+      "settings": {}
+    },
+    "wide-1": {
+      "type": "vn-hp-wide",
+      "settings": {
+        "photo": "17166",
+        "tone": "light"
+      }
+    },
+    "wide-2": {
+      "type": "vn-hp-wide",
+      "settings": {
+        "photo": "17036",
+        "tone": "dark"
+      }
+    },
+    "collection": {
+      "type": "vn-hp-pair",
+      "settings": {
+        "content": "c1",
+        "collection_link": true
+      }
+    }
   },
-  "order": ["opening", "gioda", "wide-1", "wide-2", "wide-3", "wide-4"]
+  "order": [
+    "opening",
+    "gioda",
+    "wide-1",
+    "wide-2",
+    "collection"
+  ]
 }

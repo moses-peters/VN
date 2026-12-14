@@ -42,34 +42,33 @@ const sizes = (p, sel) => p.evaluate((sel) => {
     p = await page(browser, opts, errors, 'lookbook ' + name);
     await p.goto(BASE + '/en/pages/lookbook'); await p.waitForLoadState('networkidle'); await sleep(300);
     await p.screenshot({ path: `${OUT}/lb-${name}-0.png` });
-    console.log('lookbook', name, 'count', await p.textContent('[data-lb-count]'));
-    const book = name === 'd' ? '[data-lb="spread"]' : '[data-lb="single"]';
-    const box = await p.locator(book).boundingBox();
+    // the gallery (14 Dec): one photo at a time; the halves, the arrow keys and a swipe move it
+    const cnt = () => p.textContent('[data-g-count]');
+    console.log('lookbook', name, 'count', await cnt());
+    const box = await p.locator('[data-g-stage]').boundingBox();
     if (name === 'd') {
-      await p.mouse.click(box.x + box.width * 0.8, box.y + box.height / 2);
-      await sleep(450); await p.screenshot({ path: `${OUT}/lb-d-mid.png` }); await sleep(800);
+      await p.mouse.click(box.x + box.width * 0.8, box.y + box.height / 2); await sleep(500);
       await p.screenshot({ path: `${OUT}/lb-d-1.png` });
-      console.log('after click right', await p.textContent('[data-lb-count]'));
-      await p.keyboard.press('ArrowRight'); await sleep(1100);
-      await p.screenshot({ path: `${OUT}/lb-d-2.png` });
-      console.log('after arrow right', await p.textContent('[data-lb-count]'));
-      await p.keyboard.press('ArrowLeft'); await sleep(1100);
-      console.log('after arrow left', await p.textContent('[data-lb-count]'));
+      console.log('after click right', await cnt());
+      await p.keyboard.press('ArrowRight'); await sleep(500);
+      console.log('after arrow right', await cnt());
+      await p.keyboard.press('ArrowLeft'); await sleep(500);
+      console.log('after arrow left', await cnt());
     } else {
-      const sw = async (dx) => p.evaluate(({ dx, sel }) => {
-        const el = document.querySelector(sel); const r = el.getBoundingClientRect();
+      const sw = async (dx) => p.evaluate((dx) => {
+        const el = document.querySelector('[data-g-stage]'); const r = el.getBoundingClientRect();
         const mk = (x) => new Touch({ identifier: 1, target: el, clientX: x, clientY: r.top + r.height / 2 });
         const x0 = r.left + r.width / 2;
         el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true, touches: [mk(x0)], changedTouches: [mk(x0)] }));
         el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, cancelable: true, touches: [], changedTouches: [mk(x0 + dx)] }));
-      }, { dx, sel: book });
-      await sw(-150); await sleep(400); await p.screenshot({ path: `${OUT}/lb-m-mid.png` }); await sleep(800);
-      console.log('after swipe left', await p.textContent('[data-lb-count]'));
-      await sw(-150); await sleep(1100);
+      }, dx);
+      await sw(-150); await sleep(500);
+      console.log('after swipe left', await cnt());
+      await sw(-150); await sleep(500);
       await p.screenshot({ path: `${OUT}/lb-m-2.png` });
-      console.log('after swipe left 2', await p.textContent('[data-lb-count]'));
-      await sw(150); await sleep(1100);
-      console.log('after swipe right', await p.textContent('[data-lb-count]'));
+      console.log('after swipe left 2', await cnt());
+      await sw(150); await sleep(500);
+      console.log('after swipe right', await cnt());
     }
     await p.context().close();
 

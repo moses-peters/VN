@@ -1,8 +1,19 @@
-{%- comment -%} Homepage: two photos side by side on a computer, one after the other on a phone. No words (editorial).
-"content" picks the pair: from the 1 Nov 2026 shoot, or (m1) two mood photos of interiors from the Lovable demo. {%- endcomment -%}
+{%- comment -%} Homepage: two photos side by side on a computer, one after the other on a phone. No words, except the
+optional "Collection" link. "content" picks the pair: from the 1 Nov 2026 shoot, or (m1) two mood photos of interiors
+from the Lovable demo. c1 is the 1:1 pair (Moses, 14 Dec): 17162 and 17163 made square by continuing the plain wall at
+their sides, nothing cut; phones show each upright photo. {%- endcomment -%}
 {%- liquid
   assign mood = false
+  assign square = false
   case section.settings.content
+    when 'c1'
+      assign square = true
+      assign tone_a = 'light'
+      assign tone_b = 'light'
+      assign a = '17162'
+      assign alt_a = ⟪Una pochette ad arco in cocco rosso su un piccolo divano giallo‖An arched red croc clutch on a small yellow sofa⟫
+      assign b = '17163'
+      assign alt_b = ⟪Due pochette ad arco su un piccolo divano giallo‖Two arched clutches on a small yellow sofa⟫
     when 'm1'
       assign mood = true
       assign tone_a = 'dark'
@@ -41,7 +52,15 @@
       assign alt_b = ⟪Gioda Medium in shearling bordeaux su una poltrona a fiori‖Gioda Medium in bordeaux shearling on a floral armchair⟫
   endcase
 -%}
-<section data-hp-page data-hp-split data-tone="{{ tone_a }}" class="grid bg-ink md:h-[100svh] md:min-h-[540px] md:grid-cols-2">
+{%- liquid
+  assign word = ''
+  if section.settings.collection_link
+    assign word = ⟪Collezione‖Collection⟫
+  endif
+  assign word_url = section.settings.link | default: routes.all_products_collection_url
+  assign word_cls = 'text-[0.8125rem] uppercase tracking-[0.14em] underline decoration-1 underline-offset-[5px] transition-opacity hover:opacity-70 md:text-sm'
+-%}
+<section data-hp-page data-hp-split data-tone="{{ tone_a }}" class="relative grid {% if tone_a == 'light' %}bg-[#e8e3df]{% else %}bg-ink{% endif %} md:h-[100svh] md:min-h-[540px] md:grid-cols-2">
   {%- for i in (1..2) -%}
     {%- liquid
       if i == 1
@@ -56,11 +75,37 @@
         assign img = section.settings.image_b
       endif
     -%}
-    <div data-hp-half data-tone="{{ tone }}" class="relative h-[100svh] min-h-[540px] overflow-hidden md:h-full md:min-h-0">
-      {%- if img != blank -%}{% render 'vn-pic', img: img, n: n, alt: alt, sizes: '(min-width: 768px) 50vw, 100vw' %}{%- elsif mood -%}{% render 'vn-mood', k: n, alt: alt %}{%- else -%}{% render 'vn-hp-img', n: n, alt: alt %}{%- endif -%}
+    <div data-hp-half data-tone="{{ tone }}" class="relative h-[100svh] min-h-[540px] overflow-hidden {% if tone == 'dark' %}bg-ink{% else %}bg-[#e8e3df]{% endif %} md:h-full md:min-h-0">
+      {%- if word != blank -%}<a href="{{ word_url }}" class="absolute inset-0 block" tabindex="-1" aria-hidden="true">{%- endif -%}
+      {%- if img != blank -%}
+        {% render 'vn-pic', img: img, n: n, alt: alt, sizes: '(min-width: 768px) 50vw, 100vw' %}
+      {%- elsif square -%}
+        {%- liquid
+          assign s1 = 'vn-sq-' | append: n | append: '-1000.jpg' | asset_url
+          assign s2 = 'vn-sq-' | append: n | append: '-1600.jpg' | asset_url
+          assign s3 = 'vn-sq-' | append: n | append: '-2200.jpg' | asset_url
+          assign p1 = 'vn-tl-' | append: n | append: '-750.jpg' | asset_url
+          assign p2 = 'vn-tl-' | append: n | append: '-1170.jpg' | asset_url
+        -%}
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ p1 }} 750w, {{ p2 }} 1170w" sizes="100vw">
+          <img src="{{ s2 }}" srcset="{{ s1 }} 1000w, {{ s2 }} 1600w, {{ s3 }} 2200w" sizes="50vw" width="1600" height="1600" alt="{{ alt | escape }}" class="vn-fill-m absolute inset-0 h-full w-full object-cover" decoding="async" loading="lazy">
+        </picture>
+      {%- elsif mood -%}
+        {% render 'vn-mood', k: n, alt: alt %}
+      {%- else -%}
+        {% render 'vn-hp-img', n: n, alt: alt %}
+      {%- endif -%}
+      {%- if word != blank -%}</a>{%- endif -%}
       {%- if tone == 'dark' -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>{%- endif -%}
+      {%- if word != blank -%}
+        <div class="absolute inset-x-0 bottom-0 flex justify-center px-5 pb-10 md:hidden {% if tone == 'dark' %}text-ivory{% else %}text-ink{% endif %}"><a href="{{ word_url }}" class="{{ word_cls }}">{{ word }}</a></div>
+      {%- endif -%}
     </div>
   {%- endfor -%}
+  {%- if word != blank -%}
+    <div class="absolute inset-x-0 bottom-0 hidden justify-center pb-12 md:flex {% if tone_a == 'dark' %}text-ivory{% else %}text-ink{% endif %}"><a href="{{ word_url }}" class="{{ word_cls }}">{{ word }}</a></div>
+  {%- endif -%}
 </section>
 {% schema %}
 {
@@ -76,9 +121,12 @@
         { "value": "p2", "label": "17040 and 17094" },
         { "value": "p3", "label": "17157 and 17150" },
         { "value": "p4", "label": "17069 and 17076" },
-        { "value": "m1", "label": "Pink room and chair" }
+        { "value": "m1", "label": "Pink room and chair" },
+        { "value": "c1", "label": "17162 and 17163, square" }
       ]
     },
+    { "type": "checkbox", "id": "collection_link", "label": "Show the word Collection (links to the shop)", "default": false },
+    { "type": "url", "id": "link", "label": "Collection link (optional, the shop if empty)" },
     { "type": "image_picker", "id": "image_a", "label": "Your photo, left (replaces the built-in one)" },
     { "type": "image_picker", "id": "image_b", "label": "Your photo, right (replaces the built-in one)" }
   ],
