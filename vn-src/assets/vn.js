@@ -1382,10 +1382,11 @@
     renderShop();
   }
 
-  // ——— the lookbook gallery (Moses, 14 Dec: like a photographer's portfolio) ———
-  // One photo at a time, whole. Computer: the left half of the photo area goes back, the right half forward, and the
-  // pointer shows the way. Phone: swipe, or tap a side. Arrow keys too. "Show all" lays every photo out small; a click
-  // opens it big. The photos next to the one on screen load ahead, so the next one appears at once.
+  // ——— the lookbook (Moses, 14 Dec, like nikkimcclarron.com): it opens on a loose editorial grid of every photo; a click
+  // opens that photo whole and large. There, the left half of the photo area goes back and the right half forward (the
+  // pointer shows the way), a phone swipes or taps a side, the arrow keys work too; PREV / NEXT and SHOW ALL sit at the
+  // bottom left. The address carries the photo (#12), so the back button returns to the grid. The photos next to the one
+  // on screen load ahead, so the next one appears at once. ———
   var gPage = $('[data-vn-gallery-page]');
   if (gPage) {
     var gShow = $('[data-g-show]', gPage), gGrid = $('[data-g-grid]', gPage), gBig = $('[data-g-big]', gPage), gCount = $('[data-g-count]', gPage);
@@ -1393,7 +1394,11 @@
       return { full: b.getAttribute('data-full'), srcset: b.getAttribute('data-srcset') || '', w: +b.getAttribute('data-w') || 0, h: +b.getAttribute('data-h') || 0, alt: b.getAttribute('data-alt') || '' };
     });
     var gN = gItems.length, gI = 0, gWarm = {};
-    var gPad = function (x) { return (x < 10 ? '0' : '') + x; };
+    gBig.loading = 'eager';
+    var gJump = function (y) {
+      if (window.VNSmooth) window.VNSmooth.scrollTo(Math.max(0, y), { immediate: true, force: true });
+      else window.scrollTo(0, Math.max(0, y));
+    };
     var gWarmUp = function (k) {
       var it = gItems[(k + gN) % gN];
       if (!it || gWarm[it.full]) return;
@@ -1414,23 +1419,41 @@
       gBig.src = it.full;
       gBig.alt = it.alt;
       if (gBig.complete && gBig.naturalWidth) gBig.classList.remove('is-loading');
-      gCount.textContent = gPad(gI + 1) + ' / ' + gPad(gN);
+      gCount.textContent = (gI + 1) + ' / ' + gN;
       gWarmUp(gI + 1); gWarmUp(gI - 1); gWarmUp(gI + 2);
-      try { history.replaceState(null, '', '#' + (gI + 1)); } catch (err) { /* ignore */ }
+      if (!gShow.hidden) { try { history.replaceState(null, '', '#' + (gI + 1)); } catch (err) { /* ignore */ } }
     };
-    var gView = function (all) {
+    var gThumbAt = function (k) { return $('[data-g-thumb="' + k + '"]', gGrid); };
+    // the grid comes back where the visitor left it: the last photo seen sits mid-screen
+    var gToThumb = function () {
+      var th = gThumbAt(gI);
+      if (!th) { gJump(0); return; }
+      var r = th.getBoundingClientRect();
+      gJump(window.pageYOffset + r.top - (window.innerHeight - r.height) / 2);
+      try { th.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+    };
+    var gOpen = function (all, push) {
       gGrid.hidden = !all;
       gShow.hidden = all;
-      window.scrollTo(0, 0);
-      if (all) $$('img', gGrid).forEach(function (im) { im.loading = 'eager'; });
+      if (all) {
+        try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (err) { /* ignore */ }
+        gToThumb();
+      } else {
+        gJump(0);
+        try { history[push ? 'pushState' : 'replaceState'](null, '', '#' + (gI + 1)); } catch (err) { /* ignore */ }
+      }
     };
     $$('[data-g-zone],[data-g-go]', gPage).forEach(function (b) {
       b.addEventListener('click', function () { gShowAt(gI + Number(b.getAttribute('data-g-zone') || b.getAttribute('data-g-go'))); });
     });
-    $('[data-g-all]', gPage).addEventListener('click', function () { gView(true); });
-    $('[data-g-one]', gPage).addEventListener('click', function () { gView(false); });
+    $('[data-g-all]', gPage).addEventListener('click', function () { gOpen(true); });
     $$('[data-g-thumb]', gPage).forEach(function (b) {
-      b.addEventListener('click', function () { gShowAt(Number(b.getAttribute('data-g-thumb'))); gView(false); });
+      b.addEventListener('click', function () { gShowAt(Number(b.getAttribute('data-g-thumb'))); gOpen(false, true); });
+    });
+    window.addEventListener('popstate', function () {
+      var n = parseInt((location.hash || '').slice(1), 10);
+      if (n >= 1 && n <= gN) { gShowAt(n - 1); gGrid.hidden = true; gShow.hidden = false; gJump(0); }
+      else if (gGrid.hidden) { gGrid.hidden = false; gShow.hidden = true; gToThumb(); }
     });
     var gx = null, gy = null;
     var gStage = $('[data-g-stage]', gPage);
@@ -1443,16 +1466,17 @@
     });
     document.addEventListener('keydown', function (e) {
       var tg = e.target;
+      if (gShow.hidden) return;
       if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
       if ($$('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-popup]').some(function (el) { return !el.hidden; })) return;
-      if (e.key === 'Escape' && !gGrid.hidden) { gView(false); return; }
-      if (gShow.hidden) return;
+      if (e.key === 'Escape') { gOpen(true); return; }
       if (e.key === 'ArrowRight') { e.preventDefault(); gShowAt(gI + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); gShowAt(gI - 1); }
     });
     var gStart = parseInt((location.hash || '').slice(1), 10);
-    gShowAt(gStart >= 1 && gStart <= gN ? gStart - 1 : 0);
+    if (gStart >= 1 && gStart <= gN) { gShowAt(gStart - 1); gOpen(false, false); }
   }
+
   // Saved pieces.
   var saved = $('[data-vn-saved]');
   if (saved) {
@@ -1502,8 +1526,6 @@
       $$('[data-next-step]').forEach(function (a) { a.setAttribute('href', nextStep); });
       $$('[data-has-similar]').forEach(function (el) { el.hidden = similar.length === 0; });
       $$('[data-no-similar]').forEach(function (el) { el.hidden = similar.length > 0; });
-      var reqBtn = $('[data-request-btn]');
-      if (reqBtn && similar.length === 0) reqBtn.className = 'btn-solid';
       var simGrid = $('[data-vn-grid="similar"]');
       if (simGrid) {
         if (similar.length) fillGrid(simGrid, similar, { note: p.available ? null : function (x) { return whyOf(p, x); } });
@@ -1538,17 +1560,58 @@
       $$('[data-vn-open-cart]').forEach(function (b) { b.addEventListener('click', openCart); });
     }
 
-    // Gallery: swipe on mobile with a progress line, full-screen zoom on tap.
+    // ——— product photos fade (Moses, 14 Dec): on a computer the frame stays on screen while the page scrolls past it,
+    // and every 75% of a screen fades one photo into the next; on a phone a swipe does it. The short lines jump to a photo.
+    // A click or tap on the photo opens the full-screen view. ———
     var gal = $('[data-vn-gallery]', pp);
     if (gal) {
       var images = JSON.parse(gal.getAttribute('data-images') || '[]');
       var galAlt = gal.getAttribute('data-alt') || '';
-      var strip = $('[data-strip]', gal);
-      if (strip) {
-        strip.addEventListener('scroll', function () {
-          var active = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
-          $$('[data-dot]', gal).forEach(function (s, i) { s.classList.toggle('bg-ink', i === active); s.classList.toggle('bg-ink/15', i !== active); });
-        }, { passive: true });
+      var pf = $('[data-pf]', gal), pfFrame = $('[data-pf-frame]', gal);
+      var pfLayers = $$('[data-pf-layer]', gal), pfDots = $$('[data-pf-dot]', gal);
+      var pfN = pfLayers.length, pfCur = 0;
+      var pfDesk = window.matchMedia('(min-width: 768px)');
+      var pfStep = function () { return window.innerHeight * 0.75; };
+      var pfSet = function (k) {
+        k = Math.max(0, Math.min(pfN - 1, k));
+        if (k === pfCur) return;
+        pfCur = k;
+        pfLayers.forEach(function (l, i) { l.classList.toggle('is-on', i === k); l.tabIndex = i === k ? 0 : -1; });
+        pfDots.forEach(function (d) {
+          var on = Number(d.getAttribute('data-pf-dot')) === k, bar = d.firstElementChild;
+          if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+          bar.classList.toggle('bg-ink', on);
+          bar.classList.toggle('bg-ink/20', !on);
+        });
+      };
+      var pfTop = function () { return parseFloat(window.getComputedStyle(pfFrame).top) || 0; };
+      var pfTick = false;
+      var pfScroll = function () {
+        pfTick = false;
+        if (!pfDesk.matches || pfN < 2) return;
+        var off = pfTop() - pf.getBoundingClientRect().top;
+        pfSet(Math.round(off / pfStep()));
+      };
+      if (pf && pfN > 1) {
+        window.addEventListener('scroll', function () { if (!pfTick) { pfTick = true; window.requestAnimationFrame(pfScroll); } }, { passive: true });
+        window.addEventListener('resize', pfScroll);
+        pfScroll();
+        pfDots.forEach(function (d) {
+          d.addEventListener('click', function () {
+            var k = Number(d.getAttribute('data-pf-dot'));
+            if (!pfDesk.matches) { pfSet(k); return; }
+            var y = window.pageYOffset + pf.getBoundingClientRect().top - pfTop() + k * pfStep() + 2;
+            if (window.VNSmooth) window.VNSmooth.scrollTo(y); else window.scrollTo({ top: y, behavior: reduced() ? 'auto' : 'smooth' });
+          });
+        });
+        var px = null, py = null;
+        pfFrame.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { px = e.touches[0].clientX; py = e.touches[0].clientY; } }, { passive: true });
+        pfFrame.addEventListener('touchend', function (e) {
+          if (px === null || pfDesk.matches) { px = null; return; }
+          var dx = e.changedTouches[0].clientX - px, dy = e.changedTouches[0].clientY - py;
+          px = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); pfSet(pfCur + (dx < 0 ? 1 : -1)); }
+        });
       }
       $$('[data-zoom]', gal).forEach(function (b) {
         b.addEventListener('click', function () { lightbox(images, Number(b.getAttribute('data-zoom')), galAlt); });

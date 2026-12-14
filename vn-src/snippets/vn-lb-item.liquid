@@ -1,0 +1,106 @@
+{%- comment -%}no-prelude One photo of the lookbook grid (snippet vn-page-lookbook): a button that opens it big, holding the
+photo whole at its grid size. k: the photo (a WEB_OK number such as '16977', an Add Ons photo 'a01' … 'a25', or 'strip',
+the row of five orange bags); i: its place, 1 … total (Theme settings → Photos · Lookbook, slot lb_<i>, replaces it);
+size: L, M, S, W (horizontal) or X (the strip); two: true when it shares its place with a second photo (smaller on phones).
+Heights: --hd on computers, --hm on phones (vn-input.css, .vn-lb-i); widths follow each photo's own shape.
+render 'vn-lb-item', k: 'a21', i: 1, total: 51, size: 'M', two: true, alt_base: alt_base, alt_strip: alt_strip {%- endcomment -%}
+{%- liquid
+  assign aos = 'a01:1061:1600|a02:1061:1600|a03:1600:1061|a04:1600:1061|a05:1061:1600|a06:1061:1600|a07:1024:1280|a08:1280:853|a09:1025:1280|a10:1025:1280|a11:1024:1280|a12:1024:1280|a13:1024:1280|a14:1280:1600|a15:1280:1600|a16:1067:1600|a17:1280:1600|a18:1280:1600|a19:1280:1600|a20:1280:1600|a21:1280:1600|a22:1280:1600|a23:1280:1600|a24:1280:1600|a25:1280:1600' | split: '|'
+  assign slot = 'lb_' | append: i
+  assign img = settings[slot]
+  assign alt = alt_base | replace: '[n]', i | replace: '[t]', total
+  assign first = k | slice: 0, 1
+  assign srcset = ''
+  if img != blank
+    if img.alt != blank
+      assign alt = img.alt
+    endif
+    assign thumb = img | image_url: width: 700
+    assign full = img | image_url: width: 1600
+    assign full2 = img | image_url: width: 2400
+    assign fw = img.width
+    assign fh = img.height
+    assign srcset = img | image_url: width: 900 | append: ' 900w, ' | append: full | append: ' 1600w, ' | append: full2 | append: ' 2400w'
+  elsif k == 'strip'
+    assign alt = alt_strip
+    assign thumb = 'vn-lb-strip-700.jpg' | asset_url
+    assign full = 'vn-lb-strip.jpg' | asset_url
+    assign fw = 1420
+    assign fh = 350
+  elsif first == 'a'
+    for a in aos
+      assign f = a | split: ':'
+      if f[0] == k
+        assign fw = f[1]
+        assign fh = f[2]
+        break
+      endif
+    endfor
+    assign num = k | remove: 'a'
+    assign tn = 'vn-ao-' | append: num | append: '-480.jpg'
+    assign fn = 'vn-ao-' | append: num | append: '.jpg'
+    assign thumb = tn | asset_url
+    assign full = fn | asset_url
+  else
+    case k
+      when '16942', '17068', '17098', '17170'
+        assign pre = 'vn-lb-'
+      when '16967', '17009', '17036', '17129', '17145', '17155', '17166', '17161', '17162', '17163'
+        assign pre = 'vn-os-'
+      else
+        assign pre = 'vn-hp-'
+    endcase
+    case k
+      when '16942', '17036'
+        assign w1 = '720'
+        assign w2 = '1080'
+        assign fh = 720
+      when '17129', '17145', '17162'
+        assign w1 = '700'
+        assign w2 = '1200'
+        assign fh = 1500
+      when '17161', '17163'
+        assign w1 = '600'
+        assign w2 = '1000'
+        assign fh = 1250
+      else
+        assign w1 = '600'
+        assign w2 = '864'
+        assign fh = 1080
+    endcase
+    assign fw = w2
+    assign tn = pre | append: k | append: '-' | append: w1 | append: '.jpg'
+    assign fn = pre | append: k | append: '-' | append: w2 | append: '.jpg'
+    assign thumb = tn | asset_url
+    assign full = fn | asset_url
+  endif
+  case size
+    when 'L'
+      assign hd = 'min(16vw, 31svh)'
+      assign hm = '46vw'
+      assign hm2 = '28vw'
+    when 'S'
+      assign hd = 'min(6.4vw, 12.5svh)'
+      assign hm = '19vw'
+      assign hm2 = '14vw'
+    when 'W'
+      assign hd = 'min(12vw, 23svh)'
+      assign hm = '30vw'
+      assign hm2 = '20vw'
+    when 'X'
+      assign hd = 'min(4.6vw, 9svh)'
+      assign hm = '20vw'
+      assign hm2 = '20vw'
+    else
+      assign hd = 'min(12.5vw, 24svh)'
+      assign hm = '36vw'
+      assign hm2 = '26vw'
+  endcase
+  if two
+    assign hm = hm2
+  endif
+  assign i0 = i | minus: 1
+-%}
+<button type="button" class="vn-lb-b block shrink-0 transition-opacity duration-300 hover:opacity-80" data-g-thumb="{{ i0 }}" data-full="{{ full }}" data-srcset="{{ srcset }}" data-w="{{ fw }}" data-h="{{ fh }}" data-alt="{{ alt | escape }}" aria-label="{{ alt | escape }}">
+  <img src="{{ thumb }}" alt="" width="{{ fw }}" height="{{ fh }}" class="vn-lb-i block w-auto" style="--hd: {{ hd }}; --hm: {{ hm }};" loading="lazy" decoding="async">
+</button>

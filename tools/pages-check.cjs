@@ -44,6 +44,8 @@ const sizes = (p, sel) => p.evaluate((sel) => {
     await p.screenshot({ path: `${OUT}/lb-${name}-0.png` });
     // the gallery (14 Dec): one photo at a time; the halves, the arrow keys and a swipe move it
     const cnt = () => p.textContent('[data-g-count]');
+    console.log('lookbook', name, 'opens on the grid', await p.evaluate(() => !document.querySelector('[data-g-grid]').hidden), 'photos', await p.locator('[data-g-thumb]').count());
+    await p.click('[data-g-thumb="0"]'); await sleep(500);
     console.log('lookbook', name, 'count', await cnt());
     const box = await p.locator('[data-g-stage]').boundingBox();
     if (name === 'd') {

@@ -59,37 +59,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await fades('home', '/en');
     await fades('story', '/en/pages/about-us');
 
-    // Lookbook
-    await p.goto(BASE + '/en/pages/lookbook'); await p.waitForLoadState('networkidle'); await sleep(600);
-    await shot('lb-1');
-    const big = () => p.evaluate(() => { const b = document.querySelector('[data-g-big]'); const r = b.getBoundingClientRect(); return { src: b.currentSrc.split('/').pop(), nat: b.naturalWidth + 'x' + b.naturalHeight, box: Math.round(r.width) + 'x' + Math.round(r.height), top: Math.round(r.top), bottom: Math.round(r.bottom), count: document.querySelector('[data-g-count]').textContent, hash: location.hash }; });
-    console.log(k, 'lookbook start', JSON.stringify(await big()));
-    const vw = SIZES[k].viewport.width;
-    await p.mouse.click(vw * 0.75, 400); await sleep(700);
-    console.log(k, 'lookbook right half', JSON.stringify(await big()));
-    await shot('lb-2');
-    await p.mouse.click(vw * 0.25, 400); await sleep(500);
-    console.log(k, 'lookbook left half', JSON.stringify(await big()));
-    await p.mouse.click(vw * 0.25, 400); await sleep(500);
-    console.log(k, 'lookbook left again (wraps)', JSON.stringify(await big()));
-    await p.click('[data-g-go="1"]'); await sleep(500);
-    console.log(k, 'lookbook Next', JSON.stringify(await big()));
-    await p.click('[data-g-all]'); await sleep(1500);
-    await shot('lb-all', true);
-    const thumbs = await p.evaluate(() => [...document.querySelectorAll('[data-g-thumb] img')].filter((im) => !(im.complete && im.naturalWidth)).map((im) => im.src.split('/').pop()));
-    console.log(k, 'lookbook grid thumbs not loaded', thumbs.length, thumbs.slice(0, 5).join(' '));
-    await p.click('[data-g-thumb="17"]'); await sleep(700);
-    console.log(k, 'lookbook thumb 18', JSON.stringify(await big()));
-    await shot('lb-18');
-    // every big photo loads
-    const fails = [];
-    for (let i = 0; i < 50; i++) {
-      await p.click('[data-g-go="1"]');
-      await p.waitForFunction(() => { const b = document.querySelector('[data-g-big]'); return b.complete; }, null, { timeout: 5000 }).catch(() => {});
-      const ok = await p.evaluate(() => { const b = document.querySelector('[data-g-big]'); return b.naturalWidth > 0 ? '' : b.src; });
-      if (ok) fails.push(ok);
-    }
-    console.log(k, 'lookbook big photos failing', fails.length, fails.slice(0, 5).join(' '));
+    // The lookbook has its own check: lb-grid-check.cjs
 
     for (const [n, url] of [['contact', '/en/pages/contact'], ['gold', '/en/pages/gold-circle']]) {
       await p.goto(BASE + url); await p.waitForLoadState('networkidle'); await sleep(700);
@@ -99,14 +69,28 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     for (const [n, url] of [['prod', '/en/products/gioda-maxi-in-cotone-stampato-e-velluto-1'], ['sold', '/en/products/gioda-maxi-in-canvas-stampato-2']]) {
       await p.goto(BASE + url); await p.waitForLoadState('networkidle'); await sleep(800);
       await shot(n); await shot(n + '-full', true);
+      // the photos fade as the page scrolls (computer) or on a swipe (phone)
+      const fade = [];
+      const on = () => p.evaluate(() => [...document.querySelectorAll('[data-pf-layer]')].findIndex((l) => l.classList.contains('is-on')));
+      fade.push(await on());
+      if (k !== 'm') {
+        for (const f of [0.8, 1.6, 2.4, 3.5]) { await p.evaluate((f) => window.scrollTo(0, innerHeight * 0.75 * f), f); await sleep(500); fade.push(await on()); }
+        await p.evaluate(() => window.scrollTo(0, innerHeight * 0.75 * 1.1)); await sleep(1000); await shot(n + '-scrolled');
+        await p.evaluate(() => window.scrollTo(0, 0)); await sleep(800);
+      } else {
+        for (const dx of [-150, -150, 150]) {
+          await p.evaluate((dx) => { const el = document.querySelector('[data-pf-frame]'); const r = el.getBoundingClientRect(); const mk = (x) => new Touch({ identifier: 1, target: el, clientX: x, clientY: r.top + r.height / 2 }); const x0 = r.left + r.width / 2; el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true, touches: [mk(x0)], changedTouches: [mk(x0)] })); el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, cancelable: true, touches: [], changedTouches: [mk(x0 + dx)] })); }, dx);
+          await sleep(400); fade.push(await on());
+        }
+      }
+      console.log(k, n, 'photo on screen as it moves', JSON.stringify(fade));
       console.log(k, n, JSON.stringify(await p.evaluate(() => {
-        const imgs = [...document.querySelectorAll('main [data-zoom] img, main [data-vn-product] button img')].filter((im) => im.offsetParent).slice(0, 4).map((im) => { const r = im.getBoundingClientRect(); return Math.round(r.width) + 'x' + Math.round(r.height) + '@' + Math.round(r.top + scrollY); });
-        const h1 = document.querySelector('main h1');
+        const imgs = [...document.querySelectorAll('[data-pf-layer].is-on img')].map((im) => { const r = im.getBoundingClientRect(); return Math.round(r.width) + 'x' + Math.round(r.height) + '@' + Math.round(r.top + scrollY); });
         const logo = document.querySelector('[data-vn-header] a[href$="/en"] svg, [data-vn-header] a[href$="/en"] img, [data-vn-header] [data-logo]');
-        const btns = [...document.querySelectorAll('main .btn-solid, main .btn-line')].filter((b) => b.offsetParent).map((b) => b.textContent.trim().slice(0, 28) + '|' + getComputedStyle(b).borderTopWidth + '|' + getComputedStyle(b).textDecorationLine);
+        const btns = [...document.querySelectorAll('[data-vn-add],[data-vn-checkout],[data-has-similar][href],[data-request-btn]')].filter((b) => b.offsetParent).map((b) => { const r = b.getBoundingClientRect(); return b.textContent.trim().slice(0, 28) + '|x' + Math.round(r.left + r.width / 2) + '|' + getComputedStyle(b).fontSize + '|' + getComputedStyle(b).textDecorationLine; }); const h1 = document.querySelector('main h1'); const sp = h1 ? [...h1.querySelectorAll('span')].map((s) => s.textContent.trim() + '@' + getComputedStyle(s).fontSize) : []; const pay = [...document.querySelectorAll('main *, footer *')].filter((e) => /^(VISA|MC|AMEX)$/.test(e.textContent.trim()) && e.offsetParent).length;
         const tags = [...document.querySelectorAll('main *')].filter((e) => e.children.length === 0 && /^(Sold|Venduta)$/.test(e.textContent.trim()) && e.offsetParent).length;
         const closest = /closest, in stock now/i.test(document.body.innerText);
-        return { imgs, h1: h1 && getComputedStyle(h1).fontSize, logoH: logo && Math.round(logo.getBoundingClientRect().height), btns, soldTags: tags, closest };
+        return { imgs, names: sp, pay, colCenter: Math.round((document.querySelector('[data-vn-pp-main] > div:last-child').getBoundingClientRect().left + document.querySelector('[data-vn-pp-main] > div:last-child').getBoundingClientRect().right) / 2), logoH: logo && Math.round(logo.getBoundingClientRect().height), btns, soldTags: tags, closest };
       })));
     }
     await ctx.close();

@@ -1,20 +1,22 @@
 {%- comment -%} The Gold Circle (sign up for news and to see each new piece 48 hours before it goes live). One text size,
-no titles. One photo (16967, Moses 14 Dec), shown whole at the height of the screen, beside the text and the sign-up.
+no titles. One photo (16967, Moses 14 Dec), shown whole, centred with the text beside it (Moses, 14 Dec, 10:54: both were too far left), beside the text and the sign-up.
 The photo can be replaced in the theme editor (Theme settings → Photos · Gold Circle, first slot). {%- endcomment -%}
 {%- liquid
-  assign ph = 'relative aspect-[4/5] overflow-hidden bg-tile md:h-[min(calc(100svh-4rem),75vw)] md:w-auto md:self-start'
-  assign tc = 'flex items-center px-6 py-14 sm:px-10 md:px-14 md:py-16 lg:px-24'
+  assign ph = 'relative aspect-[4/5] w-full max-w-[26rem] shrink-0 overflow-hidden bg-tile md:h-[min(calc(100svh-9rem),46vw)] md:w-auto md:max-w-none'
+  assign tc = 'w-full max-w-[25rem]'
   assign half = '(min-width: 768px) 50vw, 100vw'
   assign alt_open = ⟪Una poltrona in damasco lilla‖A lilac damask armchair⟫
 -%}
 <div class="bg-ivory text-ink">
   <h1 class="sr-only">⟦Il Cerchio d'Oro‖The Gold Circle⟧</h1>
-  <section class="grid md:grid-cols-[auto_minmax(0,1fr)]">
+  <section class="flex min-h-[calc(100svh-3.5rem)] items-center justify-center px-6 py-12 md:min-h-[calc(100svh-4rem)] md:px-10 md:py-14">
+    <div class="flex w-full max-w-[66rem] flex-col items-center gap-10 md:flex-row md:justify-center md:gap-[clamp(3rem,7vw,7.5rem)]">
     <figure class="{{ ph }}">{% render 'vn-pic', img: settings.gc_1, n: '16967', alt: alt_open, sizes: half, eager: true %}</figure>
-    <div class="{{ tc }}"><div class="w-full max-w-[28rem] space-y-6 text-[0.9375rem] leading-[1.8]">
+    <div class="{{ tc }} space-y-5 text-[0.875rem] leading-[1.8]">
       <p>⟦Entra nel Cerchio d'Oro e scopri ogni nuovo pezzo Villa Niccolai 48 ore prima che arrivi sul sito.‖Join the Gold Circle and see each new Villa Niccolai piece 48 hours before it goes live.⟧</p>
       <p>⟦Ogni borsa è un pezzo unico: chi è nel Cerchio la vede per primo, insieme alle nostre novità e agli inviti agli appuntamenti privati a Milano. Una o due lettere al mese, mai sconti.‖Every bag is one of a kind: members see it first, along with our news and invitations to private appointments in Milan. One or two letters a month, never discounts.⟧</p>
       <div class="pt-4">{% render 'vn-signup-form', source: 'gold-circle-page', plain: true %}</div>
-    </div></div>
+    </div>
+    </div>
   </section>
 </div>

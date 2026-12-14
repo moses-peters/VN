@@ -2,7 +2,7 @@
 and 'rose' fill a whole screen (horizontal on computers, upright on phones: assets vn-st-<k>-1280/1920/2560.jpg and
 vn-st-<k>-m-750/1170.jpg); 'pink', 'stand' and 'green' are small photos shown whole (vn-st-<k>-600/1000.jpg). img / img_m:
 photos chosen in the theme editor (img_m, phones, only for the full-screen ones); each keeps its focal point.
-render 'vn-story-photo', k: 'horse', img: settings.os_1, img_m: settings.os_2, alt: alt, sizes: '100vw', eager: false {%- endcomment -%}
+render 'vn-story-photo', k: 'rose', img: settings.os_1, img_m: settings.os_2, alt: alt, sizes: '100vw', eager: false {%- endcomment -%}
 {%- liquid
   assign full = false
   if k == 'horse' or k == 'rose'
@@ -37,7 +37,20 @@ render 'vn-story-photo', k: 'horse', img: settings.os_1, img_m: settings.os_2, a
         assign d2 = pre | append: '-1920.jpg' | asset_url
         assign d3 = pre | append: '-2560.jpg' | asset_url
       -%}
-      <img src="{{ d2 }}" srcset="{{ d1 }} 1280w, {{ d2 }} 1920w, {{ d3 }} 2560w" sizes="100vw" width="1920" height="1273" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover"{% if img_m != blank %} style="--fpm: {{ img_m.presentation.focal_point | default: '50% 50%' }};"{% endif %} decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+      {%- liquid
+        comment
+          The equestrian bag sits high and to the left in its photo: the screen trims only the sofa below it. The rose-print
+          bag sits in the middle. Screens wider than 2:1 show the photo whole (vn-input.css, data-vn-whole).
+        endcomment
+        assign st = '--fp: 50% 45%;'
+        if k == 'horse'
+          assign st = '--fp: 30% 0%;'
+        endif
+        if img_m != blank
+          assign st = st | append: ' --fpm: ' | append: img_m.presentation.focal_point | append: ';'
+        endif
+      -%}
+      <img src="{{ d2 }}" srcset="{{ d1 }} 1280w, {{ d2 }} 1920w, {{ d3 }} 2560w" sizes="100vw" width="1920" height="1273" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover" style="{{ st }}" data-vn-whole decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
     {%- endif -%}
   </picture>
 {%- elsif img != blank -%}

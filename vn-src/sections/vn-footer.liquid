@@ -67,7 +67,8 @@
       {% render 'vn-lang-switch', class: 'text-ink', en: en %}
     </div>
     <div class="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
-      {% render 'vn-pay-icons' %}
+      {%- comment -%} Not on product pages (Moses, 14 Dec: no payment icons there). {%- endcomment -%}
+      {%- unless template.name == 'product' -%}{% render 'vn-pay-icons' %}{%- endunless -%}
       <p class="text-stone">© {{ 'now' | date: '%Y' }} Villa Niccolai{% if settings.vn_vat != blank %} · P.IVA {{ settings.vn_vat }}{% endif %}</p>
     </div>
   </div>

@@ -230,7 +230,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "The lookbook's 50 photos, in order (WEB_OK and Add Ons). Upload or choose a photo to replace one; an empty slot keeps the built-in photo. Photos are always shown whole, never cut."
+        "content": "The lookbook opens on a loose grid of every photo; a click opens one large. Slots follow the grid, row by row, left to right (51 is the row of five orange bags). Upload or choose a photo to replace a built-in one; an empty slot keeps it. Photos are shown whole, never cut."
       },
       {
         "type": "image_picker",
@@ -481,6 +481,11 @@
         "type": "image_picker",
         "id": "lb_50",
         "label": "Photo 50"
+      },
+      {
+        "type": "image_picker",
+        "id": "lb_51",
+        "label": "Photo 51"
       }
     ]
   },
