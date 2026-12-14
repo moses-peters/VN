@@ -222,28 +222,6 @@
     opacity: 0.45;
     cursor: not-allowed;
   }
-  /* The product page has no framed buttons (Moses, 14 Dec): its actions are underlined words. */
-  .vn-plain .btn-solid,
-  .vn-plain .btn-line,
-  .vn-plain .btn-light {
-    min-height: 0;
-    justify-content: flex-start;
-    padding: 0.35rem 0;
-    background: transparent;
-    border: 0;
-    color: inherit;
-    font-size: 0.75rem;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.5em;
-    transition: opacity 0.2s ease;
-  }
-  .vn-plain .btn-solid:hover,
-  .vn-plain .btn-line:hover,
-  .vn-plain .btn-light:hover {
-    background: transparent;
-    opacity: 0.6;
-  }
   /* A text link set as a call to action: uppercase, underlined. */
   .link-cta {
     display: inline-flex;
@@ -429,7 +407,8 @@ img.vn-in { animation: vn-img-in 0.6s ease backwards; }
 @media (prefers-reduced-motion:reduce){[data-g-big]{transition:none}}
 
 /* Phones: a full-screen homepage or Our Story photo is shown whole, never cut (Moses, 14 Dec), on its section's own
-   colour. Photos made tall enough to fill a phone uncut (the wall continued) carry vn-fill-m and keep filling the screen. */
+   colour. Photos made tall enough to fill a phone uncut (the wall continued) carry vn-fill-m and keep filling the screen.
+   The Our Story bag photos (img[data-bag]) are sized by vn.js instead. */
 @media (max-width: 767.98px) {
   [data-hp-page] img:not(.vn-fill-m) { object-fit: contain; object-position: 50% 50%; }
 }
@@ -446,5 +425,3 @@ body:has([data-vn-gallery-page]) [data-vn-wa-float] { display: none; }
 [data-pf-layer].is-on { opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { [data-pf-layer] { transition: none; } }
 
-/* Very wide screens (wider than 2:1): a full-screen Our Story photo is shown whole, so its bag is never cut. */
-@media (min-width: 768px) and (min-aspect-ratio: 2/1) { img[data-vn-whole] { object-fit: contain; } }

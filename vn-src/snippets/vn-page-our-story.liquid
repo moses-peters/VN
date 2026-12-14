@@ -3,7 +3,8 @@ one into the next like the homepage (header vn-header outputs the fade CSS on th
 1 a photo across the screen (the rose-print bag), 2 the brand text set like page 01 of the brand book (red initial, two
 justified columns), 3 the closing text set like page 07 (two short columns and a small photo below), 4 two small photos,
 5 a photo across the screen (the equestrian bag). 14 Dec, 10:54: first and last photos swapped, no numbers, no rosette,
-smaller text, bags never cut. On a phone the two columns of screen 2 are two screens. The text is Moses's own about text.
+smaller text, bags never cut. 11:24: the two full-screen photos zoom in on the bag, with no black bands at the sides
+(vn-story-photo, data-bag). On a phone the two columns of screen 2 are two screens. The text is Moses's own about text.
 Photos: his 14 Dec uploads (27 Nov film shoot and Add Ons); each can be replaced in the theme editor (Theme settings →
 Photos · Our Story, by screen). {%- endcomment -%}
 {%- liquid
@@ -69,10 +70,7 @@ Photos · Our Story, by screen). {%- endcomment -%}
 
   {%- comment -%} 5 · Closing photo: the equestrian bag {%- endcomment -%}
   <section data-hp-page data-tone="dark" class="relative h-[100svh] min-h-[540px] overflow-hidden bg-ink">
-    {%- comment -%} The equestrian bag sits high in its photo: the photo starts under the header, so the logo never covers it. {%- endcomment -%}
-    <div class="absolute inset-x-0 bottom-0 top-14 md:top-16">
-      {% render 'vn-story-photo', k: 'horse', img: settings.os_6, img_m: settings.os_7, alt: alt_hero %}
-    </div>
+    {% render 'vn-story-photo', k: 'horse', img: settings.os_6, img_m: settings.os_7, alt: alt_hero %}
     <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>
   </section>
 </div>
