@@ -5,6 +5,16 @@ fade one into the next instead of scrolling, the homepage and Our Story (Moses, 
 {%- capture find_h -%}{% render 'vn-handle', list: 'find-your-piece,trova-il-tuo-pezzo,personal-styling,virtual-appointment,book-an-appointment' %}{%- endcapture -%}
 {%- capture contact_h -%}{% render 'vn-handle', list: 'contact,contact-us,contatti,contattaci' %}{%- endcapture -%}
 {%- liquid
+  assign saved_href = '#saved'
+  assign saved_handles = 'saved,wishlist,preferiti' | split: ','
+  for x in saved_handles
+    if pages[x].handle != blank
+      assign saved_href = root | append: 'pages/' | append: x
+      break
+    endif
+  endfor
+-%}
+{%- liquid
   assign hero_page = false
   assign ph = template.suffix
   if template.name == 'page'
@@ -106,7 +116,7 @@ dark photos, black over light photos, a white bar with black logo and text over 
           {% render 'vn-icon', name: 'user', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
         </a>
       {%- endif -%}
-      <a href="{{ root }}pages/saved" class="relative hidden items-center gap-1 p-1 sm:flex" data-vn-saved-link data-label-it="Preferiti, " data-label-en="Saved pieces, " aria-label="{{ ⟪Preferiti, 0‖Saved pieces, 0⟫ }}">
+      <a href="{{ saved_href }}" class="relative hidden items-center gap-1 p-1 sm:flex" data-vn-saved-link data-label-it="Preferiti, " data-label-en="Saved pieces, " aria-label="{{ ⟪Preferiti, 0‖Saved pieces, 0⟫ }}">
         {% render 'vn-icon', name: 'heart', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
         <span class="text-[0.6875rem] tabular-nums" data-vn-saved-count hidden></span>
       </a>
@@ -147,7 +157,7 @@ dark photos, black over light photos, a white bar with black logo and text over 
             {% render 'vn-icon', name: 'user', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
           </a>
         {%- endif -%}
-        <a href="{{ root }}pages/saved" class="relative flex items-center gap-1 p-1" data-vn-saved-link data-label-it="Preferiti, " data-label-en="Saved pieces, " aria-label="{{ ⟪Preferiti, 0‖Saved pieces, 0⟫ }}">
+        <a href="{{ saved_href }}" class="relative flex items-center gap-1 p-1" data-vn-saved-link data-label-it="Preferiti, " data-label-en="Saved pieces, " aria-label="{{ ⟪Preferiti, 0‖Saved pieces, 0⟫ }}">
           {% render 'vn-icon', name: 'heart', class: 'h-[1.15rem] w-[1.15rem]', stroke: 1.25 %}
           <span class="text-[0.6875rem] tabular-nums" data-vn-saved-count hidden></span>
         </a>

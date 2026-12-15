@@ -10,7 +10,7 @@ template, the page's handle picks the design (legal pages also by title). Any ot
   {%- when 'faq' -%}{% render 'vn-page-faq' %}
   {%- when 'shipping-returns' -%}{% render 'vn-page-shipping-returns' %}
   {%- when 'contact' -%}{% render 'vn-page-contact' %}
-  {%- when 'saved' -%}{% render 'vn-page-saved' %}
+  {%- when 'saved', 'wishlist', 'preferiti' -%}{% render 'vn-page-saved' %}
   {%- when 'selection' -%}{% render 'vn-page-selection' %}
   {%- else -%}
     {%- comment -%} Legal pages (15 Dec 2026): Terms of Sale, Returns and Refund Policy, Withdrawal from contract, Shipping Policy,
