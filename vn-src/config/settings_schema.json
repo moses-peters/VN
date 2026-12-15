@@ -105,7 +105,7 @@
       {
         "type": "image_picker",
         "id": "os_1",
-        "label": "Screen 1 · Opening photo (horizontal)"
+        "label": "Screen 1 · Opening photo (horizontal, the white armchair)"
       },
       {
         "type": "image_picker",
@@ -120,17 +120,22 @@
       {
         "type": "image_picker",
         "id": "os_4",
-        "label": "Screen 4 · Two small photos, left"
+        "label": "Screen 4 · Two small photos, left (the equestrian bag)"
       },
       {
         "type": "image_picker",
         "id": "os_5",
-        "label": "Screen 4 · Two small photos, right"
+        "label": "Screen 4 · Two small photos, right (its print up close)"
+      },
+      {
+        "type": "url",
+        "id": "os_link",
+        "label": "Screen 4 · Link of the two photos and the word Collection (the shop if empty)"
       },
       {
         "type": "image_picker",
         "id": "os_6",
-        "label": "Screen 5 · Closing photo (horizontal)"
+        "label": "Screen 5 · Closing photo (horizontal, the rose-print bag)"
       },
       {
         "type": "image_picker",

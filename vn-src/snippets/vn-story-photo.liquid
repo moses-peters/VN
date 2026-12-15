@@ -1,11 +1,12 @@
-{%- comment -%}no-prelude An Our Story photo filling its frame. k: the built-in photo, from Moses's 14 Dec uploads: 'horse'
-and 'rose' fill a whole screen (horizontal on computers, upright on phones: assets vn-st-<k>-1280/1920/2560.jpg and
-vn-st-<k>-m-750/1170.jpg); 'pink', 'stand' and 'green' are small photos shown whole (vn-st-<k>-600/1000.jpg). img / img_m:
-photos chosen in the theme editor (img_m, phones, only for the full-screen ones); each keeps its focal point.
+{%- comment -%}no-prelude An Our Story photo filling its frame. k: the built-in photo, from Moses's 14 and 15 Dec uploads:
+'chair', 'horse' and 'rose' fill a whole screen (horizontal on computers, upright on phones: assets vn-st-<k>-1280/1920/2560.jpg,
+for 'chair' -1280/1588.jpg, its largest file, and vn-st-<k>-m-750/1170.jpg); 'pink', 'stand', 'green' and 'detail' are small
+photos shown whole (vn-st-<k>-600/1000.jpg). img / img_m: photos chosen in the theme editor (img_m, phones, only for the
+full-screen ones); each keeps its focal point.
 render 'vn-story-photo', k: 'rose', img: settings.os_1, img_m: settings.os_2, alt: alt, sizes: '100vw', eager: false {%- endcomment -%}
 {%- liquid
   assign full = false
-  if k == 'horse' or k == 'rose'
+  if k == 'horse' or k == 'rose' or k == 'chair'
     assign full = true
   endif
   assign a = alt
@@ -36,13 +37,23 @@ render 'vn-story-photo', k: 'rose', img: settings.os_1, img_m: settings.os_2, al
         assign d1 = pre | append: '-1280.jpg' | asset_url
         assign d2 = pre | append: '-1920.jpg' | asset_url
         assign d3 = pre | append: '-2560.jpg' | asset_url
+        assign set = d1 | append: ' 1280w, ' | append: d2 | append: ' 1920w, ' | append: d3 | append: ' 2560w'
+        assign fw = 1920
+        assign fh = 1273
+        if k == 'chair'
+          assign d2 = pre | append: '-1588.jpg' | asset_url
+          assign set = d1 | append: ' 1280w, ' | append: d2 | append: ' 1588w'
+          assign fw = 1588
+          assign fh = 1067
+        endif
       -%}
       {%- liquid
         comment
           data-bag / data-bag-m: where the bag is in the computer and phone photo (left, top, right, bottom as fractions of
           the photo, then the photo's width / height). vn.js ("Our Story bag photos") zooms each photo in on its bag: the
           screen is always filled, the bag is never cut and stays clear of the header (Moses, 14 Dec). --fp is the focus
-          before the script runs.
+          before the script runs. An optional sixth number caps the zoom (1 = the screen just filled; 1.35 if absent): the
+          white chair is small in its garden, so its photo is not zoomed further, to keep the trees.
         endcomment
         assign st = '--fp: 50% 48%;'
         assign bag = '0.32 0.27 0.685 0.70 1.5083'
@@ -51,12 +62,16 @@ render 'vn-story-photo', k: 'rose', img: settings.os_1, img_m: settings.os_2, al
           assign st = '--fp: 30% 0%;'
           assign bag = '0.09 0.065 0.51 0.635 1.5083'
           assign bag_m = '0.165 0.255 0.865 0.625 0.6631'
+        elsif k == 'chair'
+          assign st = '--fp: 55% 100%;'
+          assign bag = '0.466 0.765 0.610 0.972 1.4883 1'
+          assign bag_m = '0.320 0.765 0.634 0.972 0.6636 1'
         endif
         if img_m != blank
           assign st = st | append: ' --fpm: ' | append: img_m.presentation.focal_point | append: ';'
         endif
       -%}
-      <img src="{{ d2 }}" srcset="{{ d1 }} 1280w, {{ d2 }} 1920w, {{ d3 }} 2560w" sizes="100vw" width="1920" height="1273" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover" style="{{ st }}" data-bag="{{ bag }}"{% if img_m == blank %} data-bag-m="{{ bag_m }}"{% endif %} decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+      <img src="{{ d2 }}" srcset="{{ set }}" sizes="100vw" width="{{ fw }}" height="{{ fh }}" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover" style="{{ st }}" data-bag="{{ bag }}"{% if img_m == blank %} data-bag-m="{{ bag_m }}"{% endif %} decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
     {%- endif -%}
   </picture>
 {%- elsif img != blank -%}

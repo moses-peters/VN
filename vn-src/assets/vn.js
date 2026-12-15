@@ -437,7 +437,8 @@
   }
   // Our Story bag photos (Moses, 14 Dec): each full-screen photo zooms in on its bag. The screen is always
   // filled (no black bands), the bag is never cut and sits clear of the header. data-bag (computer) and
-  // data-bag-m (phone, the upright photo): left top right bottom of the bag as fractions, then width / height.
+  // data-bag-m (phone, the upright photo): left top right bottom of the bag as fractions, then width / height,
+  // then (optional) the largest zoom over a just-filled screen, 1.35 if absent.
   var bagImgs = $$('img[data-bag]');
   if (bagImgs.length) {
     var bagPhone = window.matchMedia('(max-width: 767px)');
@@ -454,7 +455,7 @@
         // As large as the bag can go: inside the margins, under the header, at most 80% of the screen's height.
         var fit = Math.min((w - 2 * m) / bw, Math.min(h - head - 2 * m, h * 0.8) / bh * ar);
         var W;
-        if (fit >= cover) W = Math.min(fit, cover * 1.35);
+        if (fit >= cover) W = Math.min(fit, cover * (b[5] || 1.35));
         else W = Math.min(cover, (w - 4) / bw, (h - 4) / bh * ar);
         var H = W / ar, L = w / 2 - (b[0] + b[2]) / 2 * W, T = (head + h) / 2 - (b[1] + b[3]) / 2 * H;
         L = W >= w ? Math.min(0, Math.max(w - W, L)) : (w - W) / 2;
