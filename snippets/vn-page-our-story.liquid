@@ -6,8 +6,8 @@
 -%}
 {%- comment -%} Our Story (the page with handle about-us, or the our-story template), Moses's layout of 14 Dec: the screens fade
 one into the next like the homepage (header vn-header outputs the fade CSS on this page, vn.js runs it on [data-hp-page]):
-1 a photo across the screen (the rose-print bag), 2 the brand text set like page 01 of the brand book (red initial, two
-justified columns), 3 the closing text set like page 07 (two short columns and a small photo below), 4 two small photos,
+1 a photo across the screen (the rose-print bag), 2 the brand text set like page 01 of the brand book (two justified columns; no red initial since
+15 Dec, Moses), 3 the closing text set like page 07 (two short columns and a small photo below), 4 two small photos,
 5 a photo across the screen (the equestrian bag). 14 Dec, 10:54: first and last photos swapped, no numbers, no rosette,
 smaller text, bags never cut. 11:24: the two full-screen photos zoom in on the bag, with no black bands at the sides
 (vn-story-photo, data-bag). On a phone the two columns of screen 2 are two screens. The text is Moses's own about text.
@@ -34,12 +34,12 @@ Photos · Our Story → link), screen 5 the rose-print bag. {%- endcomment -%}
     <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/50 to-transparent md:h-36"></div>
   </section>
 
-  {%- comment -%} 2 · Page 01 of the brand book: the brand text in two justified columns, a red initial {%- endcomment -%}
+  {%- comment -%} 2 · Page 01 of the brand book: the brand text in two justified columns {%- endcomment -%}
   <section data-hp-page data-hp-split data-tone="light" class="relative bg-ivory md:flex md:h-[100svh] md:min-h-[540px] md:items-center md:justify-center">
     <div class="md:grid md:w-full md:max-w-[62rem] md:grid-cols-2 md:gap-x-14 md:px-10 lg:gap-x-16">
       <div data-hp-half data-tone="light" class="flex min-h-[100svh] flex-col justify-center bg-ivory px-7 pb-10 pt-20 sm:px-12 md:block md:min-h-0 md:p-0">
         <div class="space-y-4 {{ tx }}">
-          <p class="first-letter:float-left first-letter:mr-2 first-letter:mt-[0.12em] first-letter:font-display first-letter:text-[3.3em] first-letter:leading-[0.78] first-letter:text-[#FF3812]">{{ 'vn.s.s1bf2df868d_html' | t }}</p>
+          <p>{{ 'vn.s.s1bf2df868d_html' | t }}</p>
           <p>{{ 'vn.s.sa72744f83c_html' | t }}</p>
           <p>{{ 'vn.s.s576c6c1206_html' | t }}</p>
         </div>
