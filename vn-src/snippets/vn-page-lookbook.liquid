@@ -3,22 +3,24 @@ the page opens on a loose editorial grid; a click opens the photo whole and larg
 ALL (back to the grid), at the size of the header links. 15 Dec: the grid is an exact copy of Moses's own picture (project
 file lookbook/reference-grid-15dec.jpg): 14 rows of three places, his 50 photos in his order, each at the height it has
 there. Photos are never cut: each keeps its own shape. Every place is a slot in Theme settings → Photos · Lookbook (lb_1 …
-lb_50, in grid order): a photo chosen there replaces the built-in one. Places n01 … n22 hold photos Moses has still to
-send: they show only once their slot has a photo. One photo: snippet vn-lb-item. Script: vn.js, "the lookbook".
+lb_50, in grid order): a photo chosen there replaces the built-in one. Places n01 … n22 hold the photos Moses sent on 15
+Dec (Drive folder of additional lookbook photos); n08 (silver shell, slot 24) and n19 (woman floating in a garden, slot 46)
+are still to come and show only once their slot has a photo. One photo: snippet vn-lb-item. Script: vn.js, "the lookbook".
 
 Layout: rows split by ";", places by ",", photos in a place by "+", each photo "name:height" (height on computers in vw,
 measured on his picture); after a place's photos, "~gap" (vw between two photos) and "@shift" (vw sideways, from the
 middle of its column), both optional; "-" is an empty place (computers only). {%- endcomment -%}
 {%- liquid
-  assign layout = 'a26:16.9+17166:14.1~0.8@0.6,strip:5.0,a02:17.9+17162:8.9~0.6@-2.5;a05:17.7,a08:13.5,16977:17.3;17157:13.7,a06:17.9,17161:17.5;a12:17.7+a14:8.9~1.4@1.0,a13:17.7,n01:17.5+a10:8.9~1.8@-1.2;n02:14.5,n03:13.3+a07:14.3~2.6,n04:17.7;n05:17.9,n06:17.9,n07:14.3;n08:17.5,n09:13.7+17163:13.7~2.6,17129:17.1;n10:17.9,n11:13.7,n12:14.5;17170:17.7+17155:9.1~1.4@1.0,17076:17.3,17145:17.7;16967:16.1,n13:14.3,n14:17.7+n15:10.1~2.6@-1.6;n16:17.7,a09:17.9,n17:17.7;a22:18.1@3.7,17150w:12.9,a19:17.3;n18:13.5+n19:14.9~2.2@1.6,a15:17.1,n20:9.1;n21:17.9,-,n22:13.7' | split: ';'
+  assign layout = 'a26:16.9+17166:14.1~0.8@0.6,strip:5.0,a02:17.9+17162:8.9~0.6@-2.5;a05:17.7,a08:13.5,16977:17.3;17157:13.7,a06:17.9,17161:17.5;a12:17.7+a14:8.9~1.4@1.0,a13:17.7,n01:17.5+a10:8.9~1.8@-1.2;n02:14.5,n03:13.3+a07:14.3~2.6,n04:17.7;n05:17.9,n06:17.9,n07:14.3;n08:17.5,n09:14.3+17163:13.7~2.6,17129:17.1;n10:17.9,n11:13.7,n12:14.5;17170:17.7+17155:9.1~1.4@1.0,17076:17.3,17145:17.7;16967:16.1,n13:14.3,n14:17.7+n15:10.1~2.6@-1.6;n16:17.7,a09:17.9,n17:17.7;a22:18.1@3.7,17150w:12.9,a19:17.3;n18:13.5+n19:14.9~2.2@1.6,a15:17.1,n20:9.1;n21:17.9,-,n22:14.3' | split: ';'
   assign alt_base = ⟪Lookbook Villa Niccolai, foto [n] di [t]‖Villa Niccolai lookbook, photo [n] of [t]⟫
   assign alt_strip = ⟪Cinque borse arancioni sospese in aria‖Five orange bags caught in mid-air⟫
   assign nav = 'text-[0.6875rem] font-medium uppercase tracking-[0.1em]'
   assign btn = 'uppercase tracking-[0.1em] transition-opacity hover:opacity-60'
   assign first_src = 'vn-ao-26.jpg' | asset_url
+  assign todo = 'n08,n19'
 
   comment
-    First pass: how many photos show (a place still to be sent shows only once its slot has a photo).
+    First pass: how many photos show (a photo still to be sent, listed in todo, shows only once its slot has one).
   endcomment
   assign total = 0
   assign slot = 0
@@ -35,7 +37,11 @@ middle of its column), both optional; "-" is an empty place (computers only). {%
         assign key = ph | split: ':' | first
         assign first_ch = key | slice: 0, 1
         assign slot_id = 'lb_' | append: slot
-        if first_ch != 'n' or settings[slot_id] != blank
+        assign shows = true
+        if first_ch == 'n' and settings[slot_id] == blank and todo contains key
+          assign shows = false
+        endif
+        if shows
           assign total = total | plus: 1
         endif
       endfor
@@ -71,7 +77,7 @@ middle of its column), both optional; "-" is an empty place (computers only). {%
                 assign two = true
               endif
               comment
-                Which photos of this place show: a place still to be sent only once its slot has a photo.
+                Which photos of this place show: one still to be sent (todo) only once its slot has a photo.
               endcomment
               assign shown = ''
               if place != '-'
@@ -80,8 +86,14 @@ middle of its column), both optional; "-" is an empty place (computers only). {%
                   assign key = ph | split: ':' | first
                   assign first_ch = key | slice: 0, 1
                   assign slot_id = 'lb_' | append: slot
-                  if first_ch != 'n' or settings[slot_id] != blank
+                  assign shows = true
+                  if first_ch == 'n' and settings[slot_id] == blank and todo contains key
+                    assign shows = false
+                  endif
+                  if shows
                     assign shown = shown | append: slot | append: '=' | append: ph | append: ' '
+                  elsif photos.size > 1
+                    assign shown = shown | append: '0=_:' | append: ph | append: ' '
                   endif
                 endfor
               endif
@@ -99,9 +111,15 @@ middle of its column), both optional; "-" is an empty place (computers only). {%
                   {%- liquid
                     assign parts = item | split: '='
                     assign ph = parts[1] | split: ':'
-                    assign i = i | plus: 1
                   -%}
-                  {% render 'vn-lb-item', k: ph[0], h: ph[1], slot: parts[0], i: i, total: total, two: two, alt_base: alt_base, alt_strip: alt_strip %}
+                  {%- if ph[0] == '_' -%}
+                    {%- comment -%} A photo still to come beside one that is here: its space stays, so the other keeps its place {%- endcomment -%}
+                    {%- assign hold = ph[2] | times: 0.8 -%}
+                    <span class="hidden shrink-0 md:block" style="width: {{ hold }}vw; height: {{ ph[2] }}vw;" aria-hidden="true"></span>
+                  {%- else -%}
+                    {%- assign i = i | plus: 1 -%}
+                    {% render 'vn-lb-item', k: ph[0], h: ph[1], slot: parts[0], i: i, total: total, two: two, alt_base: alt_base, alt_strip: alt_strip %}
+                  {%- endif -%}
                 {%- endfor -%}
               </div>
             {%- endif -%}
