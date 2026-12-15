@@ -25,13 +25,15 @@ const SIZES = [
     await p.goto(BASE + '/en/pages/about-us'); await p.waitForLoadState('networkidle'); await sleep(900);
     const n = await p.locator('.hp-layer').count();
     for (let i = 0; i < n; i++) {
-      const r = await p.evaluate(() => {
+      const rs = await p.evaluate(() => {
         const on = document.querySelector('.hp-layer.is-on');
-        const img = on && on.querySelector('img[data-bag]');
-        if (!img) return null;
+        if (!on) return [];
+        // Each photo against its own frame: the layer, or its half of a side-by-side pair (Our Story screen 4).
+        return [...on.querySelectorAll('img[data-bag]')].map((img) => {
         const phone = matchMedia('(max-width: 767px)').matches;
         const b = img.getAttribute(phone ? 'data-bag-m' : 'data-bag').split(' ').map(Number);
-        const f = on.getBoundingClientRect(), ir = img.getBoundingClientRect();
+        const fr = img.closest('[data-hp-half]') || on;
+        const f = fr.getBoundingClientRect(), ir = img.getBoundingClientRect();
         const hd = document.querySelector('[data-vn-header]') || document.querySelector('header');
         const head = hd ? Math.round(hd.getBoundingClientRect().bottom) : 0;
         const bag = { l: ir.left + b[0] * ir.width, t: ir.top + b[1] * ir.height, r: ir.left + b[2] * ir.width, b: ir.top + b[3] * ir.height };
@@ -43,8 +45,9 @@ const SIZES = [
           bagTop: Math.round(bag.t), head, bagBottom: Math.round(f.bottom - bag.b), bagLeft: Math.round(bag.l - f.left), bagRight: Math.round(f.right - bag.r),
           bagH: Math.round((bag.b - bag.t) / f.height * 100) + '%',
         };
+        });
       });
-      if (r) {
+      for (const r of rs) {
         const cut = r.bagTop < 0 || r.bagBottom < 0 || r.bagLeft < 0 || r.bagRight < 0;
         const underHead = r.bagTop < r.head - 6;
         console.log(`${w}x${h} screen ${i + 1}`, JSON.stringify(r), cut ? 'BAG CUT' : '', underHead ? 'under header' : '', r.bandsX ? 'SIDE BANDS' : '');

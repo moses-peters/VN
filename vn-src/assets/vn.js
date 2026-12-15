@@ -445,7 +445,7 @@
     var bagFit = function () {
       bagImgs.forEach(function (img) {
         var s = img.style, box = img.getAttribute(bagPhone.matches ? 'data-bag-m' : 'data-bag');
-        var fr = img.closest('[data-hp-page]') || img.offsetParent;
+        var fr = img.closest('[data-hp-half]') || img.closest('[data-hp-page]') || img.offsetParent;
         if (!box || !fr) { s.width = s.height = s.left = s.top = s.right = s.bottom = s.maxWidth = s.objectPosition = ''; return; }
         var b = box.split(' ').map(Number), ar = b[4], w = fr.clientWidth, h = fr.clientHeight;
         if (!w || !h || !ar) return;
@@ -469,7 +469,7 @@
     if (window.ResizeObserver) {
       var bagRo = new ResizeObserver(function () { bagFit(); });
       // A fade screen is hidden until it is next: it gets its size, and its photo, when it shows.
-      bagImgs.forEach(function (img) { var fr = img.closest('[data-hp-page]') || img.offsetParent; if (fr) bagRo.observe(fr); });
+      bagImgs.forEach(function (img) { var fr = img.closest('[data-hp-half]') || img.closest('[data-hp-page]') || img.offsetParent; if (fr) bagRo.observe(fr); });
     }
     window.addEventListener('resize', bagFit);
     if (bagPhone.addEventListener) bagPhone.addEventListener('change', bagFit);
