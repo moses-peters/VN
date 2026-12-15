@@ -406,19 +406,13 @@ img.vn-in { animation: vn-img-in 0.6s ease backwards; }
 [data-g-big].is-loading{opacity:0}
 @media (prefers-reduced-motion:reduce){[data-g-big]{transition:none}}
 
-/* Phones: a full-screen homepage or Our Story photo is shown whole, never cut (Moses, 14 Dec), on its section's own
-   colour. Photos made tall enough to fill a phone uncut (the wall continued) carry vn-fill-m and keep filling the screen.
-   The Our Story bag photos (img[data-bag]) are sized by vn.js instead. */
+/* Phones: every homepage and Our Story photo fills the screen, no black edges (Moses, 15 Dec; this replaces "shown
+   whole" of 14 Dec). Each photo is centred on its bag: by vn.js where the photo has a data-bag-m box ("Our Story bag
+   photos": the bag is kept whole whenever the screen's shape allows it), by the focal point (vn-fp) for a photo chosen
+   in the theme editor, and 17036's upright crop (vn-crop-m) is already cut around its bag. */
 @media (max-width: 767.98px) {
-  [data-hp-page] img:not(.vn-fill-m) { object-fit: contain; object-position: 50% 50%; }
-}
-/* Phones: a photo cropped upright around its bag (homepage 17036, Moses, 15 Dec) fills the screen; on a screen too
-   narrow to hold the whole bag it is shown whole instead, so the bag is never cut. */
-@media (max-width: 767.98px) {
-  [data-hp-page] img.vn-crop-m { object-fit: cover; object-position: 50% 50%; }
-}
-@media (max-width: 767.98px) and (max-aspect-ratio: 121/250) {
-  [data-hp-page] img.vn-crop-m { object-fit: contain; }
+  [data-hp-page] img { object-fit: cover; }
+  [data-hp-page] img.vn-crop-m { object-position: 50% 50%; }
 }
 
 /* The lookbook keeps its bottom line (prev / next, count, show all) clear: no floating chat button there. */
