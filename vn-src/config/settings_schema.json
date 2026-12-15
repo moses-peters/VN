@@ -230,7 +230,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "The lookbook opens on your grid of 15 December, 14 rows of three places; a click opens one photo large. Slots follow the grid, row by row, left to right. Upload or choose a photo to replace a built-in one; an empty slot keeps it. Slots marked (to add) show only once you choose a photo. A photo you choose shows whole; a click always opens a photo whole."
+        "content": "The lookbook opens on your grid of 15 December, 14 rows of three places; a click opens one photo large. Slots follow the grid, row by row, left to right. Upload or choose a photo to replace a built-in one; an empty slot keeps it. A photo you choose shows whole; a click always opens a photo whole."
       },
       {
         "type": "image_picker",
@@ -350,7 +350,7 @@
       {
         "type": "image_picker",
         "id": "lb_24",
-        "label": "24 · Row 7 · Silver shell (to add)"
+        "label": "24 · Row 7 · Silver shell"
       },
       {
         "type": "image_picker",
@@ -460,7 +460,7 @@
       {
         "type": "image_picker",
         "id": "lb_46",
-        "label": "46 · Row 13 · Woman floating in a garden (to add)"
+        "label": "46 · Row 13 · Woman floating above a desk"
       },
       {
         "type": "image_picker",
