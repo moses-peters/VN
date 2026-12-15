@@ -1,0 +1,35 @@
+{%- comment -%}no-prelude Which legal page a page made in Shopify is (15 Dec 2026): by its handle, else by words in its title; empty
+for any other page. capture k: render 'vn-pol-kind', h: page.handle, t: page.title {%- endcomment -%}
+{%- liquid
+  assign found = ''
+  assign kinds = 'terms,refund,withdrawal,shipping,privacy,cookie,legal' | split: ','
+  for x in kinds
+    capture hs
+      render 'vn-pol-handles', k: x
+    endcapture
+    assign list = hs | strip | split: ','
+    if list contains h
+      assign found = x
+      break
+    endif
+  endfor
+  if found == blank
+    assign tt = t | downcase
+    if tt contains 'cookie'
+      assign found = 'cookie'
+    elsif tt contains 'privacy' or tt contains 'riservatezza'
+      assign found = 'privacy'
+    elsif tt contains 'legal' or tt contains 'imprint'
+      assign found = 'legal'
+    elsif tt contains 'withdraw' or tt contains 'recesso'
+      assign found = 'withdrawal'
+    elsif tt contains 'refund' or tt contains 'return' or tt contains 'rimbors' or tt contains 'resi' or tt contains 'reso'
+      assign found = 'refund'
+    elsif tt contains 'shipping' or tt contains 'delivery' or tt contains 'spedizion'
+      assign found = 'shipping'
+    elsif tt contains 'terms' or tt contains 'condizioni' or tt contains 'termini'
+      assign found = 'terms'
+    endif
+  endif
+  echo found
+-%}

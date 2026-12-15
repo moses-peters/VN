@@ -29,7 +29,7 @@ instead of the text below. {%- endcomment -%}
       {%- else -%}
         <p>{{ 'vn.s.se276d159a2_html' | t }}</p>
       {%- endif -%}
-      <p class="pt-6 text-stone [&_a]:underline [&_a]:underline-offset-4"><a href="{{ root }}policies/refund-policy" class="text-ink">{{ 'vn.s.s4b37137433_html' | t }}</a> · <a href="{{ root }}policies/shipping-policy" class="text-ink">{{ 'vn.s.s6c7b65049c_html' | t }}</a> · <a href="{{ root }}policies/terms-of-service" class="text-ink">{{ 'vn.s.scce8c4c449_html' | t }}</a></p>
+      <p class="pt-6 text-stone [&_a]:underline [&_a]:underline-offset-4"><a href="{% render 'vn-pol-url', k: 'refund' %}" class="text-ink">{{ 'vn.s.s4b37137433_html' | t }}</a> · <a href="{{ root }}policies/shipping-policy" class="text-ink">{{ 'vn.s.s6c7b65049c_html' | t }}</a> · <a href="{{ root }}policies/terms-of-service" class="text-ink">{{ 'vn.s.scce8c4c449_html' | t }}</a></p>
     {%- endif -%}
   </div>
 </div>

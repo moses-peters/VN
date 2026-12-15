@@ -1,0 +1,62 @@
+{%- comment -%} One legal page (Moses, 15 Dec 2026: "font as villa niccolai, style, content and showcase as" his reference shop):
+title, date, numbered sections, tables and forms in the brand fonts, with Villa Niccolai's own text in English and Italian.
+Used by pages made in Shopify (by handle or title, or the page.<policy> templates) and by Shopify's /policies/ pages.
+render 'vn-page-policy', k: 'terms' (terms, refund, withdrawal, shipping, privacy, cookie, legal) {%- endcomment -%}
+{%- liquid
+  assign tail = ''
+  if k == 'refund'
+    capture u_w
+      render 'vn-pol-url', k: 'withdrawal'
+    endcapture
+    if u_w contains '#withdrawal-form'
+      assign tail = 'withdrawal'
+    endif
+  elsif k == 'privacy'
+    capture u_c
+      render 'vn-pol-url', k: 'cookie'
+    endcapture
+    if u_c contains '#cookies'
+      assign tail = 'cookie'
+    endif
+  endif
+-%}
+<div class="bg-ivory text-ink">
+  <article class="vn-pol mx-auto max-w-[46rem] px-6 pb-24 pt-14 md:pb-32 md:pt-24" data-vn-policy="{{ k }}">
+    <header class="vn-pol-head">
+      <h1 class="font-display">
+        {%- case k -%}
+          {%- when 'terms' -%}{{ 'vn.s.sbecf9e78f7_html' | t }}
+          {%- when 'refund' -%}{{ 'vn.s.sb932b49e45_html' | t }}
+          {%- when 'withdrawal' -%}{{ 'vn.s.s744d9e612a_html' | t }}
+          {%- when 'shipping' -%}{{ 'vn.s.s213e18e4a0_html' | t }}
+          {%- when 'privacy' -%}{{ 'vn.s.s223deffa1b_html' | t }}
+          {%- when 'cookie' -%}{{ 'vn.s.s923a379199_html' | t }}
+          {%- when 'legal' -%}{{ 'vn.s.sfc6d76621f_html' | t }}
+        {%- endcase -%}
+      </h1>
+      <p>{{ 'vn.s.s0e137cb380_html' | t }}</p>
+    </header>
+    <div class="vn-pol-body">
+      {%- case k -%}
+        {%- when 'terms' -%}{% render 'vn-pol-terms' %}
+        {%- when 'refund' -%}{% render 'vn-pol-refund' %}
+        {%- when 'withdrawal' -%}{% render 'vn-pol-withdrawal' %}
+        {%- when 'shipping' -%}{% render 'vn-pol-shipping' %}
+        {%- when 'privacy' -%}{% render 'vn-pol-privacy' %}
+        {%- when 'cookie' -%}{% render 'vn-pol-cookie' %}
+        {%- when 'legal' -%}{% render 'vn-pol-legal' %}
+      {%- endcase -%}
+    </div>
+    {%- if tail == 'withdrawal' -%}
+      <section id="withdrawal-form" class="vn-pol-part">
+        <h2 class="font-display">{{ 'vn.s.s744d9e612a_html' | t }}</h2>
+        <div class="vn-pol-body">{% render 'vn-pol-withdrawal' %}</div>
+      </section>
+    {%- elsif tail == 'cookie' -%}
+      <section id="cookies" class="vn-pol-part">
+        <h2 class="font-display">{{ 'vn.s.s923a379199_html' | t }}</h2>
+        <div class="vn-pol-body">{% render 'vn-pol-cookie' %}</div>
+      </section>
+    {%- endif -%}
+  </article>
+</div>

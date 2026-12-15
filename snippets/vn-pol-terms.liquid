@@ -1,0 +1,126 @@
+{%- liquid
+  assign en = false
+  if request.locale.iso_code == 'en'
+    assign en = true
+  endif
+-%}
+{%- comment -%} Terms of Sale (Moses, 15 Dec 2026: written for Villa Niccolai with the sections and layout of his reference). {%- endcomment -%}
+{%- liquid
+  capture lname
+    render 'vn-legal', f: 'name'
+  endcapture
+  capture laddr
+    render 'vn-legal', f: 'address'
+  endcapture
+  assign vat = settings.vn_vat | strip
+  assign pec = settings.vn_pec | strip
+  assign email = settings.vn_email | default: shop.email
+  assign phone = settings.vn_phone | strip
+  capture u_refund
+    render 'vn-pol-url', k: 'refund'
+  endcapture
+  capture u_withdrawal
+    render 'vn-pol-url', k: 'withdrawal'
+  endcapture
+  capture u_shipping
+    render 'vn-pol-url', k: 'shipping'
+  endcapture
+  capture u_legal
+    render 'vn-pol-url', k: 'legal'
+  endcapture
+-%}
+{%- if en -%}
+<p>These Terms of Sale apply to every purchase made on this site. Please read them before you order: placing an order means you accept them. They are written under Italian law and the Italian Consumer Code (Legislative Decree 206/2005).</p>
+<h2>1. Who we are</h2>
+<p>This site and its shop are run by {{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (VAT {{ vat }}){% endif %}. You can write to us at <a href="mailto:{{ email }}">{{ email }}</a>{% if phone != blank %} or call us on {% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}{% endif %}.</p>
+<p>These terms apply to consumers, meaning people who buy for purposes outside their trade, business or profession. Section 9 explains what changes when a business buys from us.</p>
+<h2>2. Our pieces: made by hand, often one of a kind</h2>
+<p>Every Villa Niccolai piece is designed in Milan and made by hand in Tuscany, from furnishing fabrics and materials chosen one by one. Many pieces exist in a single example: the piece in the photos is the piece you receive.</p>
+<p>Handmade work and natural or antique fabrics can show small differences in colour, weave or in where a pattern falls. These are part of the character of each piece and are not defects. Colours may look slightly different from screen to screen; measurements are taken by hand and given as closely as we can.</p>
+<h2>3. How the contract is made</h2>
+<p>When you place an order you make an offer to buy. The contract is made when we send you the email confirming your order. Because most pieces are unique, if two orders arrive for the same piece at the same moment, the first order confirmed is the one we fulfil, and we refund the other in full straight away.</p>
+<h3>3.1 When we may decline or cancel an order</h3>
+<p>We may decline or cancel an order, before or after confirmation, if the piece is no longer available, if the price or description shown contains an obvious error, if the payment is not authorised, if we have reason to suspect fraud, or if we cannot deliver to the address given. We will tell you by email and refund any amount paid in full, within 14 days at the latest.</p>
+<h2>4. Prices, taxes and payment</h2>
+<h3>4.1 Prices and VAT</h3>
+<p>Prices are shown in euros and include Italian VAT. Shipping costs are calculated from your address and shown at checkout before you pay. The price you pay is the one shown at checkout when you place the order.</p>
+<h3>4.2 Orders delivered outside the European Union</h3>
+<p>When we ship outside the European Union, the destination country may charge customs duties and import taxes. They are not included in our prices or shipping costs and are paid by the recipient on delivery. Section 2 of our <a href="{{ u_shipping }}">Shipping Policy</a> says where we ship.</p>
+<h3>4.3 Payment</h3>
+<p>You pay at checkout, on Shopify's secure checkout, with one of the payment methods shown there. We never see or store your full card details. Your payment is taken when you place the order.</p>
+<h2>5. Your right of withdrawal</h2>
+<h3>5.1 Fourteen days to change your mind</h3>
+<p>You can withdraw from your purchase within 14 days of the day you, or someone you name who is not the carrier, receive the piece, without giving any reason (Articles 52 to 59 of the Consumer Code).</p>
+<h3>5.2 How to withdraw</h3>
+<p>Fill in our <a href="{{ u_withdrawal }}">withdrawal form</a>, or send us any clear written statement by email to <a href="mailto:{{ email }}">{{ email }}</a> with your order number. We confirm receipt by email.</p>
+<h3>5.3 Sending the piece back and your refund</h3>
+<p>Send the piece back within 14 days of telling us. Return shipping is at your expense. We refund the price and the standard delivery cost within 14 days of receiving your withdrawal, to the payment method you used; we may wait until we have the piece back or proof that you have sent it. The piece must come back unused, with its labels and dust bag; if it has been handled more than needed to see it, as you would in a shop, we may reduce the refund by the loss in value. Our <a href="{{ u_refund }}">Returns and Refund Policy</a> gives every step.</p>
+<h3>5.4 Pieces made to your request</h3>
+<p>If we ever make or adapt a piece to your own specifications, agreed with you in writing before the order, the right of withdrawal does not apply to that piece (Article 59 of the Consumer Code). We will always tell you so before you order.</p>
+<h2>6. Legal guarantee of conformity</h2>
+<p>Every piece carries the legal guarantee of conformity of Articles 128 and following of the Consumer Code: we are responsible for any lack of conformity that exists at delivery and shows within two years of it. A defect that shows within one year of delivery is presumed to have existed at delivery.</p>
+<p>If a piece is defective, write to us at <a href="mailto:{{ email }}">{{ email }}</a> with your order number and a few photos, as soon as you notice it. We will repair or replace it free of charge, including the shipping; where neither is possible, you can ask for a price reduction or a full refund. Normal wear, damage from accidents or misuse, and the natural variations of handmade work described in section 2 are not defects.</p>
+<h2>7. Intellectual property</h2>
+<p>The Villa Niccolai name and logo, the designs of the pieces, the photographs, texts and graphics on this site belong to Villa Niccolai or to those who licensed them to us. You may not copy, reproduce or use them for any commercial purpose without our written consent. More in our <a href="{{ u_legal }}">Legal Notice</a>.</p>
+<h2>8. Limitation of liability</h2>
+<p>We are not liable for losses that could not reasonably be foreseen when the contract was made, or for delays and failures caused by events beyond our reasonable control. Nothing in these terms limits our liability where the law does not allow it, including for wilful misconduct or gross negligence, for death or personal injury, or your rights as a consumer.</p>
+<h2>9. Business customers</h2>
+<p>If you buy for your trade or business, for example with a VAT number, the right of withdrawal in section 5 and the consumer guarantee in section 6 do not apply: the guarantee of Articles 1490 and following of the Italian Civil Code applies instead, and any dispute is decided by the court of the place of our registered office. To buy for a shop or a project, write to us first.</p>
+<h2>10. Use of the site</h2>
+<p>Please use this site lawfully and give accurate details when you order. Orders placed with automated tools, or to resell pieces without our agreement, may be cancelled.</p>
+<h2>11. Governing law and disputes</h2>
+<p>These terms are governed by Italian law. This does not take away the protection that the mandatory rules of your country of residence give you as a consumer. For consumers, the competent court is the court of the place where you live or have your domicile.</p>
+<p>If something goes wrong, write to us first at <a href="mailto:{{ email }}">{{ email }}</a>: we will look for a solution together. You may also use an out-of-court consumer dispute resolution body.</p>
+<h2>12. Changes to these terms</h2>
+<p>We may update these terms from time to time; the new version is published on this page with its date. Each order is governed by the terms in force on the day it was placed.</p>
+<h2>13. Contact us</h2>
+<p>{{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (VAT {{ vat }}){% endif %}</p>
+<p>Email: <a href="mailto:{{ email }}">{{ email }}</a>{% if phone != blank %}<br>Phone and WhatsApp: {% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}{% endif %}{% if pec != blank %}<br>PEC: {{ pec }}{% endif %}</p>
+{%- else -%}
+<p>Le presenti Condizioni di vendita si applicano a ogni acquisto effettuato su questo sito. Ti chiediamo di leggerle prima di ordinare: con l'invio dell'ordine le accetti. Sono redatte secondo la legge italiana e il Codice del Consumo (D.Lgs. 206/2005).</p>
+<h2>1. Chi siamo</h2>
+<p>Questo sito e il suo negozio sono gestiti da {{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (P. IVA {{ vat }}){% endif %}. Puoi scriverci a <a href="mailto:{{ email }}">{{ email }}</a>{% if phone != blank %} o chiamarci al {% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}{% endif %}.</p>
+<p>Queste condizioni si applicano ai consumatori, cioè a chi acquista per scopi estranei alla propria attività imprenditoriale, commerciale o professionale. La sezione 9 spiega cosa cambia quando acquista un'impresa.</p>
+<h2>2. I nostri pezzi: fatti a mano, spesso unici</h2>
+<p>Ogni pezzo Villa Niccolai è disegnato a Milano e realizzato a mano in Toscana, con tessuti d'arredo e materiali scelti uno per uno. Molti pezzi esistono in un solo esemplare: il pezzo nelle foto è quello che ricevi.</p>
+<p>Il lavoro a mano e i tessuti naturali o antichi possono presentare piccole differenze di colore, di trama o nella posizione del disegno. Fanno parte del carattere di ogni pezzo e non sono difetti. I colori possono apparire leggermente diversi da uno schermo all'altro; le misure sono prese a mano e indicate con la massima precisione possibile.</p>
+<h2>3. Come si conclude il contratto</h2>
+<p>Con l'invio dell'ordine fai una proposta d'acquisto. Il contratto si conclude quando ti inviamo l'email di conferma dell'ordine. Poiché la maggior parte dei pezzi è unica, se arrivano nello stesso momento due ordini per lo stesso pezzo, evadiamo l'ordine confermato per primo e rimborsiamo subito per intero l'altro.</p>
+<h3>3.1 Quando possiamo rifiutare o annullare un ordine</h3>
+<p>Possiamo rifiutare o annullare un ordine, prima o dopo la conferma, se il pezzo non è più disponibile, se il prezzo o la descrizione contengono un errore evidente, se il pagamento non viene autorizzato, se abbiamo motivo di sospettare una frode o se non possiamo consegnare all'indirizzo indicato. Te lo comunichiamo via email e rimborsiamo per intero quanto pagato, al più tardi entro 14 giorni.</p>
+<h2>4. Prezzi, imposte e pagamento</h2>
+<h3>4.1 Prezzi e IVA</h3>
+<p>I prezzi sono indicati in euro e comprendono l'IVA italiana. Le spese di spedizione sono calcolate in base al tuo indirizzo e mostrate al checkout prima del pagamento. Il prezzo che paghi è quello indicato al checkout al momento dell'ordine.</p>
+<h3>4.2 Ordini consegnati fuori dall'Unione europea</h3>
+<p>Quando spediamo fuori dall'Unione europea, il paese di destinazione può applicare dazi doganali e imposte di importazione. Non sono compresi nei nostri prezzi né nelle spese di spedizione e sono pagati dal destinatario alla consegna. La sezione 2 della nostra <a href="{{ u_shipping }}">Politica di spedizione</a> indica dove spediamo.</p>
+<h3>4.3 Pagamento</h3>
+<p>Paghi al checkout, sul checkout sicuro di Shopify, con uno dei metodi di pagamento indicati. Non vediamo né conserviamo mai i dati completi della tua carta. Il pagamento viene addebitato al momento dell'ordine.</p>
+<h2>5. Il tuo diritto di recesso</h2>
+<h3>5.1 Quattordici giorni per ripensarci</h3>
+<p>Puoi recedere dall'acquisto entro 14 giorni dal giorno in cui tu, o una persona da te indicata diversa dal vettore, ricevi il pezzo, senza dover dare alcuna motivazione (articoli da 52 a 59 del Codice del Consumo).</p>
+<h3>5.2 Come recedere</h3>
+<p>Compila il nostro <a href="{{ u_withdrawal }}">modulo di recesso</a>, oppure inviaci una qualsiasi dichiarazione scritta esplicita via email a <a href="mailto:{{ email }}">{{ email }}</a> indicando il numero d'ordine. Ti confermiamo la ricezione via email.</p>
+<h3>5.3 Restituzione del pezzo e rimborso</h3>
+<p>Rispedisci il pezzo entro 14 giorni dalla tua comunicazione. Le spese di restituzione sono a tuo carico. Rimborsiamo il prezzo e il costo della consegna standard entro 14 giorni dal ricevimento del recesso, con lo stesso metodo di pagamento; possiamo attendere di aver ricevuto il pezzo o la prova della spedizione. Il pezzo deve tornare non usato, con le sue etichette e la sua sacca; se è stato manipolato più del necessario per esaminarlo, come faresti in negozio, possiamo ridurre il rimborso in misura della perdita di valore. La nostra <a href="{{ u_refund }}">Politica di reso e rimborso</a> descrive ogni passaggio.</p>
+<h3>5.4 Pezzi realizzati su tua richiesta</h3>
+<p>Se realizziamo o adattiamo un pezzo secondo tue specifiche, concordate per iscritto prima dell'ordine, il diritto di recesso non si applica a quel pezzo (articolo 59 del Codice del Consumo). Te lo diremo sempre prima che tu ordini.</p>
+<h2>6. Garanzia legale di conformità</h2>
+<p>Ogni pezzo è coperto dalla garanzia legale di conformità degli articoli 128 e seguenti del Codice del Consumo: rispondiamo di qualsiasi difetto di conformità esistente al momento della consegna che si manifesti entro due anni. Si presume che un difetto manifestatosi entro un anno dalla consegna esistesse già alla consegna.</p>
+<p>Se un pezzo è difettoso, scrivici a <a href="mailto:{{ email }}">{{ email }}</a> con il numero d'ordine e qualche foto, appena te ne accorgi. Lo ripariamo o sostituiamo gratuitamente, spedizione compresa; se nessuna delle due soluzioni è possibile, puoi chiedere una riduzione del prezzo o il rimborso completo. L'usura normale, i danni da incidenti o uso improprio e le variazioni naturali del lavoro a mano descritte alla sezione 2 non sono difetti.</p>
+<h2>7. Proprietà intellettuale</h2>
+<p>Il nome e il logo Villa Niccolai, i disegni dei pezzi, le fotografie, i testi e la grafica di questo sito appartengono a Villa Niccolai o a chi ce ne ha concesso l'uso. Non puoi copiarli, riprodurli o usarli a fini commerciali senza il nostro consenso scritto. Maggiori dettagli nelle <a href="{{ u_legal }}">Note legali</a>.</p>
+<h2>8. Limitazione di responsabilità</h2>
+<p>Non rispondiamo di danni non ragionevolmente prevedibili al momento della conclusione del contratto, né di ritardi o inadempimenti dovuti a eventi al di fuori del nostro ragionevole controllo. Nulla in queste condizioni limita la nostra responsabilità nei casi in cui la legge non lo consente, compresi dolo o colpa grave, morte o lesioni personali, né i tuoi diritti di consumatore.</p>
+<h2>9. Clienti professionali</h2>
+<p>Se acquisti per la tua attività, ad esempio con partita IVA, il diritto di recesso della sezione 5 e la garanzia della sezione 6 non si applicano: vale invece la garanzia degli articoli 1490 e seguenti del Codice civile e ogni controversia è decisa dal foro del luogo della nostra sede legale. Per acquistare per un negozio o un progetto, scrivici prima.</p>
+<h2>10. Uso del sito</h2>
+<p>Ti chiediamo di usare questo sito nel rispetto della legge e di fornire dati corretti quando ordini. Gli ordini inviati con strumenti automatici, o per rivendere i pezzi senza il nostro accordo, possono essere annullati.</p>
+<h2>11. Legge applicabile e controversie</h2>
+<p>Queste condizioni sono regolate dalla legge italiana. Ciò non ti priva della tutela che le norme inderogabili del tuo paese di residenza ti riconoscono come consumatore. Per i consumatori è competente il foro del luogo di residenza o di domicilio.</p>
+<p>Se qualcosa non va, scrivici prima a <a href="mailto:{{ email }}">{{ email }}</a>: cercheremo insieme una soluzione. Puoi anche rivolgerti a un organismo di risoluzione extragiudiziale delle controversie dei consumatori.</p>
+<h2>12. Modifiche a queste condizioni</h2>
+<p>Possiamo aggiornare queste condizioni; la nuova versione viene pubblicata su questa pagina con la sua data. Ogni ordine è regolato dalle condizioni in vigore il giorno in cui è stato inviato.</p>
+<h2>13. Contattaci</h2>
+<p>{{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (P. IVA {{ vat }}){% endif %}</p>
+<p>Email: <a href="mailto:{{ email }}">{{ email }}</a>{% if phone != blank %}<br>Telefono e WhatsApp: {% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}{% endif %}{% if pec != blank %}<br>PEC: {{ pec }}{% endif %}</p>
+{%- endif -%}

@@ -1,0 +1,47 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+{%- comment -%} The link of one legal page (15 Dec 2026): the first of these handles that exists in Online Store → Pages; else
+Shopify's own policy address, which the theme shows in the same design (layout/theme.liquid). With no withdrawal page, the
+withdrawal form sits at the end of the returns policy; with no cookie page, the cookie policy sits at the end of the privacy policy.
+capture u: render 'vn-pol-url', k: 'terms' (terms, refund, withdrawal, shipping, privacy, cookie, legal) {%- endcomment -%}
+{%- liquid
+  capture hs
+    render 'vn-pol-handles', k: k
+  endcapture
+  assign fb = ''
+  case k
+    when 'terms'
+      assign fb = root | append: 'policies/terms-of-service'
+    when 'refund'
+      assign fb = root | append: 'policies/refund-policy'
+    when 'shipping'
+      assign fb = root | append: 'policies/shipping-policy'
+    when 'privacy'
+      assign fb = settings.vn_privacy | strip
+      if fb == blank or fb contains '/policies/privacy-policy'
+        assign fb = root | append: 'policies/privacy-policy'
+      endif
+    when 'legal'
+      assign fb = root | append: 'policies/legal-notice'
+  endcase
+  assign list = hs | strip | split: ','
+  for x in list
+    if pages[x].handle != blank
+      assign fb = root | append: 'pages/' | append: x
+      break
+    endif
+  endfor
+  if fb == blank and k == 'withdrawal'
+    capture fb
+      render 'vn-pol-url', k: 'refund'
+    endcapture
+    assign fb = fb | append: '#withdrawal-form'
+  elsif fb == blank and k == 'cookie'
+    capture fb
+      render 'vn-pol-url', k: 'privacy'
+    endcapture
+    assign fb = fb | append: '#cookies'
+  endif
+  echo fb
+-%}

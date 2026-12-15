@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "vn-policy", "settings": { "kind": "shipping" } } }, "order": ["main"] }

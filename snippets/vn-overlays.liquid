@@ -152,7 +152,7 @@
 {%- comment -%} Only technical cookies are used: language, bag, saved pieces. {%- endcomment -%}
 <div class="fixed inset-x-3 bottom-3 z-[55] mx-auto max-w-xl sm:bottom-5" role="region" aria-label="Cookie" data-vn-cookies hidden>
   <div class="flex items-center gap-4 border border-border bg-ivory px-4 py-3 text-[0.6875rem] leading-snug text-ink shadow-lg sm:text-xs">
-    <p class="flex-1">{{ 'vn.s.sd123663dbf_html' | t }}<a href="{{ settings.vn_privacy }}" target="_blank" rel="noopener noreferrer" class="underline">Privacy</a></p>
+    <p class="flex-1">{{ 'vn.s.sd123663dbf_html' | t }}<a href="{% render 'vn-pol-url', k: 'cookie' %}" class="underline">{{ 'vn.s.s923a379199_html' | t }}</a></p>
     <button type="button" class="btn-solid shrink-0 !min-h-0 !px-4 !py-2.5" data-vn-close>{{ 'vn.s.s9a40133123_html' | t }}</button>
   </div>
 </div>

@@ -1,0 +1,101 @@
+{%- liquid
+  assign en = false
+  if request.locale.iso_code == 'en'
+    assign en = true
+  endif
+-%}
+{%- comment -%} Legal Notice (Moses, 15 Dec 2026). Company rows appear only once filled in Theme settings → Legal details. {%- endcomment -%}
+{%- liquid
+  capture lname
+    render 'vn-legal', f: 'name'
+  endcapture
+  capture laddr
+    render 'vn-legal', f: 'address'
+  endcapture
+  assign vat = settings.vn_vat | strip
+  assign cf = settings.vn_tax_code | strip
+  assign rea = settings.vn_rea | strip
+  assign sdi = settings.vn_sdi | strip
+  assign pec = settings.vn_pec | strip
+  assign email = settings.vn_email | default: shop.email
+  assign phone = settings.vn_phone | strip
+  capture u_terms
+    render 'vn-pol-url', k: 'terms'
+  endcapture
+  capture u_refund
+    render 'vn-pol-url', k: 'refund'
+  endcapture
+  capture u_withdrawal
+    render 'vn-pol-url', k: 'withdrawal'
+  endcapture
+  capture u_shipping
+    render 'vn-pol-url', k: 'shipping'
+  endcapture
+  capture u_privacy
+    render 'vn-pol-url', k: 'privacy'
+  endcapture
+  capture u_cookie
+    render 'vn-pol-url', k: 'cookie'
+  endcapture
+-%}
+{%- if en -%}
+<p>This page gives the information required by Article 7 of Italian Legislative Decree 70/2003 (EU Directive 2000/31/EC on electronic commerce) and sets out the conditions for using this site.</p>
+<h2>1. Company identification</h2>
+<div class="vn-pol-table"><table><thead><tr><th scope="col">Detail</th><th scope="col">Information</th></tr></thead><tbody><tr><td>Company name</td><td>{{ lname }}</td></tr>{% if laddr != blank %}<tr><td>Registered office</td><td>{{ laddr }}</td></tr>{% endif %}{% if vat != blank %}<tr><td>VAT number</td><td>{{ vat }}</td></tr>{% endif %}{% if cf != blank %}<tr><td>Tax code</td><td>{{ cf }}</td></tr>{% endif %}{% if rea != blank %}<tr><td>REA number</td><td>{{ rea }}</td></tr>{% endif %}{% if sdi != blank %}<tr><td>SDI code</td><td>{{ sdi }}</td></tr>{% endif %}<tr><td>Email</td><td><a href="mailto:{{ email }}">{{ email }}</a></td></tr>{% if pec != blank %}<tr><td>PEC (certified email)</td><td>{{ pec }}</td></tr>{% endif %}{% if phone != blank %}<tr><td>Phone</td><td>{% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}</td></tr>{% endif %}</tbody></table></div>
+<h3>1.1 Site ownership and hosting</h3>
+<p>This site and its content belong to {{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (VAT {{ vat }}){% endif %}. The shop runs on Shopify; it is provided to sellers in Europe by Shopify International Limited, Victoria Buildings, 1-2 Haddington Road, Dublin 4, D04 XN32, Ireland.</p>
+<h3>1.2 Legal communications</h3>
+<p>Legal notices can be sent to <a href="mailto:{{ email }}">{{ email }}</a>{% if pec != blank %} or by certified email (PEC) to {{ pec }}{% endif %}.</p>
+<h2>2. Intellectual property</h2>
+<p>The name Villa Niccolai, its logo, the designs of the pieces and all the content of this site, including photographs, texts, graphics and the layout, belong to {{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (VAT {{ vat }}){% endif %} or to their authors, and are protected by Italian and international law on copyright, trademarks and designs.</p>
+<h3>2.1 What you may do</h3>
+<p>You may look at the site, and share links to its pages, for your own personal, non-commercial use.</p>
+<h3>2.2 What you may not do</h3>
+<ul><li>copy, reproduce, publish, change or distribute any content without our written permission;</li><li>use our name, logo or photographs for commercial purposes, or in a way that suggests a link with us;</li><li>collect content from the site automatically (scraping), or use it to train software or artificial intelligence models.</li></ul>
+<p>For press or collaboration requests, write to <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>3. Using this site</h2>
+<p>You agree to use the site lawfully and not to harm it, its users or its security. Purchases are governed by our <a href="{{ u_terms }}">Terms of Sale</a>.</p>
+<h2>4. Liability</h2>
+<p>We take great care over the information on this site, but colours and textures may look slightly different on screen, and occasional errors can occur; we correct them as soon as we see them. We are not liable for interruptions or damage caused by events beyond our reasonable control. Nothing on this page limits the rights you have as a consumer.</p>
+<h2>5. Links to other sites</h2>
+<p>This site may link to other websites, such as social networks or our payment providers. We do not control them and are not responsible for their content or their privacy practices.</p>
+<h2>6. Governing law and courts</h2>
+<p>These conditions are governed by Italian law. If you are a consumer, you can bring a claim before the court of the place where you live, and you keep the protection given by the mandatory rules of your country. In any other case, the court of the place of our registered office has jurisdiction.</p>
+<h2>7. Related policies</h2>
+<ul><li><a href="{{ u_terms }}">Terms of Sale</a></li><li><a href="{{ u_refund }}">Returns and Refund Policy</a></li><li><a href="{{ u_withdrawal }}">Withdrawal from contract</a></li><li><a href="{{ u_shipping }}">Shipping Policy</a></li><li><a href="{{ u_privacy }}">Privacy Policy</a></li><li><a href="{{ u_cookie }}">Cookie Policy</a></li></ul>
+<h2>8. Updates</h2>
+<p>We may update this legal notice. The date at the top shows the latest version.</p>
+<h2>9. Contact us</h2>
+<p>{{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (VAT {{ vat }}){% endif %}</p>
+<p>Email: <a href="mailto:{{ email }}">{{ email }}</a>{% if phone != blank %}<br>Phone and WhatsApp: {% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}{% endif %}{% if pec != blank %}<br>PEC: {{ pec }}{% endif %}</p>
+{%- else -%}
+<p>Questa pagina riporta le informazioni richieste dall'articolo 7 del D.Lgs. 70/2003 (Direttiva 2000/31/CE sul commercio elettronico) e stabilisce le condizioni di utilizzo di questo sito.</p>
+<h2>1. Dati della società</h2>
+<div class="vn-pol-table"><table><thead><tr><th scope="col">Dato</th><th scope="col">Informazione</th></tr></thead><tbody><tr><td>Ragione sociale</td><td>{{ lname }}</td></tr>{% if laddr != blank %}<tr><td>Sede legale</td><td>{{ laddr }}</td></tr>{% endif %}{% if vat != blank %}<tr><td>Partita IVA</td><td>{{ vat }}</td></tr>{% endif %}{% if cf != blank %}<tr><td>Codice fiscale</td><td>{{ cf }}</td></tr>{% endif %}{% if rea != blank %}<tr><td>Numero REA</td><td>{{ rea }}</td></tr>{% endif %}{% if sdi != blank %}<tr><td>Codice SDI</td><td>{{ sdi }}</td></tr>{% endif %}<tr><td>Email</td><td><a href="mailto:{{ email }}">{{ email }}</a></td></tr>{% if pec != blank %}<tr><td>PEC</td><td>{{ pec }}</td></tr>{% endif %}{% if phone != blank %}<tr><td>Telefono</td><td>{% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}</td></tr>{% endif %}</tbody></table></div>
+<h3>1.1 Titolarità del sito e hosting</h3>
+<p>Questo sito e i suoi contenuti appartengono a {{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (P. IVA {{ vat }}){% endif %}. Il negozio funziona su Shopify, fornito ai venditori in Europa da Shopify International Limited, Victoria Buildings, 1-2 Haddington Road, Dublino 4, D04 XN32, Irlanda.</p>
+<h3>1.2 Comunicazioni legali</h3>
+<p>Le comunicazioni legali possono essere inviate a <a href="mailto:{{ email }}">{{ email }}</a>{% if pec != blank %} o via PEC a {{ pec }}{% endif %}.</p>
+<h2>2. Proprietà intellettuale</h2>
+<p>Il nome Villa Niccolai, il suo logo, il design dei pezzi e tutti i contenuti di questo sito, comprese fotografie, testi, grafica e impaginazione, appartengono a {{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (P. IVA {{ vat }}){% endif %} o ai loro autori e sono protetti dalle leggi italiane e internazionali su diritto d'autore, marchi e disegni.</p>
+<h3>2.1 Cosa puoi fare</h3>
+<p>Puoi consultare il sito e condividere i link alle sue pagine per uso personale e non commerciale.</p>
+<h3>2.2 Cosa non puoi fare</h3>
+<ul><li>copiare, riprodurre, pubblicare, modificare o distribuire i contenuti senza il nostro permesso scritto;</li><li>usare il nostro nome, il logo o le fotografie per fini commerciali, o in modo da far pensare a un legame con noi;</li><li>raccogliere contenuti dal sito in modo automatico (scraping) o usarli per addestrare software o modelli di intelligenza artificiale.</li></ul>
+<p>Per richieste stampa o di collaborazione scrivi a <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>3. Utilizzo del sito</h2>
+<p>Ti impegni a usare il sito in modo lecito e a non danneggiarlo, né danneggiare i suoi utenti o la sua sicurezza. Gli acquisti sono regolati dalle nostre <a href="{{ u_terms }}">Condizioni di vendita</a>.</p>
+<h2>4. Responsabilità</h2>
+<p>Curiamo con attenzione le informazioni di questo sito, ma colori e texture possono apparire leggermente diversi sullo schermo e possono capitare errori occasionali, che correggiamo appena li vediamo. Non rispondiamo di interruzioni o danni dovuti a eventi al di fuori del nostro ragionevole controllo. Nulla in questa pagina limita i diritti che hai come consumatore.</p>
+<h2>5. Link ad altri siti</h2>
+<p>Questo sito può contenere link ad altri siti, come i social network o i fornitori di pagamento. Non li controlliamo e non rispondiamo dei loro contenuti né delle loro pratiche sulla privacy.</p>
+<h2>6. Legge applicabile e foro competente</h2>
+<p>Queste condizioni sono regolate dalla legge italiana. Se sei un consumatore, puoi rivolgerti al giudice del luogo in cui risiedi e conservi la tutela delle norme inderogabili del tuo paese. In ogni altro caso è competente il foro del luogo della nostra sede legale.</p>
+<h2>7. Policy collegate</h2>
+<ul><li><a href="{{ u_terms }}">Condizioni di vendita</a></li><li><a href="{{ u_refund }}">Resi e rimborsi</a></li><li><a href="{{ u_withdrawal }}">Recesso dal contratto</a></li><li><a href="{{ u_shipping }}">Spedizioni</a></li><li><a href="{{ u_privacy }}">Informativa privacy</a></li><li><a href="{{ u_cookie }}">Cookie policy</a></li></ul>
+<h2>8. Aggiornamenti</h2>
+<p>Possiamo aggiornare queste note legali. La data in alto indica l'ultima versione.</p>
+<h2>9. Contattaci</h2>
+<p>{{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (P. IVA {{ vat }}){% endif %}</p>
+<p>Email: <a href="mailto:{{ email }}">{{ email }}</a>{% if phone != blank %}<br>Telefono e WhatsApp: {% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}{% endif %}{% if pec != blank %}<br>PEC: {{ pec }}{% endif %}</p>
+{%- endif -%}

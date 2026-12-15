@@ -1,0 +1,11 @@
+{%- comment -%}no-prelude Page handles each legal page may have in Online Store → Pages (15 Dec 2026), most likely first.
+capture hs: render 'vn-pol-handles', k: 'terms' {%- endcomment -%}
+{%- case k -%}
+  {%- when 'terms' -%}terms-of-sale,terms-of-service,terms-and-conditions,terms-and-conditions-of-sale,terms-conditions,terms,condizioni-di-vendita,condizioni-generali-di-vendita,termini-e-condizioni,termini-e-condizioni-di-vendita,termini-di-vendita
+  {%- when 'refund' -%}returns-and-refund-policy,return-and-refund-policy,returns-and-refunds,refund-policy,return-policy,returns-policy,refunds,politica-di-reso-e-rimborso,resi-e-rimborsi,politica-di-reso,politica-di-rimborso,rimborsi
+  {%- when 'withdrawal' -%}withdrawal-from-contract-returns,withdrawal-from-contract,withdrawal-form,right-of-withdrawal,withdrawal,recesso-dal-contratto-resi,recesso-dal-contratto,modulo-di-recesso,diritto-di-recesso,recesso,returns,resi
+  {%- when 'shipping' -%}shipping-policy,shipping,shipping-and-delivery,delivery,politica-di-spedizione,spedizioni,spedizione
+  {%- when 'privacy' -%}privacy-policy,privacy,privacy-notice,informativa-sulla-privacy,informativa-privacy
+  {%- when 'cookie' -%}cookie-policy,cookies-policy,cookies,cookie,informativa-cookie,politica-dei-cookie
+  {%- when 'legal' -%}legal-notice,legal-notes,legal,imprint,note-legali,avviso-legale
+{%- endcase -%}

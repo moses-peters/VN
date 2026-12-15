@@ -265,7 +265,7 @@
             {%- unless settings.vn_international_shipping -%}
               <p>{{ 'vn.s.sbd3023f4f4_html' | t }}<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s6e228255a2_html' | t }}</a></p>
             {%- endunless -%}
-            <p><a href="{{ root }}pages/shipping-returns" class="underline underline-offset-4">{{ 'vn.s.s224945dbae_html' | t }}</a></p>
+            <p><a href="{% render 'vn-pol-url', k: 'shipping' %}" class="underline underline-offset-4">{{ 'vn.s.s224945dbae_html' | t }}</a></p>
           </div>
           <div class="{{ part_cls }}" data-info-part="care" data-info-name="{{ w_care | escape }}" hidden>
             <p>{% render 'vn-cat', k: 'care' %}</p>

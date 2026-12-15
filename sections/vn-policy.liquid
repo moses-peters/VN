@@ -1,0 +1,29 @@
+{%- comment -%} Template for a legal page (page.terms-of-sale, page.refund-policy, page.withdrawal-form, page.shipping-policy,
+page.privacy-policy, page.cookie-policy, page.legal-notice). The text is the theme's own, in English and Italian. {%- endcomment -%}
+{% render 'vn-page-policy', k: section.settings.kind %}
+{% schema %}
+{
+  "name": "Legal page",
+  "settings": [
+    {
+      "type": "select",
+      "id": "kind",
+      "label": "Page",
+      "default": "terms",
+      "options": [
+        { "value": "terms", "label": "Terms of Sale" },
+        { "value": "refund", "label": "Returns and Refund Policy" },
+        { "value": "withdrawal", "label": "Withdrawal from contract" },
+        { "value": "shipping", "label": "Shipping Policy" },
+        { "value": "privacy", "label": "Privacy Policy" },
+        { "value": "cookie", "label": "Cookie Policy" },
+        { "value": "legal", "label": "Legal Notice" }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": "Company details (VAT number, registered office, REA, SDI, PEC) are set in Theme settings → Legal details."
+    }
+  ]
+}
+{% endschema %}
