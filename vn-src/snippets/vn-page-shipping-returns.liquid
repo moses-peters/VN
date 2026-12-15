@@ -26,7 +26,7 @@ instead of the text below. {%- endcomment -%}
       {%- else -%}
         <p>⟦Per ora gli ordini online si spediscono in Italia. Vivi all'estero? Scrivici: troviamo insieme il modo.‖For now, online orders ship within Italy. Live abroad? Write to us and we will find a way together.⟧</p>
       {%- endif -%}
-      <p class="pt-6 text-stone [&_a]:underline [&_a]:underline-offset-4"><a href="{{ root }}policies/refund-policy" class="text-ink">⟦Politica di reso e rimborso‖Returns and refund policy⟧</a> · <a href="{{ root }}policies/shipping-policy" class="text-ink">⟦Politica di spedizione‖Shipping policy⟧</a> · <a href="{{ root }}policies/terms-of-service" class="text-ink">⟦Condizioni di vendita‖Terms of sale⟧</a></p>
+      <p class="pt-6 text-stone [&_a]:underline [&_a]:underline-offset-4"><a href="{% render 'vn-pol-url', k: 'refund' %}" class="text-ink">⟦Politica di reso e rimborso‖Returns and refund policy⟧</a> · <a href="{{ root }}policies/shipping-policy" class="text-ink">⟦Politica di spedizione‖Shipping policy⟧</a> · <a href="{{ root }}policies/terms-of-service" class="text-ink">⟦Condizioni di vendita‖Terms of sale⟧</a></p>
     {%- endif -%}
   </div>
 </div>

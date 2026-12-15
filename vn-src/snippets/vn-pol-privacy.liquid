@@ -1,0 +1,105 @@
+{%- comment -%} Privacy Policy (Moses, 15 Dec 2026: Villa Niccolai text, sections and layout of his reference). {%- endcomment -%}
+{%- liquid
+  capture lname
+    render 'vn-legal', f: 'name'
+  endcapture
+  capture laddr
+    render 'vn-legal', f: 'address'
+  endcapture
+  assign vat = settings.vn_vat | strip
+  assign pec = settings.vn_pec | strip
+  assign email = settings.vn_email | default: shop.email
+  assign phone = settings.vn_phone | strip
+  capture u_cookie
+    render 'vn-pol-url', k: 'cookie'
+  endcapture
+-%}
+{%- if en -%}
+<p>This policy explains how we handle your personal data when you visit this site, buy a piece, write to us or join The Gold Circle. It is written under the General Data Protection Regulation (EU Regulation 2016/679, "GDPR") and the Italian Personal Data Protection Code (Legislative Decree 196/2003).</p>
+<h2>1. Who we are</h2>
+<p>The data controller is {{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (VAT {{ vat }}){% endif %}. For anything about your data, write to <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>2. The personal data we collect, why, and on what legal basis</h2>
+<div class="vn-pol-table"><table><thead><tr><th scope="col">Purpose</th><th scope="col">Data</th><th scope="col">Legal basis</th></tr></thead><tbody><tr><td data-label="Purpose">Taking, paying for and delivering your order</td><td data-label="Data">Name, email, phone, billing and delivery address, the pieces ordered, payment status (card details are handled only by the payment provider)</td><td data-label="Legal basis">Contract (Art. 6.1.b GDPR)</td></tr><tr><td data-label="Purpose">Invoices, accounting and tax</td><td data-label="Data">Order and billing details</td><td data-label="Legal basis">Legal obligation (Art. 6.1.c)</td></tr><tr><td data-label="Purpose">Answering your messages and requests: contact form, email, WhatsApp, appointments and "find a similar piece"</td><td data-label="Data">Name, email, phone, your message, the date and time you choose</td><td data-label="Legal basis">Steps you ask for before a contract, or our legitimate interest in answering you (Art. 6.1.b and f)</td></tr><tr><td data-label="Purpose">Withdrawal, returns and the legal guarantee</td><td data-label="Data">Order details, address, what you tell us about the piece</td><td data-label="Legal basis">Contract and legal obligation (Art. 6.1.b and c)</td></tr><tr><td data-label="Purpose">The Gold Circle and news by email, only if you tick the box</td><td data-label="Data">Email, name, language</td><td data-label="Legal basis">Your consent (Art. 6.1.a), which you can withdraw at any time</td></tr><tr><td data-label="Purpose">Your customer account, if you create one</td><td data-label="Data">Name, email, addresses, order history</td><td data-label="Legal basis">Contract (Art. 6.1.b)</td></tr><tr><td data-label="Purpose">Personal shopper links (a link with a stylist code)</td><td data-label="Data">The code in the link, kept in your browser for 30 days and added to your order</td><td data-label="Legal basis">Our legitimate interest in knowing who helped you (Art. 6.1.f)</td></tr><tr><td data-label="Purpose">Keeping the site and payments secure, preventing fraud</td><td data-label="Data">IP address, device and browser data, order details</td><td data-label="Legal basis">Our legitimate interest and legal obligations (Art. 6.1.c and f)</td></tr></tbody></table></div>
+<h3>2.1 Automated checks and fraud screening</h3>
+<p>Shopify automatically checks orders for signs of fraud. No order is cancelled on the basis of an automated check alone: a person always reviews it, and you can ask us to explain the decision and give your view.</p>
+<h2>3. How we collect your data</h2>
+<ul><li>From you, when you order, fill in a form, write to us or sign up.</li><li>Automatically, when you browse: technical data and the cookies described in our <a href="{{ u_cookie }}">Cookie Policy</a>.</li><li>From third parties: payment providers tell us whether a payment went through; couriers tell us the delivery status.</li></ul>
+<h2>4. Who we share your data with</h2>
+<p>We share your data only as far as needed, with:</p>
+<ul><li>Shopify, the platform that runs our shop and checkout, which processes data on our behalf;</li><li>the payment providers shown at checkout, which handle your payment;</li><li>couriers, for delivery and returns;</li><li>our email service, for The Gold Circle and replies to your requests, if you use them;</li><li>accountants and advisers bound by confidentiality, and public authorities when the law requires it.</li></ul>
+<p>We never sell your personal data.</p>
+<h3>4.1 WhatsApp</h3>
+<p>If you write to us on WhatsApp, your messages are also processed by WhatsApp (Meta) under its own terms and privacy policy. We use the chat only to answer you. Please do not send sensitive information there.</p>
+<h2>5. International data transfers</h2>
+<p>Some of our providers, such as Shopify, may process data outside the European Economic Area, for example in Canada or the United States. These transfers rely on a European Commission adequacy decision (such as those for Canada and for the EU-US Data Privacy Framework) or on the Standard Contractual Clauses approved by the Commission.</p>
+<h2>6. How long we keep your data</h2>
+<div class="vn-pol-table"><table><thead><tr><th scope="col">Data</th><th scope="col">How long</th></tr></thead><tbody><tr><td data-label="Data">Orders, invoices and accounting records</td><td data-label="How long">10 years, as required by Article 2220 of the Italian Civil Code</td></tr><tr><td data-label="Data">Messages, appointment and return requests</td><td data-label="How long">As long as needed to handle them and any follow-up</td></tr><tr><td data-label="Data">The Gold Circle and news by email</td><td data-label="How long">Until you unsubscribe or withdraw your consent</td></tr><tr><td data-label="Data">Customer account</td><td data-label="How long">Until you close it, except data we must keep by law</td></tr><tr><td data-label="Data">Security and fraud-prevention data</td><td data-label="How long">For the time set by our providers for these purposes</td></tr></tbody></table></div>
+<h2>7. How we protect your data</h2>
+<p>The site and checkout run on encrypted connections (HTTPS), and payments are handled on Shopify's checkout, certified to the PCI DSS standard. Only the people who need your data to do their work can see it. If a breach ever put your data at risk, we would inform the Italian Data Protection Authority and, where required, you.</p>
+<h2>8. Your rights</h2>
+<p>You can ask us at any time to access your data, correct it, erase it, restrict or object to its use, or receive it in a portable format, and you can withdraw any consent you have given (Articles 15 to 22 GDPR). Write to <a href="mailto:{{ email }}">{{ email }}</a>: we answer within one month. You can also lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali, <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>) or with the authority of the country where you live.</p>
+<h2>9. Cookies and similar technologies</h2>
+<p>This site uses only the technical cookies and browser storage it needs to work. Our <a href="{{ u_cookie }}">Cookie Policy</a> lists them; "Cookie Settings" in the footer shows the notice again.</p>
+<h2>10. Children's privacy</h2>
+<p>This site is not meant for children under 14. If you believe a child under 14 has given us personal data, write to us and we will delete it.</p>
+<h2>11. Visitors outside the EU and EEA</h2>
+<h3>11.1 United Kingdom</h3>
+<p>You have the rights given by the UK GDPR, which match those in section 8, and you can complain to the Information Commissioner's Office (ICO).</p>
+<h3>11.2 California</h3>
+<p>We do not sell or share personal information for cross-context advertising. You may ask to know, correct or delete the personal information we hold about you; we will not treat you differently for doing so. Browser signals such as Global Privacy Control are respected.</p>
+<h3>11.3 Brazil</h3>
+<p>Under the LGPD you have the rights to confirmation, access, correction, anonymisation, portability and deletion of your data, and to information about who we share it with.</p>
+<h3>11.4 Canada</h3>
+<p>Under PIPEDA you may ask to access and correct the personal information we hold about you, and ask questions about how it is handled.</p>
+<h3>11.5 Other countries</h3>
+<p>Wherever you live, we will honour the rights that your local law gives you. Write to <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>12. Contact us</h2>
+<p>{{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (VAT {{ vat }}){% endif %}</p>
+<p>Email: <a href="mailto:{{ email }}">{{ email }}</a>{% if phone != blank %}<br>Phone and WhatsApp: {% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}{% endif %}{% if pec != blank %}<br>PEC: {{ pec }}{% endif %}</p>
+<h2>13. Changes to this policy</h2>
+<p>We may update this policy; the new version is published on this page with its date. If a change matters to you, for example a new use of your data, we will tell you by email or on the site before it applies.</p>
+{%- else -%}
+<p>Questa informativa spiega come trattiamo i tuoi dati personali quando visiti questo sito, acquisti un pezzo, ci scrivi o ti iscrivi a The Gold Circle. È redatta ai sensi del Regolamento generale sulla protezione dei dati (Regolamento UE 2016/679, "GDPR") e del Codice in materia di protezione dei dati personali (D.Lgs. 196/2003).</p>
+<h2>1. Chi siamo</h2>
+<p>Il titolare del trattamento è {{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (P. IVA {{ vat }}){% endif %}. Per qualsiasi questione sui tuoi dati scrivi a <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>2. Quali dati raccogliamo, perché e su quale base giuridica</h2>
+<div class="vn-pol-table"><table><thead><tr><th scope="col">Finalità</th><th scope="col">Dati</th><th scope="col">Base giuridica</th></tr></thead><tbody><tr><td data-label="Finalità">Ricevere, incassare e consegnare il tuo ordine</td><td data-label="Dati">Nome, email, telefono, indirizzo di fatturazione e di consegna, pezzi ordinati, esito del pagamento (i dati della carta sono trattati solo dal fornitore del pagamento)</td><td data-label="Base giuridica">Contratto (art. 6.1.b GDPR)</td></tr><tr><td data-label="Finalità">Fatture, contabilità e adempimenti fiscali</td><td data-label="Dati">Dati dell'ordine e di fatturazione</td><td data-label="Base giuridica">Obbligo di legge (art. 6.1.c)</td></tr><tr><td data-label="Finalità">Rispondere ai tuoi messaggi e richieste: modulo di contatto, email, WhatsApp, appuntamenti e "trova un pezzo simile"</td><td data-label="Dati">Nome, email, telefono, il tuo messaggio, data e ora che scegli</td><td data-label="Base giuridica">Misure precontrattuali richieste da te, o nostro legittimo interesse a risponderti (art. 6.1.b e f)</td></tr><tr><td data-label="Finalità">Recesso, resi e garanzia legale</td><td data-label="Dati">Dati dell'ordine, indirizzo, ciò che ci dici sul pezzo</td><td data-label="Base giuridica">Contratto e obbligo di legge (art. 6.1.b e c)</td></tr><tr><td data-label="Finalità">The Gold Circle e novità via email, solo se spunti la casella</td><td data-label="Dati">Email, nome, lingua</td><td data-label="Base giuridica">Il tuo consenso (art. 6.1.a), che puoi revocare in qualsiasi momento</td></tr><tr><td data-label="Finalità">Il tuo account cliente, se lo crei</td><td data-label="Dati">Nome, email, indirizzi, storico ordini</td><td data-label="Base giuridica">Contratto (art. 6.1.b)</td></tr><tr><td data-label="Finalità">Link di personal shopper (un link con il codice di una stylist)</td><td data-label="Dati">Il codice nel link, conservato nel tuo browser per 30 giorni e aggiunto all'ordine</td><td data-label="Base giuridica">Nostro legittimo interesse a sapere chi ti ha seguito (art. 6.1.f)</td></tr><tr><td data-label="Finalità">Sicurezza del sito e dei pagamenti, prevenzione delle frodi</td><td data-label="Dati">Indirizzo IP, dati del dispositivo e del browser, dati dell'ordine</td><td data-label="Base giuridica">Nostro legittimo interesse e obblighi di legge (art. 6.1.c e f)</td></tr></tbody></table></div>
+<h3>2.1 Controlli automatici e prevenzione delle frodi</h3>
+<p>Shopify controlla automaticamente gli ordini alla ricerca di segnali di frode. Nessun ordine viene annullato sulla sola base di un controllo automatico: una persona lo verifica sempre, e puoi chiederci di spiegarti la decisione e di esprimere la tua opinione.</p>
+<h2>3. Come raccogliamo i tuoi dati</h2>
+<ul><li>Da te, quando ordini, compili un modulo, ci scrivi o ti iscrivi.</li><li>Automaticamente, durante la navigazione: dati tecnici e i cookie descritti nella nostra <a href="{{ u_cookie }}">Cookie policy</a>.</li><li>Da terzi: i fornitori di pagamento ci dicono se il pagamento è andato a buon fine; i corrieri ci comunicano lo stato della consegna.</li></ul>
+<h2>4. Con chi condividiamo i tuoi dati</h2>
+<p>Condividiamo i tuoi dati solo nella misura necessaria, con:</p>
+<ul><li>Shopify, la piattaforma che gestisce il nostro negozio e il checkout, che tratta i dati per nostro conto;</li><li>i fornitori di pagamento indicati al checkout, che gestiscono il tuo pagamento;</li><li>i corrieri, per consegne e resi;</li><li>il nostro servizio di email, per The Gold Circle e le risposte alle tue richieste, se li usi;</li><li>commercialisti e consulenti tenuti alla riservatezza, e autorità pubbliche quando la legge lo richiede.</li></ul>
+<p>Non vendiamo mai i tuoi dati personali.</p>
+<h3>4.1 WhatsApp</h3>
+<p>Se ci scrivi su WhatsApp, i tuoi messaggi sono trattati anche da WhatsApp (Meta) secondo i suoi termini e la sua informativa. Usiamo la chat solo per risponderti. Ti chiediamo di non inviare lì informazioni sensibili.</p>
+<h2>5. Trasferimenti internazionali</h2>
+<p>Alcuni nostri fornitori, come Shopify, possono trattare dati fuori dallo Spazio economico europeo, ad esempio in Canada o negli Stati Uniti. Questi trasferimenti si basano su una decisione di adeguatezza della Commissione europea (come quelle per il Canada e per l'EU-US Data Privacy Framework) o sulle Clausole contrattuali tipo approvate dalla Commissione.</p>
+<h2>6. Per quanto tempo conserviamo i dati</h2>
+<div class="vn-pol-table"><table><thead><tr><th scope="col">Dati</th><th scope="col">Per quanto tempo</th></tr></thead><tbody><tr><td data-label="Dati">Ordini, fatture e scritture contabili</td><td data-label="Per quanto tempo">10 anni, come previsto dall'articolo 2220 del Codice civile</td></tr><tr><td data-label="Dati">Messaggi, richieste di appuntamento e di reso</td><td data-label="Per quanto tempo">Il tempo necessario a gestirle e a eventuali seguiti</td></tr><tr><td data-label="Dati">The Gold Circle e novità via email</td><td data-label="Per quanto tempo">Finché non ti disiscrivi o revochi il consenso</td></tr><tr><td data-label="Dati">Account cliente</td><td data-label="Per quanto tempo">Finché non lo chiudi, salvo i dati che dobbiamo conservare per legge</td></tr><tr><td data-label="Dati">Dati per sicurezza e prevenzione delle frodi</td><td data-label="Per quanto tempo">Per il tempo stabilito dai nostri fornitori per queste finalità</td></tr></tbody></table></div>
+<h2>7. Come proteggiamo i tuoi dati</h2>
+<p>Il sito e il checkout usano connessioni cifrate (HTTPS) e i pagamenti avvengono sul checkout di Shopify, certificato secondo lo standard PCI DSS. Solo le persone che ne hanno bisogno per il loro lavoro possono vedere i tuoi dati. Se una violazione mettesse a rischio i tuoi dati, lo comunicheremmo al Garante e, quando previsto, a te.</p>
+<h2>8. I tuoi diritti</h2>
+<p>Puoi chiederci in qualsiasi momento di accedere ai tuoi dati, rettificarli, cancellarli, limitarne il trattamento od opporti, o riceverli in un formato portabile, e puoi revocare ogni consenso dato (articoli da 15 a 22 GDPR). Scrivi a <a href="mailto:{{ email }}">{{ email }}</a>: rispondiamo entro un mese. Puoi anche proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>) o all'autorità del paese in cui vivi.</p>
+<h2>9. Cookie e tecnologie simili</h2>
+<p>Questo sito usa solo i cookie tecnici e la memoria del browser necessari al suo funzionamento. La nostra <a href="{{ u_cookie }}">Cookie policy</a> li elenca; "Impostazioni cookie" nel footer mostra di nuovo l'avviso.</p>
+<h2>10. Minori</h2>
+<p>Questo sito non è destinato ai minori di 14 anni. Se ritieni che un minore di 14 anni ci abbia fornito dati personali, scrivici e li cancelleremo.</p>
+<h2>11. Visitatori fuori dall'UE e dal SEE</h2>
+<h3>11.1 Regno Unito</h3>
+<p>Hai i diritti previsti dallo UK GDPR, che corrispondono a quelli della sezione 8, e puoi proporre reclamo all'Information Commissioner's Office (ICO).</p>
+<h3>11.2 California</h3>
+<p>Non vendiamo né condividiamo informazioni personali per pubblicità mirata. Puoi chiederci di conoscere, correggere o cancellare le informazioni personali che conserviamo su di te, senza essere trattato diversamente per questo. Rispettiamo i segnali del browser come Global Privacy Control.</p>
+<h3>11.3 Brasile</h3>
+<p>In base alla LGPD hai diritto alla conferma, all'accesso, alla correzione, all'anonimizzazione, alla portabilità e alla cancellazione dei tuoi dati, e a sapere con chi li condividiamo.</p>
+<h3>11.4 Canada</h3>
+<p>In base al PIPEDA puoi chiedere di accedere alle informazioni personali che conserviamo su di te e di correggerle, e porre domande su come vengono trattate.</p>
+<h3>11.5 Altri paesi</h3>
+<p>Ovunque tu viva, rispettiamo i diritti che la tua legge locale ti riconosce. Scrivi a <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>12. Contattaci</h2>
+<p>{{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (P. IVA {{ vat }}){% endif %}</p>
+<p>Email: <a href="mailto:{{ email }}">{{ email }}</a>{% if phone != blank %}<br>Telefono e WhatsApp: {% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}{% endif %}{% if pec != blank %}<br>PEC: {{ pec }}{% endif %}</p>
+<h2>13. Modifiche a questa informativa</h2>
+<p>Possiamo aggiornare questa informativa; la nuova versione viene pubblicata su questa pagina con la sua data. Se una modifica ti riguarda da vicino, ad esempio un nuovo uso dei tuoi dati, te lo diremo via email o sul sito prima che si applichi.</p>
+{%- endif -%}

@@ -1,6 +1,6 @@
 {%- comment -%} Pages made in Shopify (Online Store → Pages). Each design is also a template to pick (page.our-story,
 page.lookbook, page.gold-circle, page.find-your-piece, page.press, page.contact, page.shipping-returns, …); with the default
-template, the page's handle picks the design. Any other page shows its own text in one size, without a visible title. {%- endcomment -%}
+template, the page's handle picks the design (legal pages also by title). Any other page shows its own text in one size, without a visible title. {%- endcomment -%}
 {%- case page.handle -%}
   {%- when 'our-story', 'about-us' -%}{% render 'vn-page-our-story' %}
   {%- when 'gold-circle', 'golden-circle', 'the-gold-circle', 'the-golden-circle', 'cerchio-doro', 'il-cerchio-doro', 'cerchio-d-oro', 'il-cerchio-d-oro', 'circolo-doro' -%}{% render 'vn-page-gold-circle' %}
@@ -8,17 +8,25 @@ template, the page's handle picks the design. Any other page shows its own text 
   {%- when 'find-your-piece', 'trova-il-tuo-pezzo', 'personal-styling', 'personal-shopping', 'virtual-appointment', 'book-an-appointment', 'appointment', 'styling' -%}{% render 'vn-page-find-your-piece' %}
   {%- when 'press', 'stampa', 'rassegna-stampa' -%}{% render 'vn-page-press' %}
   {%- when 'faq' -%}{% render 'vn-page-faq' %}
-  {%- when 'shipping-returns', 'withdrawal', 'withdrawal-from-contract', 'withdrawal-from-contract-returns', 'recesso', 'diritto-di-recesso', 'returns', 'resi' -%}{% render 'vn-page-shipping-returns' %}
+  {%- when 'shipping-returns' -%}{% render 'vn-page-shipping-returns' %}
   {%- when 'contact' -%}{% render 'vn-page-contact' %}
   {%- when 'saved' -%}{% render 'vn-page-saved' %}
   {%- when 'selection' -%}{% render 'vn-page-selection' %}
   {%- else -%}
+    {%- comment -%} Legal pages (15 Dec 2026): Terms of Sale, Returns and Refund Policy, Withdrawal from contract, Shipping Policy,
+    Privacy Policy, Cookie Policy and Legal Notice, found by handle or title (snippet vn-pol-kind). {%- endcomment -%}
+    {%- capture pol -%}{% render 'vn-pol-kind', h: page.handle, t: page.title %}{%- endcapture -%}
+    {%- assign pol = pol | strip -%}
+    {%- if pol != blank -%}
+      {% render 'vn-page-policy', k: pol %}
+    {%- else -%}
     <div class="bg-ivory text-ink">
       <div class="mx-auto max-w-[40rem] px-6 pb-28 pt-16 text-[0.9375rem] leading-[1.8] md:pt-24">
         <h1 class="mb-10 text-[0.6875rem] uppercase tracking-[0.14em]">{{ page.title }}</h1>
         <div class="vn-prose">{{ page.content }}</div>
       </div>
     </div>
+    {%- endif -%}
 {%- endcase -%}
 {% schema %}
 {

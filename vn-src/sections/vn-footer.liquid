@@ -8,17 +8,30 @@
 {%- comment -%} Page links follow the handle each page really has (snippet vn-handle). {%- endcomment -%}
 {%- capture about_h -%}{% render 'vn-handle', list: 'about-us,our-story,chi-siamo' %}{%- endcapture -%}
 {%- capture press_h -%}{% render 'vn-handle', list: 'press,stampa,rassegna-stampa' %}{%- endcapture -%}
-{%- capture returns_h -%}{% render 'vn-handle', list: 'shipping-returns,withdrawal-from-contract-returns,withdrawal-from-contract,withdrawal,recesso-dal-contratto-resi,recesso,diritto-di-recesso,returns,resi' %}{%- endcapture -%}
+{%- comment -%} Legal links go to the pages made in Shopify, found by handle (snippet vn-pol-url). {%- endcomment -%}
 {%- liquid
-  assign cookie_handles = 'cookie-policy|cookies|cookie' | split: '|'
+  capture u_terms
+    render 'vn-pol-url', k: 'terms'
+  endcapture
+  capture u_refund
+    render 'vn-pol-url', k: 'refund'
+  endcapture
+  capture u_withdrawal
+    render 'vn-pol-url', k: 'withdrawal'
+  endcapture
+  capture u_shipping
+    render 'vn-pol-url', k: 'shipping'
+  endcapture
+  capture u_privacy
+    render 'vn-pol-url', k: 'privacy'
+  endcapture
+  capture u_cookie
+    render 'vn-pol-url', k: 'cookie'
+  endcapture
+  capture u_legal
+    render 'vn-pol-url', k: 'legal'
+  endcapture
   assign col_ul = 'mt-5 space-y-3 normal-case tracking-normal text-[0.8125rem] text-stone [&_a:hover]:text-ink [&_button:hover]:text-ink [&_a]:transition-colors [&_button]:transition-colors'
-  assign cookie_url = root | append: 'policies/privacy-policy'
-  for x in cookie_handles
-    if pages[x].handle != blank
-      assign cookie_url = root | append: 'pages/' | append: x
-      break
-    endif
-  endfor
 -%}
 {%- comment -%} One footer on every page (the YSL-style one made for the homepage, Dec 2026). {%- endcomment -%}
 <footer class="border-t border-border bg-ivory text-ink" data-vn-footer>
@@ -42,14 +55,14 @@
     <div class="md:col-span-3">
       <p class="font-medium">⟦Area legale‖Legal⟧</p>
       <ul class="{{ col_ul }}">
-        <li><a href="{{ root }}policies/terms-of-service">⟦Condizioni di vendita‖Terms of Sale⟧</a></li>
-        <li><a href="{{ root }}policies/refund-policy">⟦Politica di reso e rimborso‖Returns and Refund Policy⟧</a></li>
-        <li><a href="{{ root }}pages/{{ returns_h }}">⟦Recesso dal contratto - Resi‖Withdrawal from contract - Returns⟧</a></li>
-        <li><a href="{{ root }}policies/shipping-policy">⟦Politica di spedizione‖Shipping Policy⟧</a></li>
-        <li><a href="{{ root }}policies/privacy-policy">⟦Informativa sulla privacy‖Privacy Policy⟧</a></li>
-        <li><a href="{{ cookie_url }}">⟦Cookie policy‖Cookie Policy⟧</a></li>
+        <li><a href="{{ u_terms }}">⟦Condizioni di vendita‖Terms of Sale⟧</a></li>
+        <li><a href="{{ u_refund }}">⟦Politica di reso e rimborso‖Returns and Refund Policy⟧</a></li>
+        <li><a href="{{ u_withdrawal }}">⟦Recesso dal contratto - Resi‖Withdrawal from contract - Returns⟧</a></li>
+        <li><a href="{{ u_shipping }}">⟦Politica di spedizione‖Shipping Policy⟧</a></li>
+        <li><a href="{{ u_privacy }}">⟦Informativa sulla privacy‖Privacy Policy⟧</a></li>
+        <li><a href="{{ u_cookie }}">⟦Cookie policy‖Cookie Policy⟧</a></li>
         <li><button type="button" class="text-left" data-vn-cookie-settings>⟦Impostazioni cookie‖Cookie Settings⟧</button></li>
-        <li><a href="{{ root }}policies/legal-notice">⟦Note legali‖Legal Notice⟧</a></li>
+        <li><a href="{{ u_legal }}">⟦Note legali‖Legal Notice⟧</a></li>
       </ul>
     </div>
     <div class="md:col-span-2">

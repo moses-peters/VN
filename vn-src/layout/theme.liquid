@@ -55,12 +55,37 @@
       <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory">Skip to content</a>
       {% sections 'header-group' %}
       <main id="main" class="flex-1">
-        {{ content_for_layout }}
+        {%- comment -%} Shopify's own policy pages (/policies/…) show the theme's legal pages in the same design (15 Dec 2026). {%- endcomment -%}
+        {%- liquid
+          assign pk = ''
+          if request.page_type == 'policy'
+            assign pseg = request.path | split: '/' | last
+            case pseg
+              when 'terms-of-service'
+                assign pk = 'terms'
+              when 'refund-policy'
+                assign pk = 'refund'
+              when 'shipping-policy'
+                assign pk = 'shipping'
+              when 'privacy-policy'
+                assign pk = 'privacy'
+              when 'legal-notice'
+                assign pk = 'legal'
+            endcase
+          endif
+        -%}
+        {%- if pk != blank -%}
+          {% render 'vn-page-policy', k: pk %}
+        {%- else -%}
+          {{ content_for_layout }}
+        {%- endif -%}
       </main>
       {% sections 'footer-group' %}
     </div>
     {%- render 'vn-overlays' -%}
     {%- render 'vn-live' -%}
+    {%- capture u_privacy -%}{% render 'vn-pol-url', k: 'privacy' %}{%- endcapture -%}
+    {%- capture u_shipping -%}{% render 'vn-pol-url', k: 'shipping' %}{%- endcapture -%}
     <script>
       window.VN = {
         lang: {{ lang | json }},
@@ -72,7 +97,7 @@
         email: {{ settings.vn_email | json }},
         whatsapp: {{ settings.vn_whatsapp | json }},
         instagram: {{ settings.vn_instagram | json }},
-        privacy: {{ settings.vn_privacy | json }},
+        privacy: {{ u_privacy | strip | json }},
         internationalShipping: {{ settings.vn_international_shipping | json }},
         klaviyo: {
           key: {{ settings.klaviyo_key | strip | json }},
@@ -91,7 +116,7 @@
           gold: {{ root | append: 'pages/gold-circle' | json }},
           saved: {{ root | append: 'pages/saved' | json }},
           contact: {{ root | append: 'pages/contact' | json }},
-          shipping: {{ root | append: 'pages/shipping-returns' | json }},
+          shipping: {{ u_shipping | strip | json }},
           faq: {{ root | append: 'pages/faq' | json }},
           cart: {{ root | append: 'cart' | json }}
         }

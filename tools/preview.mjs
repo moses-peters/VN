@@ -109,7 +109,10 @@ async function page(url) {
     const s = p.split('/')[2], tpl = u.searchParams.get('tpl');
     template = { name: 'page', suffix: tpl || null }; file = tpl ? `page.${tpl}.json` : 'page.json';
     const text = u.searchParams.get('content') === '0' ? '' : '<h2>A heading the client wrote</h2><p>Text written in Shopify, with <strong>bold</strong> and a <a href="#">link</a>.</p><ul><li>One</li><li>Two</li></ul>';
-    scope.page = { handle: s, title: s, content: text };
+    scope.page = { handle: s, title: u.searchParams.get('title') || s, content: text };
+  } else if (p.startsWith('/policies/')) {
+    // Shopify's own policy pages (/policies/refund-policy …): the layout swaps in the theme's legal page.
+    template = { name: 'policy', suffix: null }; file = null;
   }
   else if (p === '/cart') { template = { name: 'cart', suffix: null }; file = 'cart.json'; }
   else if (p !== '/') { template = { name: '404', suffix: null }; file = '404.json'; }
@@ -117,15 +120,19 @@ async function page(url) {
   const st = { ...settings };
   for (const id of themeImageIds()) st[id] = fake;
   const base = {
-    ...scope, template, settings: st, __fake: fake, request: { locale: { iso_code: LANG }, design_mode: false },
+    ...scope, template, settings: st, __fake: fake, request: { locale: { iso_code: LANG }, design_mode: false, page_type: template.name, path: u.pathname },
+    // ?have=terms-of-sale,cookie-policy: page handles that exist in Online Store → Pages (none by default).
+    pages: Object.fromEntries((u.searchParams.get('have') || '').split(',').filter(Boolean).map((h) => [h, { handle: h, title: h }])),
     routes: { root_url: root, all_products_collection_url: `${root === '/' ? '' : root}/collections/all`, cart_url: `${root === '/' ? '' : root}/cart`, search_url: `${root === '/' ? '' : root}/search`, account_url: '/account', account_login_url: '/account/login' },
     shop: { url: 'http://localhost:' + PORT, enabled_payment_types: ['visa', 'master', 'american_express', 'paypal', 'apple_pay', 'google_pay'], customer_accounts_enabled: true },
     cart: { item_count: 0 }, collections: { all: { products } },
     page_title: 'Villa Niccolai', canonical_url: url, current_page: 1, content_for_header: '',
   };
-  const tj = JSON.parse(fs.readFileSync(path.join(THEME, 'templates', file), 'utf8'));
   let content = '';
-  for (const id of tj.order) content += await renderSection(tj.sections[id].type, tj.sections[id].settings, base);
+  if (file) {
+    const tj = JSON.parse(fs.readFileSync(path.join(THEME, 'templates', file), 'utf8'));
+    for (const id of tj.order) content += await renderSection(tj.sections[id].type, tj.sections[id].settings, base);
+  } else content = '<div class="shopify-policy__container"><div class="shopify-policy__title"><h1>Policy</h1></div><div class="shopify-policy__body">Text from Settings → Policies.</div></div>';
   const layout = fs.readFileSync(path.join(THEME, 'layout/theme.liquid'), 'utf8');
   return engine.parseAndRender(layout, { ...base, content_for_layout: content }, { globals: base });
 }

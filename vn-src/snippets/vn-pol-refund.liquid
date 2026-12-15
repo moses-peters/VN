@@ -1,0 +1,76 @@
+{%- comment -%} Returns and Refund Policy (Moses, 15 Dec 2026: Villa Niccolai text, sections and layout of his reference). {%- endcomment -%}
+{%- liquid
+  capture lname
+    render 'vn-legal', f: 'name'
+  endcapture
+  capture laddr
+    render 'vn-legal', f: 'address'
+  endcapture
+  assign vat = settings.vn_vat | strip
+  assign pec = settings.vn_pec | strip
+  assign email = settings.vn_email | default: shop.email
+  assign phone = settings.vn_phone | strip
+  capture u_terms
+    render 'vn-pol-url', k: 'terms'
+  endcapture
+  capture u_withdrawal
+    render 'vn-pol-url', k: 'withdrawal'
+  endcapture
+-%}
+{%- if en -%}
+<p>Each Villa Niccolai piece is made by hand and is often the only one of its kind. If it is not right for you, you can send it back within 14 days of delivery, as European and Italian consumer law provides. This policy explains how.</p>
+<h2>Our approach</h2>
+<p>Because most pieces are unique, we cannot exchange a piece for the same model in another fabric or colour: return it as described below and, if you wish, order another piece. Pieces made to your own request, if ever agreed, are final (section 2).</p>
+<h2>1. Returning a piece: your 14 days</h2>
+<p>You have 14 days from the day you, or someone you name who is not the carrier, receive the piece to tell us that you want to return it, without giving any reason.</p>
+<h3>1.1 How to start a return</h3>
+<p>Fill in our <a href="{{ u_withdrawal }}">withdrawal form</a>, or write to <a href="mailto:{{ email }}">{{ email }}</a> with your order number and the piece you are returning. We reply by email with the return address and instructions.</p>
+<h3>1.2 Sending the piece back</h3>
+<p>Send the piece within 14 days of telling us. You choose the courier and the return shipping is at your expense. Use a tracked service and keep the receipt: it is your proof of dispatch. Wrap the piece in its dust bag and, if you can, in its original packaging, so that it travels well.</p>
+<h3>1.3 Condition of the piece</h3>
+<p>The piece must come back unused, with its labels and dust bag. You may look at it and try it as you would in a shop. If it shows signs of use or damage, we may reduce the refund by the loss in value.</p>
+<h3>1.4 Your refund</h3>
+<p>We refund within 14 days of receiving your withdrawal, to the payment method you used, at no cost to you. We may wait until we have the piece back or proof that you have sent it, whichever comes first. The refund includes the price and the standard delivery cost; if you chose a faster, more expensive delivery, the difference is not refunded.</p>
+<h2>2. Pieces made to your request</h2>
+<p>If we make or adapt a piece to your own specifications, agreed in writing before the order, it cannot be returned under the right of withdrawal (Article 59 of the Consumer Code). The legal guarantee in section 3 still applies.</p>
+<h2>3. Defects and the legal guarantee of conformity</h2>
+<p>Every piece is covered for two years from delivery by the legal guarantee of conformity (Articles 128 and following of the Consumer Code). If a piece is defective, write to <a href="mailto:{{ email }}">{{ email }}</a> with your order number and a few photos as soon as you notice it. We repair or replace it free of charge and pay the shipping both ways; if neither is possible, you can choose a price reduction or a full refund.</p>
+<p>Normal wear, damage from accidents or misuse, and the natural variations of handmade work and antique fabrics are not defects.</p>
+<h2>4. Damaged, missing or lost parcels</h2>
+<p>We bear the risk of the parcel until you, or someone you name, receive it (Article 63 of the Consumer Code). When the parcel arrives, please check it: if the box is open or damaged, accept it with a written reservation on the courier's receipt, or refuse it, and write to us the same day with photos. If a parcel is late or lost, write to us: we deal with the courier and, since the piece is often unique, refund you in full if it cannot be found.</p>
+<h2>5. Cancelling an order before dispatch</h2>
+<p>To cancel an order, write to <a href="mailto:{{ email }}">{{ email }}</a> as soon as possible. If the piece has not left the atelier, we cancel the order and refund you in full. Once it has been shipped, follow section 1. We may also cancel an order for the reasons set out in section 3.1 of our <a href="{{ u_terms }}">Terms of Sale</a>, always with a full refund.</p>
+<h2>6. Your return options at a glance</h2>
+<div class="vn-pol-table"><table><thead><tr><th scope="col">Situation</th><th scope="col">When</th><th scope="col">Return shipping</th><th scope="col">What you get</th></tr></thead><tbody><tr><td data-label="Situation">You changed your mind</td><td data-label="When">Tell us within 14 days of delivery, then send the piece within 14 days</td><td data-label="Return shipping">At your expense</td><td data-label="What you get">Price and standard delivery refunded within 14 days</td></tr><tr><td data-label="Situation">The piece is defective</td><td data-label="When">Within two years of delivery</td><td data-label="Return shipping">At our expense</td><td data-label="What you get">Repair or replacement; otherwise price reduction or full refund</td></tr><tr><td data-label="Situation">The parcel arrives damaged</td><td data-label="When">Write to us the day it arrives</td><td data-label="Return shipping">At our expense</td><td data-label="What you get">Repair if possible, otherwise full refund</td></tr><tr><td data-label="Situation">The parcel is lost</td><td data-label="When">As soon as you notice</td><td data-label="Return shipping">None</td><td data-label="What you get">Full refund</td></tr><tr><td data-label="Situation">You cancel before dispatch</td><td data-label="When">Until the piece is shipped</td><td data-label="Return shipping">None</td><td data-label="What you get">Full refund</td></tr><tr><td data-label="Situation">Piece made to your request</td><td data-label="When">Not returnable by withdrawal</td><td data-label="Return shipping">At our expense, if defective</td><td data-label="What you get">Legal guarantee applies</td></tr></tbody></table></div>
+<h2>7. Contact us</h2>
+<p>{{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (VAT {{ vat }}){% endif %}</p>
+<p>Email: <a href="mailto:{{ email }}">{{ email }}</a>{% if phone != blank %}<br>Phone and WhatsApp: {% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}{% endif %}{% if pec != blank %}<br>PEC: {{ pec }}{% endif %}</p>
+{%- else -%}
+<p>Ogni pezzo Villa Niccolai è fatto a mano e spesso è l'unico della sua specie. Se non fa per te, puoi restituirlo entro 14 giorni dalla consegna, come previsto dalla normativa europea e italiana a tutela dei consumatori. Questa politica spiega come.</p>
+<h2>Il nostro approccio</h2>
+<p>Poiché la maggior parte dei pezzi è unica, non possiamo cambiare un pezzo con lo stesso modello in un altro tessuto o colore: restituiscilo come descritto qui sotto e, se vuoi, ordina un altro pezzo. I pezzi realizzati su tua richiesta, se concordati, non sono restituibili per recesso (sezione 2).</p>
+<h2>1. Restituire un pezzo: i tuoi 14 giorni</h2>
+<p>Hai 14 giorni dal giorno in cui tu, o una persona da te indicata diversa dal vettore, ricevi il pezzo per comunicarci che vuoi restituirlo, senza dover dare alcuna motivazione.</p>
+<h3>1.1 Come avviare un reso</h3>
+<p>Compila il nostro <a href="{{ u_withdrawal }}">modulo di recesso</a>, oppure scrivi a <a href="mailto:{{ email }}">{{ email }}</a> indicando il numero d'ordine e il pezzo che restituisci. Ti rispondiamo via email con l'indirizzo di reso e le istruzioni.</p>
+<h3>1.2 Rispedire il pezzo</h3>
+<p>Spedisci il pezzo entro 14 giorni dalla tua comunicazione. Scegli tu il corriere e le spese di restituzione sono a tuo carico. Usa un servizio tracciato e conserva la ricevuta: è la prova della spedizione. Avvolgi il pezzo nella sua sacca e, se puoi, nella confezione originale, perché viaggi bene.</p>
+<h3>1.3 Condizioni del pezzo</h3>
+<p>Il pezzo deve tornare non usato, con le sue etichette e la sua sacca. Puoi guardarlo e provarlo come faresti in negozio. Se presenta segni d'uso o danni, possiamo ridurre il rimborso in misura della perdita di valore.</p>
+<h3>1.4 Il tuo rimborso</h3>
+<p>Rimborsiamo entro 14 giorni dal ricevimento del recesso, con lo stesso metodo di pagamento, senza alcun costo per te. Possiamo attendere di aver ricevuto il pezzo o la prova della spedizione, se precedente. Il rimborso comprende il prezzo e il costo della consegna standard; se hai scelto una consegna più rapida e costosa, la differenza non viene rimborsata.</p>
+<h2>2. Pezzi realizzati su tua richiesta</h2>
+<p>Se realizziamo o adattiamo un pezzo secondo tue specifiche, concordate per iscritto prima dell'ordine, non può essere restituito per recesso (articolo 59 del Codice del Consumo). Resta valida la garanzia legale della sezione 3.</p>
+<h2>3. Difetti e garanzia legale di conformità</h2>
+<p>Ogni pezzo è coperto per due anni dalla consegna dalla garanzia legale di conformità (articoli 128 e seguenti del Codice del Consumo). Se un pezzo è difettoso, scrivi a <a href="mailto:{{ email }}">{{ email }}</a> con il numero d'ordine e qualche foto appena te ne accorgi. Lo ripariamo o sostituiamo gratuitamente e paghiamo la spedizione di andata e ritorno; se nessuna delle due soluzioni è possibile, puoi scegliere una riduzione del prezzo o il rimborso completo.</p>
+<p>L'usura normale, i danni da incidenti o uso improprio e le variazioni naturali del lavoro a mano e dei tessuti antichi non sono difetti.</p>
+<h2>4. Pacchi danneggiati, incompleti o smarriti</h2>
+<p>Il rischio del pacco resta a nostro carico finché tu, o una persona da te indicata, non lo ricevi (articolo 63 del Codice del Consumo). All'arrivo controlla il pacco: se la scatola è aperta o danneggiata, accettalo con riserva scritta sulla ricevuta del corriere, oppure rifiutalo, e scrivici il giorno stesso con delle foto. Se un pacco è in ritardo o smarrito, scrivici: ce ne occupiamo noi con il corriere e, poiché il pezzo è spesso unico, ti rimborsiamo per intero se non viene ritrovato.</p>
+<h2>5. Annullare un ordine prima della spedizione</h2>
+<p>Per annullare un ordine scrivi a <a href="mailto:{{ email }}">{{ email }}</a> il prima possibile. Se il pezzo non ha ancora lasciato l'atelier, annulliamo l'ordine e ti rimborsiamo per intero. Se è già stato spedito, segui la sezione 1. Possiamo annullare un ordine anche per i motivi indicati alla sezione 3.1 delle nostre <a href="{{ u_terms }}">Condizioni di vendita</a>, sempre con rimborso completo.</p>
+<h2>6. Le tue opzioni di reso in sintesi</h2>
+<div class="vn-pol-table"><table><thead><tr><th scope="col">Situazione</th><th scope="col">Quando</th><th scope="col">Spese di restituzione</th><th scope="col">Cosa ottieni</th></tr></thead><tbody><tr><td data-label="Situazione">Hai cambiato idea</td><td data-label="Quando">Comunicacelo entro 14 giorni dalla consegna, poi spedisci il pezzo entro 14 giorni</td><td data-label="Spese di restituzione">A tuo carico</td><td data-label="Cosa ottieni">Rimborso del prezzo e della consegna standard entro 14 giorni</td></tr><tr><td data-label="Situazione">Il pezzo è difettoso</td><td data-label="Quando">Entro due anni dalla consegna</td><td data-label="Spese di restituzione">A nostro carico</td><td data-label="Cosa ottieni">Riparazione o sostituzione; altrimenti riduzione del prezzo o rimborso completo</td></tr><tr><td data-label="Situazione">Il pacco arriva danneggiato</td><td data-label="Quando">Scrivici il giorno della consegna</td><td data-label="Spese di restituzione">A nostro carico</td><td data-label="Cosa ottieni">Riparazione se possibile, altrimenti rimborso completo</td></tr><tr><td data-label="Situazione">Il pacco è smarrito</td><td data-label="Quando">Appena te ne accorgi</td><td data-label="Spese di restituzione">Nessuna</td><td data-label="Cosa ottieni">Rimborso completo</td></tr><tr><td data-label="Situazione">Annulli prima della spedizione</td><td data-label="Quando">Finché il pezzo non è spedito</td><td data-label="Spese di restituzione">Nessuna</td><td data-label="Cosa ottieni">Rimborso completo</td></tr><tr><td data-label="Situazione">Pezzo realizzato su tua richiesta</td><td data-label="Quando">Non restituibile per recesso</td><td data-label="Spese di restituzione">A nostro carico, se difettoso</td><td data-label="Cosa ottieni">Si applica la garanzia legale</td></tr></tbody></table></div>
+<h2>7. Contattaci</h2>
+<p>{{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (P. IVA {{ vat }}){% endif %}</p>
+<p>Email: <a href="mailto:{{ email }}">{{ email }}</a>{% if phone != blank %}<br>Telefono e WhatsApp: {% if phone != blank %}<a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>{% endif %}{% endif %}{% if pec != blank %}<br>PEC: {{ pec }}{% endif %}</p>
+{%- endif -%}

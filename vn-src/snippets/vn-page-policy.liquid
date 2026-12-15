@@ -1,0 +1,62 @@
+{%- comment -%} One legal page (Moses, 15 Dec 2026: "font as villa niccolai, style, content and showcase as" his reference shop):
+title, date, numbered sections, tables and forms in the brand fonts, with Villa Niccolai's own text in English and Italian.
+Used by pages made in Shopify (by handle or title, or the page.<policy> templates) and by Shopify's /policies/ pages.
+render 'vn-page-policy', k: 'terms' (terms, refund, withdrawal, shipping, privacy, cookie, legal) {%- endcomment -%}
+{%- liquid
+  assign tail = ''
+  if k == 'refund'
+    capture u_w
+      render 'vn-pol-url', k: 'withdrawal'
+    endcapture
+    if u_w contains '#withdrawal-form'
+      assign tail = 'withdrawal'
+    endif
+  elsif k == 'privacy'
+    capture u_c
+      render 'vn-pol-url', k: 'cookie'
+    endcapture
+    if u_c contains '#cookies'
+      assign tail = 'cookie'
+    endif
+  endif
+-%}
+<div class="bg-ivory text-ink">
+  <article class="vn-pol mx-auto max-w-[46rem] px-6 pb-24 pt-14 md:pb-32 md:pt-24" data-vn-policy="{{ k }}">
+    <header class="vn-pol-head">
+      <h1 class="font-display">
+        {%- case k -%}
+          {%- when 'terms' -%}⟦Condizioni di vendita‖Terms of Sale⟧
+          {%- when 'refund' -%}⟦Politica di reso e rimborso‖Returns and Refund Policy⟧
+          {%- when 'withdrawal' -%}⟦Recesso dal contratto‖Withdrawal from Contract⟧
+          {%- when 'shipping' -%}⟦Politica di spedizione‖Shipping Policy⟧
+          {%- when 'privacy' -%}⟦Informativa sulla privacy‖Privacy Policy⟧
+          {%- when 'cookie' -%}⟦Cookie policy‖Cookie Policy⟧
+          {%- when 'legal' -%}⟦Note legali‖Legal Notice⟧
+        {%- endcase -%}
+      </h1>
+      <p>⟦Ultimo aggiornamento: 15 dicembre 2026‖Last updated: 15 December 2026⟧</p>
+    </header>
+    <div class="vn-pol-body">
+      {%- case k -%}
+        {%- when 'terms' -%}{% render 'vn-pol-terms' %}
+        {%- when 'refund' -%}{% render 'vn-pol-refund' %}
+        {%- when 'withdrawal' -%}{% render 'vn-pol-withdrawal' %}
+        {%- when 'shipping' -%}{% render 'vn-pol-shipping' %}
+        {%- when 'privacy' -%}{% render 'vn-pol-privacy' %}
+        {%- when 'cookie' -%}{% render 'vn-pol-cookie' %}
+        {%- when 'legal' -%}{% render 'vn-pol-legal' %}
+      {%- endcase -%}
+    </div>
+    {%- if tail == 'withdrawal' -%}
+      <section id="withdrawal-form" class="vn-pol-part">
+        <h2 class="font-display">⟦Recesso dal contratto‖Withdrawal from Contract⟧</h2>
+        <div class="vn-pol-body">{% render 'vn-pol-withdrawal' %}</div>
+      </section>
+    {%- elsif tail == 'cookie' -%}
+      <section id="cookies" class="vn-pol-part">
+        <h2 class="font-display">⟦Cookie policy‖Cookie Policy⟧</h2>
+        <div class="vn-pol-body">{% render 'vn-pol-cookie' %}</div>
+      </section>
+    {%- endif -%}
+  </article>
+</div>

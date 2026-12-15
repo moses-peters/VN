@@ -37,13 +37,8 @@
       {
         "type": "text",
         "id": "vn_privacy",
-        "label": "Privacy policy link",
+        "label": "Privacy policy link (used only when there is no Privacy page)",
         "default": "https://villaniccolaibrand.com/policies/privacy-policy"
-      },
-      {
-        "type": "text",
-        "id": "vn_vat",
-        "label": "Partita IVA (shown in the footer when set)"
       },
       {
         "type": "checkbox",
@@ -55,6 +50,53 @@
         "type": "image_picker",
         "id": "favicon",
         "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Legal details",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shown on the legal pages (Terms of Sale, Returns and Refund Policy, Withdrawal from contract, Shipping, Privacy, Cookie Policy, Legal Notice). A row with no value is left out. The pages' text is the theme's own, in English and Italian."
+      },
+      {
+        "type": "text",
+        "id": "vn_legal_name",
+        "label": "Company name",
+        "info": "As registered, e.g. with its legal form. Empty: the company in Settings → Store details, else Villa Niccolai."
+      },
+      {
+        "type": "textarea",
+        "id": "vn_legal_address",
+        "label": "Registered office",
+        "info": "Street, postcode, city, country. Empty: the address in Settings → Store details."
+      },
+      {
+        "type": "text",
+        "id": "vn_vat",
+        "label": "VAT number (Partita IVA)",
+        "info": "Shown in the footer and on the legal pages."
+      },
+      {
+        "type": "text",
+        "id": "vn_tax_code",
+        "label": "Tax code (Codice fiscale)"
+      },
+      {
+        "type": "text",
+        "id": "vn_rea",
+        "label": "REA number"
+      },
+      {
+        "type": "text",
+        "id": "vn_sdi",
+        "label": "SDI code"
+      },
+      {
+        "type": "text",
+        "id": "vn_pec",
+        "label": "PEC (certified email)"
       }
     ]
   },

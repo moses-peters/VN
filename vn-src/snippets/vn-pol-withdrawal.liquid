@@ -1,0 +1,82 @@
+{%- comment -%} Withdrawal from contract - Returns: online withdrawal form (Shopify contact form, arrives in the store inbox) and the legal model form (Moses, 15 Dec 2026). {%- endcomment -%}
+{%- liquid
+  capture lname
+    render 'vn-legal', f: 'name'
+  endcapture
+  capture laddr
+    render 'vn-legal', f: 'address'
+  endcapture
+  assign vat = settings.vn_vat | strip
+  assign email = settings.vn_email | default: shop.email
+  capture u_refund
+    render 'vn-pol-url', k: 'refund'
+  endcapture
+  capture u_privacy
+    render 'vn-pol-url', k: 'privacy'
+  endcapture
+-%}
+{%- if en -%}
+<p>Within 14 days of receiving your piece you can withdraw from your purchase, without giving any reason. Fill in this form: we confirm receipt by email and send you the address and instructions for the return. Return shipping is at your expense; we refund the price and the standard delivery cost within 14 days. Every step is in our <a href="{{ u_refund }}">Returns and Refund Policy</a>.</p>
+<h2>Withdrawal form</h2>
+{%- form 'contact', id: 'vn-withdrawal-form', class: 'vn-pol-form' -%}
+  {%- if form.posted_successfully? -%}
+    <p class="vn-pol-done" role="status">Thank you: we have received your withdrawal. We will confirm it by email and send you the return instructions.</p>
+  {%- else -%}
+    {%- if form.errors -%}<p class="text-destructive">{{ form.errors | default_errors }}</p>{%- endif -%}
+    <input type="hidden" name="contact[Request]" value="Withdrawal from contract">
+    <input type="hidden" name="contact[Language]" value="{{ request.locale.iso_code }}">
+    <label class="block"><span class="vn-pol-label">Full name *</span><input class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink" type="text" name="contact[Name]" autocomplete="name" required></label>
+    <label class="block"><span class="vn-pol-label">Email address used for the order *</span><input class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink" type="email" name="contact[email]" autocomplete="email" required></label>
+    <label class="block"><span class="vn-pol-label">Order number *</span><input class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink" type="text" name="contact[Order number]" required></label>
+    <label class="block"><span class="vn-pol-label">Your address *</span><textarea class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink resize-none" name="contact[Address]" rows="2" required></textarea></label>
+    <label class="block"><span class="vn-pol-label">Piece or pieces you are withdrawing from *</span><textarea class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink resize-none" name="contact[Pieces]" rows="2" required></textarea></label>
+    <div class="grid grid-cols-2 gap-x-6">
+      <label class="block"><span class="vn-pol-label">Date ordered</span><input class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink" type="date" name="contact[Date ordered]"></label>
+      <label class="block"><span class="vn-pol-label">Date received</span><input class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink" type="date" name="contact[Date received]"></label>
+    </div>
+    <label class="vn-pol-check"><input type="checkbox" name="contact[Declaration]" value="I hereby give notice that I withdraw from my contract of sale of the pieces listed above." class="mt-1 accent-ink" required><span>I hereby give notice that I withdraw from my contract of sale of the pieces listed above.</span></label>
+    <input type="hidden" name="contact[body]" value="I hereby give notice that I withdraw from my contract of sale of the pieces listed above.">
+    <button type="submit" class="btn-solid mt-2 w-full sm:w-auto sm:px-12">Send my withdrawal</button>
+    <p class="vn-pol-note">Fields marked * are required. We use these details only to handle your withdrawal, as described in our <a href="{{ u_privacy }}">Privacy Policy</a>.</p>
+  {%- endif -%}
+{%- endform -%}
+<h2>Prefer email?</h2>
+<p>Write to <a href="mailto:{{ email }}">{{ email }}</a> with the same details: your name, the email used for the order, the order number, your address and the pieces you are returning. Any clear statement that you wish to withdraw is enough.</p>
+<h2>Model withdrawal form</h2>
+<p>You may also use this model form, set out by law (Annex I, part B, of the Consumer Code). Complete it and send it back only if you wish to withdraw from the contract.</p>
+<p>To: {{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (VAT {{ vat }}){% endif %}, <a href="mailto:{{ email }}">{{ email }}</a></p>
+<ul><li>I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods (*)</li><li>Ordered on (*) / received on (*)</li><li>Name of consumer(s)</li><li>Address of consumer(s)</li><li>Signature of consumer(s) (only if this form is notified on paper)</li><li>Date</li></ul>
+<p class="vn-pol-note">(*) Delete as appropriate.</p>
+{%- else -%}
+<p>Entro 14 giorni dal ricevimento del pezzo puoi recedere dall'acquisto, senza dover dare alcuna motivazione. Compila questo modulo: ti confermiamo la ricezione via email e ti inviamo l'indirizzo e le istruzioni per il reso. Le spese di restituzione sono a tuo carico; rimborsiamo il prezzo e il costo della consegna standard entro 14 giorni. Ogni passaggio è descritto nella nostra <a href="{{ u_refund }}">Politica di reso e rimborso</a>.</p>
+<h2>Modulo di recesso</h2>
+{%- form 'contact', id: 'vn-withdrawal-form', class: 'vn-pol-form' -%}
+  {%- if form.posted_successfully? -%}
+    <p class="vn-pol-done" role="status">Grazie: abbiamo ricevuto il tuo recesso. Te lo confermiamo via email e ti inviamo le istruzioni per il reso.</p>
+  {%- else -%}
+    {%- if form.errors -%}<p class="text-destructive">{{ form.errors | default_errors }}</p>{%- endif -%}
+    <input type="hidden" name="contact[Request]" value="Withdrawal from contract">
+    <input type="hidden" name="contact[Language]" value="{{ request.locale.iso_code }}">
+    <label class="block"><span class="vn-pol-label">Nome e cognome *</span><input class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink" type="text" name="contact[Name]" autocomplete="name" required></label>
+    <label class="block"><span class="vn-pol-label">Email usata per l'ordine *</span><input class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink" type="email" name="contact[email]" autocomplete="email" required></label>
+    <label class="block"><span class="vn-pol-label">Numero d'ordine *</span><input class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink" type="text" name="contact[Order number]" required></label>
+    <label class="block"><span class="vn-pol-label">Il tuo indirizzo *</span><textarea class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink resize-none" name="contact[Address]" rows="2" required></textarea></label>
+    <label class="block"><span class="vn-pol-label">Pezzo o pezzi per cui eserciti il recesso *</span><textarea class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink resize-none" name="contact[Pieces]" rows="2" required></textarea></label>
+    <div class="grid grid-cols-2 gap-x-6">
+      <label class="block"><span class="vn-pol-label">Data dell'ordine</span><input class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink" type="date" name="contact[Date ordered]"></label>
+      <label class="block"><span class="vn-pol-label">Data di ricevimento</span><input class="w-full border-0 border-b border-ink/30 bg-transparent px-0 py-2 outline-none transition-colors placeholder:text-stone focus:border-ink" type="date" name="contact[Date received]"></label>
+    </div>
+    <label class="vn-pol-check"><input type="checkbox" name="contact[Declaration]" value="Con la presente notifico il recesso dal mio contratto di vendita dei pezzi sopra indicati." class="mt-1 accent-ink" required><span>Con la presente notifico il recesso dal mio contratto di vendita dei pezzi sopra indicati.</span></label>
+    <input type="hidden" name="contact[body]" value="Con la presente notifico il recesso dal mio contratto di vendita dei pezzi sopra indicati.">
+    <button type="submit" class="btn-solid mt-2 w-full sm:w-auto sm:px-12">Invia il recesso</button>
+    <p class="vn-pol-note">I campi con * sono obbligatori. Usiamo questi dati solo per gestire il tuo recesso, come descritto nell' <a href="{{ u_privacy }}">Informativa sulla privacy</a>.</p>
+  {%- endif -%}
+{%- endform -%}
+<h2>Preferisci l'email?</h2>
+<p>Scrivi a <a href="mailto:{{ email }}">{{ email }}</a> con gli stessi dati: nome, email usata per l'ordine, numero d'ordine, indirizzo e pezzi che restituisci. Basta una qualsiasi dichiarazione esplicita della tua volontà di recedere.</p>
+<h2>Modulo di recesso tipo</h2>
+<p>Puoi usare anche questo modulo tipo, previsto dalla legge (Allegato I, parte B, del Codice del Consumo). Compilalo e restituiscilo solo se desideri recedere dal contratto.</p>
+<p>Destinatario: {{ lname }}{% if laddr != blank %}, {{ laddr }}{% endif %}{% if vat != blank %} (P. IVA {{ vat }}){% endif %}, <a href="mailto:{{ email }}">{{ email }}</a></p>
+<ul><li>Con la presente io/noi (*) notifichiamo il recesso dal mio/nostro (*) contratto di vendita dei seguenti beni (*)</li><li>Ordinato il (*) / ricevuto il (*)</li><li>Nome del/dei consumatore/i</li><li>Indirizzo del/dei consumatore/i</li><li>Firma del/dei consumatore/i (solo se il presente modulo è notificato in versione cartacea)</li><li>Data</li></ul>
+<p class="vn-pol-note">(*) Cancellare la dicitura inutile.</p>
+{%- endif -%}

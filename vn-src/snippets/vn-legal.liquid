@@ -1,0 +1,30 @@
+{%- comment -%}no-prelude The seller's legal name or registered office on the legal pages (15 Dec 2026): Theme settings → Legal details,
+else the store details in Shopify (Settings → Store details). render 'vn-legal', f: 'name' (or f: 'address') {%- endcomment -%}
+{%- liquid
+  if f == 'name'
+    assign n = settings.vn_legal_name | strip
+    if n == blank
+      assign n = shop.address.company | strip | default: 'Villa Niccolai'
+    endif
+    echo n
+  else
+    assign a = settings.vn_legal_address | strip | newline_to_br | replace: '<br />', ', ' | strip_newlines | replace: ',,', ','
+    if a == blank and shop.address.address1 != blank
+      assign a = shop.address.address1
+      if shop.address.address2 != blank
+        assign a = a | append: ' ' | append: shop.address.address2
+      endif
+      assign zc = shop.address.zip | append: ' ' | append: shop.address.city | strip
+      if shop.address.province_code != blank
+        assign zc = zc | append: ' (' | append: shop.address.province_code | append: ')'
+      endif
+      if zc != blank
+        assign a = a | append: ', ' | append: zc
+      endif
+      if shop.address.country.name != blank
+        assign a = a | append: ', ' | append: shop.address.country.name
+      endif
+    endif
+    echo a
+  endif
+-%}

@@ -367,6 +367,46 @@ img.vn-in { animation: vn-img-in 0.6s ease backwards; }
 .vn-prose li + li { margin-top: 0.5rem; }
 .vn-prose table { width: 100%; border-collapse: collapse; }
 .vn-prose :is(td, th) { border-bottom: 1px solid var(--color-border); padding: 0.5rem 1rem 0.5rem 0; text-align: left; font-weight: inherit; vertical-align: top; }
+/* Legal pages (15 Dec 2026): brand fonts; title, date, numbered sections, tables and forms like Moses's reference. */
+.vn-pol-head { text-align: center; padding-bottom: 2.5rem; margin-bottom: 3rem; border-bottom: 1px solid var(--color-border); }
+.vn-pol-head h1 { font-size: 1.375rem; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; }
+.vn-pol-head p { margin-top: 1rem; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-stone); }
+@media (min-width: 768px) { .vn-pol-head { padding-bottom: 3rem; margin-bottom: 3.5rem; } .vn-pol-head h1 { font-size: 1.75rem; } }
+.vn-pol-body { font-size: 0.875rem; line-height: 1.85; text-align: justify; hyphens: auto; }
+.vn-pol-body > * + * { margin-top: 1rem; }
+.vn-pol-body > :first-child { margin-top: 0; }
+.vn-pol-body h2 { margin-top: 3rem; font-size: 0.75rem; font-weight: 500; line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; text-align: left; }
+.vn-pol-body h3 { margin-top: 2rem; font-weight: 500; text-align: left; }
+.vn-pol-body h2 + *, .vn-pol-body h3 + * { margin-top: 0.75rem; }
+.vn-pol-body a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.vn-pol-body a:hover { color: var(--color-stone); }
+.vn-pol-body ul { list-style: disc; padding-left: 1.25rem; }
+.vn-pol-body li + li { margin-top: 0.4rem; }
+.vn-pol-body strong { font-weight: 500; }
+.vn-pol-note { font-size: 0.75rem; line-height: 1.7; color: var(--color-stone); }
+.vn-pol-table { margin-top: 1.25rem; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.vn-pol-table table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; line-height: 1.6; text-align: left; hyphens: none; }
+.vn-pol-table table:has(th:nth-child(3)) { min-width: 34rem; }
+.vn-pol-table th { padding: 0 1rem 0.75rem 0; border-bottom: 1px solid var(--color-ink); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; vertical-align: bottom; }
+.vn-pol-table td { padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid var(--color-border); vertical-align: top; overflow-wrap: anywhere; }
+.vn-pol-table td:first-child { font-weight: 500; }
+.vn-pol-body a[href^="tel:"] { white-space: nowrap; }
+/* Phones: tables of three or more columns become one block per row, each value under its small label. */
+@media (max-width: 639.98px) {
+  .vn-pol-table table:has(th:nth-child(3)) { min-width: 0; border-top: 1px solid var(--color-ink); }
+  .vn-pol-table table:has(th:nth-child(3)) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .vn-pol-table table:has(th:nth-child(3)) :is(tbody, tr, td) { display: block; }
+  .vn-pol-table table:has(th:nth-child(3)) tr { padding: 0.9rem 0; border-bottom: 1px solid var(--color-border); }
+  .vn-pol-table table:has(th:nth-child(3)) td { padding: 0; border: 0; }
+  .vn-pol-table table:has(th:nth-child(3)) td + td::before { content: attr(data-label); display: block; margin-top: 0.6rem; font-size: 0.625rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-stone); }
+}
+.vn-pol-form { display: grid; gap: 1.5rem; margin-top: 1.25rem; padding: 1.75rem 1.5rem; border: 1px solid var(--color-border); text-align: left; }
+@media (min-width: 768px) { .vn-pol-form { padding: 2.5rem; } }
+.vn-pol-label { display: block; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-stone); }
+.vn-pol-check { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.8125rem; line-height: 1.6; }
+.vn-pol-done { padding: 1rem 0; font-size: 0.875rem; }
+.vn-pol-part { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--color-border); }
+.vn-pol-part > h2 { margin-bottom: 2.5rem; text-align: center; font-size: 1.125rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .shopify-policy__container { max-width: 40rem !important; margin: 0 auto; padding: 4rem 1.5rem 7rem; font-size: 0.9375rem; line-height: 1.8; }
 @media (min-width: 768px) { .shopify-policy__container { padding-top: 6rem; } }
 .shopify-policy__title { text-align: left; margin-bottom: 2.5rem; }

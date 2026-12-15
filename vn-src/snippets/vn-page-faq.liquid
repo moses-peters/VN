@@ -77,7 +77,7 @@
         <details class="group py-5">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">⟦Posso restituirla?‖Can I return it?⟧{% render 'vn-icon', name: 'chevron-down', class: 'h-4 w-4 shrink-0 transition group-open:rotate-180', stroke: 1.25 %}</summary>
           <p class="mt-3 text-stone">⟦Sì: hai 14 giorni dalla consegna per recedere. Le spese di reso sono a tuo carico e ti rimborsiamo il prezzo entro 14 giorni.‖Yes: you have 14 days from delivery to withdraw. Return shipping is at your cost, and we refund the price within 14 days.⟧</p>
-          <a href="{{ root }}pages/shipping-returns" class="mt-3 inline-block underline underline-offset-4">⟦Come fare un reso‖How to return⟧ →</a>
+          <a href="{% render 'vn-pol-url', k: 'withdrawal' %}" class="mt-3 inline-block underline underline-offset-4">⟦Come fare un reso‖How to return⟧ →</a>
         </details>
       </div>
     </section>

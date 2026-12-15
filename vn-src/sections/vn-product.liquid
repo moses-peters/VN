@@ -258,7 +258,7 @@
             {%- unless settings.vn_international_shipping -%}
               <p>⟦Fuori dall'Italia? ‖Outside Italy? ⟧<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">⟦Scrivici e organizziamo la spedizione.‖Write to us and we will arrange delivery.⟧</a></p>
             {%- endunless -%}
-            <p><a href="{{ root }}pages/shipping-returns" class="underline underline-offset-4">⟦Tutte le condizioni‖Full policy⟧</a></p>
+            <p><a href="{% render 'vn-pol-url', k: 'shipping' %}" class="underline underline-offset-4">⟦Tutte le condizioni‖Full policy⟧</a></p>
           </div>
           <div class="{{ part_cls }}" data-info-part="care" data-info-name="{{ w_care | escape }}" hidden>
             <p>{% render 'vn-cat', k: 'care' %}</p>
