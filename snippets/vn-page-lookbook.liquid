@@ -4,8 +4,8 @@ ALL (back to the grid), at the size of the header links. 15 Dec: the grid is an 
 file lookbook/reference-grid-15dec.jpg): 14 rows of three places, his 50 photos in his order, each at the height it has
 there. Photos are never cut: each keeps its own shape. Every place is a slot in Theme settings → Photos · Lookbook (lb_1 …
 lb_50, in grid order): a photo chosen there replaces the built-in one. Places n01 … n22 hold the photos Moses sent on 15
-Dec (Drive folder of additional lookbook photos); n08 (silver shell, slot 24) and n19 (woman floating in a garden, slot 46)
-are still to come and show only once their slot has a photo. One photo: snippet vn-lb-item. Script: vn.js, "the lookbook".
+Dec (Drive folder of additional lookbook photos, and the shell n08 and the woman floating above a desk n19 sent in chat).
+A photo listed in todo is still to come: it shows only once its slot has a photo, and its space beside a partner stays. One photo: snippet vn-lb-item. Script: vn.js, "the lookbook".
 
 Layout: rows split by ";", places by ",", photos in a place by "+", each photo "name:height" (height on computers in vw,
 measured on his picture); after a place's photos, "~gap" (vw between two photos) and "@shift" (vw sideways, from the
@@ -17,7 +17,7 @@ middle of its column), both optional; "-" is an empty place (computers only). {%
   assign nav = 'text-[0.6875rem] font-medium uppercase tracking-[0.1em]'
   assign btn = 'uppercase tracking-[0.1em] transition-opacity hover:opacity-60'
   assign first_src = 'vn-ao-26.jpg' | asset_url
-  assign todo = 'n08,n19'
+  assign todo = ''
 
   comment
     First pass: how many photos show (a photo still to be sent, listed in todo, shows only once its slot has one).
