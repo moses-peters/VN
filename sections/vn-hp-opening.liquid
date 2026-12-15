@@ -30,7 +30,7 @@ lower, clear of the logo (Moses, 14 Dec); phone, 16953, the same bag in portrait
     {%- elsif img != blank -%}
       <img src="{{ img | image_url: width: 1170 }}" srcset="{{ img | image_url: width: 750 }} 750w, {{ img | image_url: width: 1170 }} 1170w, {{ img | image_url: width: 1500 }} 1500w" sizes="100vw" width="{{ img.width }}" height="{{ img.height }}" alt="{{ alt | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover" style="--fp: {{ fp }};" fetchpriority="high" decoding="async">
     {%- else -%}
-      <img src="{{ m600 }}" srcset="{{ m600 }} 600w, {{ m864 }} 864w" sizes="100vw" width="600" height="750" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover md:object-top" fetchpriority="high" decoding="async">
+      <img src="{{ m600 }}" srcset="{{ m600 }} 600w, {{ m864 }} 864w" sizes="100vw" width="600" height="750" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover md:object-top" data-bag-m="0.17 0.23 0.92 0.73 0.8 1" fetchpriority="high" decoding="async">
     {%- endif -%}
   </picture>
   {%- if tone == 'dark' -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>{%- endif -%}
