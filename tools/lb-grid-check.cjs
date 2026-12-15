@@ -29,7 +29,7 @@ const BASE = 'http://localhost:4321';
     console.log(k, 'prev', p.url().split('/').pop());
     await p.click('[data-g-all]'); await p.waitForTimeout(600);
     console.log(k, 'show all', p.url().split('/').pop(), await p.evaluate(() => !document.querySelector('[data-g-grid]').hidden), 'scrollY', await p.evaluate(() => Math.round(scrollY)));
-    await p.click('[data-g-thumb="40"]'); await p.waitForTimeout(600);
+    await p.click('[data-g-thumb="20"]'); await p.waitForTimeout(600);
     await p.goBack(); await p.waitForTimeout(600);
     console.log(k, 'back button', p.url().split('/').pop(), 'grid', await p.evaluate(() => !document.querySelector('[data-g-grid]').hidden), 'scrollY', await p.evaluate(() => Math.round(scrollY)));
     await p.click('[data-g-thumb="1"]'); await p.waitForTimeout(500);
