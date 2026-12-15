@@ -130,7 +130,7 @@
       {
         "type": "url",
         "id": "os_link",
-        "label": "Screen 4 · Link of the two photos and the word Collection (the shop if empty)"
+        "label": "Screen 4 · Link of the two photos, Discover and Shop now (all pieces if empty)"
       },
       {
         "type": "image_picker",

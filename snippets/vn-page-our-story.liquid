@@ -13,8 +13,8 @@ smaller text, bags never cut. 11:24: the two full-screen photos zoom in on the b
 (vn-story-photo, data-bag). On a phone the two columns of screen 2 are two screens. The text is Moses's own about text.
 Photos: his 14 Dec uploads (27 Nov film shoot and Add Ons); each can be replaced in the theme editor (Theme settings →
 Photos · Our Story, by screen). 15 Dec (Moses): screen 1 is the white armchair in the garden, screen 4 the equestrian bag
-under the prints and the close-up of its print, both linked like the homepage pair (the word Collection; Theme settings →
-Photos · Our Story → link), screen 5 the rose-print bag. {%- endcomment -%}
+under the prints and the close-up of its print, full screen side by side like the homepage pair, with Discover and Shop now
+(all pieces; Theme settings → Photos · Our Story → link), screen 5 the rose-print bag. {%- endcomment -%}
 {%- liquid
   assign tx = 'text-justify text-[0.8125rem] leading-[1.75] hyphens-auto'
   assign alt_pink = 'vn.s.scede4cce91_html' | t
@@ -66,22 +66,33 @@ Photos · Our Story → link), screen 5 the rose-print bag. {%- endcomment -%}
     </div>
   </section>
 
-  {%- comment -%} 4 · Two small photos, the equestrian bag and its print up close; like the homepage pair, both photos and the
-  word Collection below them lead to the collection (or the link set in the theme editor) {%- endcomment -%}
-  <section data-hp-page data-tone="light" class="relative flex min-h-[100svh] items-center justify-center bg-ivory px-6 py-24 md:h-[100svh] md:min-h-[540px]">
-    <div class="flex items-center justify-center gap-4 md:gap-10">
-      <a href="{{ duo_url }}" class="block" tabindex="-1" aria-hidden="true">
-        <figure class="relative aspect-[2/3] w-[42vw] max-w-[17rem] overflow-hidden md:w-[min(19vw,45svh)] md:max-w-none">
-          {% render 'vn-story-photo', k: 'green', img: settings.os_4, alt: alt_green, sizes: '(min-width: 768px) 20vw, 42vw' %}
-        </figure>
-      </a>
-      <a href="{{ duo_url }}" class="block" tabindex="-1" aria-hidden="true">
-        <figure class="relative aspect-[2/3] w-[42vw] max-w-[17rem] overflow-hidden md:w-[min(19vw,45svh)] md:max-w-none">
-          {% render 'vn-story-photo', k: 'detail', img: settings.os_5, alt: alt_detail, sizes: '(min-width: 768px) 20vw, 42vw' %}
-        </figure>
-      </a>
-    </div>
-    <div class="absolute inset-x-0 bottom-0 flex justify-center pb-10 text-ink md:pb-12"><a href="{{ duo_url }}" class="{{ duo_cls }}">{{ 'vn.s.sa612882ad8_html' | t }}</a></div>
+  {%- comment -%} 4 · The equestrian bag and its print up close, full screen side by side like the homepage pair (one after the
+  other on a phone), with the words Discover and Shop now; photos and words lead to all pieces (or the link set in the theme
+  editor). Moses, 15 Dec. {%- endcomment -%}
+  <section data-hp-page data-hp-split data-tone="dark" class="grid bg-ink md:h-[100svh] md:min-h-[540px] md:grid-cols-2">
+    {%- for i in (1..2) -%}
+      {%- liquid
+        if i == 1
+          assign k = 'green'
+          assign alt = alt_green
+          assign img = settings.os_4
+          assign cta = 'vn.s.s14a24821bc_html' | t
+        else
+          assign k = 'detail'
+          assign alt = alt_detail
+          assign img = settings.os_5
+          assign cta = 'vn.s.s7f338413db_html' | t
+        endif
+      -%}
+      <div data-hp-half data-tone="dark" class="relative h-[100svh] min-h-[540px] overflow-hidden bg-ink text-ivory md:h-full md:min-h-0">
+        <a href="{{ duo_url }}" class="absolute inset-0 block overflow-hidden" tabindex="-1" aria-hidden="true">
+          {% render 'vn-story-photo', k: k, img: img, alt: alt, sizes: '(min-width: 768px) 50vw, 100vw', fill: true %}
+        </a>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/45 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 flex justify-center px-5 pb-10 text-center md:pb-12"><a href="{{ duo_url }}" class="{{ duo_cls }}">{{ cta }}</a></div>
+      </div>
+    {%- endfor -%}
   </section>
 
   {%- comment -%} 5 · Closing photo: the rose-print bag {%- endcomment -%}

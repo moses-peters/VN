@@ -1,8 +1,9 @@
 {%- comment -%}no-prelude An Our Story photo filling its frame. k: the built-in photo, from Moses's 14 and 15 Dec uploads:
 'chair', 'horse' and 'rose' fill a whole screen (horizontal on computers, upright on phones: assets vn-st-<k>-1280/1920/2560.jpg,
 for 'chair' -1280/1588.jpg, its largest file, and vn-st-<k>-m-750/1170.jpg); 'pink', 'stand', 'green' and 'detail' are small
-photos shown whole (vn-st-<k>-600/1000.jpg). img / img_m: photos chosen in the theme editor (img_m, phones, only for the
-full-screen ones); each keeps its focal point.
+photos shown whole (vn-st-<k>-600/1000.jpg). With fill: true, 'green' and 'detail' fill a half screen (the screen 4 pair,
+full screen like the homepage pair, Moses 15 Dec: vn-st-<k>-600/1000/1500.jpg, zoomed by vn.js so the bag is never cut).
+img / img_m: photos chosen in the theme editor (img_m, phones, only for the full-screen ones); each keeps its focal point.
 render 'vn-story-photo', k: 'rose', img: settings.os_1, img_m: settings.os_2, alt: alt, sizes: '100vw', eager: false {%- endcomment -%}
 {%- liquid
   assign full = false
@@ -74,6 +75,22 @@ render 'vn-story-photo', k: 'rose', img: settings.os_1, img_m: settings.os_2, al
       <img src="{{ d2 }}" srcset="{{ set }}" sizes="100vw" width="{{ fw }}" height="{{ fh }}" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover" style="{{ st }}" data-bag="{{ bag }}"{% if img_m == blank %} data-bag-m="{{ bag_m }}"{% endif %} decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
     {%- endif -%}
   </picture>
+{%- elsif fill -%}
+  {%- if img != blank -%}
+    {%- assign fp = img.presentation.focal_point | default: '50% 50%' -%}
+    <img src="{{ img | image_url: width: 1000 }}" srcset="{{ img | image_url: width: 750 }} 750w, {{ img | image_url: width: 1000 }} 1000w, {{ img | image_url: width: 1500 }} 1500w" sizes="{{ sizes | default: '50vw' }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover" style="--fp: {{ fp }};" decoding="async" loading="lazy">
+  {%- else -%}
+    {%- liquid
+      assign u1 = pre | append: '-600.jpg' | asset_url
+      assign u2 = pre | append: '-1000.jpg' | asset_url
+      assign u3 = pre | append: '-1500.jpg' | asset_url
+      assign bag = '0.16 0.40 0.84 0.76 0.6629 1'
+      if k == 'detail'
+        assign bag = '0.22 0.30 0.88 0.62 0.6629 1'
+      endif
+    -%}
+    <img src="{{ u2 }}" srcset="{{ u1 }} 600w, {{ u2 }} 1000w, {{ u3 }} 1500w" sizes="{{ sizes | default: '50vw' }}" width="1000" height="1508" alt="{{ a | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover" style="--fp: 50% 58%;" data-bag="{{ bag }}" data-bag-m="{{ bag }}" decoding="async" loading="lazy">
+  {%- endif -%}
 {%- elsif img != blank -%}
   {%- assign fp = img.presentation.focal_point | default: '50% 50%' -%}
   <img src="{{ img | image_url: width: 1000 }}" srcset="{{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 1000 }} 1000w, {{ img | image_url: width: 1500 }} 1500w" sizes="{{ sizes | default: '30vw' }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ a | escape }}" class="absolute inset-0 h-full w-full object-cover" style="object-position: {{ fp }}" decoding="async" loading="lazy">
