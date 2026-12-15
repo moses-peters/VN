@@ -1,54 +1,107 @@
 {%- comment -%} Lookbook (page handle "lookbook", or the lookbook template). Moses's brief of 14 Dec, after nikkimcclarron.com:
-the page opens on a loose editorial grid of every photo, rows of three places, each holding one photo or two (a large one
-beside a small one, or a pair), in mixed sizes, with white space between rows; not a perfect grid. The row of five orange
-bags sits in it like the reference's apples. A click opens the photo whole and large; at the bottom left, PREV / NEXT and
-SHOW ALL (back to the grid), at the size of the header links. Photos: the Drive folders WEB_OK (1 Nov 2026 shoot) and Add
-Ons, never cut. Each photo is a slot in Theme settings → Photos · Lookbook (lb_1 … lb_51, in grid order): a photo chosen
-there replaces the built-in one. One photo: snippet vn-lb-item. Script: vn.js, "the lookbook". Sizes: vn-input.css.
+the page opens on a loose editorial grid; a click opens the photo whole and large; at the bottom left, PREV / NEXT and SHOW
+ALL (back to the grid), at the size of the header links. 15 Dec: the grid is an exact copy of Moses's own picture (project
+file lookbook/reference-grid-15dec.jpg): 14 rows of three places, his 50 photos in his order, each at the height it has
+there. Photos are never cut: each keeps its own shape. Every place is a slot in Theme settings → Photos · Lookbook (lb_1 …
+lb_50, in grid order): a photo chosen there replaces the built-in one. Places n01 … n22 hold photos Moses has still to
+send: they show only once their slot has a photo. One photo: snippet vn-lb-item. Script: vn.js, "the lookbook".
 
-Layout: rows split by ";", places by ",", photos in a place by "+", each photo "name:size" (L large, M medium, S small,
-W horizontal, X the strip of orange bags); "-" is an empty place (computers only). {%- endcomment -%}
+Layout: rows split by ";", places by ",", photos in a place by "+", each photo "name:height" (height on computers in vw,
+measured on his picture); after a place's photos, "~gap" (vw between two photos) and "@shift" (vw sideways, from the
+middle of its column), both optional; "-" is an empty place (computers only). {%- endcomment -%}
 {%- liquid
-  assign layout = 'a21:M+16977:M,strip:X,a11:L+a01:S;a19:L,16942:W,17166:L;a12:M,17003:L,a06:L;a20:L+17129:S,a15:L,a24:L+17069:S;a04:W,17162:M+a13:M,a22:L;17026:L,a02:L,17150:M;a16:L,17114:M+a07:M,17163:L;a18:L,17036:W,a09:M;16953:L+a17:S,17145:L,a25:L;17040:M,a03:W,17094:L+a10:S;17157:L,a23:L,17076:L;a05:L+17155:S,a08:W,17161:L;a14:M+17009:M,16967:L,17068:S;17098:L,-,17170:M' | split: ';'
-  assign total = 51
+  assign layout = 'a26:16.9+17166:14.1~0.8@0.6,strip:5.0,a02:17.9+17162:8.9~0.6@-2.5;a05:17.7,a08:13.5,16977:17.3;17157:13.7,a06:17.9,17161:17.5;a12:17.7+a14:8.9~1.4@1.0,a13:17.7,n01:17.5+a10:8.9~1.8@-1.2;n02:14.5,n03:13.3+a07:14.3~2.6,n04:17.7;n05:17.9,n06:17.9,n07:14.3;n08:17.5,n09:13.7+17163:13.7~2.6,17129:17.1;n10:17.9,n11:13.7,n12:14.5;17170:17.7+17155:9.1~1.4@1.0,17076:17.3,17145:17.7;16967:16.1,n13:14.3,n14:17.7+n15:10.1~2.6@-1.6;n16:17.7,a09:17.9,n17:17.7;a22:18.1@3.7,17150w:12.9,a19:17.3;n18:13.5+n19:14.9~2.2@1.6,a15:17.1,n20:9.1;n21:17.9,-,n22:13.7' | split: ';'
   assign alt_base = 'vn.s.s1a424b75db_html' | t
   assign alt_strip = 'vn.s.s03be93483e_html' | t
   assign nav = 'text-[0.6875rem] font-medium uppercase tracking-[0.1em]'
   assign btn = 'uppercase tracking-[0.1em] transition-opacity hover:opacity-60'
-  assign first_src = 'vn-ao-21.jpg' | asset_url
+  assign first_src = 'vn-ao-26.jpg' | asset_url
+
+  comment
+    First pass: how many photos show (a place still to be sent shows only once its slot has a photo).
+  endcomment
+  assign total = 0
+  assign slot = 0
+  for row in layout
+    assign places = row | split: ','
+    for place in places
+      assign ph_part = place | split: '~' | first | split: '@' | first
+      assign photos = ph_part | split: '+'
+      for ph in photos
+        if ph == '-'
+          continue
+        endif
+        assign slot = slot | plus: 1
+        assign key = ph | split: ':' | first
+        assign first_ch = key | slice: 0, 1
+        assign slot_id = 'lb_' | append: slot
+        if first_ch != 'n' or settings[slot_id] != blank
+          assign total = total | plus: 1
+        endif
+      endfor
+    endfor
+  endfor
+  assign slot = 0
   assign i = 0
 -%}
 <div class="bg-ivory text-ink" data-vn-gallery-page>
   <h1 class="sr-only">Lookbook</h1>
 
   {%- comment -%} The grid: what the page opens on {%- endcomment -%}
-  <section class="px-[3vw] pb-[16vw] pt-[9vw] md:px-[5vw] md:pb-[7vw] md:pt-[4.5vw]" data-g-grid aria-label="Lookbook">
-    <div class="space-y-[11vw] md:space-y-[5.2vw]">
+  <section class="px-[3vw] pb-[16vw] pt-[9vw] md:px-[5vw] md:pb-[7vw] md:pt-[6vw]" data-g-grid aria-label="Lookbook">
+    <div class="space-y-[11vw] md:space-y-[2.1vw]">
       {%- for row in layout -%}
         {%- assign places = row | split: ',' -%}
         <div class="flex flex-wrap items-center justify-around gap-y-[11vw] md:grid md:grid-cols-3 md:gap-x-[2.5vw] md:gap-y-0">
           {%- for place in places -%}
-            {%- if place == '-' -%}
+            {%- liquid
+              assign shift = '0'
+              assign gap = '1.4'
+              assign bits = place | split: '@'
+              if bits.size > 1
+                assign shift = bits[1]
+              endif
+              assign bits = bits[0] | split: '~'
+              if bits.size > 1
+                assign gap = bits[1]
+              endif
+              assign photos = bits[0] | split: '+'
+              assign two = false
+              if photos.size > 1
+                assign two = true
+              endif
+              comment
+                Which photos of this place show: a place still to be sent only once its slot has a photo.
+              endcomment
+              assign shown = ''
+              if place != '-'
+                for ph in photos
+                  assign slot = slot | plus: 1
+                  assign key = ph | split: ':' | first
+                  assign first_ch = key | slice: 0, 1
+                  assign slot_id = 'lb_' | append: slot
+                  if first_ch != 'n' or settings[slot_id] != blank
+                    assign shown = shown | append: slot | append: '=' | append: ph | append: ' '
+                  endif
+                endfor
+              endif
+              assign shown = shown | strip | split: ' '
+              assign basis = 'basis-1/2'
+              if place contains 'strip'
+                assign basis = 'basis-full'
+              endif
+            -%}
+            {%- if shown.size == 0 -%}
               <div class="hidden md:block" aria-hidden="true"></div>
             {%- else -%}
-              {%- liquid
-                assign photos = place | split: '+'
-                assign two = false
-                if photos.size > 1
-                  assign two = true
-                endif
-                assign basis = 'basis-1/2'
-                if place contains 'strip'
-                  assign basis = 'basis-full'
-                endif
-              -%}
-              <div class="flex min-w-0 {{ basis }} items-center justify-center gap-[3vw] md:basis-auto md:gap-[2.2vw]">
-                {%- for ph in photos -%}
+              <div class="flex min-w-0 {{ basis }} items-center justify-center gap-[3vw] md:basis-auto md:translate-x-[var(--dx)] md:gap-[var(--g)]" style="--g: {{ gap }}vw; --dx: {{ shift }}vw;">
+                {%- for item in shown -%}
                   {%- liquid
-                    assign bits = ph | split: ':'
+                    assign parts = item | split: '='
+                    assign ph = parts[1] | split: ':'
                     assign i = i | plus: 1
                   -%}
-                  {% render 'vn-lb-item', k: bits[0], size: bits[1], i: i, total: total, two: two, alt_base: alt_base, alt_strip: alt_strip %}
+                  {% render 'vn-lb-item', k: ph[0], h: ph[1], slot: parts[0], i: i, total: total, two: two, alt_base: alt_base, alt_strip: alt_strip %}
                 {%- endfor -%}
               </div>
             {%- endif -%}
@@ -62,7 +115,7 @@ W horizontal, X the strip of orange bags); "-" is an empty place (computers only
   <section class="flex h-[calc(100svh-3.5rem)] min-h-[26rem] flex-col md:h-[calc(100svh-4rem)]" data-g-show hidden aria-roledescription="{{ 'vn.s.sd510b3c63c_html' | t | escape }}" aria-label="Lookbook">
     <div class="relative min-h-0 flex-1 select-none px-4 pt-6 md:px-10 md:pt-10" data-g-stage>
       <div class="flex h-full w-full items-center justify-center">
-        <img src="{{ first_src }}" alt="" width="1280" height="1600" class="block h-auto max-h-full w-auto max-w-full object-contain" loading="lazy" data-g-big>
+        <img src="{{ first_src }}" alt="" width="1061" height="1600" class="block h-auto max-h-full w-auto max-w-full object-contain" loading="lazy" data-g-big>
       </div>
       <button type="button" class="absolute inset-y-0 left-0 w-1/2" data-g-zone="-1" aria-label="{{ 'vn.s.s2ac172469d_html' | t | escape }}"></button>
       <button type="button" class="absolute inset-y-0 right-0 w-1/2" data-g-zone="1" aria-label="{{ 'vn.s.s3dade8e463_html' | t | escape }}"></button>
