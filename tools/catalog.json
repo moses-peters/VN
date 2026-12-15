@@ -277,8 +277,8 @@
   {
    "handle": "beatrice-in-paillettes-reversibili-2",
    "seoName": {
-    "it": "Pochette Beatrice in paillettes reversibili rosa e oro",
-    "en": "Beatrice reversible sequin clutch in pink and gold"
+    "it": "Pochette Beatrice rosa e oro",
+    "en": "Beatrice clutch in pink and gold"
    },
    "variantId": 53499778171218,
    "shopTitle": "Beatrice in paillettes reversibili",
@@ -326,8 +326,8 @@
   {
    "handle": "beatrice-in-paillettes-reversibili-1",
    "seoName": {
-    "it": "Pochette Beatrice in paillettes reversibili giallo e arancio",
-    "en": "Beatrice reversible sequin clutch in yellow and orange"
+    "it": "Pochette Beatrice giallo e arancio",
+    "en": "Beatrice clutch in yellow and orange"
    },
    "variantId": 53499769684306,
    "shopTitle": "Beatrice in paillettes reversibili",
@@ -377,8 +377,8 @@
   {
    "handle": "beatrice-in-paillettes-reversibili",
    "seoName": {
-    "it": "Pochette Beatrice in paillettes reversibili oro e turchese",
-    "en": "Beatrice reversible sequin clutch in gold and turquoise"
+    "it": "Pochette Beatrice oro e turchese",
+    "en": "Beatrice clutch in gold and turquoise"
    },
    "variantId": 53499668660562,
    "shopTitle": "Beatrice in paillettes reversibili",
@@ -1523,16 +1523,16 @@
   },
   "Beatrice": {
    "h1": {
-    "it": "Pochette Beatrice in paillettes",
-    "en": "The Beatrice sequin clutch"
+    "it": "Pochette Beatrice",
+    "en": "The Beatrice clutch"
    },
    "anchor": {
-    "it": "Pochette Beatrice in paillettes",
-    "en": "Beatrice sequin clutch"
+    "it": "Pochette Beatrice",
+    "en": "Beatrice clutch"
    },
    "title": {
-    "it": "Pochette Beatrice in paillettes reversibili",
-    "en": "Beatrice reversible sequin clutch"
+    "it": "Pochette Beatrice",
+    "en": "Beatrice clutch"
    },
    "description": {
     "it": "Beatrice, la pochette in paillettes reversibili cucite a mano, con doppia tasca in seta. Rosa e oro, giallo e arancio, oro e turchese. 16 × 23 cm.",
@@ -1715,16 +1715,16 @@
    "en": "Gioda Medium bag in burgundy shearling"
   },
   "beatrice-in-paillettes-reversibili-2": {
-   "it": "Pochette Beatrice in paillettes reversibili rosa e oro",
-   "en": "Beatrice reversible sequin clutch in pink and gold"
+   "it": "Pochette Beatrice rosa e oro",
+   "en": "Beatrice clutch in pink and gold"
   },
   "beatrice-in-paillettes-reversibili-1": {
-   "it": "Pochette Beatrice in paillettes reversibili giallo e arancio",
-   "en": "Beatrice reversible sequin clutch in yellow and orange"
+   "it": "Pochette Beatrice giallo e arancio",
+   "en": "Beatrice clutch in yellow and orange"
   },
   "beatrice-in-paillettes-reversibili": {
-   "it": "Pochette Beatrice in paillettes reversibili oro e turchese",
-   "en": "Beatrice reversible sequin clutch in gold and turquoise"
+   "it": "Pochette Beatrice oro e turchese",
+   "en": "Beatrice clutch in gold and turquoise"
   },
   "domenica-in-denim": {
    "it": "Borsa da weekend Domenica in denim",
