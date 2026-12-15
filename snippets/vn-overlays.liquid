@@ -1,3 +1,6 @@
+{%- liquid
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
 {%- comment -%} Bag drawer, Gold Circle invitation, floating WhatsApp, notices and the cookie banner. vn.js opens and fills them. {%- endcomment -%}
 {%- assign wa_hello = 'vn.s.sb56d5e246c_html' | t -%}
 
@@ -32,6 +35,41 @@
           {% render 'vn-icon', name: 'message-circle', class: 'h-3.5 w-3.5', stroke: 1.5 %} {{ 'vn.s.s16a16aff74_html' | t }}
         </a>
       </div>
+    </div>
+  </aside>
+</div>
+
+{%- comment -%} Saved pieces (the heart): a side panel like the bag, on every page, so it works without a page in Shopify
+(Moses, 15 Dec 2026: "make the wishlist fully functional"). Kept in the browser (vn.store.v2); vn.js fills it. A page with
+handle saved, wishlist or preferiti, when it exists, shows the same pieces as a grid ("View all"). {%- endcomment -%}
+{%- liquid
+  assign saved_page = ''
+  assign saved_handles = 'saved,wishlist,preferiti' | split: ','
+  for x in saved_handles
+    if pages[x].handle != blank
+      assign saved_page = root | append: 'pages/' | append: x
+      break
+    endif
+  endfor
+-%}
+<div class="fixed inset-0 z-[65]" role="dialog" aria-modal="true" aria-label="{{ 'vn.s.s8faf47785d_html' | t | escape }}" data-vn-wishlist data-lenis-prevent hidden>
+  <div class="animate-fade-in absolute inset-0 bg-ink/35" data-vn-close></div>
+  <aside class="animate-from-right absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory">
+    <div class="flex h-14 shrink-0 items-center justify-between border-b border-border px-5 md:h-16 md:px-8">
+      <p class="eyebrow">{{ 'vn.s.s419a786def_html' | t }}<span class="text-stone" data-vn-wl-count></span></p>
+      <button type="button" class="-mr-1.5 p-1.5" aria-label="{{ 'vn.s.sc5fe2601c1_html' | t | escape }}" data-vn-close data-vn-focus>
+        {% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}
+      </button>
+    </div>
+    <div class="flex flex-1 flex-col items-center justify-center px-8 text-center" data-vn-wl-empty>
+      <p class="font-display text-2xl">{{ 'vn.s.sbde3bca5b3_html' | t }}</p>
+      <p class="mt-3 text-sm text-stone">{{ 'vn.s.s96d4c82b6f_html' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn-solid mt-8">{{ 'vn.s.sc1afcf41f2_html' | t }}</a>
+    </div>
+    <ul class="flex-1 divide-y divide-border overflow-y-auto px-5 md:px-8" data-vn-wl-lines hidden></ul>
+    <div class="flex items-center justify-between gap-4 border-t border-border px-5 py-5 text-xs md:px-8" data-vn-wl-foot hidden>
+      <p class="text-stone">{{ 'vn.s.s1b86d7f35b_html' | t }}</p>
+      {%- if saved_page != blank -%}<a href="{{ saved_page }}" class="underline-offset-4 hover:underline">{{ 'vn.s.seb567fd6f7_html' | t }}</a>{%- endif -%}
     </div>
   </aside>
 </div>
@@ -145,6 +183,7 @@
 <div class="fixed inset-x-3 bottom-20 z-[80] mx-auto max-w-md animate-fade-up sm:bottom-6" role="status" aria-live="polite" data-vn-notice hidden>
   <div class="flex items-start gap-3 bg-ink px-5 py-4 text-[0.8125rem] text-ivory shadow-xl">
     <p class="flex-1 leading-relaxed" data-text></p>
+    <button type="button" class="shrink-0 text-[0.6875rem] uppercase tracking-[0.12em] underline underline-offset-4" data-action hidden></button>
     <button type="button" aria-label="{{ 'vn.s.sc5fe2601c1_html' | t | escape }}" data-vn-close>{% render 'vn-icon', name: 'x', class: 'h-4 w-4' %}</button>
   </div>
 </div>

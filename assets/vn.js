@@ -375,7 +375,7 @@
   document.addEventListener('click', function (e) {
     var c = e.target.closest && e.target.closest('[data-vn-close]');
     if (!c) return;
-    var layer = c.closest('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup],[data-vn-notice],[data-vn-cookies],[data-vn-lightbox]');
+    var layer = c.closest('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-wishlist],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup],[data-vn-notice],[data-vn-cookies],[data-vn-lightbox]');
     if (!layer) return;
     if (layer.hasAttribute('data-vn-cookies')) {
       try { window.localStorage.setItem('vn.cookies.ok', '1'); } catch (err) { /* ignore */ }
@@ -390,7 +390,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
-    var layer = a.closest('[data-vn-menu],[data-vn-search],[data-vn-cart]');
+    var layer = a.closest('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-wishlist]');
     if (layer && a.target !== '_blank') close(layer);
   });
   var popupEl = $('[data-vn-popup]');
@@ -415,7 +415,7 @@
       var els = document.elementsFromPoint ? document.elementsFromPoint(xs[i], y) : [];
       for (var k = 0; k < els.length; k++) {
         var el = els[k];
-        if (header.contains(el) || el.contains(header) || el.closest('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup],[data-vn-cookies],[data-vn-header-skip]')) continue;
+        if (header.contains(el) || el.contains(header) || el.closest('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-wishlist],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup],[data-vn-cookies],[data-vn-header-skip]')) continue;
         var m = el.closest('[data-tone],[data-hero]');
         var tone = m ? (m.getAttribute('data-tone') || 'dark') : 'page';
         // Any dark photo under the bar wins (white text stays readable on it); then a light photo; else the page.
@@ -486,7 +486,7 @@
     var mq = window.matchMedia('(min-width: 768px)');
     var layers = [], cur = 0, hpBusy = 0, hpLast = 0, prevTimer = 0, tY = null, tIn = false;
     var overlayOpen = function () {
-      return $$('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup]').some(function (el) { return !el.hidden; });
+      return $$('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-wishlist],[data-vn-book],[data-vn-write],[data-vn-info],[data-vn-popup]').some(function (el) { return !el.hidden; });
     };
     var hpShow = function (i) {
       var old = layers[cur];
@@ -748,14 +748,24 @@
 
   // ——— a short message at the bottom of the screen ———
   var noticeTimer;
-  function notice(text) {
+  var noticeAction = null;
+  function notice(text, action, ms) {
     var el = $('[data-vn-notice]');
     if (!el) return;
     $('[data-text]', el).textContent = text;
+    var a = $('[data-action]', el);
+    noticeAction = action ? action.run : null;
+    if (a) { a.hidden = !action; a.textContent = action ? action.label : ''; }
     el.hidden = false;
     clearTimeout(noticeTimer);
-    noticeTimer = setTimeout(function () { el.hidden = true; }, 9000);
+    noticeTimer = setTimeout(function () { el.hidden = true; }, ms || 9000);
   }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-vn-notice] [data-action]');
+    if (!a) return;
+    a.closest('[data-vn-notice]').hidden = true;
+    if (noticeAction) noticeAction();
+  });
 
   // ——— cookie banner ———
   try { if (!window.localStorage.getItem('vn.cookies.ok')) $('[data-vn-cookies]').hidden = false; } catch (e) { /* storage blocked */ }
@@ -1057,9 +1067,62 @@
     if (!b) return;
     e.preventDefault();
     e.stopPropagation();
-    toggleWish(b.getAttribute('data-vn-wish'));
+    var h = b.getAttribute('data-vn-wish'), was = state.wish.indexOf(h) > -1;
+    toggleWish(h);
+    if (!was && !b.closest('[data-vn-wishlist]')) notice(t('Salvato nei preferiti.', 'Saved to your pieces.'), { label: t('Vedi', 'View'), run: openWishlist }, 5000);
   }, true);
   onState(function () { renderWishes(); });
+
+  // ——— saved pieces: the side panel opened by the header heart (snippets/vn-overlays.liquid) ———
+  // Moses, 15 Dec 2026: "make the wishlist fully functional". Each piece: photo, name, colour, price, Add to bag
+  // (then the bag opens), Remove; a sold piece offers something similar. Works on every page, no Shopify page needed.
+  function renderWishlist() {
+    var el = $('[data-vn-wishlist]');
+    if (!el) return;
+    var list = state.wish.map(byHandle).filter(Boolean);
+    var has = list.length > 0;
+    $('[data-vn-wl-count]', el).textContent = has ? ' (' + list.length + ')' : '';
+    $('[data-vn-wl-empty]', el).hidden = has;
+    $('[data-vn-wl-lines]', el).hidden = !has;
+    $('[data-vn-wl-foot]', el).hidden = !has;
+    $('[data-vn-wl-lines]', el).innerHTML = list.map(function (p) {
+      var url = esc(productUrl(p.handle)), inBag = cart.handles.indexOf(p.handle) > -1;
+      var bag = !p.available ? '' : inBag
+        ? '<button type="button" class="btn-line !min-h-0 !px-4 !py-2.5" data-wl-bag>' + t('Nella borsa', 'In your bag') + '</button>'
+        : '<button type="button" class="btn-solid !min-h-0 !px-4 !py-2.5" data-wl-add="' + esc(p.handle) + '">' + t('Aggiungi alla borsa', 'Add to bag') + '</button>';
+      return '<li class="flex gap-4 py-5"><a href="' + url + '" class="shrink-0">' + imgTag(p.images[0], tr(p.title), 'h-32 w-24 bg-tile', 240) + '</a>' +
+        '<div class="flex min-w-0 flex-1 flex-col"><a href="' + url + '" class="text-[0.8125rem] leading-snug underline-offset-4 hover:underline">' + esc(tr(p.title)) + '</a>' +
+        '<p class="mt-1 text-xs text-stone">' + esc(tr(p.colour) || p.line) + '</p>' +
+        '<p class="mt-2 text-[0.8125rem] ' + (p.available ? '' : 'text-stone') + '">' + eur(p.price) + '</p>' + (p.available ? '' : soldNote(p)) +
+        '<div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3">' + bag +
+        '<button type="button" class="text-[0.6875rem] uppercase tracking-[0.12em] text-stone underline-offset-4 transition-colors hover:text-ink hover:underline" data-wl-remove="' + esc(p.handle) + '">' + t('Rimuovi', 'Remove') + '</button></div></div></li>';
+    }).join('');
+    checkImages(el);
+  }
+  function openWishlist() {
+    var el = $('[data-vn-wishlist]');
+    if (!el) { location.href = root + 'pages/saved'; return; }
+    if (openLayer && openLayer !== el) close(openLayer);
+    renderWishlist();
+    open(el);
+  }
+  onState(renderWishlist);
+  onCart(renderWishlist);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-vn-saved-link]');
+    if (a && !(e.metaKey || e.ctrlKey || e.shiftKey) && $('[data-vn-wishlist]')) { e.preventDefault(); openWishlist(); return; }
+    var wl = e.target.closest && e.target.closest('[data-vn-wishlist]');
+    if (!wl) return;
+    var add = e.target.closest('[data-wl-add]'), rm = e.target.closest('[data-wl-remove]'), inBag = e.target.closest('[data-wl-bag]');
+    if (rm) { toggleWish(rm.getAttribute('data-wl-remove')); return; }
+    if (inBag) { close(wl); openCart(); return; }
+    if (add) {
+      add.disabled = true;
+      add.textContent = t('Un momento…', 'One moment…');
+      addToCart(add.getAttribute('data-wl-add')).then(function () { close(wl); openCart(); }, function () { add.disabled = false; renderWishlist(); });
+    }
+  });
+  if (location.hash === '#saved') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ } openWishlist(); }
 
   function card(p, o) {
     o = o || {};
@@ -1526,7 +1589,7 @@
       var tg = e.target;
       if (gShow.hidden) return;
       if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
-      if ($$('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-book],[data-vn-write],[data-vn-popup]').some(function (el) { return !el.hidden; })) return;
+      if ($$('[data-vn-menu],[data-vn-search],[data-vn-cart],[data-vn-wishlist],[data-vn-book],[data-vn-write],[data-vn-popup]').some(function (el) { return !el.hidden; })) return;
       if (e.key === 'Escape') { gOpen(true); return; }
       if (e.key === 'ArrowRight') { e.preventDefault(); gShowAt(gI + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); gShowAt(gI - 1); }
