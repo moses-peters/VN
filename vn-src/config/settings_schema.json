@@ -576,25 +576,29 @@
         "type": "text",
         "id": "klaviyo_list_newsletter",
         "label": "Newsletter list ID",
-        "info": "Sign-ups from the footer and the pop-up. Empty: they join the Gold Circle list."
+        "info": "Every sign-up except the Gold Circle page: footer, pop-up, homepage, and anyone who ticks “add me” on a request. Empty: they join the Gold Circle list."
       },
       {
         "type": "text",
         "id": "klaviyo_list_gold",
         "label": "Gold Circle list ID",
-        "info": "The Gold Circle page, and anyone who ticks “add me to the Gold Circle” on a request."
+        "info": "Only sign-ups on the Gold Circle page."
       },
       {
         "type": "text",
         "id": "klaviyo_list_contact",
         "label": "Contact list ID",
-        "info": "Contact page and Get in touch panel. Everyone who writes is saved in Klaviyo with their message (activity “Contact Form Sent”); they join this list only if they tick “send me news”, as EU privacy rules require. Empty: they join the Gold Circle list."
+        "info": "Contact page and Get in touch panel. Everyone who writes is saved in Klaviyo with their message (activity “Contact Form Sent”); they join this list only if they tick “send me news”, as EU privacy rules require. Empty: they join the Newsletter list."
       },
       {
         "type": "text",
         "id": "klaviyo_list_appointments",
         "label": "Appointments list ID",
-        "info": "Find your piece page and the Book panel. Every request is saved in Klaviyo (activity “Appointment Requested”, with day and time); people join this list only if they tick “send me news”. Empty: they join the Gold Circle list."
+        "info": "Find your piece page and the Book panel. Every request is saved in Klaviyo (activity “Appointment Requested”, with day and time); people join this list only if they tick “send me news”. Empty: they join the Newsletter list."
+      },
+      {
+        "type": "paragraph",
+        "content": "Withdrawal form (Returns / Withdrawal page): every request is saved in Klaviyo as the activity “Withdrawal Requested”, with order number, pieces and address. The Klaviyo flow “Withdrawal Form list” then adds the person to the Withdrawal Form list, without subscribing them to marketing emails."
       },
       {
         "type": "paragraph",

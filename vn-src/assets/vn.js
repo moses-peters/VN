@@ -833,7 +833,8 @@
     if (l.kind === 'gold-circle') {
       body.set('form_type', 'customer');
       body.set('contact[email]', l.email);
-      body.set('contact[tags]', 'newsletter, cerchio-d-oro, sito-villa-niccolai');
+      // Only the Gold Circle page tags the customer cerchio-d-oro; every other sign-up is the newsletter (Moses, 16 Dec 2026).
+      body.set('contact[tags]', (l.fields && l.fields.Fonte) === 'gold-circle-page' ? 'newsletter, cerchio-d-oro, sito-villa-niccolai' : 'newsletter, sito-villa-niccolai');
       if (l.name) body.set('contact[first_name]', l.name);
     } else {
       body.set('form_type', 'contact');
@@ -848,15 +849,19 @@
   var markSubscribed = function () { try { window.localStorage.setItem('vn.subscribed', new Date().toISOString()); } catch (e) { /* ignore */ } };
 
   // ——— Klaviyo (Theme settings → Klaviyo). With the public key set, every form also reaches Klaviyo:
-  // Gold Circle sign-ups join the Gold Circle list; a request (message, appointment, similar piece, question)
-  // is saved as an activity on the person's Klaviyo profile, and joins a list only when they tick "send me news"
-  // or "add me to the Gold Circle" (marketing needs its own, optional consent). The store's email keeps every request too. ———
+  // Sign-ups on the Gold Circle page join the Gold Circle list; every other sign-up (footer, pop-up, homepage, the
+  // "add me" box on requests) joins the Newsletter list. A request (message, appointment, similar piece, question,
+  // withdrawal) is saved as an activity on the person's Klaviyo profile, and joins a list only when they tick
+  // "send me news" or "add me" (marketing needs its own, optional consent). Withdrawals reach the Withdrawal Form list
+  // through the Klaviyo flow "Withdrawal Form list" (trigger: Withdrawal Requested), which adds them without marking
+  // them subscribed. The store's email keeps every request too. ———
   var KV = VN.klaviyo || {};
   var KV_LISTS = KV.lists || {};
-  var KV_METRIC = { contact: 'Contact Form Sent', appointment: 'Appointment Requested', 'similar-piece': 'Similar Piece Requested', 'piece-question': 'Piece Question Sent' };
+  var KV_METRIC = { contact: 'Contact Form Sent', appointment: 'Appointment Requested', 'similar-piece': 'Similar Piece Requested', 'piece-question': 'Piece Question Sent', withdrawal: 'Withdrawal Requested' };
   var KV_SOURCE = {
     popup: 'Pop-up', footer: 'Footer', home: 'Homepage', 'gold-circle-page': 'Gold Circle page',
-    contact: 'Contact', appointment: 'Appointment', 'similar-piece': 'Similar piece request', 'piece-question': 'Question about a piece'
+    contact: 'Contact', appointment: 'Appointment', 'similar-piece': 'Similar piece request', 'piece-question': 'Question about a piece',
+    withdrawal: 'Withdrawal form'
   };
   var KV_FIELD = { Tipo: 'Type', Giorno: 'Day', Ora: 'Time', Fonte: 'Source', Pezzo: 'Piece' };
   // Klaviyo takes phone numbers in E.164 only (+39…); anything else stays in the activity's details.
@@ -927,24 +932,33 @@
     if (!KV.key || !isEmail(l.email)) return Promise.resolve();
     kvIdentify(l);
     var from = (l.fields && l.fields.Fonte) || l.kind;
-    // Moses, 16 Dec 2026: footer and pop-up sign-ups join the Newsletter list; the Gold Circle page and the
-    // "add me to the Gold Circle" box join the Gold Circle list.
-    if (l.kind === 'gold-circle') return kvSubscribe(l, ((from === 'footer' || from === 'popup') && KV_LISTS.newsletter) || KV_LISTS.gold, KV_SOURCE[from] || from);
+    // Moses, 16 Dec 2026: "the golden circle is only from the golden circle page, for the pop up and footer, the clients
+    // should go to newsletter list". The Gold Circle list is used only if the Newsletter list ID is left empty.
+    if (l.kind === 'gold-circle') return kvSubscribe(l, from === 'gold-circle-page' ? KV_LISTS.gold : (KV_LISTS.newsletter || KV_LISTS.gold), KV_SOURCE[from] || from);
     if (!KV_METRIC[l.kind]) return Promise.resolve();
     var jobs = [kvEvent(l)];
-    if (l.news) jobs.push(kvSubscribe(l, (l.kind === 'contact' ? KV_LISTS.contact : l.kind === 'appointment' ? KV_LISTS.appointments : '') || KV_LISTS.gold, KV_SOURCE[l.kind]));
+    if (l.news) jobs.push(kvSubscribe(l, (l.kind === 'contact' ? KV_LISTS.contact : l.kind === 'appointment' ? KV_LISTS.appointments : '') || KV_LISTS.newsletter || KV_LISTS.gold, KV_SOURCE[l.kind]));
     return Promise.all(jobs);
   }
-  // The Contact and Find your piece pages post Shopify's own form and come back with contact_posted=true:
+  // The Contact, Find your piece and withdrawal forms post Shopify's own form and come back with contact_posted=true:
   // keep the request for that moment, then send it to Klaviyo.
+  var KV_FORMS = { 'vn-contact-form': 'contact', 'vn-styling-form': 'appointment', 'vn-withdrawal-form': 'withdrawal' };
   document.addEventListener('submit', function (e) {
     var f = e.target;
-    if (!KV.key || !f || !f.id || (f.id !== 'vn-contact-form' && f.id !== 'vn-styling-form')) return;
+    if (!KV.key || !f || !f.id || !KV_FORMS[f.id]) return;
     var v = function (n) { var el = f.elements['contact[' + n + ']']; return el ? String(el.value || '').trim() : ''; };
     var news = f.elements['contact[News]'];
-    var lead = { kind: f.id === 'vn-contact-form' ? 'contact' : 'appointment', first: v('First name'), last: v('Surname'), email: v('email'), lang: lang, page: location.href.split('?')[0], news: !!(news && news.checked) };
+    var lead = { kind: KV_FORMS[f.id], first: v('First name'), last: v('Surname'), email: v('email'), lang: lang, page: location.href.split('?')[0].split('#')[0], news: !!(news && news.checked) };
     if (lead.kind === 'contact') lead.message = v('body');
-    else {
+    else if (lead.kind === 'withdrawal') {
+      // The withdrawal itself: no consent to marketing is asked or recorded.
+      lead.name = v('Name');
+      lead.news = false;
+      lead.fields = { 'Order number': v('Order number'), Pieces: v('Pieces'), Address: v('Address') };
+      if (v('Date ordered')) lead.fields['Date ordered'] = v('Date ordered');
+      if (v('Date received')) lead.fields['Date received'] = v('Date received');
+      lead.message = v('body');
+    } else {
       lead.phone = (v('Country code').split(' ')[0] + ' ' + v('Phone')).trim();
       lead.fields = { Type: 'Virtual showroom appointment', Day: v('Date'), Time: v('Time') + ' (Italian time)' };
     }
