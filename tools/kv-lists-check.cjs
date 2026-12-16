@@ -36,6 +36,7 @@ const B = 'http://localhost:4321';
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
   const fill = async (form, email) => {
+    const nm = form.locator('input[name=name]'); if (await nm.count() && await nm.isVisible()) await nm.fill('Sofia');
     await form.locator('input[name=email]').fill(email);
     const c = form.locator('input[name=consent]'); if (await c.count()) await c.check();
     await form.locator('button[type=submit]').click(); await p.waitForTimeout(900);

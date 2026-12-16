@@ -881,6 +881,7 @@
     if (first) a.first_name = first;
     if (last) a.last_name = last;
     a.properties = { 'Site language': l.lang === 'it' ? 'Italiano' : 'English' };
+    if (l.birthday) a.properties.Birthday = l.birthday;
     return a;
   }
   function kvPost(path, data, retry) {
@@ -899,6 +900,13 @@
       attributes: { custom_source: 'Website · ' + source, profile: { data: { type: 'profile', attributes: a } } },
       relationships: { list: { data: { type: 'list', id: list } } }
     });
+  }
+  // The birthday from the pop-up rides on the subscription and, to be sure it lands, on Klaviyo's client
+  // "create or update profile" too. Birthday is a date (YYYY-MM-DD, year 2000 stands in), for a birthday flow
+  // (Klaviyo: Flows → trigger "Date property" → Birthday, every year).
+  function kvProfileUpdate(l) {
+    if (!l.birthday) return Promise.resolve();
+    return kvPost('profiles', { type: 'profile', attributes: kvProfile(l) });
   }
   function kvEvent(l) {
     var props = {};
@@ -934,7 +942,7 @@
     var from = (l.fields && l.fields.Fonte) || l.kind;
     // Moses, 16 Dec 2026: "the golden circle is only from the golden circle page, for the pop up and footer, the clients
     // should go to newsletter list". The Gold Circle list is used only if the Newsletter list ID is left empty.
-    if (l.kind === 'gold-circle') return kvSubscribe(l, from === 'gold-circle-page' ? KV_LISTS.gold : (KV_LISTS.newsletter || KV_LISTS.gold), KV_SOURCE[from] || from);
+    if (l.kind === 'gold-circle') return Promise.all([kvSubscribe(l, from === 'gold-circle-page' ? KV_LISTS.gold : (KV_LISTS.newsletter || KV_LISTS.gold), KV_SOURCE[from] || from), kvProfileUpdate(l)]);
     if (!KV_METRIC[l.kind]) return Promise.resolve();
     var jobs = [kvEvent(l)];
     if (l.news) jobs.push(kvSubscribe(l, (l.kind === 'contact' ? KV_LISTS.contact : l.kind === 'appointment' ? KV_LISTS.appointments : '') || KV_LISTS.newsletter || KV_LISTS.gold, KV_SOURCE[l.kind]));
@@ -984,15 +992,23 @@
     e.preventDefault();
     var box = form.closest('[data-vn-signup]');
     var err = $('[data-err]', box);
-    var email = form.email.value, name = form.name ? form.name.value : '';
+    var email = form.email.value, name = form.name ? form.name.value.trim() : '';
     var fail = function (m) { err.textContent = m; err.hidden = false; };
+    if (form.hasAttribute('data-need-name') && !name) return fail(t('Come ti chiami?', 'What is your first name?'));
     if (!isEmail(email)) return fail(t('Inserisci un indirizzo email valido.', 'Please enter a valid email.'));
+    // Birthday (pop-up): day and month, both or neither; 29 February is allowed.
+    var bd = form.bday_d ? Number(form.bday_d.value) : 0, bm = form.bday_m ? Number(form.bday_m.value) : 0, birthday;
+    if (bd || bm) {
+      if (!bd || !bm) return fail(t('Scegli giorno e mese del tuo compleanno.', 'Please choose both the day and the month of your birthday.'));
+      if (bd > [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][bm - 1]) return fail(t('Questo giorno non esiste in quel mese.', 'That day does not exist in that month.'));
+      birthday = '2000-' + (bm < 10 ? '0' : '') + bm + '-' + (bd < 10 ? '0' : '') + bd;
+    }
     if (!form.consent.checked) return fail(t('Serve il tuo consenso per scriverti.', 'We need your consent to write to you.'));
     err.hidden = true;
     var lbl = $('[data-label]', form);
     lbl.textContent = '…';
     $('button[type="submit"]', form).disabled = true;
-    deliverLead({ kind: 'gold-circle', email: email, name: name || undefined, lang: lang, fields: { Fonte: box.getAttribute('data-source') } }).then(function () {
+    deliverLead({ kind: 'gold-circle', email: email, name: name || undefined, lang: lang, birthday: birthday, fields: { Fonte: box.getAttribute('data-source') } }).then(function () {
       markSubscribed();
       form.hidden = true;
       err.hidden = true;
