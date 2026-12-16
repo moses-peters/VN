@@ -775,32 +775,54 @@ add('08-welcome-2-brand-intro', dict(
 
 # 9 Welcome 3
 CODE = 'YOURCODE'
+EGG = '#F2EFDC'
+GIFT_URL = f'{SITE}/discount/{CODE}?redirect=/collections/all'
 add('09-welcome-3-welcome-gift', dict(
     flow='Welcome Series', n=3, of=3, name='10% off', trigger='Added to list: Email Marketing (Newsletter)',
     subject='A welcome gift for your first piece', preview='10% off your first Villa Niccolai piece, with our thanks.',
-    note=f'\n  CODE: replace every {CODE} (find and replace) with your discount code: the code box and the links use it.'),
+    note=f'\n  CODE: replace every {CODE} (find and replace) with your discount code: the gift card and the links use it.'),
     join(header(),
-         hero('17166', 32, f'{SITE}/discount/{CODE}?redirect=/collections/all'),
-         eyebrow('A welcome gift', 36),
-         title('10% off your first piece'),
-         para(f"{GREETING}<br>to welcome you, we would like to offer you 10% off your first Villa Niccolai piece. Enter this code at checkout, or use the button below and it is applied for you."),
-         f'''<!-- CODE BOX: replace {CODE} with your discount code -->
+         hero('17166', 32, GIFT_URL),
+         title('A welcome gift', 40),
+         para(f"{GREETING}<br>to welcome you, we would like to offer you 10% off your first Villa Niccolai piece. Enter the code at checkout, or use the button below and it is applied for you."),
+         f'''<!-- GIFT CARD (eggshell, brand colour): replace {CODE} with your discount code -->
 <tr>
-  <td align="center" style="padding:30px {PAD}px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+  <td style="padding:36px {PAD + 24}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{EGG}" style="width:100%;background-color:{EGG};">
       <tr>
-        <td align="center" style="border:1px solid {INK};padding:18px 34px;">
-          <p style="margin:0 0 8px;font-family:{F};font-size:10px;line-height:14px;letter-spacing:0.26em;text-transform:uppercase;color:{STONE};">Your code</p>
-          <p style="margin:0;font-family:{F};font-size:22px;line-height:28px;letter-spacing:0.3em;text-transform:uppercase;color:{INK};">{CODE}</p>
+        <td style="padding:10px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid {INK};">
+            <tr>
+              <td align="center" style="padding:32px 20px 0;font-family:{F};font-size:10px;line-height:14px;letter-spacing:0.34em;text-transform:uppercase;color:{INK};">Villa Niccolai</td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:16px 20px 0;font-family:{F};font-size:44px;line-height:48px;font-weight:300;letter-spacing:0.06em;color:{INK};">10%</td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:6px 20px 0;font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.24em;text-transform:uppercase;color:{STONE};">On your first piece</td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:22px 20px 0;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td width="40" style="width:40px;border-top:1px solid {INK};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:20px 20px 0;font-family:{F};font-size:10px;line-height:14px;letter-spacing:0.26em;text-transform:uppercase;color:{STONE};">Your code</td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:8px 20px 32px;font-family:{F};font-size:20px;line-height:26px;letter-spacing:0.3em;text-transform:uppercase;color:{INK};">{CODE}</td>
+            </tr>
+          </table>
         </td>
       </tr>
     </table>
   </td>
 </tr>''',
-         button('Choose your piece', f'{SITE}/discount/{CODE}?redirect=/collections/all', 28),
-         pair('17170', '17161', 40, f'{SITE}/discount/{CODE}?redirect=/collections/all'),
-         para("Every piece is one of a kind and made by hand in Tuscany. Take your time: we are here if you would like help choosing.", 30),
-         para(HELP, 14, size=13, color=STONE),
+         button('Choose your piece', GIFT_URL, 32),
+         pair('17170', '17161', 44, GIFT_URL),
+         quote("Every piece is one of a kind and made by hand in Tuscany. Take your time choosing yours.", 44),
+         service(44),
+         signoff(36),
          footer()))
 
 # 10 Wishlist
@@ -810,13 +832,13 @@ add('10-wishlist', dict(
     note='\n  No product tags yet: when the trigger exists, a product block can be added.'),
     join(header(),
          hero('17163', 32, f'{SITE}/collections/all'),
-         eyebrow('Saved pieces', 36),
-         title('The pieces you saved'),
+         title('The pieces you saved', 40),
          para(f"{GREETING}<br>you saved some pieces on our site. They are kept under the heart at the top of the page, ready for when you would like to look again."),
-         para("Every piece is one of a kind. If you would like to know more about one of them, its fabric, its size or how it wears, simply write to us.", 14),
-         button('Return to the collection', f'{SITE}/collections/all', 30),
-         textlink('Write to us', 'mailto:brand@villaniccolai.com'),
-         assurance(40),
+         quote("Each piece is made only once. When it finds its owner, it is not made again.", 40),
+         button('Return to the collection', f'{SITE}/collections/all', 40),
+         pair('17145', '17129', 44, f'{SITE}/collections/all'),
+         service(44),
+         assurance(44),
          footer()))
 
 # 11 Withdrawal
@@ -824,17 +846,29 @@ add('11-withdrawal', dict(
     flow='Withdrawal From Order', n=1, of=1, name='Request received', trigger='Added to list: Withdrawal Form',
     subject='We have received your withdrawal request', preview='What happens next with your return, step by step.'),
     join(header(),
-         eyebrow('Withdrawal', 40),
-         title('We have received your request'),
+         title('We have received your request', 40),
          para(f"{GREETING}<br>thank you for letting us know. We have received your request to withdraw from your order, and we will write to you shortly with the return address and instructions."),
+         f'''<!-- STATUS -->
+<tr>
+  <td style="padding:32px {PAD}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{EGG}" style="width:100%;background-color:{EGG};">
+      <tr>
+        <td align="center" style="padding:20px;font-family:{F};font-size:11px;line-height:18px;letter-spacing:0.24em;text-transform:uppercase;color:{INK};">
+          Request received<br><span style="font-size:12px;letter-spacing:0.02em;text-transform:none;color:{STONE};">Next: your return instructions, by email</span>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>''',
+         eyebrow('What happens next', 40),
          features([
              ('What to send', 'The piece unused, with its labels and dust bag and, if you can, in its original packaging.'),
              ('When', 'Within 14 days of your request. You choose the courier and the return shipping is at your expense: use a tracked service and keep the receipt.'),
              ('Your refund', 'Within 14 days of your request, to the payment method you used: the price of the piece and the standard delivery cost. We may wait until the piece is back with us, or until you send proof that it has left.'),
-         ]),
-         para(f'Any question? Write to <a href="mailto:brand@villaniccolai.com" style="color:{INK};text-decoration:underline;">brand@villaniccolai.com</a> with your order number.', 30),
+         ], 18),
+         para(f'Any question? Write to <a href="mailto:brand@villaniccolai.com" style="color:{INK};text-decoration:underline;">brand@villaniccolai.com</a> with your order number.', 32),
          textlink('Returns and refund policy', f'{SITE}/policies/refund-policy', 18),
-         signoff(),
+         signoff(36),
          footer()))
 
 os.makedirs(OUT, exist_ok=True)
