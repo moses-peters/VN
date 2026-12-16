@@ -574,9 +574,15 @@
       },
       {
         "type": "text",
+        "id": "klaviyo_list_newsletter",
+        "label": "Newsletter list ID",
+        "info": "Sign-ups from the footer and the pop-up. Empty: they join the Gold Circle list."
+      },
+      {
+        "type": "text",
         "id": "klaviyo_list_gold",
         "label": "Gold Circle list ID",
-        "info": "Sign-ups from the pop-up, the Gold Circle page, the footer and the homepage, and anyone who ticks “add me to the Gold Circle” on a request."
+        "info": "The Gold Circle page, and anyone who ticks “add me to the Gold Circle” on a request."
       },
       {
         "type": "text",

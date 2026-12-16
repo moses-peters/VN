@@ -822,7 +822,7 @@
   var KV_LISTS = KV.lists || {};
   var KV_METRIC = { contact: 'Contact Form Sent', appointment: 'Appointment Requested', 'similar-piece': 'Similar Piece Requested', 'piece-question': 'Piece Question Sent' };
   var KV_SOURCE = {
-    popup: 'Gold Circle pop-up', footer: 'Footer', home: 'Homepage', 'gold-circle-page': 'Gold Circle page',
+    popup: 'Pop-up', footer: 'Footer', home: 'Homepage', 'gold-circle-page': 'Gold Circle page',
     contact: 'Contact', appointment: 'Appointment', 'similar-piece': 'Similar piece request', 'piece-question': 'Question about a piece'
   };
   var KV_FIELD = { Tipo: 'Type', Giorno: 'Day', Ora: 'Time', Fonte: 'Source', Pezzo: 'Piece' };
@@ -894,7 +894,9 @@
     if (!KV.key || !isEmail(l.email)) return Promise.resolve();
     kvIdentify(l);
     var from = (l.fields && l.fields.Fonte) || l.kind;
-    if (l.kind === 'gold-circle') return kvSubscribe(l, KV_LISTS.gold, KV_SOURCE[from] || from);
+    // Moses, 16 Dec 2026: footer and pop-up sign-ups join the Newsletter list; the Gold Circle page and the
+    // "add me to the Gold Circle" box join the Gold Circle list.
+    if (l.kind === 'gold-circle') return kvSubscribe(l, ((from === 'footer' || from === 'popup') && KV_LISTS.newsletter) || KV_LISTS.gold, KV_SOURCE[from] || from);
     if (!KV_METRIC[l.kind]) return Promise.resolve();
     var jobs = [kvEvent(l)];
     if (l.news) jobs.push(kvSubscribe(l, (l.kind === 'contact' ? KV_LISTS.contact : l.kind === 'appointment' ? KV_LISTS.appointments : '') || KV_LISTS.gold, KV_SOURCE[l.kind]));

@@ -102,6 +102,7 @@
         klaviyo: {
           key: {{ settings.klaviyo_key | strip | json }},
           lists: {
+            newsletter: {{ settings.klaviyo_list_newsletter | strip | json }},
             gold: {{ settings.klaviyo_list_gold | strip | json }},
             contact: {{ settings.klaviyo_list_contact | strip | json }},
             appointments: {{ settings.klaviyo_list_appointments | strip | json }}
