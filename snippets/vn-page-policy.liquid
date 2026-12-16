@@ -34,7 +34,11 @@ render 'vn-page-policy', k: 'terms' (terms, refund, withdrawal, shipping, privac
           {%- when 'legal' -%}{{ 'vn.s.sfc6d76621f_html' | t }}
         {%- endcase -%}
       </h1>
-      <p>{{ 'vn.s.s0e137cb380_html' | t }}</p>
+      <p>
+        {%- if k == 'cookie' or k == 'privacy' -%}{{ 'vn.s.s6c7bf2e61d_html' | t }}
+        {%- else -%}{{ 'vn.s.s0e137cb380_html' | t }}
+        {%- endif -%}
+      </p>
     </header>
     <div class="vn-pol-body">
       {%- case k -%}

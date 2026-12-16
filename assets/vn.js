@@ -768,7 +768,40 @@
   });
 
   // ——— cookie banner ———
-  try { if (!window.localStorage.getItem('vn.cookies.ok')) $('[data-vn-cookies]').hidden = false; } catch (e) { /* storage blocked */ }
+  // When Shopify's cookie banner is on (Settings → Customer privacy → Cookie banner) it asks for
+  // consent and "Cookie Settings" opens its preferences; the theme's own notice is only the fallback
+  // for when it is off. Shopify's script loads after ours, so wait for the page to finish first.
+  function shopifyBanner() {
+    var pb = window.privacyBanner;
+    return pb && typeof pb.showPreferences === 'function' ? pb : null;
+  }
+  function ownCookieNotice(force) {
+    var b = $('[data-vn-cookies]');
+    if (!b) return;
+    try {
+      if (force) window.localStorage.removeItem('vn.cookies.ok');
+      else if (window.localStorage.getItem('vn.cookies.ok')) return;
+    } catch (e) { if (!force) return; }
+    b.hidden = false;
+  }
+  function openCookieSettings() {
+    var tries = 0;
+    (function attempt() {
+      var pb = shopifyBanner();
+      if (pb) {
+        try {
+          var p = pb.showPreferences();
+          if (p && typeof p.catch === 'function') p.catch(function () { ownCookieNotice(true); });
+        } catch (e) { ownCookieNotice(true); }
+        return;
+      }
+      if (++tries < 20) setTimeout(attempt, 100); else ownCookieNotice(true);
+    })();
+  }
+  (function () {
+    var check = function () { setTimeout(function () { if (!shopifyBanner() && !document.getElementById('shopify-pc__banner')) ownCookieNotice(false); }, 1500); };
+    if (document.readyState === 'complete') check(); else window.addEventListener('load', check);
+  })();
 
   // ——— floating WhatsApp steps aside at the footer ———
   var wa = $('[data-vn-wa-float]'), footer = $('[data-vn-footer]');
@@ -1228,8 +1261,9 @@
     }
     var cs = e.target.closest && e.target.closest('[data-vn-cookie-settings]');
     if (cs) {
-      try { window.localStorage.removeItem('vn.cookies.ok'); } catch (err) { /* ignore */ }
-      var banner = $('[data-vn-cookies]'); if (banner) banner.hidden = false;
+      e.preventDefault();
+      var own = $('[data-vn-cookies]'); if (own) own.hidden = true;
+      openCookieSettings();
     }
   });
   document.addEventListener('submit', function (e) {
