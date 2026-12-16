@@ -551,7 +551,7 @@
       {
         "type": "image_picker",
         "id": "popup_photo",
-        "label": "Gold Circle pop-up photo"
+        "label": "Newsletter pop-up photo"
       },
       {
         "type": "image_picker",

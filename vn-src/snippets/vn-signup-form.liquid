@@ -1,5 +1,5 @@
-{%- comment -%} Gold Circle sign-up: early access to new pieces. No discounts, by design. render 'vn-signup-form', source: 'footer', compact: true, dark: false.
-birthday: true = the pop-up's form: first name, email, birthday (day and month) and consent, stacked in one grid.
+{%- comment -%} Sign-up: the Gold Circle page (Gold Circle list), the footer and the pop-up (Newsletter list). No discounts, by design. render 'vn-signup-form', source: 'footer', compact: true, dark: false.
+birthday: true = the pop-up's form: first and last name, email, birthday (day and month) and consent, stacked in one grid.
 plain: true = one text size throughout, colours from the surrounding text (Gold Circle page). vn.js sends it to Shopify's newsletter form. {%- endcomment -%}
 {%- liquid
   if plain
@@ -18,25 +18,26 @@ plain: true = one text size throughout, colours from the surrounding text (Gold 
 -%}
 <div data-vn-signup data-source="{{ source }}">
   {%- if birthday -%}
-  {%- comment -%} The pop-up (Moses, 16 Dec 2026): first name, email, birthday (day and month, optional) with a short note,
+  {%- comment -%} The pop-up (Moses, 16 Dec 2026): first name | last name, email, birthday (day and month, optional) with a short note,
   then consent. vn.js sends the name and email to the Newsletter list and saves the birthday on the Klaviyo profile as
   the date property "Birthday" (year 2000 stands in for the year, which is not asked). {%- endcomment -%}
-  <form novalidate class="grid grid-cols-2 gap-3" data-vn-signup-form data-need-name>
-    <input class="field" name="name" placeholder="{{ ⟪Nome‖First name⟫ }}" autocomplete="given-name" aria-label="{{ ⟪Nome‖First name⟫ }}" required>
-    <input class="field" type="email" name="email" inputmode="email" placeholder="{{ ⟪La tua email‖Your email⟫ }}" autocomplete="email" aria-label="Email" required>
+  <form novalidate class="grid grid-cols-2 gap-2 sm:gap-2.5" data-vn-signup-form data-need-name>
+    <input class="field !py-[0.6rem] sm:!py-[0.7rem]" name="name" placeholder="{{ ⟪Nome‖First name⟫ }}" autocomplete="given-name" aria-label="{{ ⟪Nome‖First name⟫ }}" required>
+    <input class="field !py-[0.6rem] sm:!py-[0.7rem]" name="last" placeholder="{{ ⟪Cognome‖Last name⟫ }}" autocomplete="family-name" aria-label="{{ ⟪Cognome‖Last name⟫ }}" required>
+    <input class="field col-span-2 !py-[0.6rem] sm:!py-[0.7rem]" type="email" name="email" inputmode="email" placeholder="{{ ⟪La tua email‖Your email⟫ }}" autocomplete="email" aria-label="Email" required>
     <div class="col-span-2 grid grid-cols-2 gap-x-3" role="group" aria-labelledby="{{ source }}-bday">
-      <p class="col-span-2 mb-1.5 text-[0.6875rem] uppercase tracking-[0.14em] text-stone" id="{{ source }}-bday">⟦Il tuo compleanno <span class="normal-case tracking-normal">(facoltativo)</span>‖Your birthday <span class="normal-case tracking-normal">(optional)</span>⟧</p>
+      <p class="col-span-2 mb-1 text-[0.6875rem] uppercase tracking-[0.14em] text-stone" id="{{ source }}-bday">⟦Il tuo compleanno <span class="normal-case tracking-normal">(facoltativo)</span>‖Your birthday <span class="normal-case tracking-normal">(optional)</span>⟧</p>
       <div class="relative">
-        <select class="field appearance-none pr-9 [&:has(option[value='']:checked)]:text-[oklch(0.6_0_0)] [&_option]:text-ink" name="bday_d" autocomplete="bday-day" aria-label="{{ ⟪Giorno‖Day⟫ }}"><option value="">{{ ⟪Giorno‖Day⟫ }}</option>{%- for d in (1..31) -%}<option value="{{ d }}">{{ d }}</option>{%- endfor -%}</select>
+        <select class="field appearance-none !py-[0.6rem] sm:!py-[0.7rem] pr-9 [&:has(option[value='']:checked)]:text-[oklch(0.6_0_0)] [&_option]:text-ink" name="bday_d" autocomplete="bday-day" aria-label="{{ ⟪Giorno‖Day⟫ }}"><option value="">{{ ⟪Giorno‖Day⟫ }}</option>{%- for d in (1..31) -%}<option value="{{ d }}">{{ d }}</option>{%- endfor -%}</select>
         {% render 'vn-icon', name: 'chevron-down', class: 'pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone', stroke: 1.25 %}
       </div>
       <div class="relative">
-        <select class="field appearance-none pr-9 [&:has(option[value='']:checked)]:text-[oklch(0.6_0_0)] [&_option]:text-ink" name="bday_m" autocomplete="bday-month" aria-label="{{ ⟪Mese‖Month⟫ }}"><option value="">{{ ⟪Mese‖Month⟫ }}</option><option value="1">⟦Gennaio‖January⟧</option><option value="2">⟦Febbraio‖February⟧</option><option value="3">⟦Marzo‖March⟧</option><option value="4">⟦Aprile‖April⟧</option><option value="5">⟦Maggio‖May⟧</option><option value="6">⟦Giugno‖June⟧</option><option value="7">⟦Luglio‖July⟧</option><option value="8">⟦Agosto‖August⟧</option><option value="9">⟦Settembre‖September⟧</option><option value="10">⟦Ottobre‖October⟧</option><option value="11">⟦Novembre‖November⟧</option><option value="12">⟦Dicembre‖December⟧</option></select>
+        <select class="field appearance-none !py-[0.6rem] sm:!py-[0.7rem] pr-9 [&:has(option[value='']:checked)]:text-[oklch(0.6_0_0)] [&_option]:text-ink" name="bday_m" autocomplete="bday-month" aria-label="{{ ⟪Mese‖Month⟫ }}"><option value="">{{ ⟪Mese‖Month⟫ }}</option><option value="1">⟦Gennaio‖January⟧</option><option value="2">⟦Febbraio‖February⟧</option><option value="3">⟦Marzo‖March⟧</option><option value="4">⟦Aprile‖April⟧</option><option value="5">⟦Maggio‖May⟧</option><option value="6">⟦Giugno‖June⟧</option><option value="7">⟦Luglio‖July⟧</option><option value="8">⟦Agosto‖August⟧</option><option value="9">⟦Settembre‖September⟧</option><option value="10">⟦Ottobre‖October⟧</option><option value="11">⟦Novembre‖November⟧</option><option value="12">⟦Dicembre‖December⟧</option></select>
         {% render 'vn-icon', name: 'chevron-down', class: 'pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone', stroke: 1.25 %}
       </div>
-      <p class="col-span-2 mt-1.5 text-[0.6875rem] italic leading-snug text-stone">⟦Dicci il tuo compleanno: cercheremo di mandarti qualcosa di speciale in quel giorno.‖Share your birthday and we will try to send you something special on the day.⟧</p>
+      <p class="col-span-2 mt-1 text-[0.6875rem] italic leading-snug text-stone">⟦Dicci il tuo compleanno: cercheremo di mandarti qualcosa di speciale in quel giorno.‖Share your birthday and we will try to send you something special on the day.⟧</p>
     </div>
-    <label class="col-span-2 flex items-start gap-2 pt-1 text-[0.6875rem] leading-snug text-stone">
+    <label class="col-span-2 flex items-start gap-2 pt-0.5 text-[0.6875rem] leading-snug text-stone">
       <input type="checkbox" name="consent" class="mt-0.5 accent-ink" required>
       <span>⟦Acconsento a ricevere email da Villa Niccolai su nuovi pezzi ed eventi. Puoi disiscriverti quando vuoi.‖I agree to receive emails from Villa Niccolai about new pieces and events. Unsubscribe at any time.⟧</span>
     </label>
@@ -66,6 +67,10 @@ plain: true = one text size throughout, colours from the surrounding text (Gold 
   <p class="mt-2 {% if plain %}text-[0.8125rem]{% else %}text-xs{% endif %} {% if dark %}text-red-300{% else %}text-destructive{% endif %}" role="alert" data-err hidden></p>
   <div class="flex items-start gap-3 {% if plain %}text-[0.8125rem]{% else %}text-sm {% if dark %}text-ivory/85{% else %}text-foreground{% endif %}{% endif %}" role="status" data-done hidden>
     {% render 'vn-icon', name: 'check', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.5 %}
+    {%- if source == 'gold-circle-page' -%}
     <p>⟦Ti diamo il benvenuto nel Cerchio d'Oro. Riceverai i nuovi pezzi 48 ore prima che arrivino sul sito.‖Welcome to the Gold Circle. You will see new pieces 48 hours before they reach the site.⟧</p>
+    {%- else -%}
+    <p>⟦Grazie: la tua iscrizione alla newsletter è confermata.‖Thank you: you are now subscribed to our newsletter.⟧</p>
+    {%- endif -%}
   </div>
 </div>

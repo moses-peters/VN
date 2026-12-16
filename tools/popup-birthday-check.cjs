@@ -1,4 +1,4 @@
-// Pop-up sign-up (Moses, 16 Dec 2026): photo 17157, first name + email + birthday (day, month) + note + consent.
+// Pop-up sign-up (Moses, 16 Dec 2026): photo 17157, first name | last name, email + birthday (day, month) + note + consent.
 // Checks: fits a 1366×600 screen without scrolling, the photo, validation, and what reaches Klaviyo (answered
 // locally): a subscription to the Newsletter list and the profile property Birthday (2000-MM-DD).
 const { chromium, devices } = require('playwright');
@@ -37,6 +37,9 @@ const B = 'http://localhost:4321';
     await form.locator('[name=email]').fill('client@example.com'); await form.locator('[name=consent]').check();
     await submit(); r.noName = await err();
     await form.locator('[name=name]').fill('Sofia');
+    await submit(); r.noLast = await err();
+    await form.locator('[name=last]').fill('Rossi');
+    r.rows = await form.evaluate((f) => ['name', 'last', 'email', 'bday_d', 'bday_m'].map((n) => { const b = f.elements[n].getBoundingClientRect(); return n + ' ' + Math.round(b.left) + ',' + Math.round(b.top) + ' w' + Math.round(b.width); }));
     await form.locator('[name=bday_d]').selectOption('31'); await submit(); r.dayOnly = await err();
     await form.locator('[name=bday_m]').selectOption('2'); await submit(); r.feb31 = await err();
     await form.locator('[name=bday_d]').selectOption('7'); await form.locator('[name=bday_m]').selectOption('3');
@@ -48,7 +51,7 @@ const B = 'http://localhost:4321';
     if (geo.scrolls && name.startsWith('computer')) out.problems.push(name + ': pop-up scrolls');
     if (!/17157/.test(geo.img || '')) out.problems.push(name + ': photo is not 17157');
     const sub = r.sent.find((x) => x.path.endsWith('subscriptions')), prof = r.sent.find((x) => x.path.endsWith('profiles'));
-    if (!sub || sub.list !== 'Upq3CQ' || sub.profile.first_name !== 'Sofia') out.problems.push(name + ': subscription not to Newsletter with name');
+    if (!sub || sub.list !== 'Upq3CQ' || sub.profile.first_name !== 'Sofia' || sub.profile.last_name !== 'Rossi') out.problems.push(name + ': subscription not to Newsletter with name');
     if (!prof || prof.profile.properties.Birthday !== '2000-03-07') out.problems.push(name + ': Birthday not saved');
     if (!r.done) out.problems.push(name + ': no thank-you');
     if (errs.length) out.problems.push(name + ': page errors');
