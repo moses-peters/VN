@@ -545,19 +545,18 @@ add('02-abandoned-checkout-1', dict(
 add('03-abandoned-checkout-2', dict(
     flow='Abandoned Checkout Reminder', n=2, of=2, name='Are you sure you want to let these go?', trigger='Checkout Started',
     subject='Are you sure you want to let these go?', preview='Each piece is made only once. Yours is still waiting at checkout.',
-    note='\n  Pieces: photo, name and price of each piece come from the Checkout Started event.'),
+    note=('\n  Your order: every piece (photo, name, colour, price) and the subtotal come from the Checkout Started event.'
+          '\n  Button: opens their own checkout, as they left it.')),
     join(header(),
-         eyebrow('A last look', 40),
-         title('Are you sure you want to let these go?'),
-         para("Every Villa Niccolai piece is made once. Cut from a single length of fabric and finished by hand in Tuscany, it is never repeated in quite the same way. The pieces you chose are still in your order."),
-         checkout_items(),
-         button('Return to your order', CHECKOUT_URL, 34),
-         hero('17129', 44, f'{SITE}/collections/all', inset=True),
-         eyebrow('Still deciding?', 32),
+         title('Are you sure you want to let these go?', 40),
+         para(f"{GREETING}<br>every Villa Niccolai piece is made once. Cut from a single length of fabric and finished by hand in Tuscany, it is never repeated in quite the same way. The pieces you chose are still in your order, for now."),
+         order_card('Return to your order'),
+         hero('17129', 48, f'{SITE}/collections/all', inset=True),
+         eyebrow('Still deciding?', 36),
          para("Ask us anything about a piece: the fabric, the size, how it wears. You can also book a private appointment, in Milan or by video, and see it with us.", 14),
-         textlink('Book an appointment', f'{SITE}/pages/find-your-piece', 20),
-         para(f'Or write to <a href="mailto:brand@villaniccolai.com" style="color:{INK};text-decoration:underline;">brand@villaniccolai.com</a>.', 12, size=13, color=STONE),
-         assurance(40),
+         textlink('Book an appointment', f'{SITE}/pages/find-your-piece', 22),
+         para(f'Or write to <a href="mailto:brand@villaniccolai.com" style="color:{INK};text-decoration:underline;">brand@villaniccolai.com</a>: we answer personally.', 14, size=13, color=STONE),
+         assurance(44),
          footer()))
 
 # 4 Browse Abandonment
