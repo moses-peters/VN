@@ -34,7 +34,11 @@ render 'vn-page-policy', k: 'terms' (terms, refund, withdrawal, shipping, privac
           {%- when 'legal' -%}⟦Note legali‖Legal Notice⟧
         {%- endcase -%}
       </h1>
-      <p>⟦Ultimo aggiornamento: 15 dicembre 2026‖Last updated: 15 December 2026⟧</p>
+      <p>
+        {%- if k == 'cookie' or k == 'privacy' -%}⟦Ultimo aggiornamento: 16 dicembre 2026‖Last updated: 16 December 2026⟧
+        {%- else -%}⟦Ultimo aggiornamento: 15 dicembre 2026‖Last updated: 15 December 2026⟧
+        {%- endif -%}
+      </p>
     </header>
     <div class="vn-pol-body">
       {%- case k -%}
