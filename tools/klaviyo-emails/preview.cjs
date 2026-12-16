@@ -13,7 +13,7 @@ engine.registerFilter('lookup', (o, k) => (o || {})[k]);
 engine.registerFilter('floatformat', (v, n) => Number(v).toFixed(n));
 const sample = map.__product ? 'file://' + map.__product : '';
 const data = {
-  first_name: 'Sofia',
+  first_name: 'Sofia', last_name: 'Bianchi',
   organization: { name: 'Villa Niccolai Srl', full_address: 'Via Example 1, 20100 Milano, Italy' },
   event: {
     'Item Count': 2,

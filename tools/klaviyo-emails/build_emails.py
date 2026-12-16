@@ -514,6 +514,48 @@ def piece_card(label, button_label):
   </td>
 </tr>'''
 
+def member_card(top=36):
+    """Email 5: a small Gold Circle card in the brand's eggshell, with the member's name."""
+    EGG = '#F2EFDC'
+    return f'''<!-- GOLD CIRCLE CARD: eggshell (brand colour), with the member's name from their profile -->
+<tr>
+  <td style="padding:{top}px {PAD + 24}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{EGG}" style="width:100%;background-color:{EGG};">
+      <tr>
+        <td style="padding:10px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid {INK};">
+            <tr>
+              <td align="center" style="padding:34px 20px 0;font-family:{F};font-size:10px;line-height:14px;letter-spacing:0.34em;text-transform:uppercase;color:{INK};">
+                Villa Niccolai
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:14px 20px 0;font-family:{F};font-size:20px;line-height:28px;letter-spacing:0.18em;text-transform:uppercase;color:{INK};">
+                The Gold&nbsp;Circle
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:22px 20px 0;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td width="40" style="width:40px;border-top:1px solid {INK};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:20px 20px 0;font-family:{F};font-size:15px;line-height:22px;letter-spacing:0.06em;color:{INK};">
+                {{% if first_name %}}{{{{ first_name }}}} {{{{ last_name|default:'' }}}}{{% else %}}Member{{% endif %}}
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:6px 20px 34px;font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.22em;text-transform:uppercase;color:{STONE};">
+                Member
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>'''
+
 def service(top=40):
     """Personal assistance: a quiet closing block, as a boutique would sign off."""
     return f'''<!-- PERSONAL ASSISTANCE -->
@@ -633,19 +675,21 @@ add('04-browse-abandonment', dict(
 # 5 Gold Circle 1
 add('05-gold-circle-1-welcome', dict(
     flow='Golden Circle Series', n=1, of=2, name='Welcome', trigger='Added to list: Gold Circle',
-    subject='Welcome to the Gold Circle', preview='From today, you see every new piece 48 hours before anyone else.'),
+    subject='Welcome to the Gold Circle', preview='From today, you see every new piece 48 hours before anyone else.',
+    note='\n  Card: shows the first and last name from their profile ("Member" when there is no name).'),
     join(header(),
          hero('16953', 32, f'{SITE}/collections/all'),
-         eyebrow('The Gold Circle', 36),
-         title('Welcome to the Gold Circle'),
+         title('Welcome to the Gold Circle', 40),
          para(f"{GREETING}<br>thank you for joining. From today you are part of a small circle who see Villa Niccolai first."),
+         member_card(36),
+         eyebrow('What you can expect', 44),
          features([
              ('48 hours first', 'Every new piece reaches you two days before it goes live on the site.'),
              ('Private appointments', 'Invitations to see and try the pieces in Milan, by appointment.'),
              ('One or two letters a month', 'New pieces, news from the atelier, and never discounts.'),
-         ]),
+         ], 18),
          button('Discover the collection', f'{SITE}/collections/all', 36),
-         signoff(),
+         signoff(36),
          footer()))
 
 # 6 Gold Circle 2
@@ -654,17 +698,18 @@ add('06-gold-circle-2-what-it-is', dict(
     subject='What the Gold Circle means', preview='First sight of every piece, private appointments in Milan, letters from the atelier.'),
     join(header(),
          hero('17040', 32, f'{SITE}/collections/all'),
-         eyebrow('The Gold Circle', 36),
+         eyebrow('The Gold Circle', 40),
          title('A first look, always'),
-         para("Every Villa Niccolai bag is one of a kind: once it has found its owner, it is not made again. The Gold Circle exists so that you can see each piece before anyone else."),
+         para(f"{GREETING}<br>every Villa Niccolai bag is one of a kind: once it has found its owner, it is not made again. The Gold Circle exists so that you can see each piece before anyone else."),
          features([
              ('First sight', 'New pieces are shown to the Gold Circle 48 hours before they go live. Our letter reaches you the moment a piece is ready.'),
              ('In person, in Milan', 'From time to time we open our doors for private appointments: to see the pieces, touch the fabrics and try them on. You receive the invitation.'),
              ('Letters from the atelier', 'One or two a month: new pieces, the fabrics we found, the hands that made them. Never discounts.'),
          ]),
-         pair('17114', '17094', 36, f'{SITE}/collections/all'),
+         pair('17114', '17094', 40, f'{SITE}/collections/all'),
          button('See the pieces', f'{SITE}/collections/all', 36),
-         signoff(),
+         textlink('Book an appointment', f'{SITE}/pages/find-your-piece', 20),
+         signoff(36),
          footer()))
 
 # 7 Welcome 1
