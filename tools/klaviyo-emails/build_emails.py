@@ -11,6 +11,7 @@ import json, os, sys
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/klaviyo-flow-emails'
 SITE = 'https://villaniccolaibrand.com'
+INSTAGRAM = 'https://www.instagram.com/villaniccolai_brand/'
 KV = 'https://cdn.klaviyomail.com/company/RSfBa8/images/'
 F = "'Helvetica Neue',Helvetica,Arial,sans-serif"
 INK, TEXT, STONE, LINE, PALE = '#111111', '#3a3a3a', '#6b6b6b', '#e5e5e5', '#8a8a8a'
@@ -221,8 +222,13 @@ def footer():
   </td>
 </tr>
 <tr>
+  <td align="center" style="padding:6px {PAD}px 0;font-family:{F};font-size:13px;line-height:20px;color:{STONE};">
+    Instagram&nbsp;&nbsp;<a href="{INSTAGRAM}" target="_blank" style="color:{INK};text-decoration:none;">@villaniccolai_brand</a>
+  </td>
+</tr>
+<tr>
   <td align="center" style="padding:18px {PAD}px 0;font-family:{F};font-size:10px;line-height:16px;letter-spacing:0.26em;text-transform:uppercase;color:{INK};">
-    Design in Milan &middot; Handcraft in Tuscany
+    Designed&nbsp;in&nbsp;Milan &ndash; Handcrafted&nbsp;in&nbsp;Tuscany
   </td>
 </tr>
 <tr>
@@ -279,6 +285,78 @@ def product_single(name_tag, img_tag, url_tag, note):
   </td>
 </tr>'''
 
+def bag_card():
+    """Email 1: what is in the bag, from Shopify's Added to Cart event (one piece per event):
+    photo, name, colour, quantity, price, link to the piece."""
+    nm = "{{ event|lookup:'Product Name'|default:event.ProductName|default:'Your piece' }}"
+    var = "event|lookup:'Variant Name'"
+    cell = f"font-family:{F};font-size:13px;line-height:20px;"
+    return f'''<!-- YOUR BAG: the piece the client added. Klaviyo fills photo, name, colour, quantity and price
+     from the Added to Cart event (Shopify sends one piece per Added to Cart).
+     In Klaviyo's preview it fills only when you preview with a profile that has an Added to Cart event. -->
+<tr>
+  <td style="padding:36px {PAD}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid {LINE};">
+      <tr>
+        <td align="center" style="padding:14px 20px;border-bottom:1px solid {LINE};font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.26em;text-transform:uppercase;color:{STONE};">
+          In your bag
+        </td>
+      </tr>
+      <!-- BAG PHOTO (Klaviyo fills it): src {{{{ event.ImageURL }}}} -->
+      {{% if event.ImageURL %}}
+      <tr>
+        <td align="center" style="padding:28px 20px 0;">
+          <a href="{URL_TAG}" target="_blank" style="text-decoration:none;"><img src="{IMG_TAG}" width="320" alt="{nm}" style="display:block;width:100%;max-width:320px;height:auto;margin:0 auto;border:0;outline:none;"></a>
+        </td>
+      </tr>
+      {{% endif %}}
+      <tr>
+        <td align="center" style="padding:24px 20px 0;font-family:{F};font-size:14px;line-height:21px;letter-spacing:0.14em;text-transform:uppercase;color:{INK};">
+          <a href="{URL_TAG}" target="_blank" style="color:{INK};text-decoration:none;">{nm}</a>
+        </td>
+      </tr>
+      {{% if {var} and {var} != 'Default Title' %}}
+      <tr>
+        <td align="center" style="padding:6px 20px 0;{cell}color:{STONE};">
+          {{{{ {var} }}}}
+        </td>
+      </tr>
+      {{% endif %}}
+      <tr>
+        <td align="center" style="padding:6px 20px 0;font-family:{F};font-size:12px;line-height:18px;color:{STONE};">
+          One of a kind, handmade in Tuscany
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:24px 20px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-top:1px solid {LINE};">
+            <tr>
+              <td align="left" style="padding:12px 0;border-bottom:1px solid {LINE};{cell}color:{STONE};">Quantity</td>
+              <td align="right" style="padding:12px 0;border-bottom:1px solid {LINE};{cell}color:{INK};">{{{{ event.Quantity|default:1 }}}}</td>
+            </tr>
+            {{% if event.Price %}}
+            <tr>
+              <td align="left" style="padding:12px 0;border-bottom:1px solid {LINE};{cell}color:{STONE};">Price</td>
+              <td align="right" style="padding:12px 0;border-bottom:1px solid {LINE};{cell}color:{INK};">&euro;{{{{ event.Price|floatformat:2 }}}}</td>
+            </tr>
+            {{% endif %}}
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td align="center" style="padding:20px 20px 24px;font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.22em;text-transform:uppercase;">
+          <a href="{URL_TAG}" target="_blank" style="color:{INK};text-decoration:underline;text-underline-offset:3px;">View the piece</a>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>'''
+
+# Email 1 button: a checkout with the piece already in it, so it works on any device
+# (the bag itself is kept by the browser, so /cart is empty on another phone or computer).
+BAG_CHECKOUT = ('{% if event.VariantID %}' + SITE + '/cart/{{ event.VariantID }}:{{ event.Quantity|default:1 }}'
+                '{% else %}' + SITE + '/cart{% endif %}')
+
 CHECKOUT_URL = '{{ event.extra.responsive_checkout_url }}'
 
 def checkout_items():
@@ -318,14 +396,14 @@ def add(slug, meta, body):
 add('01-abandoned-cart', dict(
     flow='Abandoned Cart Reminder', n=1, of=1, name='Still in your bag', trigger='Added to Cart',
     subject='Still in your bag', preview='The piece you chose is waiting, exactly as you left it.',
-    note='\n  Product: name, photo and link come from the Added to Cart event.'),
+    note=('\n  Your bag: photo, name, colour, quantity and price come from the Added to Cart event.'
+          '\n  Button: opens checkout with that piece in it (works on any device); "View your bag" opens the bag.')),
     join(header(),
-         eyebrow('Your bag', 40),
-         title('Still in your bag'),
+         title('Still in your bag', 40),
          para(f"{GREETING}<br>you left a piece in your bag. It is still there, exactly as you saw it: cut from a single length of fabric and made by hand in Tuscany."),
-         product_single(NAME_TAG, IMG_TAG, URL_TAG, 'One of a kind'),
-         button('Return to your bag', f'{SITE}/cart'),
-         textlink('View the piece', URL_TAG),
+         bag_card(),
+         button('Complete your order', BAG_CHECKOUT, 32),
+         textlink('View your bag', f'{SITE}/cart'),
          assurance(),
          para(HELP, 36, size=13, color=STONE),
          footer()))

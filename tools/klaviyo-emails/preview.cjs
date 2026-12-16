@@ -16,7 +16,7 @@ const data = {
   first_name: 'Sofia',
   organization: { name: 'Villa Niccolai Srl', full_address: 'Via Example 1, 20100 Milano, Italy' },
   event: {
-    'Product Name': 'Gioda Maxi · Circus, Red', ImageURL: sample, URL: '#', Price: 890,
+    'Product Name': 'Gioda Maxi in cotone jacquard', 'Variant Name': 'Default Title', Quantity: 1, VariantID: 53499598602578, ImageURL: sample, URL: '#', Price: 500,
     extra: {
       responsive_checkout_url: '#',
       line_items: [
@@ -31,6 +31,7 @@ const data = {
   const report = [];
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.html')).sort()) {
     let src = fs.readFileSync(path.join(dir, f), 'utf8');
+    src = src.replace(/\{%[^%]*%\}/g, (tag) => tag.replace(/(\w+)\|lookup:'([^']+)'/g, '$1["$2"]'));
     src = src.replace(/\{% unsubscribe_link %\}/g, '#').replace(/\.(\d+)\./g, '[$1].');
     let html = await engine.parseAndRender(src, data);
     for (const [u, p] of Object.entries(map)) if (!u.startsWith('__')) html = html.split(u).join('file://' + p);
