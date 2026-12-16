@@ -88,9 +88,9 @@ def eyebrow(text, top=36):
   </td>
 </tr>'''
 
-def title(text, top=14):
+def title(text, top=14, keep=True):
     text = text.replace('Villa Niccolai', 'Villa&nbsp;Niccolai')
-    if ' ' in text:  # keep the last two words together (no word alone on the last line)
+    if keep and ' ' in text:  # keep the last two words together (no word alone on the last line)
         a, b = text.rsplit(' ', 1)
         text = a + '&nbsp;' + b
     return f'''<tr>
@@ -207,34 +207,65 @@ def signoff(top=30):
   </td>
 </tr>'''
 
+LOGO_WHITE = KV + '3dfbbd09-bb95-40ef-b1da-55cc7bf2ce51.png'   # his "BIANCO (compressed)" upload
+FOOT_BG, FOOT_TX, FOOT_SOFT, FOOT_PALE, FOOT_LINE = '#111111', '#ffffff', '#a6a6a6', '#7d7d7d', '#2e2e2e'
+
 def footer():
-    link = f'color:{INK};text-decoration:none;'
-    return f'''<!-- FOOTER -->
-{hairline(48)}
+    """Marker only: wrap() puts the black footer band under the email, full width."""
+    return '<!--FOOTER-->'
+
+def footer_band():
+    lk = f'color:{FOOT_TX};text-decoration:none;'
+    sep = f'&nbsp;&nbsp;<span style="color:{FOOT_PALE};">&middot;</span>&nbsp;&nbsp;'
+    return f'''<!-- FOOTER: black band, full width -->
 <tr>
-  <td align="center" style="padding:28px {PAD}px 0;font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.22em;text-transform:uppercase;color:{INK};">
-    <a href="{SITE}/collections/all" target="_blank" style="{link}">Shop</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="{SITE}/pages/about-us" target="_blank" style="{link}">Our story</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="mailto:brand@villaniccolai.com" style="{link}">Contact</a>
-  </td>
-</tr>
-<tr>
-  <td align="center" style="padding:16px {PAD}px 0;font-family:{F};font-size:13px;line-height:20px;color:{STONE};">
-    <a href="mailto:brand@villaniccolai.com" style="color:{STONE};text-decoration:none;">brand@villaniccolai.com</a>
-  </td>
-</tr>
-<tr>
-  <td align="center" style="padding:6px {PAD}px 0;font-family:{F};font-size:13px;line-height:20px;color:{STONE};">
-    Instagram&nbsp;&nbsp;<a href="{INSTAGRAM}" target="_blank" style="color:{INK};text-decoration:none;">@villaniccolai_brand</a>
-  </td>
-</tr>
-<tr>
-  <td align="center" style="padding:18px {PAD}px 0;font-family:{F};font-size:10px;line-height:16px;letter-spacing:0.26em;text-transform:uppercase;color:{INK};">
-    Designed&nbsp;in&nbsp;Milan &ndash; Handcrafted&nbsp;in&nbsp;Tuscany
-  </td>
-</tr>
-<tr>
-  <td align="center" style="padding:18px {PAD}px 44px;font-family:{F};font-size:11px;line-height:18px;color:{PALE};">
-    {{{{ organization.name }}}} &middot; {{{{ organization.full_address }}}}<br>
-    <a href="{{% unsubscribe_link %}}" target="_blank" style="color:{PALE};text-decoration:underline;">Unsubscribe</a>
+  <td align="center" bgcolor="{FOOT_BG}" style="padding:0;background-color:{FOOT_BG};">
+    <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;">
+      <!-- PIC: BIANCO logo, white arched VN emblem -->
+      <tr>
+        <td align="center" style="padding:52px {PAD}px 0;">
+          <a href="{SITE}" target="_blank" style="text-decoration:none;"><img src="{LOGO_WHITE}" width="34" alt="Villa Niccolai" style="display:block;width:34px;height:auto;margin:0 auto;border:0;outline:none;"></a>
+        </td>
+      </tr>
+      <tr>
+        <td align="center" style="padding:16px {PAD}px 0;font-family:{F};font-size:12px;line-height:16px;letter-spacing:0.42em;text-transform:uppercase;color:{FOOT_TX};">
+          Villa Niccolai
+        </td>
+      </tr>
+      <tr>
+        <td align="center" style="padding:10px {PAD}px 0;font-family:{F};font-size:10px;line-height:16px;letter-spacing:0.26em;text-transform:uppercase;color:{FOOT_SOFT};">
+          Designed&nbsp;in&nbsp;Milan &ndash; Handcrafted&nbsp;in&nbsp;Tuscany
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:36px {PAD + 40}px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid {FOOT_LINE};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>
+        </td>
+      </tr>
+      <tr>
+        <td align="center" style="padding:30px {PAD}px 0;font-family:{F};font-size:11px;line-height:18px;letter-spacing:0.22em;text-transform:uppercase;">
+          <a href="{SITE}/collections/all" target="_blank" style="{lk}">Shop</a>{sep}<a href="{SITE}/pages/about-us" target="_blank" style="{lk}">Our story</a>{sep}<a href="mailto:brand@villaniccolai.com" style="{lk}">Contact</a>
+        </td>
+      </tr>
+      <tr>
+        <td align="center" style="padding:24px {PAD}px 0;font-family:{F};font-size:11px;line-height:18px;letter-spacing:0.22em;text-transform:uppercase;color:{FOOT_SOFT};">
+          Instagram&nbsp;&nbsp;<a href="{INSTAGRAM}" target="_blank" style="color:{FOOT_TX};text-decoration:none;letter-spacing:0.04em;text-transform:none;font-size:12px;">@villaniccolai_brand</a>
+        </td>
+      </tr>
+      <tr>
+        <td align="center" style="padding:12px {PAD}px 0;font-family:{F};font-size:12px;line-height:18px;">
+          <a href="mailto:brand@villaniccolai.com" style="color:{FOOT_SOFT};text-decoration:none;">brand@villaniccolai.com</a>
+        </td>
+      </tr>
+      <tr>
+        <td align="center" style="padding:30px {PAD}px 48px;font-family:{F};font-size:11px;line-height:18px;color:{FOOT_PALE};">
+          {{{{ organization.name }}}} &middot; {{{{ organization.full_address }}}}<br>
+          <a href="{{% unsubscribe_link %}}" target="_blank" style="color:{FOOT_PALE};text-decoration:underline;">Unsubscribe</a>
+        </td>
+      </tr>
+    </table>
+    <!--[if mso]></td></tr></table><![endif]-->
   </td>
 </tr>'''
 
@@ -247,17 +278,19 @@ def wrap(meta, body):
   Use: add one HTML block (padding 0) to the email and paste everything below.
   Photos: each PIC note names the photo under it; change the src to swap it.{meta.get('note', '')}
 -->'''
+    body, has_foot = body.replace('<!--FOOTER-->', ''), '<!--FOOTER-->' in body
+    foot = ('\n' + t(footer_band(), 1)) if has_foot else ''
     return f'''{head}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#ffffff;">
   <tr>
-    <td align="center" style="padding:0;">
+    <td align="center" style="padding:0 0 56px;">
       <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;background-color:#ffffff;">
 {t(body, 4)}
       </table>
       <!--[if mso]></td></tr></table><![endif]-->
     </td>
-  </tr>
+  </tr>{foot}
 </table>
 '''
 
@@ -357,6 +390,91 @@ def bag_card():
 BAG_CHECKOUT = ('{% if event.VariantID %}' + SITE + '/cart/{{ event.VariantID }}:{{ event.Quantity|default:1 }}'
                 '{% else %}' + SITE + '/cart{% endif %}')
 
+def order_card(button_label):
+    """Emails 2-3: the order as Shopify keeps it (Checkout Started): every piece with photo, name,
+    colour, quantity and price, then the subtotal and the button to checkout."""
+    cell = f"font-family:{F};font-size:13px;line-height:20px;"
+    cnt = "event|lookup:'Item Count'"
+    return f'''<!-- YOUR ORDER: Klaviyo repeats the row for each piece in the checkout (Checkout Started event).
+     In Klaviyo's preview it fills when you preview with a profile that has a Checkout Started event. -->
+<tr>
+  <td style="padding:36px {PAD}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid {LINE};">
+      <tr>
+        <td style="padding:14px 20px;border-bottom:1px solid {LINE};">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td align="left" style="font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.26em;text-transform:uppercase;color:{INK};">Your order</td>
+              <td align="right" style="font-family:{F};font-size:12px;line-height:16px;color:{STONE};">{{% if {cnt} == 1 %}}1 piece{{% elif {cnt} %}}{{{{ {cnt} }}}} pieces{{% endif %}}</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:0 20px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            {{% for item in event.extra.line_items %}}
+            <tr>
+              <td width="38%" valign="top" style="width:38%;padding:20px 0;{{% if forloop.last %}}{{% else %}}border-bottom:1px solid {LINE};{{% endif %}}font-size:0;line-height:0;">
+                <a href="{CHECKOUT_URL}" target="_blank" style="text-decoration:none;"><img src="{{{{ item.product.images.0.src }}}}" width="190" alt="{{{{ item.product.title }}}}" style="display:block;width:100%;max-width:190px;height:auto;border:0;outline:none;"></a>
+              </td>
+              <td valign="middle" style="padding:20px 0 20px 18px;{{% if forloop.last %}}{{% else %}}border-bottom:1px solid {LINE};{{% endif %}}font-family:{F};">
+                <p style="margin:0;font-size:13px;line-height:20px;letter-spacing:0.12em;text-transform:uppercase;color:{INK};">{{{{ item.product.title }}}}</p>
+                {{% if item.variant_title and item.variant_title != 'Default Title' %}}<p style="margin:6px 0 0;{cell}color:{STONE};">{{{{ item.variant_title }}}}</p>{{% endif %}}
+                {{% if item.quantity > 1 %}}<p style="margin:6px 0 0;{cell}color:{STONE};">Quantity {{{{ item.quantity }}}}</p>{{% endif %}}
+                <p style="margin:12px 0 0;font-size:14px;line-height:20px;color:{INK};">&euro;{{{{ item.line_price|floatformat:2 }}}}</p>
+                <p style="margin:8px 0 0;font-size:12px;line-height:18px;color:{STONE};">One of a kind, handmade in Tuscany</p>
+              </td>
+            </tr>
+            {{% endfor %}}
+          </table>
+        </td>
+      </tr>
+      {{% if event.extra.subtotal_price %}}
+      <tr>
+        <td style="padding:0 20px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-top:1px solid {INK};">
+            <tr>
+              <td align="left" style="padding:14px 0 4px;{cell}letter-spacing:0.18em;text-transform:uppercase;font-size:11px;color:{INK};">Subtotal</td>
+              <td align="right" style="padding:14px 0 4px;font-family:{F};font-size:15px;line-height:20px;color:{INK};">&euro;{{{{ event.extra.subtotal_price|floatformat:2 }}}}</td>
+            </tr>
+            <tr>
+              <td colspan="2" align="left" style="padding:0 0 16px;font-family:{F};font-size:12px;line-height:18px;color:{STONE};">VAT included. Delivery is calculated at checkout.</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      {{% endif %}}
+      <!-- BUTTON: {button_label} -->
+      <tr>
+        <td align="center" style="padding:8px 20px 28px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+            <tr>
+              <td align="center" bgcolor="{INK}" style="background-color:{INK};">
+                <a href="{CHECKOUT_URL}" target="_blank" style="display:inline-block;padding:17px 38px;font-family:{F};font-size:12px;line-height:14px;letter-spacing:0.22em;text-transform:uppercase;color:#ffffff;text-decoration:none;">{button_label}</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>'''
+
+def service(top=40):
+    """Personal assistance: a quiet closing block, as a boutique would sign off."""
+    return f'''<!-- PERSONAL ASSISTANCE -->
+<tr>
+  <td align="center" style="padding:{top}px {PAD}px 0;font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.26em;text-transform:uppercase;color:{INK};">
+    Personal assistance
+  </td>
+</tr>
+<tr>
+  <td align="center" style="padding:12px {PAD + 12}px 0;font-family:{F};font-size:14px;line-height:23px;color:{TEXT};">
+    For advice on a piece, its fabric or delivery, write to us at <a href="mailto:brand@villaniccolai.com" style="color:{INK};text-decoration:underline;">brand@villaniccolai.com</a> or <a href="{SITE}/pages/find-your-piece" target="_blank" style="color:{INK};text-decoration:underline;">book an appointment</a>. We answer personally.
+  </td>
+</tr>'''
+
 CHECKOUT_URL = '{{ event.extra.responsive_checkout_url }}'
 
 def checkout_items():
@@ -412,16 +530,15 @@ add('01-abandoned-cart', dict(
 add('02-abandoned-checkout-1', dict(
     flow='Abandoned Checkout Reminder', n=1, of=2, name='You forgot something', trigger='Checkout Started',
     subject='You forgot something', preview='Your order is just as you left it, ready when you are.',
-    note='\n  Pieces: photo, name and price of each piece come from the Checkout Started event.'),
+    note=('\n  Your order: every piece (photo, name, colour, price) and the subtotal come from the Checkout Started event.'
+          '\n  Button: opens their own checkout, as they left it.')),
     join(header(),
-         eyebrow('Your order', 40),
-         title('You forgot something'),
-         para(f"{GREETING}<br>your order stopped just before the end. We have kept it as you left it, ready for you to complete whenever you wish."),
-         checkout_items(),
-         button('Complete your order', CHECKOUT_URL, 34),
-         para('Each piece travels wrapped in its own dust bag.', 16, size=13, color=STONE),
-         assurance(),
-         para(HELP, 36, size=13, color=STONE),
+         title('You forgot something', 40, keep=False),
+         para(f"{GREETING}<br>your order stopped just before the end. We have kept it exactly as you left it, ready for you to complete whenever you wish."),
+         order_card('Complete your order'),
+         para('Each piece travels wrapped in its own dust bag.', 18, size=13, color=STONE),
+         assurance(44),
+         service(44),
          footer()))
 
 # 3 Abandoned Checkout 2

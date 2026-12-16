@@ -16,12 +16,14 @@ const data = {
   first_name: 'Sofia',
   organization: { name: 'Villa Niccolai Srl', full_address: 'Via Example 1, 20100 Milano, Italy' },
   event: {
+    'Item Count': 2,
     'Product Name': 'Gioda Maxi in cotone jacquard', 'Variant Name': 'Default Title', Quantity: 1, VariantID: 53499598602578, ImageURL: sample, URL: '#', Price: 500,
     extra: {
       responsive_checkout_url: '#',
+      subtotal_price: '750.00',
       line_items: [
-        { product: { title: 'Gioda Maxi · Circus, Red', images: [{ src: sample }] }, variant_title: 'Default Title', line_price: 890 },
-        { product: { title: 'Beatrice · Yellow & Orange Sequins', images: [{ src: map.__product2 ? 'file://' + map.__product2 : sample }] }, variant_title: 'Default Title', line_price: 390 },
+        { product: { title: 'Gioda Maxi in cotone jacquard', images: [{ src: sample }] }, variant_title: 'Default Title', quantity: 1, line_price: 500 },
+        { product: { title: 'Beatrice in paillettes reversibili', images: [{ src: map.__product2 ? 'file://' + map.__product2 : sample }] }, variant_title: 'Gialla e arancio', quantity: 1, line_price: 250 },
       ],
     },
   },
@@ -32,6 +34,7 @@ const data = {
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.html')).sort()) {
     let src = fs.readFileSync(path.join(dir, f), 'utf8');
     src = src.replace(/\{%[^%]*%\}/g, (tag) => tag.replace(/(\w+)\|lookup:'([^']+)'/g, '$1["$2"]'));
+    src = src.replace(/\{% elif /g, '{% elsif ');
     src = src.replace(/\{% unsubscribe_link %\}/g, '#').replace(/\.(\d+)\./g, '[$1].');
     let html = await engine.parseAndRender(src, data);
     for (const [u, p] of Object.entries(map)) if (!u.startsWith('__')) html = html.split(u).join('file://' + p);
