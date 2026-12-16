@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+"""Villa Niccolai: Klaviyo flow emails (English), one HTML block per email.
+
+Moses, 16 Dec 2026: 11 emails for 7 flows, Helvetica, aligned for computer and phone,
+context from the site, the Drive photos (his Klaviyo uploads) and the brand book.
+Writes OUT/<nn>-<slug>.html (the block to paste) and OUT/emails.json (subject, preview).
+Layout: one 600 px column that shrinks to the phone width; photos scale, no media queries,
+so it reads the same in Gmail, Apple Mail and Outlook.
+"""
+import json, os, sys
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/klaviyo-flow-emails'
+SITE = 'https://villaniccolaibrand.com'
+KV = 'https://cdn.klaviyomail.com/company/RSfBa8/images/'
+F = "'Helvetica Neue',Helvetica,Arial,sans-serif"
+INK, TEXT, STONE, LINE, PALE = '#111111', '#3a3a3a', '#6b6b6b', '#e5e5e5', '#8a8a8a'
+PAD = 28  # side margin of text, px
+
+# His Klaviyo photos: key -> (file, what it shows)
+PICS = {
+    'logo':  ('dfe99727-7167-45e3-8596-4004d1ebbd0b.png', 'NERO logo, arched VN emblem'),
+    '0409':  ('d8c2b00f-bffa-4c90-a392-16460051138d.jpeg', 'SS26 on model 0409, Gioda Circus red in the garden'),
+    '2343':  ('e349dff2-af6b-4aa3-800b-85f3aa0e2ecf.jpeg', 'SS26 on model 2343, Postage Stamps Gioda by the pool'),
+    '1830':  ('13d62140-f9b1-4b30-aeb2-1e2f403c1dce.jpeg', 'SS26 on model 1830, mustard jacquard Gioda by the fireplace'),
+    '2532':  ('650fc5ab-8962-48ef-b152-c823b57343fe.jpeg', 'SS26 on model 2532, Beatrice sequin clutch in the garden'),
+    '17036': ('5450a0f8-6b99-449c-a134-d84ec434cdaa.jpeg', '17036, red-trimmed Gioda on a silk sofa (wide)'),
+    '17166': ('b698bf3b-fdeb-4210-a69f-b446050c2b83.jpeg', '17166, red Gioda on a wooden chair, studio'),
+    '17170': ('9b0da023-5d82-4db3-b433-ed3828b02f66.jpeg', '17170, beige Gioda on an armchair, studio'),
+    '17161': ('46d06ad8-85aa-4729-bc53-032f280c4f10.jpeg', '17161 rework, black arched bag on a small sofa, studio'),
+    '16953': ('f280f4f7-038c-49bb-9bab-16ea0fc64f0f.jpeg', '16953, horse-print Gioda on a gold sofa'),
+    '17040': ('ac29c316-56cf-42c6-bafe-f0c86f2bccc2.jpeg', '17040, red-trimmed Gioda on a blue silk sofa'),
+    '17114': ('a790cc24-df6a-4f22-99ea-ccaab00cf922.jpeg', '17114, green print Gioda in a sunlit room'),
+    '17094': ('0e893b58-df64-4753-b428-ce5e18d6156f.jpeg', '17094, blue Gioda on a gold armchair'),
+    '17129': ('a16003f9-46c1-4178-9c4a-5de833384c63.jpeg', '17129 rework, black patent Gioda on a pedestal, studio'),
+    '17145': ('d03e0e86-759d-4f48-9153-e3b077620704.jpeg', '17145 rework, navy Gioda on an armchair, studio'),
+    '17162': ('7544bbfe-e0f4-4511-ab9a-35a71c6fa6c8.jpeg', '17162 rework, red arched bag on a small sofa, studio'),
+    '17163': ('9aa2cc92-be71-463f-ba17-d2330e2f1d5f.jpeg', '17163 rework, two arched bags on a small sofa, studio'),
+}
+
+def pic(key):
+    return KV + PICS[key][0]
+
+# ---------- building blocks ----------
+
+def t(s, n):
+    """Indent a block by n levels of 2 spaces."""
+    pad = '  ' * n
+    return '\n'.join((pad + l) if l.strip() else l for l in s.strip('\n').split('\n'))
+
+def row(inner, pad=f'0 {PAD}px', align='left', extra=''):
+    return f'''<tr>
+  <td align="{align}" style="padding:{pad};{extra}">
+{t(inner, 2)}
+  </td>
+</tr>'''
+
+def header():
+    return f'''<!-- HEADER: logo + name -->
+<!-- PIC: {PICS['logo'][1]} -->
+<tr>
+  <td align="center" style="padding:40px {PAD}px 0;">
+    <a href="{SITE}" target="_blank" style="text-decoration:none;"><img src="{pic('logo')}" width="44" alt="Villa Niccolai" style="display:block;width:44px;height:auto;margin:0 auto;border:0;outline:none;"></a>
+  </td>
+</tr>
+<tr>
+  <td align="center" style="padding:14px {PAD}px 0;font-family:{F};font-size:12px;line-height:16px;letter-spacing:0.42em;text-transform:uppercase;color:{INK};">
+    <a href="{SITE}" target="_blank" style="color:{INK};text-decoration:none;">Villa Niccolai</a>
+  </td>
+</tr>'''
+
+def hero(key, top=32, link=None, inset=False):
+    w, side = (600 - 2 * PAD, PAD) if inset else (600, 0)
+    img = f'<img src="{pic(key)}" width="{w}" alt="Villa Niccolai" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;outline:none;">'
+    if link:
+        img = f'<a href="{link}" target="_blank" style="text-decoration:none;">{img}</a>'
+    return f'''<!-- PIC: {PICS[key][1]} ({'inside the margins' if inset else 'full width'}) -->
+<tr>
+  <td style="padding:{top}px {side}px 0;font-size:0;line-height:0;">
+    {img}
+  </td>
+</tr>'''
+
+def eyebrow(text, top=36):
+    return f'''<tr>
+  <td align="center" style="padding:{top}px {PAD}px 0;font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.26em;text-transform:uppercase;color:{STONE};">
+    {text}
+  </td>
+</tr>'''
+
+def title(text, top=14):
+    text = text.replace('Villa Niccolai', 'Villa&nbsp;Niccolai')
+    if ' ' in text:  # keep the last two words together (no word alone on the last line)
+        a, b = text.rsplit(' ', 1)
+        text = a + '&nbsp;' + b
+    return f'''<tr>
+  <td align="center" style="padding:{top}px {PAD}px 0;">
+    <h1 style="margin:0;font-family:{F};font-size:22px;line-height:31px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:{INK};">{text}</h1>
+  </td>
+</tr>'''
+
+def para(text, top=18, align='center', size=15, color=TEXT):
+    lh = 25 if size >= 15 else 21
+    return f'''<tr>
+  <td align="{align}" style="padding:{top}px {PAD}px 0;font-family:{F};font-size:{size}px;line-height:{lh}px;color:{color};">
+    {text}
+  </td>
+</tr>'''
+
+GREETING = "{% if first_name %}Dear {{ first_name }},{% else %}Hello,{% endif %}"
+
+def button(label, href, top=30):
+    return f'''<!-- BUTTON: {label} -->
+<tr>
+  <td align="center" style="padding:{top}px {PAD}px 0;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+      <tr>
+        <td align="center" bgcolor="{INK}" style="background-color:{INK};">
+          <a href="{href}" target="_blank" style="display:inline-block;padding:17px 38px;font-family:{F};font-size:12px;line-height:14px;letter-spacing:0.22em;text-transform:uppercase;color:#ffffff;text-decoration:none;">{label}</a>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>'''
+
+def textlink(label, href, top=18):
+    return f'''<tr>
+  <td align="center" style="padding:{top}px {PAD}px 0;font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.22em;text-transform:uppercase;">
+    <a href="{href}" target="_blank" style="color:{INK};text-decoration:underline;text-underline-offset:3px;">{label}</a>
+  </td>
+</tr>'''
+
+def hairline(top=36, side=PAD):
+    return f'''<tr>
+  <td style="padding:{top}px {side}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid {LINE};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>
+  </td>
+</tr>'''
+
+def pair(k1, k2, top=36, link=None):
+    def cell(k, side):
+        img = f'<img src="{pic(k)}" width="268" alt="Villa Niccolai" style="display:block;width:100%;max-width:268px;height:auto;border:0;outline:none;">'
+        if link:
+            img = f'<a href="{link}" target="_blank" style="text-decoration:none;">{img}</a>'
+        return f'''<!-- PIC: {PICS[k][1]} -->
+<td width="50%" valign="top" style="width:50%;padding-{side}:4px;font-size:0;line-height:0;">
+  {img}
+</td>'''
+    return f'''<!-- TWO PHOTOS side by side (they shrink together on phones) -->
+<tr>
+  <td style="padding:{top}px {PAD}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+{t(cell(k1, 'right'), 4)}
+{t(cell(k2, 'left'), 4)}
+      </tr>
+    </table>
+  </td>
+</tr>'''
+
+def features(items, top=36):
+    """Label + text rows divided by hairlines, one column (same on computer and phone)."""
+    rows = []
+    for i, (label, text) in enumerate(items):
+        border = f'border-top:1px solid {LINE};' if i == 0 else ''
+        rows.append(f'''<tr>
+  <td align="left" style="{border}border-bottom:1px solid {LINE};padding:22px 0;">
+    <p style="margin:0 0 8px;font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.24em;text-transform:uppercase;color:{INK};">{label}</p>
+    <p style="margin:0;font-family:{F};font-size:15px;line-height:24px;color:{TEXT};">{text}</p>
+  </td>
+</tr>''')
+    return f'''<tr>
+  <td style="padding:{top}px {PAD}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+{t(chr(10).join(rows), 3)}
+    </table>
+  </td>
+</tr>'''
+
+def assurance(top=40):
+    cols = [('Unique', 'Cut from a single length of fabric'),
+            ('By hand', 'Made by artisans in Tuscany'),
+            ('14 days', 'To return it, with no reason needed')]
+    cells = '\n'.join(f'''<td width="33%" valign="top" align="center" style="width:33%;padding:0 6px;">
+  <p style="margin:0 0 6px;font-family:{F};font-size:10px;line-height:14px;letter-spacing:0.22em;text-transform:uppercase;color:{INK};">{a}</p>
+  <p style="margin:0;font-family:{F};font-size:12px;line-height:18px;color:{STONE};">{b}</p>
+</td>''' for a, b in cols)
+    return f'''<!-- THREE PROMISES -->
+<tr>
+  <td style="padding:{top}px {PAD - 6}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+{t(cells, 4)}
+      </tr>
+    </table>
+  </td>
+</tr>'''
+
+HELP = ('A question about a piece, its fabric or delivery? Write to us at '
+        f'<a href="mailto:brand@villaniccolai.com" style="color:{INK};text-decoration:underline;">brand@villaniccolai.com</a>: '
+        'we answer personally.')
+
+def signoff(top=30):
+    return f'''<tr>
+  <td align="center" style="padding:{top}px {PAD}px 0;font-family:{F};font-size:15px;line-height:25px;color:{TEXT};">
+    With care,<br><span style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:{INK};">Villa Niccolai</span>
+  </td>
+</tr>'''
+
+def footer():
+    link = f'color:{INK};text-decoration:none;'
+    return f'''<!-- FOOTER -->
+{hairline(48)}
+<tr>
+  <td align="center" style="padding:28px {PAD}px 0;font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.22em;text-transform:uppercase;color:{INK};">
+    <a href="{SITE}/collections/all" target="_blank" style="{link}">Shop</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="{SITE}/pages/about-us" target="_blank" style="{link}">Our story</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="mailto:brand@villaniccolai.com" style="{link}">Contact</a>
+  </td>
+</tr>
+<tr>
+  <td align="center" style="padding:16px {PAD}px 0;font-family:{F};font-size:13px;line-height:20px;color:{STONE};">
+    <a href="mailto:brand@villaniccolai.com" style="color:{STONE};text-decoration:none;">brand@villaniccolai.com</a>
+  </td>
+</tr>
+<tr>
+  <td align="center" style="padding:18px {PAD}px 0;font-family:{F};font-size:10px;line-height:16px;letter-spacing:0.26em;text-transform:uppercase;color:{INK};">
+    Design in Milan &middot; Handcraft in Tuscany
+  </td>
+</tr>
+<tr>
+  <td align="center" style="padding:18px {PAD}px 44px;font-family:{F};font-size:11px;line-height:18px;color:{PALE};">
+    {{{{ organization.name }}}} &middot; {{{{ organization.full_address }}}}<br>
+    <a href="{{% unsubscribe_link %}}" target="_blank" style="color:{PALE};text-decoration:underline;">Unsubscribe</a>
+  </td>
+</tr>'''
+
+def wrap(meta, body):
+    head = f'''<!--
+  VILLA NICCOLAI  |  {meta['flow']}  |  Email {meta['n']} of {meta['of']}: {meta['name']}
+  Trigger: {meta['trigger']}
+  Subject: {meta['subject']}
+  Preview text: {meta['preview']}
+  Use: add one HTML block (padding 0) to the email and paste everything below.
+  Photos: each PIC note names the photo under it; change the src to swap it.{meta.get('note', '')}
+-->'''
+    return f'''{head}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#ffffff;">
+  <tr>
+    <td align="center" style="padding:0;">
+      <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;background-color:#ffffff;">
+{t(body, 4)}
+      </table>
+      <!--[if mso]></td></tr></table><![endif]-->
+    </td>
+  </tr>
+</table>
+'''
+
+def join(*parts):
+    return '\n'.join(parts)
+
+# ---------- product blocks ----------
+
+def product_single(name_tag, img_tag, url_tag, note):
+    """One product, centred: photo, name, a small line under it."""
+    return f'''<!-- PRODUCT (filled in by Klaviyo from the event) -->
+<tr>
+  <td align="center" style="padding:32px {PAD}px 0;">
+    <a href="{url_tag}" target="_blank" style="text-decoration:none;"><img src="{img_tag}" width="340" alt="{name_tag}" style="display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border:0;outline:none;"></a>
+  </td>
+</tr>
+<tr>
+  <td align="center" style="padding:20px {PAD}px 0;font-family:{F};font-size:13px;line-height:20px;letter-spacing:0.16em;text-transform:uppercase;color:{INK};">
+    {name_tag}
+  </td>
+</tr>
+<tr>
+  <td align="center" style="padding:6px {PAD}px 0;font-family:{F};font-size:13px;line-height:20px;color:{STONE};">
+    {note}
+  </td>
+</tr>'''
+
+CHECKOUT_URL = '{{ event.extra.responsive_checkout_url }}'
+
+def checkout_items():
+    return f'''<!-- YOUR PIECES: one row per piece in the checkout (Klaviyo repeats it) -->
+<tr>
+  <td style="padding:32px {PAD}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid {LINE};">
+      {{% for item in event.extra.line_items %}}
+      <tr>
+        <td width="34%" valign="top" style="width:34%;padding:20px 0;border-bottom:1px solid {LINE};font-size:0;line-height:0;">
+          <a href="{CHECKOUT_URL}" target="_blank" style="text-decoration:none;"><img src="{{{{ item.product.images.0.src }}}}" width="170" alt="{{{{ item.product.title }}}}" style="display:block;width:100%;max-width:170px;height:auto;border:0;outline:none;"></a>
+        </td>
+        <td valign="middle" style="padding:20px 0 20px 20px;border-bottom:1px solid {LINE};font-family:{F};">
+          <p style="margin:0;font-size:13px;line-height:20px;letter-spacing:0.12em;text-transform:uppercase;color:{INK};">{{{{ item.product.title }}}}</p>
+          {{% if item.variant_title and item.variant_title != 'Default Title' %}}<p style="margin:6px 0 0;font-size:13px;line-height:20px;color:{STONE};">{{{{ item.variant_title }}}}</p>{{% endif %}}
+          <p style="margin:10px 0 0;font-size:14px;line-height:20px;color:{INK};">&euro;{{{{ item.line_price|floatformat:2 }}}}</p>
+          <p style="margin:6px 0 0;font-size:12px;line-height:18px;color:{STONE};">One of a kind, handmade in Tuscany</p>
+        </td>
+      </tr>
+      {{% endfor %}}
+    </table>
+  </td>
+</tr>'''
+
+# Shopify "Added to Cart" / "Viewed Product": the name is "Product Name" (with a space)
+NAME_TAG = "{{ event|lookup:'Product Name'|default:event.ProductName }}"
+IMG_TAG = '{{ event.ImageURL }}'
+URL_TAG = '{{ event.URL }}'
+
+# ---------- the 11 emails ----------
+E = []
+
+def add(slug, meta, body):
+    E.append((slug, meta, wrap(meta, body)))
+
+# 1 Abandoned Cart
+add('01-abandoned-cart', dict(
+    flow='Abandoned Cart Reminder', n=1, of=1, name='Still in your bag', trigger='Added to Cart',
+    subject='Still in your bag', preview='The piece you chose is waiting, exactly as you left it.',
+    note='\n  Product: name, photo and link come from the Added to Cart event.'),
+    join(header(),
+         eyebrow('Your bag', 40),
+         title('Still in your bag'),
+         para(f"{GREETING}<br>you left a piece in your bag. It is still there, exactly as you saw it: cut from a single length of fabric and made by hand in Tuscany."),
+         product_single(NAME_TAG, IMG_TAG, URL_TAG, 'One of a kind'),
+         button('Return to your bag', f'{SITE}/cart'),
+         textlink('View the piece', URL_TAG),
+         assurance(),
+         para(HELP, 36, size=13, color=STONE),
+         footer()))
+
+# 2 Abandoned Checkout 1
+add('02-abandoned-checkout-1', dict(
+    flow='Abandoned Checkout Reminder', n=1, of=2, name='You forgot something', trigger='Checkout Started',
+    subject='You forgot something', preview='Your order is just as you left it, ready when you are.',
+    note='\n  Pieces: photo, name and price of each piece come from the Checkout Started event.'),
+    join(header(),
+         eyebrow('Your order', 40),
+         title('You forgot something'),
+         para(f"{GREETING}<br>your order stopped just before the end. We have kept it as you left it, ready for you to complete whenever you wish."),
+         checkout_items(),
+         button('Complete your order', CHECKOUT_URL, 34),
+         para('Each piece travels wrapped in its own dust bag.', 16, size=13, color=STONE),
+         assurance(),
+         para(HELP, 36, size=13, color=STONE),
+         footer()))
+
+# 3 Abandoned Checkout 2
+add('03-abandoned-checkout-2', dict(
+    flow='Abandoned Checkout Reminder', n=2, of=2, name='Are you sure you want to let these go?', trigger='Checkout Started',
+    subject='Are you sure you want to let these go?', preview='Each piece is made only once. Yours is still waiting at checkout.',
+    note='\n  Pieces: photo, name and price of each piece come from the Checkout Started event.'),
+    join(header(),
+         eyebrow('A last look', 40),
+         title('Are you sure you want to let these go?'),
+         para("Every Villa Niccolai piece is made once. Cut from a single length of fabric and finished by hand in Tuscany, it is never repeated in quite the same way. The pieces you chose are still in your order."),
+         checkout_items(),
+         button('Return to your order', CHECKOUT_URL, 34),
+         hero('17129', 44, f'{SITE}/collections/all', inset=True),
+         eyebrow('Still deciding?', 32),
+         para("Ask us anything about a piece: the fabric, the size, how it wears. You can also book a private appointment, in Milan or by video, and see it with us.", 14),
+         textlink('Book an appointment', f'{SITE}/pages/find-your-piece', 20),
+         para(f'Or write to <a href="mailto:brand@villaniccolai.com" style="color:{INK};text-decoration:underline;">brand@villaniccolai.com</a>.', 12, size=13, color=STONE),
+         assurance(40),
+         footer()))
+
+# 4 Browse Abandonment
+add('04-browse-abandonment', dict(
+    flow='Browse Abandonment', n=1, of=1, name='A second look', trigger='Viewed Product',
+    subject='A second look', preview='The piece you were looking at, made by hand in Tuscany.',
+    note='\n  Product: name, photo and link come from the Viewed Product event.'),
+    join(header(),
+         eyebrow('A second look', 40),
+         title('Still on your mind?'),
+         para(f"{GREETING}<br>you stopped on this piece. Here it is again, to look at in your own time."),
+         product_single(NAME_TAG, IMG_TAG, URL_TAG, 'One of a kind, handmade in Tuscany'),
+         button('View the piece', URL_TAG),
+         para("Every Villa Niccolai bag is cut from a single length of fabric, from upholstery velvets to silk jacquards and printed canvas. What you see in the photos is exactly the piece you receive.", 36),
+         pair('17145', '17162', 36, f'{SITE}/collections/all'),
+         eyebrow('Looking for something else?', 32),
+         para("Tell us what you have in mind, a colour, a fabric, an occasion, and we will help you find your piece.", 14),
+         textlink('Find your piece', f'{SITE}/pages/find-your-piece', 20),
+         footer()))
+
+# 5 Gold Circle 1
+add('05-gold-circle-1-welcome', dict(
+    flow='Golden Circle Series', n=1, of=2, name='Welcome', trigger='Added to list: Gold Circle',
+    subject='Welcome to the Gold Circle', preview='From today, you see every new piece 48 hours before anyone else.'),
+    join(header(),
+         hero('16953', 32, f'{SITE}/collections/all'),
+         eyebrow('The Gold Circle', 36),
+         title('Welcome to the Gold Circle'),
+         para(f"{GREETING}<br>thank you for joining. From today you are part of a small circle who see Villa Niccolai first."),
+         features([
+             ('48 hours first', 'Every new piece reaches you two days before it goes live on the site.'),
+             ('Private appointments', 'Invitations to see and try the pieces in Milan, by appointment.'),
+             ('One or two letters a month', 'New pieces, news from the atelier, and never discounts.'),
+         ]),
+         button('Discover the collection', f'{SITE}/collections/all', 36),
+         signoff(),
+         footer()))
+
+# 6 Gold Circle 2
+add('06-gold-circle-2-what-it-is', dict(
+    flow='Golden Circle Series', n=2, of=2, name='What is the Gold Circle', trigger='Added to list: Gold Circle',
+    subject='What the Gold Circle means', preview='First sight of every piece, private appointments in Milan, letters from the atelier.'),
+    join(header(),
+         hero('17040', 32, f'{SITE}/collections/all'),
+         eyebrow('The Gold Circle', 36),
+         title('A first look, always'),
+         para("Every Villa Niccolai bag is one of a kind: once it has found its owner, it is not made again. The Gold Circle exists so that you can see each piece before anyone else."),
+         features([
+             ('First sight', 'New pieces are shown to the Gold Circle 48 hours before they go live. Our letter reaches you the moment a piece is ready.'),
+             ('In person, in Milan', 'From time to time we open our doors for private appointments: to see the pieces, touch the fabrics and try them on. You receive the invitation.'),
+             ('Letters from the atelier', 'One or two a month: new pieces, the fabrics we found, the hands that made them. Never discounts.'),
+         ]),
+         pair('17114', '17094', 36, f'{SITE}/collections/all'),
+         button('See the pieces', f'{SITE}/collections/all', 36),
+         signoff(),
+         footer()))
+
+# 7 Welcome 1
+add('07-welcome-1', dict(
+    flow='Welcome Series', n=1, of=3, name='Welcome', trigger='Added to list: Email Marketing (Newsletter)',
+    subject='Welcome to Villa Niccolai', preview='Thank you for joining us. Here is what our letters will bring you.'),
+    join(header(),
+         hero('0409', 32, f'{SITE}/collections/all'),
+         eyebrow('Welcome', 36),
+         title('Welcome to Villa Niccolai'),
+         para(f"{GREETING}<br>thank you for joining us. Villa Niccolai makes bags designed in Milan and made by hand in Tuscany, each one cut from a single length of fabric, so that no two are alike."),
+         features([
+             ('What to expect', 'New pieces as they are finished, news from the atelier and invitations: one or two letters a month.'),
+             ('On your birthday', 'If you shared it with us, look out for something on the day.'),
+         ]),
+         button('Discover the collection', f'{SITE}/collections/all', 36),
+         textlink('Read our story', f'{SITE}/pages/about-us'),
+         signoff(),
+         footer()))
+
+# 8 Welcome 2
+add('08-welcome-2-brand-intro', dict(
+    flow='Welcome Series', n=2, of=3, name='Brand intro', trigger='Added to list: Email Marketing (Newsletter)',
+    subject='Designed in Milan, handmade in Tuscany', preview='The story of Villa Niccolai, and the fabrics behind each piece.'),
+    join(header(),
+         hero('17036', 32, f'{SITE}/pages/about-us'),
+         eyebrow('Our story', 36),
+         title('Designed in Milan, handmade in Tuscany'),
+         para("Villa Niccolai takes its name from an old villa in the Tuscan countryside: the place that shaped its style and its way of working, slowly, by hand, with an eye for every detail."),
+         pair('1830', '2343', 36, f'{SITE}/collections/all'),
+         features([
+             ('Fabrics with a past', 'Upholstery velvets, silk jacquards, brocades, parachute canvas, Tuscan broom canvas: any beautiful material, carefully sought, can become a Villa Niccolai piece.'),
+             ('One of a kind', 'Each bag is cut from a single length of fabric and finished by hand by artisans in Tuscany. The piece you see is the only one.'),
+             ('Two bags in one', "Many pieces are double-faced and can be worn &agrave; l'envers, with the velvet or canvas lining on the outside."),
+         ]),
+         para("Like a piece of furniture chosen with care, a Villa Niccolai bag is made to stay with you, well beyond a season.", 30),
+         button('Read our story', f'{SITE}/pages/about-us', 30),
+         textlink('Discover the collection', f'{SITE}/collections/all'),
+         footer()))
+
+# 9 Welcome 3
+CODE = 'YOURCODE'
+add('09-welcome-3-welcome-gift', dict(
+    flow='Welcome Series', n=3, of=3, name='10% off', trigger='Added to list: Email Marketing (Newsletter)',
+    subject='A welcome gift for your first piece', preview='10% off your first Villa Niccolai piece, with our thanks.',
+    note=f'\n  CODE: replace every {CODE} (find and replace) with your discount code: the code box and the links use it.'),
+    join(header(),
+         hero('17166', 32, f'{SITE}/discount/{CODE}?redirect=/collections/all'),
+         eyebrow('A welcome gift', 36),
+         title('10% off your first piece'),
+         para(f"{GREETING}<br>to welcome you, we would like to offer you 10% off your first Villa Niccolai piece. Enter this code at checkout, or use the button below and it is applied for you."),
+         f'''<!-- CODE BOX: replace {CODE} with your discount code -->
+<tr>
+  <td align="center" style="padding:30px {PAD}px 0;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+      <tr>
+        <td align="center" style="border:1px solid {INK};padding:18px 34px;">
+          <p style="margin:0 0 8px;font-family:{F};font-size:10px;line-height:14px;letter-spacing:0.26em;text-transform:uppercase;color:{STONE};">Your code</p>
+          <p style="margin:0;font-family:{F};font-size:22px;line-height:28px;letter-spacing:0.3em;text-transform:uppercase;color:{INK};">{CODE}</p>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>''',
+         button('Choose your piece', f'{SITE}/discount/{CODE}?redirect=/collections/all', 28),
+         pair('17170', '17161', 40, f'{SITE}/discount/{CODE}?redirect=/collections/all'),
+         para("Every piece is one of a kind and made by hand in Tuscany. Take your time: we are here if you would like help choosing.", 30),
+         para(HELP, 14, size=13, color=STONE),
+         footer()))
+
+# 10 Wishlist
+add('10-wishlist', dict(
+    flow='Wishlist Series', n=1, of=1, name='Your saved pieces', trigger='not set up yet',
+    subject='The pieces you saved', preview='They are still waiting for you, under the heart on our site.',
+    note='\n  No product tags yet: when the trigger exists, a product block can be added.'),
+    join(header(),
+         hero('17163', 32, f'{SITE}/collections/all'),
+         eyebrow('Saved pieces', 36),
+         title('The pieces you saved'),
+         para(f"{GREETING}<br>you saved some pieces on our site. They are kept under the heart at the top of the page, ready for when you would like to look again."),
+         para("Every piece is one of a kind. If you would like to know more about one of them, its fabric, its size or how it wears, simply write to us.", 14),
+         button('Return to the collection', f'{SITE}/collections/all', 30),
+         textlink('Write to us', 'mailto:brand@villaniccolai.com'),
+         assurance(40),
+         footer()))
+
+# 11 Withdrawal
+add('11-withdrawal', dict(
+    flow='Withdrawal From Order', n=1, of=1, name='Request received', trigger='Added to list: Withdrawal Form',
+    subject='We have received your withdrawal request', preview='What happens next with your return, step by step.'),
+    join(header(),
+         eyebrow('Withdrawal', 40),
+         title('We have received your request'),
+         para(f"{GREETING}<br>thank you for letting us know. We have received your request to withdraw from your order, and we will write to you shortly with the return address and instructions."),
+         features([
+             ('What to send', 'The piece unused, with its labels and dust bag and, if you can, in its original packaging.'),
+             ('When', 'Within 14 days of your request. You choose the courier and the return shipping is at your expense: use a tracked service and keep the receipt.'),
+             ('Your refund', 'Within 14 days of your request, to the payment method you used: the price of the piece and the standard delivery cost. We may wait until the piece is back with us, or until you send proof that it has left.'),
+         ]),
+         para(f'Any question? Write to <a href="mailto:brand@villaniccolai.com" style="color:{INK};text-decoration:underline;">brand@villaniccolai.com</a> with your order number.', 30),
+         textlink('Returns and refund policy', f'{SITE}/policies/refund-policy', 18),
+         signoff(),
+         footer()))
+
+os.makedirs(OUT, exist_ok=True)
+index = []
+for slug, meta, html in E:
+    open(os.path.join(OUT, slug + '.html'), 'w').write(html)
+    index.append(dict(slug=slug, **{k: meta[k] for k in ('flow', 'n', 'of', 'name', 'trigger', 'subject', 'preview')}))
+json.dump(index, open(os.path.join(OUT, 'emails.json'), 'w'), indent=1, ensure_ascii=False)
+print('\n'.join(f"{i['slug']}: {len(open(os.path.join(OUT, i['slug'] + '.html')).read())} bytes" for i in index))
