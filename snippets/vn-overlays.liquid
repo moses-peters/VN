@@ -1,7 +1,7 @@
 {%- liquid
   assign root = routes.root_url | append: '/' | replace: '//', '/'
 -%}
-{%- comment -%} Bag drawer, Gold Circle invitation, floating WhatsApp, notices and the cookie banner. vn.js opens and fills them. {%- endcomment -%}
+{%- comment -%} Bag drawer, newsletter pop-up, floating WhatsApp, notices and the cookie banner. vn.js opens and fills them. {%- endcomment -%}
 {%- assign wa_hello = 'vn.s.sb56d5e246c_html' | t -%}
 
 {%- comment -%} Bag drawer {%- endcomment -%}
@@ -151,23 +151,23 @@ handle saved, wishlist or preferiti, when it exists, shows the same pieces as a 
   </aside>
 </div>
 
-{%- comment -%} Gold Circle invitation: once per visitor, after 25 seconds, at 60% of a page, or on exit intent. {%- endcomment -%}
+{%- comment -%} Newsletter pop-up (Moses, 16 Dec 2026: "its not golden circle ... say its join the newsletter, simple and easy"): once per visitor, after 25 seconds, at 60% of a page, or on exit intent. {%- endcomment -%}
 <div class="animate-fade-in fixed inset-0 z-[70] flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4" data-vn-popup data-lenis-prevent hidden>
   <div role="dialog" aria-modal="true" aria-labelledby="gc-title" class="animate-fade-up relative grid max-h-[100dvh] w-full max-w-4xl overflow-y-auto bg-ivory text-ink sm:max-h-[calc(100dvh-2rem)] sm:grid-cols-[1fr_1.15fr]" data-vn-stop>
     <button aria-label="{{ 'vn.s.sc5fe2601c1_html' | t | escape }}" type="button" class="absolute right-3 top-3 z-10 p-1.5 hover:opacity-60" data-vn-close data-vn-focus>
       {% render 'vn-icon', name: 'x', class: 'h-5 w-5', stroke: 1.25 %}
     </button>
-    <div class="relative hidden bg-tile sm:block">
-      {%- comment -%} Theme settings → Photos · Menu, pop-up, sharing → Gold Circle pop-up photo; empty keeps the built-in one
-      (Moses, 16 Dec 2026: 261101 17157, the green Gioda on the walnut armchair). {%- endcomment -%}
-      {% render 'vn-pic', img: settings.popup_photo, n: '17157', alt: '', sizes: '(min-width: 640px) 420px, 1px' %}
+    <div class="relative h-[38.5vw] overflow-hidden bg-tile sm:h-auto [&_img]:object-[50%_52%]">
+      {%- comment -%} Theme settings → Photos · Menu, pop-up, sharing → pop-up photo; empty keeps the built-in one
+      (Moses, 16 Dec 2026: 261101 17157, the green Gioda on the walnut armchair). On phones a short band across the bag
+      (the photo is centred, where the bag sits). {%- endcomment -%}
+      {% render 'vn-pic', img: settings.popup_photo, n: '17157', alt: '', sizes: '(min-width: 640px) 420px, 100vw' %}
     </div>
-    <div class="p-7 pt-12 sm:px-10 sm:py-9">
-      <p class="eyebrow">{{ 'vn.s.s4528ca72c2_html' | t }}</p>
-      <h2 id="gc-title" class="mt-3 font-display text-[1.75rem] leading-tight">{{ 'vn.s.s7075624723_html' | t }}</h2>
-      <p class="mt-3 text-sm leading-relaxed text-stone">{{ 'vn.s.se988ed3092_html' | t }}</p>
-      <div class="mt-5">{% render 'vn-signup-form', source: 'popup', birthday: true %}</div>
-      <button type="button" class="mt-3.5 text-xs text-stone underline underline-offset-4 hover:text-ink" data-vn-close>{{ 'vn.s.sbed2a4682c_html' | t }}</button>
+    <div class="px-6 pb-5 pt-4 sm:px-10 sm:py-10">
+      <h2 id="gc-title" class="pr-8 font-display text-[1.375rem] leading-tight sm:text-[1.75rem]">{{ 'vn.s.s969256f18e_html' | t }}</h2>
+      <p class="mt-2 text-[0.8125rem] leading-snug text-stone sm:mt-2.5 sm:text-sm sm:leading-normal">{{ 'vn.s.s0e9f1d4f85_html' | t }}</p>
+      <div class="mt-3.5 sm:mt-4">{% render 'vn-signup-form', source: 'popup', birthday: true %}</div>
+      <button type="button" class="mt-2.5 text-xs text-stone underline underline-offset-4 hover:text-ink" data-vn-close>{{ 'vn.s.sbed2a4682c_html' | t }}</button>
     </div>
   </div>
 </div>

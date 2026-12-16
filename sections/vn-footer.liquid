@@ -43,10 +43,10 @@
 {%- comment -%} One footer on every page (the YSL-style one made for the homepage, Dec 2026). {%- endcomment -%}
 <footer class="border-t border-border bg-ivory text-ink" data-vn-footer>
   <div class="grid gap-10 px-4 py-12 text-[0.6875rem] uppercase tracking-[0.1em] md:grid-cols-12 md:px-8 md:py-16">
-    {%- comment -%} The Gold Circle page has its own sign-up, so the footer leaves it out there. {%- endcomment -%}
+    {%- comment -%} Newsletter sign-up (Moses, 16 Dec 2026: the footer and pop-up are the newsletter, not the Gold Circle). The Gold Circle page has its own sign-up, so the footer leaves it out there. {%- endcomment -%}
     <div class="md:col-span-5">
       {%- unless on_gold -%}
-      <p class="font-medium">{{ 'vn.s.se0cf7b0e98_html' | t }}</p>
+      <p class="font-medium">{{ 'vn.s.s969256f18e_html' | t }}</p>
       <div class="mt-5 max-w-sm normal-case tracking-normal">
         {% render 'vn-signup-form', source: 'footer', compact: true %}
       </div>

@@ -835,7 +835,8 @@
       body.set('contact[email]', l.email);
       // Only the Gold Circle page tags the customer cerchio-d-oro; every other sign-up is the newsletter (Moses, 16 Dec 2026).
       body.set('contact[tags]', (l.fields && l.fields.Fonte) === 'gold-circle-page' ? 'newsletter, cerchio-d-oro, sito-villa-niccolai' : 'newsletter, sito-villa-niccolai');
-      if (l.name) body.set('contact[first_name]', l.name);
+      if (l.name) body.set('contact[first_name]', l.first || l.name);
+      if (l.last) body.set('contact[last_name]', l.last);
     } else {
       body.set('form_type', 'contact');
       body.set('contact[email]', l.email);
@@ -985,16 +986,17 @@
     toKlaviyo(item.lead);
   })();
 
-  // Gold Circle sign-up (snippets/vn-signup-form.liquid).
+  // Sign-up forms: Gold Circle page, footer and pop-up (snippets/vn-signup-form.liquid).
   document.addEventListener('submit', function (e) {
     var form = e.target.closest('[data-vn-signup-form]');
     if (!form) return;
     e.preventDefault();
     var box = form.closest('[data-vn-signup]');
     var err = $('[data-err]', box);
-    var email = form.email.value, name = form.name ? form.name.value.trim() : '';
+    var email = form.email.value, name = form.name ? form.name.value.trim() : '', last = form.last ? form.last.value.trim() : '';
     var fail = function (m) { err.textContent = m; err.hidden = false; };
     if (form.hasAttribute('data-need-name') && !name) return fail(t('Come ti chiami?', 'What is your first name?'));
+    if (form.last && !last) return fail(t('Manca il cognome.', 'Please add your last name.'));
     if (!isEmail(email)) return fail(t('Inserisci un indirizzo email valido.', 'Please enter a valid email.'));
     // Birthday (pop-up): day and month, both or neither; 29 February is allowed.
     var bd = form.bday_d ? Number(form.bday_d.value) : 0, bm = form.bday_m ? Number(form.bday_m.value) : 0, birthday;
@@ -1008,7 +1010,7 @@
     var lbl = $('[data-label]', form);
     lbl.textContent = '…';
     $('button[type="submit"]', form).disabled = true;
-    deliverLead({ kind: 'gold-circle', email: email, name: name || undefined, lang: lang, birthday: birthday, fields: { Fonte: box.getAttribute('data-source') } }).then(function () {
+    deliverLead({ kind: 'gold-circle', email: email, name: name || undefined, first: last ? name : undefined, last: last || undefined, lang: lang, birthday: birthday, fields: { Fonte: box.getAttribute('data-source') } }).then(function () {
       markSubscribed();
       form.hidden = true;
       err.hidden = true;
@@ -1041,7 +1043,7 @@
     });
     h += '<div class="sm:col-span-2"><label for="' + id + '-msg" class="' + labelCls + '">' + esc(o.messageLabel || t('Messaggio', 'Message')) + (o.messageRequired ? ' *' : '') + '</label>' +
       '<textarea id="' + id + '-msg" name="message" class="' + field + ' min-h-28"' + (o.messagePlaceholder ? ' placeholder="' + esc(o.messagePlaceholder) + '"' : '') + '>' + esc((o.defaults || {}).message || '') + '</textarea></div>';
-    if (o.kind !== 'gold-circle') h += '<label class="flex items-start gap-2 text-xs sm:col-span-2 ' + (dark ? 'text-ivory/65' : 'text-stone') + '"><input type="checkbox" name="join" class="mt-0.5 accent-ink">' + t("Iscrivimi anche al Cerchio d'Oro: i nuovi pezzi 48 ore prima di tutti.", 'Also add me to the Gold Circle: new pieces 48 hours before anyone else.') + '</label>';
+    if (o.kind !== 'gold-circle') h += '<label class="flex items-start gap-2 text-xs sm:col-span-2 ' + (dark ? 'text-ivory/65' : 'text-stone') + '"><input type="checkbox" name="join" class="mt-0.5 accent-ink">' + t('Iscrivimi anche alla newsletter.', 'Also sign me up for the newsletter.') + '</label>';
     h += '<p class="text-sm sm:col-span-2 ' + (dark ? 'text-red-300' : 'text-destructive') + '" role="alert" data-err hidden></p>' +
       '<div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center"><button type="submit" class="btn-solid">' + esc(o.submitLabel) + '</button>' +
       '<p class="text-[0.6875rem] leading-snug ' + (dark ? 'text-ivory/60' : 'text-stone') + '">' + (o.footnote || t(
@@ -2010,7 +2012,7 @@
     el.textContent = prices.length ? t('Da ' + eur(Math.min.apply(null, prices)), 'From ' + eur(Math.min.apply(null, prices))) : t('Trova un pezzo simile', 'Find something similar');
   });
 
-  // ——— Gold Circle invitation: once per visitor (SignupPopup.tsx) ———
+  // ——— Newsletter pop-up: once per visitor (SignupPopup.tsx) ———
   (function () {
     if (!popupEl) return;
     var skip = false;

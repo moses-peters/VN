@@ -1,5 +1,5 @@
-{%- comment -%} Gold Circle sign-up: early access to new pieces. No discounts, by design. render 'vn-signup-form', source: 'footer', compact: true, dark: false.
-birthday: true = the pop-up's form: first name, email, birthday (day and month) and consent, stacked in one grid.
+{%- comment -%} Sign-up: the Gold Circle page (Gold Circle list), the footer and the pop-up (Newsletter list). No discounts, by design. render 'vn-signup-form', source: 'footer', compact: true, dark: false.
+birthday: true = the pop-up's form: first and last name, email, birthday (day and month) and consent, stacked in one grid.
 plain: true = one text size throughout, colours from the surrounding text (Gold Circle page). vn.js sends it to Shopify's newsletter form. {%- endcomment -%}
 {%- liquid
   if plain
@@ -18,25 +18,26 @@ plain: true = one text size throughout, colours from the surrounding text (Gold 
 -%}
 <div data-vn-signup data-source="{{ source }}">
   {%- if birthday -%}
-  {%- comment -%} The pop-up (Moses, 16 Dec 2026): first name, email, birthday (day and month, optional) with a short note,
+  {%- comment -%} The pop-up (Moses, 16 Dec 2026): first name | last name, email, birthday (day and month, optional) with a short note,
   then consent. vn.js sends the name and email to the Newsletter list and saves the birthday on the Klaviyo profile as
   the date property "Birthday" (year 2000 stands in for the year, which is not asked). {%- endcomment -%}
-  <form novalidate class="grid grid-cols-2 gap-3" data-vn-signup-form data-need-name>
-    <input class="field" name="name" placeholder="{{ 'vn.s.s8ead26207f_html' | t | escape }}" autocomplete="given-name" aria-label="{{ 'vn.s.s8ead26207f_html' | t | escape }}" required>
-    <input class="field" type="email" name="email" inputmode="email" placeholder="{{ 'vn.s.sd675737c5a_html' | t | escape }}" autocomplete="email" aria-label="Email" required>
+  <form novalidate class="grid grid-cols-2 gap-2 sm:gap-2.5" data-vn-signup-form data-need-name>
+    <input class="field !py-[0.6rem] sm:!py-[0.7rem]" name="name" placeholder="{{ 'vn.s.s8ead26207f_html' | t | escape }}" autocomplete="given-name" aria-label="{{ 'vn.s.s8ead26207f_html' | t | escape }}" required>
+    <input class="field !py-[0.6rem] sm:!py-[0.7rem]" name="last" placeholder="{{ 'vn.s.s2b907a0af0_html' | t | escape }}" autocomplete="family-name" aria-label="{{ 'vn.s.s2b907a0af0_html' | t | escape }}" required>
+    <input class="field col-span-2 !py-[0.6rem] sm:!py-[0.7rem]" type="email" name="email" inputmode="email" placeholder="{{ 'vn.s.sd675737c5a_html' | t | escape }}" autocomplete="email" aria-label="Email" required>
     <div class="col-span-2 grid grid-cols-2 gap-x-3" role="group" aria-labelledby="{{ source }}-bday">
-      <p class="col-span-2 mb-1.5 text-[0.6875rem] uppercase tracking-[0.14em] text-stone" id="{{ source }}-bday">{{ 'vn.s.sfd9f293625_html' | t }}</p>
+      <p class="col-span-2 mb-1 text-[0.6875rem] uppercase tracking-[0.14em] text-stone" id="{{ source }}-bday">{{ 'vn.s.sfd9f293625_html' | t }}</p>
       <div class="relative">
-        <select class="field appearance-none pr-9 [&:has(option[value='']:checked)]:text-[oklch(0.6_0_0)] [&_option]:text-ink" name="bday_d" autocomplete="bday-day" aria-label="{{ 'vn.s.s76e708b98d_html' | t | escape }}"><option value="">{{ 'vn.s.s76e708b98d_html' | t | escape }}</option>{%- for d in (1..31) -%}<option value="{{ d }}">{{ d }}</option>{%- endfor -%}</select>
+        <select class="field appearance-none !py-[0.6rem] sm:!py-[0.7rem] pr-9 [&:has(option[value='']:checked)]:text-[oklch(0.6_0_0)] [&_option]:text-ink" name="bday_d" autocomplete="bday-day" aria-label="{{ 'vn.s.s76e708b98d_html' | t | escape }}"><option value="">{{ 'vn.s.s76e708b98d_html' | t | escape }}</option>{%- for d in (1..31) -%}<option value="{{ d }}">{{ d }}</option>{%- endfor -%}</select>
         {% render 'vn-icon', name: 'chevron-down', class: 'pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone', stroke: 1.25 %}
       </div>
       <div class="relative">
-        <select class="field appearance-none pr-9 [&:has(option[value='']:checked)]:text-[oklch(0.6_0_0)] [&_option]:text-ink" name="bday_m" autocomplete="bday-month" aria-label="{{ 'vn.s.s0c535cdef5_html' | t | escape }}"><option value="">{{ 'vn.s.s0c535cdef5_html' | t | escape }}</option><option value="1">{{ 'vn.s.sd01d6e81e3_html' | t }}</option><option value="2">{{ 'vn.s.s813940ffe7_html' | t }}</option><option value="3">{{ 'vn.s.s056147fdd1_html' | t }}</option><option value="4">{{ 'vn.s.s5bdf4e6ca2_html' | t }}</option><option value="5">{{ 'vn.s.s2e37314e58_html' | t }}</option><option value="6">{{ 'vn.s.s9d2d201a00_html' | t }}</option><option value="7">{{ 'vn.s.saadc64a48e_html' | t }}</option><option value="8">{{ 'vn.s.s1679b5e86b_html' | t }}</option><option value="9">{{ 'vn.s.sece974b256_html' | t }}</option><option value="10">{{ 'vn.s.s60401fda2f_html' | t }}</option><option value="11">{{ 'vn.s.s02e765cb52_html' | t }}</option><option value="12">{{ 'vn.s.s8c4f6f9e4c_html' | t }}</option></select>
+        <select class="field appearance-none !py-[0.6rem] sm:!py-[0.7rem] pr-9 [&:has(option[value='']:checked)]:text-[oklch(0.6_0_0)] [&_option]:text-ink" name="bday_m" autocomplete="bday-month" aria-label="{{ 'vn.s.s0c535cdef5_html' | t | escape }}"><option value="">{{ 'vn.s.s0c535cdef5_html' | t | escape }}</option><option value="1">{{ 'vn.s.sd01d6e81e3_html' | t }}</option><option value="2">{{ 'vn.s.s813940ffe7_html' | t }}</option><option value="3">{{ 'vn.s.s056147fdd1_html' | t }}</option><option value="4">{{ 'vn.s.s5bdf4e6ca2_html' | t }}</option><option value="5">{{ 'vn.s.s2e37314e58_html' | t }}</option><option value="6">{{ 'vn.s.s9d2d201a00_html' | t }}</option><option value="7">{{ 'vn.s.saadc64a48e_html' | t }}</option><option value="8">{{ 'vn.s.s1679b5e86b_html' | t }}</option><option value="9">{{ 'vn.s.sece974b256_html' | t }}</option><option value="10">{{ 'vn.s.s60401fda2f_html' | t }}</option><option value="11">{{ 'vn.s.s02e765cb52_html' | t }}</option><option value="12">{{ 'vn.s.s8c4f6f9e4c_html' | t }}</option></select>
         {% render 'vn-icon', name: 'chevron-down', class: 'pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone', stroke: 1.25 %}
       </div>
-      <p class="col-span-2 mt-1.5 text-[0.6875rem] italic leading-snug text-stone">{{ 'vn.s.s93f1a9c8eb_html' | t }}</p>
+      <p class="col-span-2 mt-1 text-[0.6875rem] italic leading-snug text-stone">{{ 'vn.s.s93f1a9c8eb_html' | t }}</p>
     </div>
-    <label class="col-span-2 flex items-start gap-2 pt-1 text-[0.6875rem] leading-snug text-stone">
+    <label class="col-span-2 flex items-start gap-2 pt-0.5 text-[0.6875rem] leading-snug text-stone">
       <input type="checkbox" name="consent" class="mt-0.5 accent-ink" required>
       <span>{{ 'vn.s.sb59d91080f_html' | t }}</span>
     </label>
@@ -66,6 +67,10 @@ plain: true = one text size throughout, colours from the surrounding text (Gold 
   <p class="mt-2 {% if plain %}text-[0.8125rem]{% else %}text-xs{% endif %} {% if dark %}text-red-300{% else %}text-destructive{% endif %}" role="alert" data-err hidden></p>
   <div class="flex items-start gap-3 {% if plain %}text-[0.8125rem]{% else %}text-sm {% if dark %}text-ivory/85{% else %}text-foreground{% endif %}{% endif %}" role="status" data-done hidden>
     {% render 'vn-icon', name: 'check', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.5 %}
+    {%- if source == 'gold-circle-page' -%}
     <p>{{ 'vn.s.sc8d7717143_html' | t }}</p>
+    {%- else -%}
+    <p>{{ 'vn.s.s51d906e318_html' | t }}</p>
+    {%- endif -%}
   </div>
 </div>
