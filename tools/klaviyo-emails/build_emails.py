@@ -461,6 +461,59 @@ def order_card(button_label):
   </td>
 </tr>'''
 
+def piece_card(label, button_label):
+    """Email 4: the piece they looked at (Viewed Product event), in the same frame as the bag in email 1."""
+    nm = "{{ event|lookup:'Product Name'|default:event.ProductName|default:'Your piece' }}"
+    return f'''<!-- THE PIECE: Klaviyo fills photo, name, price and link from the Viewed Product event.
+     In Klaviyo's preview it fills only when you preview with a profile that has a Viewed Product event. -->
+<tr>
+  <td style="padding:36px {PAD}px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid {LINE};">
+      <tr>
+        <td align="center" style="padding:14px 20px;border-bottom:1px solid {LINE};font-family:{F};font-size:11px;line-height:16px;letter-spacing:0.26em;text-transform:uppercase;color:{STONE};">
+          {label}
+        </td>
+      </tr>
+      {{% if event.ImageURL %}}
+      <tr>
+        <td align="center" style="padding:28px 20px 0;">
+          <a href="{URL_TAG}" target="_blank" style="text-decoration:none;"><img src="{IMG_TAG}" width="320" alt="{nm}" style="display:block;width:100%;max-width:320px;height:auto;margin:0 auto;border:0;outline:none;"></a>
+        </td>
+      </tr>
+      {{% endif %}}
+      <tr>
+        <td align="center" style="padding:24px 20px 0;font-family:{F};font-size:14px;line-height:21px;letter-spacing:0.14em;text-transform:uppercase;color:{INK};">
+          <a href="{URL_TAG}" target="_blank" style="color:{INK};text-decoration:none;">{nm}</a>
+        </td>
+      </tr>
+      <tr>
+        <td align="center" style="padding:6px 20px 0;font-family:{F};font-size:12px;line-height:18px;color:{STONE};">
+          One of a kind, handmade in Tuscany
+        </td>
+      </tr>
+      {{% if event.Price %}}
+      <tr>
+        <td align="center" style="padding:12px 20px 0;font-family:{F};font-size:15px;line-height:20px;color:{INK};">
+          &euro;{{{{ event.Price|floatformat:2 }}}}
+        </td>
+      </tr>
+      {{% endif %}}
+      <!-- BUTTON: {button_label} -->
+      <tr>
+        <td align="center" style="padding:24px 20px 28px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+            <tr>
+              <td align="center" bgcolor="{INK}" style="background-color:{INK};">
+                <a href="{URL_TAG}" target="_blank" style="display:inline-block;padding:17px 38px;font-family:{F};font-size:12px;line-height:14px;letter-spacing:0.22em;text-transform:uppercase;color:#ffffff;text-decoration:none;">{button_label}</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>'''
+
 def service(top=40):
     """Personal assistance: a quiet closing block, as a boutique would sign off."""
     return f'''<!-- PERSONAL ASSISTANCE -->
@@ -563,18 +616,18 @@ add('03-abandoned-checkout-2', dict(
 add('04-browse-abandonment', dict(
     flow='Browse Abandonment', n=1, of=1, name='A second look', trigger='Viewed Product',
     subject='A second look', preview='The piece you were looking at, made by hand in Tuscany.',
-    note='\n  Product: name, photo and link come from the Viewed Product event.'),
+    note='\n  The piece: photo, name, price and link come from the Viewed Product event.'),
     join(header(),
-         eyebrow('A second look', 40),
-         title('Still on your mind?'),
+         title('Still on your mind?', 40),
          para(f"{GREETING}<br>you stopped on this piece. Here it is again, to look at in your own time."),
-         product_single(NAME_TAG, IMG_TAG, URL_TAG, 'One of a kind, handmade in Tuscany'),
-         button('View the piece', URL_TAG),
-         para("Every Villa Niccolai bag is cut from a single length of fabric, from upholstery velvets to silk jacquards and printed canvas. What you see in the photos is exactly the piece you receive.", 36),
+         piece_card('The piece you viewed', 'View the piece'),
+         para("Every Villa Niccolai bag is cut from a single length of fabric, from upholstery velvets to silk jacquards and printed canvas. What you see in the photos is exactly the piece you receive.", 40),
          pair('17145', '17162', 36, f'{SITE}/collections/all'),
-         eyebrow('Looking for something else?', 32),
+         textlink('Discover the collection', f'{SITE}/collections/all', 22),
+         eyebrow('Looking for something else?', 44),
          para("Tell us what you have in mind, a colour, a fabric, an occasion, and we will help you find your piece.", 14),
-         textlink('Find your piece', f'{SITE}/pages/find-your-piece', 20),
+         textlink('Find your piece', f'{SITE}/pages/find-your-piece', 22),
+         assurance(44),
          footer()))
 
 # 5 Gold Circle 1
