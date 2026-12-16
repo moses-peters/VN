@@ -1,5 +1,5 @@
 // Klaviyo lists (Moses, 16 Dec 2026): footer and pop-up → Newsletter list, Gold Circle page → Gold Circle list,
-// contact with "send me news" → Contact list. Uses the list IDs saved in Theme settings and a test public key;
+// contact with "send me news" → Contact list. Uses the public key and list IDs saved in Theme settings;
 // requests to a.klaviyo.com are answered locally (nothing leaves this machine).
 const { chromium } = require('playwright');
 const B = 'http://localhost:4321';
@@ -9,7 +9,7 @@ const B = 'http://localhost:4321';
   await ctx.addInitScript(() => { try { sessionStorage.setItem('vn.popup.seen', '1'); localStorage.setItem('vn.cookies.ok', '1'); } catch (e) {} });
   await ctx.addInitScript(() => {
     let vn;
-    Object.defineProperty(window, 'VN', { configurable: true, get() { return vn; }, set(v) { v.klaviyo.key = 'TEST01'; vn = v; } });
+    Object.defineProperty(window, 'VN', { configurable: true, get() { return vn; }, set(v) { vn = v; } });
   });
   const sent = [];
   await ctx.route(/a\.klaviyo\.com\//, async (r) => {
@@ -18,7 +18,7 @@ const B = 'http://localhost:4321';
     const body = JSON.parse(q.postData() || '{}');
     const list = body.data && body.data.relationships && body.data.relationships.list && body.data.relationships.list.data.id;
     const metric = JSON.stringify(body).match(/"name":"([^"]+)"/);
-    sent.push(new URL(q.url()).pathname.replace('/client/', '') + (list ? ' list ' + list : '') + (metric ? ' ' + metric[1] : ''));
+    sent.push('key ' + new URL(q.url()).searchParams.get('company_id') + ' ' + new URL(q.url()).pathname.replace('/client/', '') + (list ? ' list ' + list : '') + (metric ? ' ' + metric[1] : ''));
     return r.fulfill({ status: 202, headers: { 'access-control-allow-origin': '*' }, body: '' });
   });
   const p = await ctx.newPage();
