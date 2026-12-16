@@ -556,6 +556,26 @@ def member_card(top=36):
   </td>
 </tr>'''
 
+def quote(text, top=40):
+    """A single line set large between two short rules, like a caption in a book."""
+    rule = f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td width="40" style="width:40px;border-top:1px solid {INK};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>'
+    return f'''<!-- QUOTE -->
+<tr>
+  <td align="center" style="padding:{top}px {PAD + 20}px 0;">
+    {rule}
+  </td>
+</tr>
+<tr>
+  <td align="center" style="padding:24px {PAD + 20}px 0;font-family:{F};font-size:19px;line-height:30px;font-weight:300;letter-spacing:0.02em;color:{INK};">
+    {text}
+  </td>
+</tr>
+<tr>
+  <td align="center" style="padding:24px {PAD + 20}px 0;">
+    {rule}
+  </td>
+</tr>'''
+
 def service(top=40):
     """Personal assistance: a quiet closing block, as a boutique would sign off."""
     return f'''<!-- PERSONAL ASSISTANCE -->
@@ -718,16 +738,18 @@ add('07-welcome-1', dict(
     subject='Welcome to Villa Niccolai', preview='Thank you for joining us. Here is what our letters will bring you.'),
     join(header(),
          hero('0409', 32, f'{SITE}/collections/all'),
-         eyebrow('Welcome', 36),
-         title('Welcome to Villa Niccolai'),
+         title('Welcome to Villa Niccolai', 40),
          para(f"{GREETING}<br>thank you for joining us. Villa Niccolai makes bags designed in Milan and made by hand in Tuscany, each one cut from a single length of fabric, so that no two are alike."),
+         eyebrow('What our letters bring', 44),
          features([
-             ('What to expect', 'New pieces as they are finished, news from the atelier and invitations: one or two letters a month.'),
+             ('New pieces', 'Each piece as soon as it is finished, with the story of its fabric.'),
+             ('From the atelier', 'News, the hands behind the work, and invitations: one or two letters a month.'),
              ('On your birthday', 'If you shared it with us, look out for something on the day.'),
-         ]),
+         ], 18),
          button('Discover the collection', f'{SITE}/collections/all', 36),
-         textlink('Read our story', f'{SITE}/pages/about-us'),
-         signoff(),
+         textlink('Read our story', f'{SITE}/pages/about-us', 20),
+         assurance(48),
+         signoff(40),
          footer()))
 
 # 8 Welcome 2
@@ -736,18 +758,19 @@ add('08-welcome-2-brand-intro', dict(
     subject='Designed in Milan, handmade in Tuscany', preview='The story of Villa Niccolai, and the fabrics behind each piece.'),
     join(header(),
          hero('17036', 32, f'{SITE}/pages/about-us'),
-         eyebrow('Our story', 36),
+         eyebrow('Our story', 40),
          title('Designed in Milan, handmade in Tuscany'),
-         para("Villa Niccolai takes its name from an old villa in the Tuscan countryside: the place that shaped its style and its way of working, slowly, by hand, with an eye for every detail."),
+         para(f"{GREETING}<br>Villa Niccolai takes its name from an old villa in the Tuscan countryside: the place that shaped its style and its way of working, slowly, by hand, with an eye for every detail."),
          pair('1830', '2343', 36, f'{SITE}/collections/all'),
          features([
              ('Fabrics with a past', 'Upholstery velvets, silk jacquards, brocades, parachute canvas, Tuscan broom canvas: any beautiful material, carefully sought, can become a Villa Niccolai piece.'),
              ('One of a kind', 'Each bag is cut from a single length of fabric and finished by hand by artisans in Tuscany. The piece you see is the only one.'),
              ('Two bags in one', "Many pieces are double-faced and can be worn &agrave; l'envers, with the velvet or canvas lining on the outside."),
          ]),
-         para("Like a piece of furniture chosen with care, a Villa Niccolai bag is made to stay with you, well beyond a season.", 30),
-         button('Read our story', f'{SITE}/pages/about-us', 30),
-         textlink('Discover the collection', f'{SITE}/collections/all'),
+         quote("Like a piece of furniture chosen with care, a Villa Niccolai bag is made to stay with you, well beyond a season.", 44),
+         button('Read our story', f'{SITE}/pages/about-us', 40),
+         textlink('Discover the collection', f'{SITE}/collections/all', 20),
+         signoff(40),
          footer()))
 
 # 9 Welcome 3
