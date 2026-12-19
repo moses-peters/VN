@@ -19,12 +19,24 @@ const { chromium, devices } = require('playwright');
             if (cs.objectFit === 'contain') { const ar = img.naturalWidth / img.naturalHeight; if (w / h > ar) { const nw = h * ar; x += (w - nw) / 2; w = nw; } else { const nh = w / ar; y += (h - nh) / 2; h = nh; } }
             const bands = Math.round(Math.max(0, x - f.left) + Math.max(0, f.right - (x + w)) + Math.max(0, y - f.top) + Math.max(0, f.bottom - (y + h)));
             const box = img.getAttribute('data-bag-m'); let cut = null;
-            if (box) { const bb = box.split(' ').map(Number); cut = Math.round(Math.max(0, f.left - (x + bb[0] * w), (x + bb[2] * w) - f.right, f.top - (y + bb[1] * h), (y + bb[3] * h) - f.bottom)); }
-            return { src: (img.currentSrc || '').split('/').pop().split('?')[0].replace(/\.jpg$/, ''), fit: cs.objectFit, bands, cut };
+            let off = null;
+            if (box) {
+              const bb = box.split(' ').map(Number); cut = Math.round(Math.max(0, f.left - (x + bb[0] * w), (x + bb[2] * w) - f.right, f.top - (y + bb[1] * h), (y + bb[3] * h) - f.bottom));
+              // 19 Dec: how far the bag's middle is from the middle of the screen under the 56 px header, and its share of the width
+              const cx = x + (bb[0] + bb[2]) / 2 * w, cy = y + (bb[1] + bb[3]) / 2 * h;
+              off = { dx: Math.round(cx - (f.left + f.width / 2)), dy: Math.round(cy - (f.top + (56 + f.height) / 2)), bw: Math.round((bb[2] - bb[0]) * w / f.width * 100) };
+            }
+            return { src: (img.currentSrc || '').split('/').pop().split('?')[0].replace(/\.jpg$/, ''), fit: cs.objectFit, bands, cut, off };
           });
         });
-        for (const x of r) { line.push(`${i}:${x.src}${x.bands ? ' BANDS ' + x.bands : ''}${x.cut ? ' bag trimmed ' + x.cut + 'px' : ''}`); if (x.bands) problems.push(`${nm} ${pg} ${i} ${x.src} bands ${x.bands}`); }
+        for (const x of r) {
+          line.push(`${i}:${x.src}${x.bands ? ' BANDS ' + x.bands : ''}${x.cut ? ' bag trimmed ' + x.cut + 'px' : ''}${x.off ? ` off ${x.off.dx},${x.off.dy} w${x.off.bw}%` : ''}`);
+          if (x.bands) problems.push(`${nm} ${pg} ${i} ${x.src} bands ${x.bands}`);
+          if (pg === 'hp' && x.cut) problems.push(`${nm} ${pg} ${i} ${x.src} bag trimmed ${x.cut}`);
+          if (pg === 'hp' && x.off && (Math.abs(x.off.dx) > 12 || Math.abs(x.off.dy) > 24)) problems.push(`${nm} ${pg} ${i} ${x.src} off centre ${x.off.dx},${x.off.dy}`);
+        }
         if (nm === 'iPhone 13') await p.screenshot({ path: `/tmp/hp/s/fill-${pg}-${i}.png` });
+        if (pg === 'hp' && process.env.SHOTS) await p.screenshot({ path: `/tmp/hp/s/dev-${nm.replace(/\W+/g, '')}-${i}.png` });
         if (i < n - 1) { await p.keyboard.press('ArrowDown'); await p.waitForTimeout(1300); }
       }
       console.log(nm, pg, line.join(' | '));

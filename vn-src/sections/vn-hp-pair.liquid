@@ -1,7 +1,9 @@
 {%- comment -%} Homepage: two photos side by side on a computer, one after the other on a phone. No words, except the
 optional "Collection" link. "content" picks the pair: from the 1 Nov 2026 shoot, or (m1) two mood photos of interiors
 from the Lovable demo. c1 is the 1:1 pair (Moses, 14 Dec): 17162 and 17163 made square by continuing the plain wall at
-their sides, nothing cut; phones show each upright photo. {%- endcomment -%}
+their sides, nothing cut; phones show each upright photo. Since 19 Dec (Moses: "not centered to the bag") the phone
+versions are vn-pc-17162/17163-* (tools/assets/make_dec19.py): the sofa larger, the bags in the middle of the screen,
+the wall and floor continued; vn.js centres them through data-bag-m. {%- endcomment -%}
 {%- liquid
   assign mood = false
   assign square = false
@@ -84,12 +86,21 @@ their sides, nothing cut; phones show each upright photo. {%- endcomment -%}
           assign s1 = 'vn-sq-' | append: n | append: '-1000.jpg' | asset_url
           assign s2 = 'vn-sq-' | append: n | append: '-1600.jpg' | asset_url
           assign s3 = 'vn-sq-' | append: n | append: '-2200.jpg' | asset_url
-          assign p1 = 'vn-tl-' | append: n | append: '-750.jpg' | asset_url
-          assign p2 = 'vn-tl-' | append: n | append: '-1170.jpg' | asset_url
+          assign p1 = 'vn-pc-' | append: n | append: '-750.jpg' | asset_url
+          assign p2 = 'vn-pc-' | append: n | append: '-1170.jpg' | asset_url
+          if n == '17162'
+            assign bag_m = '0.347 0.440 0.609 0.640 0.5 1'
+          else
+            comment
+              Two clutches, left of the sofa's middle: the frame is centred on the sofa that carries them, so this box
+              spans the sofa across and the clutches up and down.
+            endcomment
+            assign bag_m = '0.069 0.447 0.929 0.633 0.5 1'
+          endif
         -%}
         <picture>
           <source media="(max-width: 767px)" srcset="{{ p1 }} 750w, {{ p2 }} 1170w" sizes="100vw">
-          <img src="{{ s2 }}" srcset="{{ s1 }} 1000w, {{ s2 }} 1600w, {{ s3 }} 2200w" sizes="50vw" width="1600" height="1600" alt="{{ alt | escape }}" class="vn-fill-m absolute inset-0 h-full w-full object-cover" decoding="async" loading="lazy">
+          <img src="{{ s2 }}" srcset="{{ s1 }} 1000w, {{ s2 }} 1600w, {{ s3 }} 2200w" sizes="50vw" width="1600" height="1600" alt="{{ alt | escape }}" class="vn-fill-m absolute inset-0 h-full w-full object-cover" data-bag-m="{{ bag_m }}" decoding="async" loading="lazy">
         </picture>
       {%- elsif mood -%}
         {% render 'vn-mood', k: n, alt: alt %}
