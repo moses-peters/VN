@@ -17,9 +17,18 @@ the middle (vn-pc-16953-*, Moses 19 Dec: "not centered to the bag"; the room is 
   endif
   assign fp = img.presentation.focal_point | default: '50% 50%'
   assign fpm = img_m.presentation.focal_point | default: fp
+  comment
+    19 Dec (Moses: "all the products to be linked to the right product"): the photo opens its bag's product (setting
+    product; built-in: Gioda Maxi equestrian print, green velvet), or the shop when none is chosen. No words.
+  endcomment
+  assign href = routes.all_products_collection_url
+  if section.settings.product != blank and section.settings.product.url != blank
+    assign href = section.settings.product.url
+  endif
 -%}
 <section data-hp-page data-hero data-tone="{{ tone }}" class="relative -mt-14 h-[100svh] min-h-[540px] overflow-hidden {% if tone == 'dark' %}bg-ink{% else %}bg-tile{% endif %} md:-mt-16">
   <h1 class="sr-only">{{ 'vn.s.safdd72eba4_html' | t }}</h1>
+  <a href="{{ href }}" class="absolute inset-0 block" aria-label="{{ alt | escape }}">
   <picture>
     {%- if img != blank -%}
       <source media="(min-width: 768px)" srcset="{{ img | image_url: width: 1280 }} 1280w, {{ img | image_url: width: 1920 }} 1920w, {{ img | image_url: width: 2560 }} 2560w, {{ img | image_url: width: 3200 }} 3200w" sizes="100vw">
@@ -34,6 +43,7 @@ the middle (vn-pc-16953-*, Moses 19 Dec: "not centered to the bag"; the room is 
       <img src="{{ m750 }}" srcset="{{ m750 }} 750w, {{ m1170 }} 1170w" sizes="100vw" width="750" height="1500" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover md:object-top" data-bag-m="0.051 0.350 0.951 0.730 0.5 1" fetchpriority="high" decoding="async">
     {%- endif -%}
   </picture>
+  </a>
   {%- if tone == 'dark' -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>{%- endif -%}
 </section>
 {% schema %}
@@ -43,6 +53,7 @@ the middle (vn-pc-16953-*, Moses 19 Dec: "not centered to the bag"; the room is 
     { "type": "paragraph", "content": "Leave a photo empty to keep the built-in one. Set its focal point on the bag." },
     { "type": "image_picker", "id": "image", "label": "Photo (computer)" },
     { "type": "image_picker", "id": "image_m", "label": "Photo on phones (upright, optional)" },
+    { "type": "product", "id": "product", "label": "Product the photo opens" },
     { "type": "select", "id": "tone", "label": "Header over this photo", "default": "dark", "options": [
       { "value": "dark", "label": "White logo and text (dark photo)" },
       { "value": "light", "label": "Black logo and text (light photo)" }

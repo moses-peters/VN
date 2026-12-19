@@ -24,7 +24,14 @@ upright 1:2 with the bag in the middle (the room continued above the photo), cen
 -%}
 {%- liquid
   assign tone = section.settings.tone | default: 'light'
-  assign link = section.settings.link
+  comment
+    19 Dec (Moses: "all the products to be linked to the right product"): the whole photo opens its bag's product,
+    chosen in the setting product, else the link, else the shop.
+  endcomment
+  assign link = section.settings.link | default: routes.all_products_collection_url
+  if section.settings.product != blank and section.settings.product.url != blank
+    assign link = section.settings.product.url
+  endif
   assign img = section.settings.image
 -%}
 <section data-hp-page data-tone="{{ tone }}" class="relative h-[100svh] min-h-[540px] overflow-hidden {% if tone == 'dark' %}bg-ink{% else %}bg-[#e8e3df]{% endif %}">
@@ -67,7 +74,8 @@ upright 1:2 with the bag in the middle (the room continued above the photo), cen
     },
     { "type": "image_picker", "id": "image", "label": "Your photo (horizontal, replaces the built-in one)" },
     { "type": "image_picker", "id": "image_m", "label": "Your photo on phones (upright, optional)" },
-    { "type": "url", "id": "link", "label": "Link (optional): the whole photo leads here" },
+    { "type": "product", "id": "product", "label": "Product the photo opens" },
+    { "type": "url", "id": "link", "label": "Or a link (used when no product is chosen; the shop if empty)" },
     { "type": "select", "id": "tone", "label": "Header over this photo", "default": "light", "options": [
       { "value": "light", "label": "Black logo and text (light photo)" },
       { "value": "dark", "label": "White logo and text (dark photo)" }

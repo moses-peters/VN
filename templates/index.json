@@ -2,11 +2,16 @@
   "sections": {
     "opening": {
       "type": "vn-hp-opening",
-      "settings": {}
+      "settings": {
+        "product": "gioda-maxi-in-cotone-stampato-e-velluto"
+      }
     },
     "gioda": {
       "type": "vn-hp-gioda",
-      "settings": {}
+      "settings": {
+        "product_1": "gioda-medium-in-naplak",
+        "product_2": "borsa-giotto-medium-in-pelliccia"
+      }
     },
     "wide-1": {
       "type": "vn-hp-wide",
@@ -19,14 +24,15 @@
       "type": "vn-hp-wide",
       "settings": {
         "photo": "17036",
-        "tone": "dark"
+        "tone": "dark",
+        "product": "gioda-medium-in-shearling"
       }
     },
     "collection": {
       "type": "vn-hp-pair",
       "settings": {
         "content": "c1",
-        "collection_link": true
+        "collection_link": false
       }
     }
   },
