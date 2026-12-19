@@ -95,6 +95,7 @@
         suffix: {{ template.suffix | json }},
         searchUrl: {{ routes.search_url | json }},
         email: {{ settings.vn_email | json }},
+        customerEmail: {{ customer.email | default: '' | json }},
         whatsapp: {{ settings.vn_whatsapp | json }},
         instagram: {{ settings.vn_instagram | json }},
         privacy: {{ u_privacy | strip | json }},
