@@ -68,7 +68,7 @@ async function renderSection(type, sectionSettings, scope) {
   const src = fs.readFileSync(path.join(THEME, 'sections', `${type}.liquid`), 'utf8');
   const schema = JSON.parse((src.match(/\{% schema %\}([\s\S]*?)\{% endschema %\}/) || [, '{}'])[1]);
   const ss = { ...(sectionSettings || {}) };
-  for (const st of schema.settings || []) { if (ss[st.id] === undefined && st.default !== undefined) ss[st.id] = st.default; if (st.type === 'image_picker') ss[st.id] = scope.__fake || null; }
+  for (const st of schema.settings || []) { if (ss[st.id] === undefined && st.default !== undefined) ss[st.id] = st.default; if (st.type === 'image_picker') ss[st.id] = scope.__fake || null; if (st.type === 'product' && typeof ss[st.id] === 'string') { const h = ss[st.id]; ss[st.id] = products.find((x) => x.handle === h) || { handle: h, url: `/products/${h}` }; } }
   const html = await engine.parseAndRender(src, { ...scope, section: { settings: ss, id: type } }, { globals: scope });
   return `<div class="shopify-section ${schema.class || ''}">${html}</div>`;
 }

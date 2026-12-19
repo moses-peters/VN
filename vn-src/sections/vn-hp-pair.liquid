@@ -70,15 +70,26 @@ the wall and floor continued; vn.js centres them through data-bag-m. {%- endcomm
         assign alt = alt_a
         assign tone = tone_a
         assign img = section.settings.image_a
+        assign prod = section.settings.product_a
       else
         assign n = b
         assign alt = alt_b
         assign tone = tone_b
         assign img = section.settings.image_b
+        assign prod = section.settings.product_b
+      endif
+      comment
+        19 Dec (Moses: "all the products to be linked to the right product"): each photo opens its bag's product,
+        set in product_a and product_b, else the collection link, else the shop. The word Collection is off on the
+        homepage, Moses: "the wording is only in slide two".
+      endcomment
+      assign href = word_url
+      if prod != blank and prod.url != blank
+        assign href = prod.url
       endif
     -%}
     <div data-hp-half data-tone="{{ tone }}" class="relative h-[100svh] min-h-[540px] overflow-hidden {% if tone == 'dark' %}bg-ink{% else %}bg-[#e8e3df]{% endif %} md:h-full md:min-h-0">
-      {%- if word != blank -%}<a href="{{ word_url }}" class="absolute inset-0 block" tabindex="-1" aria-hidden="true">{%- endif -%}
+      <a href="{{ href }}" class="absolute inset-0 block" aria-label="{{ alt | escape }}">
       {%- if img != blank -%}
         {% render 'vn-pic', img: img, n: n, alt: alt, sizes: '(min-width: 768px) 50vw, 100vw' %}
       {%- elsif square -%}
@@ -107,7 +118,7 @@ the wall and floor continued; vn.js centres them through data-bag-m. {%- endcomm
       {%- else -%}
         {% render 'vn-hp-img', n: n, alt: alt %}
       {%- endif -%}
-      {%- if word != blank -%}</a>{%- endif -%}
+      </a>
       {%- if tone == 'dark' -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>{%- endif -%}
       {%- if word != blank -%}
         <div class="absolute inset-x-0 bottom-0 flex justify-center px-5 pb-10 md:hidden {% if tone == 'dark' %}text-ivory{% else %}text-ink{% endif %}"><a href="{{ word_url }}" class="{{ word_cls }}">{{ word }}</a></div>
@@ -139,7 +150,9 @@ the wall and floor continued; vn.js centres them through data-bag-m. {%- endcomm
     { "type": "checkbox", "id": "collection_link", "label": "Show the word Collection (links to the shop)", "default": false },
     { "type": "url", "id": "link", "label": "Collection link (optional, the shop if empty)" },
     { "type": "image_picker", "id": "image_a", "label": "Your photo, left (replaces the built-in one)" },
-    { "type": "image_picker", "id": "image_b", "label": "Your photo, right (replaces the built-in one)" }
+    { "type": "product", "id": "product_a", "label": "Product the left photo opens" },
+    { "type": "image_picker", "id": "image_b", "label": "Your photo, right (replaces the built-in one)" },
+    { "type": "product", "id": "product_b", "label": "Product the right photo opens" }
   ],
   "presets": [{ "name": "Two photos" }]
 }
