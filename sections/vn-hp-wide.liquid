@@ -2,7 +2,8 @@
 built-in one. Built-in photos are never cut around the bag (Moses, 14 Dec): 17166 is widened to 16:9 by continuing its
 plain wall and floor at the sides (phones show the upright photo); 17036 is shown as taken, 3:2, from Moses's 4160 px
 file of 15 Dec (vn-wd-17036-*), and phones show it cropped upright around the bag (vn-wd-17036-m-*, his ask of 15 Dec:
-the bag fills the screen, never cut: vn-crop-m in vn-input.css shows it whole on a very narrow screen). The older 16:9 crops
+the bag fills the screen, never cut). Since 19 Dec (Moses: "not centered to the bag") the phone version is vn-pc-17036-*,
+upright 1:2 with the bag in the middle (the room continued above the photo), centred by vn.js through data-bag-m. The older 16:9 crops
 (17129, 17150, 17162, 17163) stay available. With a link set, the whole photo leads there. {%- endcomment -%}
 {%- liquid
   case section.settings.photo
@@ -33,12 +34,12 @@ the bag fills the screen, never cut: vn-crop-m in vn-input.css shows it whole on
       assign u1 = 'vn-wd-17036-1600.jpg' | asset_url
       assign u2 = 'vn-wd-17036-2400.jpg' | asset_url
       assign u3 = 'vn-wd-17036-3200.jpg' | asset_url
-      assign m1 = 'vn-wd-17036-m-750.jpg' | asset_url
-      assign m2 = 'vn-wd-17036-m-1170.jpg' | asset_url
+      assign m1 = 'vn-pc-17036-750.jpg' | asset_url
+      assign m2 = 'vn-pc-17036-1170.jpg' | asset_url
     -%}
     <picture>
       <source media="(max-width: 767px)" srcset="{{ m1 }} 750w, {{ m2 }} 1170w" sizes="100vw">
-      <img src="{{ u2 }}" srcset="{{ u1 }} 1600w, {{ u2 }} 2400w, {{ u3 }} 3200w" sizes="100vw" width="2400" height="1600" alt="{{ alt | escape }}" class="vn-crop-m absolute inset-0 h-full w-full object-cover object-[56%_50%]" decoding="async" loading="lazy">
+      <img src="{{ u2 }}" srcset="{{ u1 }} 1600w, {{ u2 }} 2400w, {{ u3 }} 3200w" sizes="100vw" width="2400" height="1600" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover object-[56%_50%]" data-bag-m="0.070 0.364 0.930 0.716 0.5 1" decoding="async" loading="lazy">
     </picture>
   {%- else -%}
     {% render 'vn-band', img: img, img_m: section.settings.image_m, n: n, alt: alt %}

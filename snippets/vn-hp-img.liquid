@@ -7,16 +7,26 @@ render 'vn-hp-img', n: '17003', alt: alt, sizes: '(min-width: 768px) 50vw, 100vw
     computers for the Gioda pair (Moses, 15 Dec: "center the images to the bag"), zooming at most 1.15 times so the
     864 px photos stay sharp.
   endcomment
+  comment
+    19 Dec (Moses: "the images on the homepage in the mobile version are not centered to the bag"): 16953, 16977
+    and 17076 have phone versions, vn-pc-<n>-750/1170.jpg (tools/assets/make_dec19.py), upright 1:2 with the bag in
+    the middle; where the photo ended too close to the bag, the room is continued past that edge. bag_m is the bag
+    in that phone version.
+  endcomment
   assign bag = ''
+  assign pc = false
   case n
     when '16953'
-      assign bag_m = '0.17 0.23 0.92 0.73 0.8 1'
+      assign bag_m = '0.051 0.350 0.951 0.730 0.5 1'
+      assign pc = true
     when '16977'
-      assign bag_m = '0.20 0.15 0.70 0.55 0.8 1'
+      assign bag_m = '0.074 0.332 0.924 0.749 0.5 1'
       assign bag = '0.20 0.15 0.70 0.55 0.8 1.15'
+      assign pc = true
     when '17076'
-      assign bag_m = '0.15 0.37 0.68 0.82 0.8 1'
+      assign bag_m = '0.074 0.314 0.924 0.765 0.5 1'
       assign bag = '0.15 0.37 0.68 0.82 0.8 1.15'
+      assign pc = true
     else
       assign bag_m = ''
   endcase
@@ -24,5 +34,11 @@ render 'vn-hp-img', n: '17003', alt: alt, sizes: '(min-width: 768px) 50vw, 100vw
   assign f864 = 'vn-hp-' | append: n | append: '-864.jpg'
   assign u600 = f600 | asset_url
   assign u864 = f864 | asset_url
+  if pc
+    assign p750 = 'vn-pc-' | append: n | append: '-750.jpg' | asset_url
+    assign p1170 = 'vn-pc-' | append: n | append: '-1170.jpg' | asset_url
+  endif
 -%}
+{%- if pc -%}<picture><source media="(max-width: 767px)" srcset="{{ p750 }} 750w, {{ p1170 }} 1170w" sizes="100vw">{%- endif -%}
 <img src="{{ u600 }}" srcset="{{ u600 }} 600w, {{ u864 }} 864w" sizes="{{ sizes | default: '(min-width: 768px) 50vw, 100vw' }}" width="600" height="750" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover"{% if bag != '' %} data-bag="{{ bag }}"{% endif %}{% if bag_m != '' %} data-bag-m="{{ bag_m }}"{% endif %} decoding="async"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+{%- if pc -%}</picture>{%- endif -%}

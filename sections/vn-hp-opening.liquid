@@ -1,11 +1,12 @@
 {%- comment -%} Homepage: the opening photo, full screen, no words (editorial). The photos can be changed in the theme
 editor (this section's settings). Built-in: computer, the retouched 16942 from the store's files, framed from its top edge so the bag sits
-lower, clear of the logo (Moses, 14 Dec); phone, 16953, the same bag in portrait. Header text over it: white over a dark photo, black over a light one (tone setting). {%- endcomment -%}
+lower, clear of the logo (Moses, 14 Dec); phone, 16953, the same bag in portrait, in its phone version with the bag in
+the middle (vn-pc-16953-*, Moses 19 Dec: "not centered to the bag"; the room is continued above and below the photo). Header text over it: white over a dark photo, black over a light one (tone setting). {%- endcomment -%}
 {%- liquid
   assign cdn = 'https://cdn.shopify.com/s/files/1/1009/4320/0594/files/261101_VILLA_NICCOLAI__261101_VILLA_NICCOLAI_16942_phgianlucapezzato_rework_1110.jpg?v=1794406750'
   assign alt = 'vn.s.s288e68a9a3_html' | t
-  assign m600 = 'vn-hp-16953-600.jpg' | asset_url
-  assign m864 = 'vn-hp-16953-864.jpg' | asset_url
+  assign m750 = 'vn-pc-16953-750.jpg' | asset_url
+  assign m1170 = 'vn-pc-16953-1170.jpg' | asset_url
 -%}
 {%- liquid
   assign img = section.settings.image
@@ -30,7 +31,7 @@ lower, clear of the logo (Moses, 14 Dec); phone, 16953, the same bag in portrait
     {%- elsif img != blank -%}
       <img src="{{ img | image_url: width: 1170 }}" srcset="{{ img | image_url: width: 750 }} 750w, {{ img | image_url: width: 1170 }} 1170w, {{ img | image_url: width: 1500 }} 1500w" sizes="100vw" width="{{ img.width }}" height="{{ img.height }}" alt="{{ alt | escape }}" class="vn-fp absolute inset-0 h-full w-full object-cover" style="--fp: {{ fp }};" fetchpriority="high" decoding="async">
     {%- else -%}
-      <img src="{{ m600 }}" srcset="{{ m600 }} 600w, {{ m864 }} 864w" sizes="100vw" width="600" height="750" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover md:object-top" data-bag-m="0.17 0.23 0.92 0.73 0.8 1" fetchpriority="high" decoding="async">
+      <img src="{{ m750 }}" srcset="{{ m750 }} 750w, {{ m1170 }} 1170w" sizes="100vw" width="750" height="1500" alt="{{ alt | escape }}" class="absolute inset-0 h-full w-full object-cover md:object-top" data-bag-m="0.051 0.350 0.951 0.730 0.5 1" fetchpriority="high" decoding="async">
     {%- endif -%}
   </picture>
   {%- if tone == 'dark' -%}<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent md:h-40"></div>{%- endif -%}
