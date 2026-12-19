@@ -949,6 +949,33 @@
     if (l.news) jobs.push(kvSubscribe(l, (l.kind === 'contact' ? KV_LISTS.contact : l.kind === 'appointment' ? KV_LISTS.appointments : '') || KV_LISTS.newsletter || KV_LISTS.gold, KV_SOURCE[l.kind]));
     return Promise.all(jobs);
   }
+  // Moses, 19 Dec 2026 ("yes do that"): each heart tap sends the activity "Saved to Wishlist" to Klaviyo, the trigger of
+  // the Wishlist flow. Only for people Klaviyo can already name: a signed-in customer (sent with their email), or a
+  // browser Klaviyo's own script recognises (someone who signed up here or came from one of our emails). Anonymous
+  // visitors send nothing. Properties follow Viewed Product (ProductName, ImageURL, URL, Price) so the same email tags work.
+  function kvWishlist(h) {
+    try {
+      var p = byHandle(h);
+      if (!KV.key || !p) return;
+      var img = String(p.images[0] || '');
+      if (img.indexOf('//') === 0) img = 'https:' + img;
+      var colour = tr(p.colour || {}) || '';
+      var props = {
+        ProductName: tr(p.title), 'Product Name': tr(p.title), ProductID: p.handle, VariantID: p.variantId || '',
+        ImageURL: img, URL: location.origin + productUrl(p.handle), Price: Number(p.price) || 0,
+        Colour: colour, Line: p.line || '', $value: Number(p.price) || 0
+      };
+      var name = 'Saved to Wishlist';
+      if (isEmail(VN.customerEmail)) {
+        kvPost('events', { type: 'event', attributes: { properties: props, metric: { data: { type: 'metric', attributes: { name: name } } }, profile: { data: { type: 'profile', attributes: { email: VN.customerEmail } } } } });
+        return;
+      }
+      var k = window.klaviyo;
+      if (!k) return;
+      var send = function () { if (typeof k.track === 'function') k.track(name, props); else if (typeof k.push === 'function') k.push(['track', name, props]); };
+      if (typeof k.isIdentified === 'function') Promise.resolve(k.isIdentified()).then(function (yes) { if (yes) send(); }).catch(function () {});
+    } catch (e) { /* never block the heart */ }
+  }
   // The Contact, Find your piece and withdrawal forms post Shopify's own form and come back with contact_posted=true:
   // keep the request for that moment, then send it to Klaviyo.
   var KV_FORMS = { 'vn-contact-form': 'contact', 'vn-styling-form': 'appointment', 'vn-withdrawal-form': 'withdrawal' };
@@ -1136,6 +1163,7 @@
     e.stopPropagation();
     var h = b.getAttribute('data-vn-wish'), was = state.wish.indexOf(h) > -1;
     toggleWish(h);
+    if (!was) kvWishlist(h);
     if (!was && !b.closest('[data-vn-wishlist]')) notice(t('Salvato nei preferiti.', 'Saved to your pieces.'), { label: t('Vedi', 'View'), run: openWishlist }, 5000);
   }, true);
   onState(function () { renderWishes(); });
