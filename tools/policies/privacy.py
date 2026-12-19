@@ -1,7 +1,7 @@
 from lib import *
 
 en = [
- ('p', "This policy explains how we handle your personal data when you visit this site, buy a piece, write to us or join The Gold Circle. It is written under the General Data Protection Regulation (EU Regulation 2016/679, \"GDPR\") and the Italian Personal Data Protection Code (Legislative Decree 196/2003)."),
+ ('p', "This policy explains how we handle your personal data when you visit this site, buy a piece, write to us or join The Golden Circle. It is written under the General Data Protection Regulation (EU Regulation 2016/679, \"GDPR\") and the Italian Personal Data Protection Code (Legislative Decree 196/2003)."),
  ('h2', '1. Who we are'),
  ('p', "The data controller is " + CO_EN + ". For anything about your data, write to " + MAIL + "."),
  ('h2', '2. The personal data we collect, why, and on what legal basis'),
@@ -10,7 +10,7 @@ en = [
    ['Invoices, accounting and tax', 'Order and billing details', 'Legal obligation (Art. 6.1.c)'],
    ['Answering your messages and requests: contact form, email, WhatsApp, appointments and "find a similar piece"', 'Name, email, phone, your message, the date and time you choose', 'Steps you ask for before a contract, or our legitimate interest in answering you (Art. 6.1.b and f)'],
    ['Withdrawal, returns and the legal guarantee', 'Order details, address, what you tell us about the piece', 'Contract and legal obligation (Art. 6.1.b and c)'],
-   ['The Gold Circle and news by email, only if you tick the box', 'Email, name, language and, if you give it, the day and month of your birthday', 'Your consent (Art. 6.1.a), which you can withdraw at any time'],
+   ['The Golden Circle and news by email, only if you tick the box', 'Email, name, language and, if you give it, the day and month of your birthday', 'Your consent (Art. 6.1.a), which you can withdraw at any time'],
    ['Your customer account, if you create one', 'Name, email, addresses, order history', 'Contract (Art. 6.1.b)'],
    ['Personal shopper links (a link with a stylist code)', 'The code in the link, kept in your browser for 30 days and added to your order', 'Our legitimate interest in knowing who helped you (Art. 6.1.f)'],
    ['Keeping the site and payments secure, preventing fraud', 'IP address, device and browser data, order details', 'Our legitimate interest and legal obligations (Art. 6.1.c and f)'],
@@ -29,7 +29,7 @@ en = [
    "Shopify, the platform that runs our shop and checkout, which processes data on our behalf;",
    "the payment providers shown at checkout, which handle your payment;",
    "couriers, for delivery and returns;",
-   "our email service, for The Gold Circle and replies to your requests, if you use them;",
+   "our email service, for The Golden Circle and replies to your requests, if you use them;",
    "accountants and advisers bound by confidentiality, and public authorities when the law requires it.",
  ]),
  ('p', "We never sell your personal data."),
@@ -41,7 +41,7 @@ en = [
  ('table', ['Data', 'How long'], [
    ['Orders, invoices and accounting records', '10 years, as required by Article 2220 of the Italian Civil Code'],
    ['Messages, appointment and return requests', 'As long as needed to handle them and any follow-up'],
-   ['The Gold Circle and news by email', 'Until you unsubscribe or withdraw your consent'],
+   ['The Golden Circle and news by email', 'Until you unsubscribe or withdraw your consent'],
    ['Customer account', 'Until you close it, except data we must keep by law'],
    ['Security and fraud-prevention data', 'For the time set by our providers for these purposes'],
  ]),
@@ -71,7 +71,7 @@ en = [
 ]
 
 it = [
- ('p', "Questa informativa spiega come trattiamo i tuoi dati personali quando visiti questo sito, acquisti un pezzo, ci scrivi o ti iscrivi a The Gold Circle. È redatta ai sensi del Regolamento generale sulla protezione dei dati (Regolamento UE 2016/679, \"GDPR\") e del Codice in materia di protezione dei dati personali (D.Lgs. 196/2003)."),
+ ('p', "Questa informativa spiega come trattiamo i tuoi dati personali quando visiti questo sito, acquisti un pezzo, ci scrivi o ti iscrivi a The Golden Circle. È redatta ai sensi del Regolamento generale sulla protezione dei dati (Regolamento UE 2016/679, \"GDPR\") e del Codice in materia di protezione dei dati personali (D.Lgs. 196/2003)."),
  ('h2', '1. Chi siamo'),
  ('p', "Il titolare del trattamento è " + CO_IT + ". Per qualsiasi questione sui tuoi dati scrivi a " + MAIL + "."),
  ('h2', '2. Quali dati raccogliamo, perché e su quale base giuridica'),
@@ -80,7 +80,7 @@ it = [
    ["Fatture, contabilità e adempimenti fiscali", "Dati dell'ordine e di fatturazione", "Obbligo di legge (art. 6.1.c)"],
    ["Rispondere ai tuoi messaggi e richieste: modulo di contatto, email, WhatsApp, appuntamenti e \"trova un pezzo simile\"", "Nome, email, telefono, il tuo messaggio, data e ora che scegli", "Misure precontrattuali richieste da te, o nostro legittimo interesse a risponderti (art. 6.1.b e f)"],
    ["Recesso, resi e garanzia legale", "Dati dell'ordine, indirizzo, ciò che ci dici sul pezzo", "Contratto e obbligo di legge (art. 6.1.b e c)"],
-   ["The Gold Circle e novità via email, solo se spunti la casella", "Email, nome, lingua e, se ce li indichi, giorno e mese del tuo compleanno", "Il tuo consenso (art. 6.1.a), che puoi revocare in qualsiasi momento"],
+   ["The Golden Circle e novità via email, solo se spunti la casella", "Email, nome, lingua e, se ce li indichi, giorno e mese del tuo compleanno", "Il tuo consenso (art. 6.1.a), che puoi revocare in qualsiasi momento"],
    ["Il tuo account cliente, se lo crei", "Nome, email, indirizzi, storico ordini", "Contratto (art. 6.1.b)"],
    ["Link di personal shopper (un link con il codice di una stylist)", "Il codice nel link, conservato nel tuo browser per 30 giorni e aggiunto all'ordine", "Nostro legittimo interesse a sapere chi ti ha seguito (art. 6.1.f)"],
    ["Sicurezza del sito e dei pagamenti, prevenzione delle frodi", "Indirizzo IP, dati del dispositivo e del browser, dati dell'ordine", "Nostro legittimo interesse e obblighi di legge (art. 6.1.c e f)"],
@@ -99,7 +99,7 @@ it = [
    "Shopify, la piattaforma che gestisce il nostro negozio e il checkout, che tratta i dati per nostro conto;",
    "i fornitori di pagamento indicati al checkout, che gestiscono il tuo pagamento;",
    "i corrieri, per consegne e resi;",
-   "il nostro servizio di email, per The Gold Circle e le risposte alle tue richieste, se li usi;",
+   "il nostro servizio di email, per The Golden Circle e le risposte alle tue richieste, se li usi;",
    "commercialisti e consulenti tenuti alla riservatezza, e autorità pubbliche quando la legge lo richiede.",
  ]),
  ('p', "Non vendiamo mai i tuoi dati personali."),
@@ -111,7 +111,7 @@ it = [
  ('table', ['Dati', 'Per quanto tempo'], [
    ['Ordini, fatture e scritture contabili', "10 anni, come previsto dall'articolo 2220 del Codice civile"],
    ['Messaggi, richieste di appuntamento e di reso', 'Il tempo necessario a gestirle e a eventuali seguiti'],
-   ['The Gold Circle e novità via email', 'Finché non ti disiscrivi o revochi il consenso'],
+   ['The Golden Circle e novità via email', 'Finché non ti disiscrivi o revochi il consenso'],
    ['Account cliente', 'Finché non lo chiudi, salvo i dati che dobbiamo conservare per legge'],
    ['Dati per sicurezza e prevenzione delle frodi', 'Per il tempo stabilito dai nostri fornitori per queste finalità'],
  ]),

@@ -28,14 +28,14 @@ LS_EN = [
  ['vn.store.v2', 'The pieces you save (the heart icon)', 'Until you remove them'],
  ['vn.attribution', 'The personal shopper code of a link you opened', '30 days'],
  ['vn.cookies.ok', 'That you have seen this cookie notice', 'Until you clear it or use Cookie Settings'],
- ['vn.popup.seen, vn.subscribed', 'That you have seen the Gold Circle invitation or joined it, so we do not show it again', '7 days, or until you clear it'],
+ ['vn.popup.seen, vn.subscribed', 'That you have seen the Golden Circle invitation or joined it, so we do not show it again', '7 days, or until you clear it'],
  ['vn.kv.pending (session)', 'A form you sent, until the confirmation page loads', 'Until you close the tab'],
 ]
 LS_IT = [
  ['vn.store.v2', "I pezzi che salvi (l'icona a cuore)", 'Finché non li rimuovi'],
  ['vn.attribution', 'Il codice personal shopper di un link che hai aperto', '30 giorni'],
  ['vn.cookies.ok', 'Che hai visto questo avviso sui cookie', 'Finché non lo cancelli o usi Impostazioni cookie'],
- ['vn.popup.seen, vn.subscribed', "Che hai visto l'invito a The Gold Circle o ti sei iscritto, per non mostrarlo di nuovo", '7 giorni, o finché non lo cancelli'],
+ ['vn.popup.seen, vn.subscribed', "Che hai visto l'invito a The Golden Circle o ti sei iscritto, per non mostrarlo di nuovo", '7 giorni, o finché non lo cancelli'],
  ['vn.kv.pending (sessione)', 'Un modulo inviato, fino al caricamento della pagina di conferma', 'Finché non chiudi la scheda'],
 ]
 

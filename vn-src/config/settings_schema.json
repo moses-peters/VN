@@ -187,7 +187,7 @@
     ]
   },
   {
-    "name": "Photos · Gold Circle",
+    "name": "Photos · Golden Circle",
     "settings": [
       {
         "type": "paragraph",
@@ -576,13 +576,13 @@
         "type": "text",
         "id": "klaviyo_list_newsletter",
         "label": "Newsletter list ID",
-        "info": "Every sign-up except the Gold Circle page: footer, pop-up, homepage, and anyone who ticks “add me” on a request. Empty: they join the Gold Circle list."
+        "info": "Every sign-up except the Golden Circle page: footer, pop-up, homepage, and anyone who ticks “add me” on a request. Empty: they join the Golden Circle list."
       },
       {
         "type": "text",
         "id": "klaviyo_list_gold",
-        "label": "Gold Circle list ID",
-        "info": "Only sign-ups on the Gold Circle page."
+        "label": "Golden Circle list ID",
+        "info": "Only sign-ups on the Golden Circle page."
       },
       {
         "type": "text",
