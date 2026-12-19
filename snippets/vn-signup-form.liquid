@@ -1,6 +1,6 @@
-{%- comment -%} Sign-up: the Gold Circle page (Gold Circle list), the footer and the pop-up (Newsletter list). No discounts, by design. render 'vn-signup-form', source: 'footer', compact: true, dark: false.
+{%- comment -%} Sign-up: the Golden Circle page (Golden Circle list), the footer and the pop-up (Newsletter list). No discounts, by design. render 'vn-signup-form', source: 'footer', compact: true, dark: false.
 birthday: true = the pop-up's form: first and last name, email, birthday (day and month) and consent, stacked in one grid.
-plain: true = one text size throughout, colours from the surrounding text (Gold Circle page). vn.js sends it to Shopify's newsletter form. {%- endcomment -%}
+plain: true = one text size throughout, colours from the surrounding text (Golden Circle page). vn.js sends it to Shopify's newsletter form. {%- endcomment -%}
 {%- liquid
   if plain
     assign field = 'w-full border-0 border-b border-current/35 bg-transparent px-0 py-3 text-[0.8125rem] outline-none transition-colors placeholder:text-current/55 focus:border-current'
@@ -68,7 +68,7 @@ plain: true = one text size throughout, colours from the surrounding text (Gold 
   <div class="flex items-start gap-3 {% if plain %}text-[0.8125rem]{% else %}text-sm {% if dark %}text-ivory/85{% else %}text-foreground{% endif %}{% endif %}" role="status" data-done hidden>
     {% render 'vn-icon', name: 'check', class: 'mt-0.5 h-4 w-4 shrink-0', stroke: 1.5 %}
     {%- if source == 'gold-circle-page' -%}
-    <p>{{ 'vn.s.sc8d7717143_html' | t }}</p>
+    <p>{{ 'vn.s.sc6558c6463_html' | t }}</p>
     {%- else -%}
     <p>{{ 'vn.s.s51d906e318_html' | t }}</p>
     {%- endif -%}

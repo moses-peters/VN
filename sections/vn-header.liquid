@@ -5,7 +5,7 @@
     assign en = true
   endif
 -%}
-{%- comment -%} gold_handle: the Gold Circle page is the first of these handles that exists in Online Store → Pages.
+{%- comment -%} gold_handle: the Golden Circle page is the first of these handles that exists in Online Store → Pages.
 The other page links follow the handle each page really has too (snippet vn-handle). fade_page: the pages whose photos
 fade one into the next instead of scrolling, the homepage and Our Story (Moses, 14 Dec). {%- endcomment -%}
 {%- capture about_h -%}{% render 'vn-handle', list: 'about-us,our-story,chi-siamo' %}{%- endcapture -%}
@@ -49,7 +49,7 @@ fade one into the next instead of scrolling, the homepage and Our Story (Moses, 
   endfor
   assign lines = 'Gioda Maxi|Gioda Medium|Domenica|Beatrice' | split: '|'
 -%}
-{%- comment -%} One header on every page: Shop / Lookbook / Our Story on the left, the wordmark in the middle, Gold Circle,
+{%- comment -%} One header on every page: Shop / Lookbook / Our Story on the left, the wordmark in the middle, Golden Circle,
 Contact, EN / IT, saved and bag on the right. Its colours follow what is under it (vn.js): white logo and text over
 dark photos, black over light photos, a white bar with black logo and text over the page itself. {%- endcomment -%}
 {%- liquid
@@ -94,7 +94,7 @@ dark photos, black over light photos, a white bar with black logo and text over 
               <ul class="col-span-3 space-y-3.5">
                 <li><a href="{{ root }}pages/lookbook" class="link-underline">Lookbook</a></li>
                 <li><a href="{{ root }}pages/{{ find_h }}" class="link-underline">{{ 'vn.s.s226496377a_html' | t }}</a></li>
-                <li><a href="{{ root }}pages/{{ gold_handle }}" class="link-underline">{{ 'vn.s.s4528ca72c2_html' | t }}</a></li>
+                <li><a href="{{ root }}pages/{{ gold_handle }}" class="link-underline">{{ 'vn.s.s869de0d764_html' | t }}</a></li>
                 <li><a href="{{ root }}pages/{{ about_h }}" class="link-underline">{{ 'vn.s.s4209a6d199_html' | t }}</a></li>
               </ul>
               {%- assign menu_link = settings.menu_photo_link | default: shop_url -%}
@@ -112,7 +112,7 @@ dark photos, black over light photos, a white bar with black logo and text over 
       {% render 'vn-wordmark', class: 'block h-auto w-full' %}
     </a>
     <div class="flex items-center gap-4 text-[0.6875rem] font-medium uppercase tracking-[0.1em] md:gap-6">
-      <a href="{{ root }}pages/{{ gold_handle }}" class="link-underline hidden xl:inline"{% if ph == gold_handle or template.suffix == 'gold-circle' %} aria-current="page"{% endif %}>{{ 'vn.s.s4528ca72c2_html' | t }}</a>
+      <a href="{{ root }}pages/{{ gold_handle }}" class="link-underline hidden xl:inline"{% if ph == gold_handle or template.suffix == 'gold-circle' %} aria-current="page"{% endif %}>{{ 'vn.s.s869de0d764_html' | t }}</a>
       <a href="{{ root }}pages/{{ contact_h }}" class="link-underline hidden xl:inline"{% if ph == contact_h or template.suffix == 'contact' %} aria-current="page"{% endif %}>{{ 'vn.s.s39633dcb8c_html' | t }}</a>
       {% render 'vn-lang-switch', class: 'hidden md:flex', en: en %}
       <button type="button" class="p-1" aria-label="{{ 'vn.s.s103e02959a_html' | t | escape }}" data-vn-search-open>
@@ -145,14 +145,14 @@ dark photos, black over light photos, a white bar with black logo and text over 
       </button>
     </div>
     {%- comment -%} The phone menu shows what the header shows on a computer, in the same order: Shop, Lookbook, Our Story,
-    The Gold Circle, Contact; then EN / IT and, on phones, the account and saved icons that the phone's top bar has no
+    The Golden Circle, Contact; then EN / IT and, on phones, the account and saved icons that the phone's top bar has no
     room for (search and bag are always in the top bar). {%- endcomment -%}
     <nav class="px-5 pt-3 md:px-10" aria-label="Menu">
       <ul class="text-[0.9375rem] font-medium uppercase tracking-[0.12em]">
         <li><a href="{{ shop_url }}" class="block py-3"{% if template.name == 'collection' or template.name == 'product' %} aria-current="page"{% endif %}><span class="link-underline">Shop</span></a></li>
         <li><a href="{{ root }}pages/lookbook" class="block py-3"{% if ph == 'lookbook' or template.suffix == 'lookbook' %} aria-current="page"{% endif %}><span class="link-underline">Lookbook</span></a></li>
         <li><a href="{{ root }}pages/{{ about_h }}" class="block py-3"{% if ph == about_h or template.suffix == 'our-story' %} aria-current="page"{% endif %}><span class="link-underline">{{ 'vn.s.s4209a6d199_html' | t }}</span></a></li>
-        <li><a href="{{ root }}pages/{{ gold_handle }}" class="block py-3"{% if ph == gold_handle or template.suffix == 'gold-circle' %} aria-current="page"{% endif %}><span class="link-underline">{{ 'vn.s.s4528ca72c2_html' | t }}</span></a></li>
+        <li><a href="{{ root }}pages/{{ gold_handle }}" class="block py-3"{% if ph == gold_handle or template.suffix == 'gold-circle' %} aria-current="page"{% endif %}><span class="link-underline">{{ 'vn.s.s869de0d764_html' | t }}</span></a></li>
         <li><a href="{{ root }}pages/{{ contact_h }}" class="block py-3"{% if ph == contact_h or template.suffix == 'contact' %} aria-current="page"{% endif %}><span class="link-underline">{{ 'vn.s.s39633dcb8c_html' | t }}</span></a></li>
       </ul>
     </nav>

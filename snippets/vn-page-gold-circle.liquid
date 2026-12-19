@@ -1,19 +1,19 @@
-{%- comment -%} The Gold Circle (sign up for news and to see each new piece 48 hours before it goes live). One text size,
+{%- comment -%} The Golden Circle (sign up for news and to see each new piece 48 hours before it goes live). One text size,
 no titles. One photo (16967, Moses 14 Dec) beside the words, the two centred together; on a computer the words never
 run past the photo (Moses, 14 Dec, 11:24): they share its height, the invitation at its top edge, the sign-up at its
-bottom edge. The photo can be replaced in the theme editor (Theme settings → Photos · Gold Circle). {%- endcomment -%}
+bottom edge. The photo can be replaced in the theme editor (Theme settings → Photos · Golden Circle). {%- endcomment -%}
 {%- liquid
   assign ph = 'relative aspect-[4/5] w-full max-w-[26rem] shrink-0 overflow-hidden bg-tile md:h-[max(26rem,min(calc(100svh-8rem),52vw))] md:w-auto md:max-w-none'
   assign alt_open = 'vn.s.s956c31da16_html' | t
 -%}
 <div class="bg-ivory text-ink">
-  <h1 class="sr-only">{{ 'vn.s.s4528ca72c2_html' | t }}</h1>
+  <h1 class="sr-only">{{ 'vn.s.s869de0d764_html' | t }}</h1>
   <section class="flex items-center justify-center px-6 py-10 md:min-h-[calc(100svh-4rem)] md:px-10 md:py-8">
     <div class="flex w-full flex-col items-center gap-10 md:flex-row md:items-stretch md:justify-center md:gap-[clamp(3rem,6vw,6.5rem)]">
       <figure class="{{ ph }}">{% render 'vn-pic', img: settings.gc_1, n: '16967', alt: alt_open, sizes: '(min-width: 768px) 40vw, 100vw', eager: true %}</figure>
       <div class="flex w-full max-w-[24rem] flex-col text-[0.8125rem] leading-[1.65] md:justify-center">
         <div class="space-y-4 text-justify hyphens-auto">
-          <p>{{ 'vn.s.sc5eae39d84_html' | t }}</p>
+          <p>{{ 'vn.s.s9ec8fca61e_html' | t }}</p>
           <p>{{ 'vn.s.s779149e3e3_html' | t }}</p>
         </div>
         <div class="mt-10">{% render 'vn-signup-form', source: 'gold-circle-page', plain: true %}</div>

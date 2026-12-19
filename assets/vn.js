@@ -2,7 +2,7 @@
  * Villa Niccolai theme: the Lovable site's interactive parts, in plain JavaScript.
  * Same behaviour as the React components it replaces (src/components/site, src/routes):
  * bag drawer, saved pieces, recently viewed, product cards, lookbook, collection filters,
- * finder, forms, Gold Circle invitation, cookie banner and notices.
+ * finder, forms, Golden Circle invitation, cookie banner and notices.
  */
 (function () {
   'use strict';
@@ -833,7 +833,7 @@
     if (l.kind === 'gold-circle') {
       body.set('form_type', 'customer');
       body.set('contact[email]', l.email);
-      // Only the Gold Circle page tags the customer cerchio-d-oro; every other sign-up is the newsletter (Moses, 16 Dec 2026).
+      // Only the Golden Circle page tags the customer cerchio-d-oro; every other sign-up is the newsletter (Moses, 16 Dec 2026).
       body.set('contact[tags]', (l.fields && l.fields.Fonte) === 'gold-circle-page' ? 'newsletter, cerchio-d-oro, sito-villa-niccolai' : 'newsletter, sito-villa-niccolai');
       if (l.name) body.set('contact[first_name]', l.first || l.name);
       if (l.last) body.set('contact[last_name]', l.last);
@@ -850,7 +850,7 @@
   var markSubscribed = function () { try { window.localStorage.setItem('vn.subscribed', new Date().toISOString()); } catch (e) { /* ignore */ } };
 
   // ——— Klaviyo (Theme settings → Klaviyo). With the public key set, every form also reaches Klaviyo:
-  // Sign-ups on the Gold Circle page join the Gold Circle list; every other sign-up (footer, pop-up, homepage, the
+  // Sign-ups on the Golden Circle page join the Golden Circle list; every other sign-up (footer, pop-up, homepage, the
   // "add me" box on requests) joins the Newsletter list. A request (message, appointment, similar piece, question,
   // withdrawal) is saved as an activity on the person's Klaviyo profile, and joins a list only when they tick
   // "send me news" or "add me" (marketing needs its own, optional consent). Withdrawals reach the Withdrawal Form list
@@ -860,7 +860,7 @@
   var KV_LISTS = KV.lists || {};
   var KV_METRIC = { contact: 'Contact Form Sent', appointment: 'Appointment Requested', 'similar-piece': 'Similar Piece Requested', 'piece-question': 'Piece Question Sent', withdrawal: 'Withdrawal Requested' };
   var KV_SOURCE = {
-    popup: 'Pop-up', footer: 'Footer', home: 'Homepage', 'gold-circle-page': 'Gold Circle page',
+    popup: 'Pop-up', footer: 'Footer', home: 'Homepage', 'gold-circle-page': 'Golden Circle page',
     contact: 'Contact', appointment: 'Appointment', 'similar-piece': 'Similar piece request', 'piece-question': 'Question about a piece',
     withdrawal: 'Withdrawal form'
   };
@@ -942,7 +942,7 @@
     kvIdentify(l);
     var from = (l.fields && l.fields.Fonte) || l.kind;
     // Moses, 16 Dec 2026: "the golden circle is only from the golden circle page, for the pop up and footer, the clients
-    // should go to newsletter list". The Gold Circle list is used only if the Newsletter list ID is left empty.
+    // should go to newsletter list". The Golden Circle list is used only if the Newsletter list ID is left empty.
     if (l.kind === 'gold-circle') return Promise.all([kvSubscribe(l, from === 'gold-circle-page' ? KV_LISTS.gold : (KV_LISTS.newsletter || KV_LISTS.gold), KV_SOURCE[from] || from), kvProfileUpdate(l)]);
     if (!KV_METRIC[l.kind]) return Promise.resolve();
     var jobs = [kvEvent(l)];
@@ -986,7 +986,7 @@
     toKlaviyo(item.lead);
   })();
 
-  // Sign-up forms: Gold Circle page, footer and pop-up (snippets/vn-signup-form.liquid).
+  // Sign-up forms: Golden Circle page, footer and pop-up (snippets/vn-signup-form.liquid).
   document.addEventListener('submit', function (e) {
     var form = e.target.closest('[data-vn-signup-form]');
     if (!form) return;
