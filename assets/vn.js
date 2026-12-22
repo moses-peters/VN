@@ -1141,6 +1141,15 @@
     }
     return '<span class="' + base + ' ' + (tone === 'dark' ? 'bg-ivory text-ink' : 'bg-ink text-ivory') + ' ' + (cls || '') + '">' + t('Venduta', 'Sold') + '</span>';
   }
+  // Moses, 22 Dec: "for the bags sold out, put a small Sold Out on the top where there is the heart" (shop grid and
+  // search cards, phone and computer): the words sit just left of the heart, on the same line.
+  function soldTop() {
+    return '<span class="pointer-events-none mr-0.5 bg-ivory/85 px-1.5 py-[0.3rem] text-[0.5625rem] font-medium uppercase leading-none tracking-[0.12em] text-ink sm:text-[0.625rem]" data-sold-top>' + t('Esaurito', 'Sold Out') + '</span>';
+  }
+  function heartCorner(p, cls) {
+    return '<div class="absolute flex items-center ' + cls + '" data-heart-corner>' + (p.available ? '' : soldTop()) +
+      wishButton(p.handle, 'p-1.5 text-ink transition-opacity hover:opacity-60') + '</div>';
+  }
   function wishButton(h, cls, label) {
     return '<button type="button" data-vn-wish="' + esc(h) + '"' + (label ? ' data-with-label' : '') + ' class="inline-flex items-center gap-2 ' + (cls || '') + '">' +
       icon('heart', 'h-[1.05rem] w-[1.05rem] transition', 1.25) + (label ? '<span class="eyebrow" data-wish-label></span>' : '') + '</button>';
@@ -1228,12 +1237,12 @@
       '<div class="relative aspect-[3/4] overflow-hidden bg-tile">' +
       imgTag(first, first ? imageAlt(p, first, 0) : tr(p.title), 'h-full w-full transition duration-700 ease-out ' + (p.available ? '' : 'opacity-80'), 800, { eager: o.priority, sizes: '(min-width: 1024px) 25vw, 50vw' }) +
       (p.images[1] ? imgTag(p.images[1], '', 'absolute inset-0 hidden h-full w-full opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:block', 800, { sizes: '25vw' }) : '') +
-      stockTag(p.available, 'absolute bottom-2 left-2 sm:bottom-3 sm:left-3') + '</div>' +
+      (p.available ? stockTag(true, 'absolute bottom-2 left-2 sm:bottom-3 sm:left-3') : '') + '</div>' +
       '<div class="pb-2 pr-8 pt-3.5"><p class="eyebrow text-[0.625rem] text-stone">' + esc(detail ? name : p.line) + '</p>' +
       '<p class="mt-1.5 text-[0.8125rem] leading-snug">' + esc(detail || name) + '</p>' +
       '<p class="mt-1 text-[0.8125rem] ' + (p.available ? '' : 'text-stone') + '">' + eur(p.price) + '</p>' +
       (o.note ? '<p class="mt-1.5 text-[0.6875rem] text-stone">' + esc(o.note) + '</p>' : '') + '</div></a>' +
-      wishButton(p.handle, 'absolute right-1.5 top-1.5 p-1.5 text-ink transition-opacity hover:opacity-60 sm:right-2.5 sm:top-2.5') + '</div>';
+      heartCorner(p, 'right-1.5 top-1.5 sm:right-2.5 sm:top-2.5') + '</div>';
   }
   // Shop grid (Prada style): photo on a grey tile, then the name and the price, nothing else.
   // A sold-out piece adds "Find a similar piece": it shows two similar pieces in stock over its photo, and a small
@@ -1251,7 +1260,7 @@
       '<div class="px-3 pb-9 md:px-4 md:pb-12">' + (p.available ? '' :
         '<button type="button" class="mt-1 underline underline-offset-4 transition-opacity hover:opacity-60" aria-expanded="false" data-vn-similar="' + esc(p.handle) + '">' + t('Trova un pezzo simile', 'Find a similar piece') + '</button>') + '</div>' +
       (p.available ? '' : '<div class="absolute inset-x-0 top-0 flex aspect-[4/5] flex-col bg-ivory/95 p-3 md:p-4" data-similar-panel hidden></div>') +
-      wishButton(p.handle, 'absolute right-2 top-2 p-1.5 text-ink transition-opacity hover:opacity-60 md:right-3 md:top-3') + '</div>';
+      heartCorner(p, 'right-2 top-2 md:right-3 md:top-3') + '</div>';
   }
   function similarPanel(p) {
     var list = similarTo(p, PRODUCTS, 2, true);
@@ -1273,11 +1282,14 @@
       if (!panel.innerHTML) { panel.innerHTML = similarPanel(p); checkImages(panel); }
       panel.hidden = !panel.hidden;
       sim.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+      // the open panel has its own close button where the heart and Sold Out sit
+      var hc = $('[data-heart-corner]', cardEl); if (hc) hc.classList.toggle('invisible', !panel.hidden);
       return;
     }
     var shut = e.target.closest && e.target.closest('[data-similar-close]');
     if (shut) {
       var pn = shut.closest('[data-similar-panel]'); pn.hidden = true;
+      var hc2 = $('[data-heart-corner]', pn.closest('[data-card]')); if (hc2) hc2.classList.remove('invisible');
       var sb = $('[data-vn-similar]', pn.closest('[data-card]')); if (sb) { sb.setAttribute('aria-expanded', 'false'); sb.focus(); }
       return;
     }
