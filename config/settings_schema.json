@@ -14,7 +14,7 @@
         "type": "text",
         "id": "vn_email",
         "label": "Contact email",
-        "default": "info@villaniccolai.com"
+        "default": "brand@villaniccolai.com"
       },
       {
         "type": "text",
@@ -275,7 +275,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "The lookbook opens on your grid of 15 December, 14 rows of three places; a click opens one photo large. Slots follow the grid, row by row, left to right. Upload or choose a photo to replace a built-in one; an empty slot keeps it. A photo you choose shows whole; a click always opens a photo whole. Under each photo opened large, the piece it shows links to its page in the shop (\"Sold out\" beside it when the piece has sold, still linked); choose the piece in the product field under the photo, or leave it empty for no link."
+        "content": "The lookbook opens on your grid of 15 December, 14 rows of three places; a click opens one photo large. Slots follow the grid, row by row, left to right. Upload or choose a photo to replace a built-in one; an empty slot keeps it. A photo you choose shows whole; a click always opens a photo whole. A photo opened large links to the piece it shows (a click on the photo opens its page in the shop); choose the piece in the product field under the photo, or leave it empty for no link."
       },
       {
         "type": "image_picker",

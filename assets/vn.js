@@ -1621,17 +1621,21 @@
       return { full: b.getAttribute('data-full'), srcset: b.getAttribute('data-srcset') || '', w: +b.getAttribute('data-w') || 0, h: +b.getAttribute('data-h') || 0, alt: b.getAttribute('data-alt') || '',
         p: b.getAttribute('data-p') || '', pUrl: b.getAttribute('data-p-url') || '', pName: b.getAttribute('data-p-name') || '', pSold: b.getAttribute('data-p-sold') === '1' };
     });
-    // the piece in the photo on screen (Moses, 23 Dec): its name links to its page; a sold piece adds a grey "Sold Out"
-    // and stays linked; a photo with no piece shows nothing. Name and stock as in the shop (live data), else as Shopify gave them.
-    var gPiece = $('[data-g-piece]', gPage), gPieceLink = $('[data-g-piece-link]', gPage), gPieceSold = $('[data-g-piece-sold]', gPage);
+    // the piece in the photo on screen (Moses, 23 Dec: "just link the image to the product", no name under it): a photo
+    // with a piece is itself the link to that piece's page (a sold piece too); it sits above the prev / next halves, so
+    // a click on the photo opens the piece and a click beside it turns the page. A photo with no piece is not a link.
+    var gBigLink = $('[data-g-big-link]', gPage);
     var gPieceAt = function (it) {
-      if (!gPiece) return;
-      if (!it.p) { gPiece.hidden = true; return; }
-      var pr = byHandle(it.p);
-      gPieceLink.href = pr ? productUrl(pr.handle) : (it.pUrl || productUrl(it.p));
-      gPieceLink.textContent = pr ? tr(pr.title) : (it.pName || it.p);
-      gPieceSold.hidden = pr ? !!pr.available : !it.pSold;
-      gPiece.hidden = false;
+      if (!gBigLink) return;
+      var pr = it.p ? byHandle(it.p) : null;
+      if (!it.p) {
+        gBigLink.removeAttribute('href'); gBigLink.removeAttribute('aria-label');
+        gBig.classList.remove('relative', 'z-10');
+        return;
+      }
+      gBigLink.href = pr ? productUrl(pr.handle) : (it.pUrl || productUrl(it.p));
+      gBigLink.setAttribute('aria-label', pr ? tr(pr.title) : (it.pName || it.p));
+      gBig.classList.add('relative', 'z-10');
     };
     var gN = gItems.length, gI = 0, gWarm = {};
     gBig.loading = 'eager';
