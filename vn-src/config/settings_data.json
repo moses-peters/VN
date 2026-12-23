@@ -1,6 +1,6 @@
 {
   "current": {
-    "vn_email": "info@villaniccolai.com",
+    "vn_email": "brand@villaniccolai.com",
     "vn_whatsapp": "",
     "vn_phone": "",
     "vn_instagram": "https://www.instagram.com/villaniccolai_brand/",
@@ -25,7 +25,8 @@
     "lbp_38": "borsa-giotto-medium-in-pelle-di-tapiro",
     "lbp_44": "borsa-gioda-medium-in-pelle-di-tapiro-1",
     "lbp_46": "gioda-maxi-in-canvas-stampato-1",
-    "lbp_47": "borsa-giotto-medium-in-velluto"
+    "lbp_47": "borsa-giotto-medium-in-velluto",
+    "vn_legal_address": "Via delle Fontine 26, 56022 Orentano, Pisa"
   },
   "presets": {}
 }
