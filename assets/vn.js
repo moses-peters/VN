@@ -28,7 +28,6 @@
     var grouped = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'it' ? '.' : ',');
     return '€' + grouped + (parts[1] ? (lang === 'it' ? ',' : '.') + parts[1] : '');
   }
-  var whatsappLink = function (text) { return 'https://wa.me/' + VN.whatsapp + '?text=' + encodeURIComponent(text); };
   var mailtoLink = function (subject, body) {
     return 'mailto:' + VN.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   };
@@ -803,7 +802,7 @@
     if (document.readyState === 'complete') check(); else window.addEventListener('load', check);
   })();
 
-  // ——— floating WhatsApp steps aside at the footer ———
+  // ——— a floating button steps aside at the footer (the WhatsApp one was removed on 23 Dec) ———
   var wa = $('[data-vn-wa-float]'), footer = $('[data-vn-footer]');
   if (wa && footer && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
@@ -1110,8 +1109,7 @@
           '<p class="flex items-center gap-2.5 font-display text-2xl">' + icon('check', 'h-5 w-5', 1.5) + ' ' + esc(o.successTitle) + '</p>' +
           '<p class="mt-2 text-sm ' + (dark ? 'text-ivory/75' : 'text-stone') + '">' + esc(o.successBody) + '</p>' +
           '<p class="mt-5 text-xs ' + (dark ? 'text-ivory/65' : 'text-stone') + '">' + t('Preferisci una risposta immediata? Mandaci la richiesta anche qui:', 'Want an answer sooner? Send it here too:') + '</p>' +
-          '<div class="mt-2 flex flex-wrap gap-2"><a class="btn-solid !px-4 !py-2.5" href="' + esc(whatsappLink(text)) + '" target="_blank" rel="noopener noreferrer">' + icon('message-circle', 'h-3.5 w-3.5') + ' WhatsApp</a>' +
-          '<a class="btn-line !px-4 !py-2.5 ' + (dark ? 'text-ivory' : '') + '" href="' + esc(mailtoLink(KIND_LABEL[lead.kind] + ' · ' + (lead.name || lead.email), text)) + '">' + icon('mail', 'h-3.5 w-3.5') + ' Email</a></div></div>';
+          '<div class="mt-2 flex flex-wrap gap-2"><a class="btn-line !px-4 !py-2.5 ' + (dark ? 'text-ivory' : '') + '" href="' + esc(mailtoLink(KIND_LABEL[lead.kind] + ' · ' + (lead.name || lead.email), text)) + '">' + icon('mail', 'h-3.5 w-3.5') + ' Email</a></div></div>';
       });
     });
   }
@@ -1407,7 +1405,7 @@
       $('[data-vn-cart-subtotal]', el).textContent = eur(c.subtotal);
       $('[data-vn-cart-allsold]', el).hidden = !(c.sold.length > 0 && c.available.length === 0);
       var names = c.lines.map(function (p) { return tr(p.title); }).join(', ');
-      $('[data-vn-cart-wa]', el).href = whatsappLink(t('Buongiorno, vorrei informazioni su: ' + names, 'Hello, I would like to ask about: ' + names));
+      $('[data-vn-cart-wa]', el).href = mailtoLink(t('Domanda sulla borsa', 'A question about my bag'), t('Buongiorno, vorrei informazioni su: ' + names, 'Hello, I would like to ask about: ' + names));
       $$('[data-vn-checkout]', el).forEach(function (b) { b.disabled = c.available.length === 0; });
       checkImages(el);
     }
@@ -1425,7 +1423,7 @@
       }).join('');
       $('[data-vn-cart-subtotal]', page).textContent = eur(c.subtotal);
       var n2 = c.lines.map(function (p) { return tr(p.title); }).join(', ');
-      $('[data-vn-cart-wa]', page).href = whatsappLink(t('Buongiorno, ho una domanda sulla mia borsa: ' + n2, 'Hello, I have a question about my bag: ' + n2));
+      $('[data-vn-cart-wa]', page).href = mailtoLink(t('Domanda sulla borsa', 'A question about my bag'), t('Buongiorno, ho una domanda sulla mia borsa: ' + n2, 'Hello, I have a question about my bag: ' + n2));
       $$('[data-vn-checkout]', page).forEach(function (b) { b.disabled = c.available.length === 0; });
       checkImages(page);
     }
@@ -1620,8 +1618,21 @@
   if (gPage) {
     var gShow = $('[data-g-show]', gPage), gGrid = $('[data-g-grid]', gPage), gBig = $('[data-g-big]', gPage), gCount = $('[data-g-count]', gPage);
     var gItems = $$('[data-g-thumb]', gPage).map(function (b) {
-      return { full: b.getAttribute('data-full'), srcset: b.getAttribute('data-srcset') || '', w: +b.getAttribute('data-w') || 0, h: +b.getAttribute('data-h') || 0, alt: b.getAttribute('data-alt') || '' };
+      return { full: b.getAttribute('data-full'), srcset: b.getAttribute('data-srcset') || '', w: +b.getAttribute('data-w') || 0, h: +b.getAttribute('data-h') || 0, alt: b.getAttribute('data-alt') || '',
+        p: b.getAttribute('data-p') || '', pUrl: b.getAttribute('data-p-url') || '', pName: b.getAttribute('data-p-name') || '', pSold: b.getAttribute('data-p-sold') === '1' };
     });
+    // the piece in the photo on screen (Moses, 23 Dec): its name links to its page; a sold piece adds a grey "Sold Out"
+    // and stays linked; a photo with no piece shows nothing. Name and stock as in the shop (live data), else as Shopify gave them.
+    var gPiece = $('[data-g-piece]', gPage), gPieceLink = $('[data-g-piece-link]', gPage), gPieceSold = $('[data-g-piece-sold]', gPage);
+    var gPieceAt = function (it) {
+      if (!gPiece) return;
+      if (!it.p) { gPiece.hidden = true; return; }
+      var pr = byHandle(it.p);
+      gPieceLink.href = pr ? productUrl(pr.handle) : (it.pUrl || productUrl(it.p));
+      gPieceLink.textContent = pr ? tr(pr.title) : (it.pName || it.p);
+      gPieceSold.hidden = pr ? !!pr.available : !it.pSold;
+      gPiece.hidden = false;
+    };
     var gN = gItems.length, gI = 0, gWarm = {};
     gBig.loading = 'eager';
     var gJump = function (y) {
@@ -1649,6 +1660,7 @@
       gBig.alt = it.alt;
       if (gBig.complete && gBig.naturalWidth) gBig.classList.remove('is-loading');
       gCount.textContent = (gI + 1) + ' / ' + gN;
+      gPieceAt(it);
       gWarmUp(gI + 1); gWarmUp(gI - 1); gWarmUp(gI + 2);
       if (!gShow.hidden) { try { history.replaceState(null, '', '#' + (gI + 1)); } catch (err) { /* ignore */ } }
     };

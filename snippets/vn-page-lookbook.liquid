@@ -138,9 +138,13 @@ middle of its column), both optional; "-" is an empty place (computers only). {%
       <button type="button" class="absolute inset-y-0 left-0 w-1/2" data-g-zone="-1" aria-label="{{ 'vn.s.s2ac172469d_html' | t | escape }}"></button>
       <button type="button" class="absolute inset-y-0 right-0 w-1/2" data-g-zone="1" aria-label="{{ 'vn.s.s3dade8e463_html' | t | escape }}"></button>
     </div>
-    <nav class="flex flex-col items-start gap-2 px-4 pb-5 pt-4 md:px-10 md:pb-7 md:pt-5 {{ nav }}" aria-label="{{ 'vn.s.s63965a0e5a_html' | t | escape }}">
-      <p class="flex items-center gap-1.5 font-semibold"><button type="button" class="font-semibold {{ btn }}" data-g-go="-1">{{ 'vn.s.s6693ca4a1f_html' | t }}</button><span aria-hidden="true">/</span><button type="button" class="font-semibold {{ btn }}" data-g-go="1">{{ 'vn.s.s121e101cfa_html' | t }}</button></p>
-      <button type="button" class="text-stone {{ btn }}" data-g-all>{{ 'vn.s.sef1ca412f6_html' | t }}</button>
+    <nav class="flex items-end justify-between gap-6 px-4 pb-5 pt-4 md:px-10 md:pb-7 md:pt-5 {{ nav }}" aria-label="{{ 'vn.s.s63965a0e5a_html' | t | escape }}">
+      <div class="flex shrink-0 flex-col items-start gap-2">
+        <p class="flex items-center gap-1.5 font-semibold"><button type="button" class="font-semibold {{ btn }}" data-g-go="-1">{{ 'vn.s.s6693ca4a1f_html' | t }}</button><span aria-hidden="true">/</span><button type="button" class="font-semibold {{ btn }}" data-g-go="1">{{ 'vn.s.s121e101cfa_html' | t }}</button></p>
+        <button type="button" class="text-stone {{ btn }}" data-g-all>{{ 'vn.s.sef1ca412f6_html' | t }}</button>
+      </div>
+      {%- comment -%} The piece in the photo, linked to its page; "Sold out" in grey beside a sold piece (still linked); nothing when the photo has no piece {%- endcomment -%}
+      <p class="min-w-0 max-w-[62%] text-right leading-relaxed md:max-w-[45%]" data-g-piece hidden><a href="{{ routes.all_products_collection_url }}" class="underline decoration-stone/50 underline-offset-4 transition-opacity hover:opacity-60" data-g-piece-link></a><span class="text-stone" data-g-piece-sold hidden> · {{ 'vn.s.scf73096550_html' | t }}</span></p>
       <p class="sr-only" aria-live="polite" data-g-count></p>
     </nav>
   </section>

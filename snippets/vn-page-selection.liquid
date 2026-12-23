@@ -22,7 +22,7 @@
     <div class="mt-12 flex flex-col items-start gap-4 border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
       <p class="font-display text-xl">{{ 'vn.s.sddfbe1c348_html' | t }}</p>
       <div class="flex flex-wrap gap-2">
-        <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_sel | url_encode }}" target="_blank" rel="noopener noreferrer" class="btn-solid">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4' %} {{ 'vn.s.s2706b6f505_html' | t }}</a>
+        <a href="mailto:{{ settings.vn_email }}?subject={{ wa_sel | url_encode }}" class="btn-solid">{% render 'vn-icon', name: 'mail', class: 'h-4 w-4' %} {{ 'vn.s.s5ab4fdeddc_html' | t }}</a>
         <a href="{{ routes.all_products_collection_url }}" class="btn-line">{{ 'vn.s.s30c41b6603_html' | t }}</a>
       </div>
     </div>

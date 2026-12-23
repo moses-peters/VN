@@ -6,7 +6,8 @@ number among the photos shown, 1 … total; h: its height on computers in vw, me
 when it shares its place with a second photo (smaller on phones); 'n01' … 'n22': the photos he sent on 15 Dec (assets
 vn-lb-nXX.jpg; n08 and n19 came last, sent in chat). In the grid a photo keeps its own shape, except where his grid shows it trimmed
 (the list "framed": a thumbnail framed as in his picture, bag never cut); a click always opens the
-whole photo.
+whole photo. The piece in the photo (Theme settings → Photos · Lookbook, lbp_<slot>, a product) rides on the button as
+data-p (handle), data-p-url, data-p-name, data-p-sold; vn.js shows it, linked, under the photo opened large.
 render 'vn-lb-item', k: 'a12', slot: 12, i: 9, total: 28, h: '17.7', two: true, alt_base: alt_base, alt_strip: alt_strip {%- endcomment -%}
 {%- liquid
   assign aos = 'a01:1061:1600|a02:1061:1600|a03:1600:1061|a04:1600:1061|a05:1061:1600|a06:1061:1600|a07:1024:1280|a08:1280:853|a09:1025:1280|a10:1025:1280|a11:1024:1280|a12:1024:1280|a13:1024:1280|a14:1280:1600|a15:1280:1600|a16:1067:1600|a17:1280:1600|a18:1280:1600|a19:1280:1600|a20:1280:1600|a21:1280:1600|a22:1280:1600|a23:1280:1600|a24:1280:1600|a25:1280:1600|a26:1061:1600' | split: '|'
@@ -14,6 +15,8 @@ render 'vn-lb-item', k: 'a12', slot: 12, i: 9, total: 28, h: '17.7', two: true, 
   assign framed = 'n02:834:600|n06:432:600|n08:408:600|n09:480:600|n11:828:600|n17:480:600|n19:480:600|n20:480:600|a05:480:600|a06:480:600|a08:846:600|16967:438:600|17161:400:600|a22:400:600' | split: '|'
   assign slot_id = 'lb_' | append: slot
   assign img = settings[slot_id]
+  assign piece_id = 'lbp_' | append: slot
+  assign piece = settings[piece_id]
   assign alt = alt_base | replace: '[n]', i | replace: '[t]', total
   assign first = k | slice: 0, 1
   assign srcset = ''
@@ -129,6 +132,6 @@ render 'vn-lb-item', k: 'a12', slot: 12, i: 9, total: 28, h: '17.7', two: true, 
   assign hm = hm | round: 1
   assign i0 = i | minus: 1
 -%}
-<button type="button" class="vn-lb-b block shrink-0 transition-opacity duration-300 hover:opacity-80" data-g-thumb="{{ i0 }}" data-full="{{ full }}" data-srcset="{{ srcset }}" data-w="{{ fw }}" data-h="{{ fh }}" data-alt="{{ alt | escape }}" aria-label="{{ alt | escape }}">
+<button type="button" class="vn-lb-b block shrink-0 transition-opacity duration-300 hover:opacity-80" data-g-thumb="{{ i0 }}" data-full="{{ full }}" data-srcset="{{ srcset }}" data-w="{{ fw }}" data-h="{{ fh }}" data-alt="{{ alt | escape }}"{% if piece != blank and piece.handle != blank %} data-p="{{ piece.handle }}" data-p-url="{{ piece.url }}" data-p-name="{{ piece.title | escape }}" data-p-sold="{% if piece.available %}0{% else %}1{% endif %}"{% endif %} aria-label="{{ alt | escape }}">
   <img src="{{ thumb }}" alt="" width="{{ tw }}" height="{{ th }}" class="vn-lb-i block w-auto" style="--hd: {{ hd }}vw; --hm: {{ hm }}vw;" loading="lazy" decoding="async">
 </button>

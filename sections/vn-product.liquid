@@ -77,7 +77,8 @@
   assign worn = 'vn.s.s0db8ccfcec_html' | t
   assign detail_word = 'vn.s.sfe613c0dd4_html' | t
 -%}
-{%- capture ask -%}https://wa.me/{{ settings.vn_whatsapp }}?text={{ ask_text | url_encode }}{%- endcapture -%}
+{%- comment -%} Moses, 23 Dec: "Remove the mobile number" from the website: questions go by email, not WhatsApp. {%- endcomment -%}
+{%- capture ask -%}mailto:{{ settings.vn_email }}?subject={{ title | url_encode }}&amp;body={{ ask_text | url_encode }}{%- endcapture -%}
 
 <div data-vn-product="{{ h }}" class="vn-plain">
   <nav class="wrap pt-5 text-[0.6875rem] text-stone md:pt-6" aria-label="Breadcrumb">
@@ -209,7 +210,7 @@
 
         <div class="mt-5 flex items-center justify-between gap-4 text-stone">
           <button type="button" data-vn-wish="{{ h }}" data-with-label class="inline-flex items-center gap-2 transition-colors hover:text-ink">{% render 'vn-icon', name: 'heart', class: 'h-[0.95rem] w-[0.95rem] transition', stroke: 1.25 %}<span class="text-[0.625rem] uppercase tracking-[0.12em]" data-wish-label>{{ 'vn.s.sef70604743_html' | t }}</span></button>
-          <a href="{{ ask }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[0.625rem] uppercase tracking-[0.12em] transition-colors hover:text-ink">{% render 'vn-icon', name: 'message-circle', class: 'h-[0.95rem] w-[0.95rem]', stroke: 1.25 %} {{ 'vn.s.s48bd3d6993_html' | t }}</a>
+          <a href="{{ ask }}" class="inline-flex items-center gap-2 text-[0.625rem] uppercase tracking-[0.12em] transition-colors hover:text-ink">{% render 'vn-icon', name: 'message-circle', class: 'h-[0.95rem] w-[0.95rem]', stroke: 1.25 %} {{ 'vn.s.s48bd3d6993_html' | t }}</a>
         </div>
         <button type="button" class="mt-5 self-start text-left text-[0.6875rem] text-stone underline underline-offset-4 transition-colors hover:text-ink" data-vn-book-open="{{ h }}">{{ 'vn.s.sbbb5480f8c_html' | t }}</button>
       </div>
@@ -249,7 +250,7 @@
             </div>
           {%- endif -%}
           <div class="{{ part_cls }}" data-info-part="size" data-info-name="{{ w_size | escape }}" hidden>
-            {%- if dims != blank -%}<p>{{ dims }}</p>{%- else -%}<p>{{ 'vn.s.sb5e37ca98e_html' | t }}<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s0a3063f665_html' | t }}</a>.</p>{%- endif -%}
+            {%- if dims != blank -%}<p>{{ dims }}</p>{%- else -%}<p>{{ 'vn.s.sb5e37ca98e_html' | t }}<a class="underline underline-offset-4" href="{{ ask }}">{{ 'vn.s.sccf3ecfdb8_html' | t }}</a>.</p>{%- endif -%}
             {%- assign k = 'lines.' | append: line | append: '.text' -%}
             <p>{% render 'vn-cat', k: k %}</p>
           </div>
@@ -263,14 +264,14 @@
             <p>{{ 'vn.s.s5876698bf3_html' | t }}</p>
             <p>{{ 'vn.s.sb4bbfdae27_html' | t }}</p>
             {%- unless settings.vn_international_shipping -%}
-              <p>{{ 'vn.s.sbd3023f4f4_html' | t }}<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s6e228255a2_html' | t }}</a></p>
+              <p>{{ 'vn.s.sbd3023f4f4_html' | t }}<a class="underline underline-offset-4" href="{{ ask }}">{{ 'vn.s.s6e228255a2_html' | t }}</a></p>
             {%- endunless -%}
             <p><a href="{% render 'vn-pol-url', k: 'shipping' %}" class="underline underline-offset-4">{{ 'vn.s.s224945dbae_html' | t }}</a></p>
           </div>
           <div class="{{ part_cls }}" data-info-part="care" data-info-name="{{ w_care | escape }}" hidden>
             <p>{% render 'vn-cat', k: 'care' %}</p>
             <p>{{ 'vn.s.s21a9c2e8f0_html' | t }}</p>
-            <p>{{ 'vn.s.sc91bba1609_html' | t }}<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">{{ 'vn.s.s7925535685_html' | t }}</a>.</p>
+            <p>{{ 'vn.s.sc91bba1609_html' | t }}<a class="underline underline-offset-4" href="{{ ask }}">{{ 'vn.s.s7925535685_html' | t }}</a>.</p>
           </div>
         </div>
       </div>
