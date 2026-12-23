@@ -19,14 +19,12 @@
       {
         "type": "text",
         "id": "vn_whatsapp",
-        "label": "WhatsApp number (digits only)",
-        "default": "393201710290"
+        "label": "WhatsApp number (no longer shown on the site)"
       },
       {
         "type": "text",
         "id": "vn_phone",
-        "label": "Phone (as shown)",
-        "default": "+39 320 171 0290"
+        "label": "Phone (shown in the policies only when filled)"
       },
       {
         "type": "url",
@@ -277,7 +275,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "The lookbook opens on your grid of 15 December, 14 rows of three places; a click opens one photo large. Slots follow the grid, row by row, left to right. Upload or choose a photo to replace a built-in one; an empty slot keeps it. A photo you choose shows whole; a click always opens a photo whole."
+        "content": "The lookbook opens on your grid of 15 December, 14 rows of three places; a click opens one photo large. Slots follow the grid, row by row, left to right. Upload or choose a photo to replace a built-in one; an empty slot keeps it. A photo you choose shows whole; a click always opens a photo whole. Under each photo opened large, the piece it shows links to its page in the shop (\"Sold out\" beside it when the piece has sold, still linked); choose the piece in the product field under the photo, or leave it empty for no link."
       },
       {
         "type": "image_picker",
@@ -285,9 +283,19 @@
         "label": "1 · Row 1 · Pouch on a gold chair"
       },
       {
+        "type": "product",
+        "id": "lbp_1",
+        "label": "1 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_2",
         "label": "2 · Row 1 · Red bag on a chair"
+      },
+      {
+        "type": "product",
+        "id": "lbp_2",
+        "label": "2 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -295,9 +303,19 @@
         "label": "3 · Row 1 · Five orange bags"
       },
       {
+        "type": "product",
+        "id": "lbp_3",
+        "label": "3 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_4",
         "label": "4 · Row 1 · Red bag on a gold armchair"
+      },
+      {
+        "type": "product",
+        "id": "lbp_4",
+        "label": "4 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -305,9 +323,19 @@
         "label": "5 · Row 1 · Red bag on a small sofa"
       },
       {
+        "type": "product",
+        "id": "lbp_5",
+        "label": "5 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_6",
         "label": "6 · Row 2 · Rose-print bag on a sofa"
+      },
+      {
+        "type": "product",
+        "id": "lbp_6",
+        "label": "6 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -315,9 +343,19 @@
         "label": "7 · Row 2 · Cypresses and olive trees"
       },
       {
+        "type": "product",
+        "id": "lbp_7",
+        "label": "7 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_8",
         "label": "8 · Row 2 · Black bag on a pink armchair"
+      },
+      {
+        "type": "product",
+        "id": "lbp_8",
+        "label": "8 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -325,9 +363,19 @@
         "label": "9 · Row 3 · Bag on a green chair"
       },
       {
+        "type": "product",
+        "id": "lbp_9",
+        "label": "9 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_10",
         "label": "10 · Row 3 · Bag under two frames"
+      },
+      {
+        "type": "product",
+        "id": "lbp_10",
+        "label": "10 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -335,9 +383,19 @@
         "label": "11 · Row 3 · Black bag on a small sofa"
       },
       {
+        "type": "product",
+        "id": "lbp_11",
+        "label": "11 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_12",
         "label": "12 · Row 4 · Green bag in a silver shell"
+      },
+      {
+        "type": "product",
+        "id": "lbp_12",
+        "label": "12 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -345,9 +403,19 @@
         "label": "13 · Row 4 · White armchair, green turban"
       },
       {
+        "type": "product",
+        "id": "lbp_13",
+        "label": "13 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_14",
         "label": "14 · Row 4 · White bag with green trim"
+      },
+      {
+        "type": "product",
+        "id": "lbp_14",
+        "label": "14 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -355,9 +423,19 @@
         "label": "15 · Row 4 · Red bag on a green velvet chair"
       },
       {
+        "type": "product",
+        "id": "lbp_15",
+        "label": "15 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_16",
         "label": "16 · Row 4 · White armchair, pink turban"
+      },
+      {
+        "type": "product",
+        "id": "lbp_16",
+        "label": "16 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -365,9 +443,19 @@
         "label": "17 · Row 5 · Lawn and hedge"
       },
       {
+        "type": "product",
+        "id": "lbp_17",
+        "label": "17 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_18",
         "label": "18 · Row 5 · Gold chair with a bag"
+      },
+      {
+        "type": "product",
+        "id": "lbp_18",
+        "label": "18 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -375,9 +463,19 @@
         "label": "19 · Row 5 · Red bag in the olive grove"
       },
       {
+        "type": "product",
+        "id": "lbp_19",
+        "label": "19 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_20",
         "label": "20 · Row 5 · Pear"
+      },
+      {
+        "type": "product",
+        "id": "lbp_20",
+        "label": "20 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -385,9 +483,19 @@
         "label": "21 · Row 6 · Leaf-print bag on a table"
       },
       {
+        "type": "product",
+        "id": "lbp_21",
+        "label": "21 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_22",
         "label": "22 · Row 6 · Woman under a tree"
+      },
+      {
+        "type": "product",
+        "id": "lbp_22",
+        "label": "22 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -395,9 +503,19 @@
         "label": "23 · Row 6 · Red bag on a white armchair"
       },
       {
+        "type": "product",
+        "id": "lbp_23",
+        "label": "23 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_24",
         "label": "24 · Row 7 · Silver shell"
+      },
+      {
+        "type": "product",
+        "id": "lbp_24",
+        "label": "24 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -405,9 +523,19 @@
         "label": "25 · Row 7 · Row of cypresses"
       },
       {
+        "type": "product",
+        "id": "lbp_25",
+        "label": "25 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_26",
         "label": "26 · Row 7 · Two black bags on a small sofa"
+      },
+      {
+        "type": "product",
+        "id": "lbp_26",
+        "label": "26 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -415,9 +543,19 @@
         "label": "27 · Row 7 · Black bag on a stand"
       },
       {
+        "type": "product",
+        "id": "lbp_27",
+        "label": "27 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_28",
         "label": "28 · Row 8 · Woman in a green skirt"
+      },
+      {
+        "type": "product",
+        "id": "lbp_28",
+        "label": "28 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -425,9 +563,19 @@
         "label": "29 · Row 8 · Table with flowers and a bag"
       },
       {
+        "type": "product",
+        "id": "lbp_29",
+        "label": "29 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_30",
         "label": "30 · Row 8 · Pink box on teal velvet"
+      },
+      {
+        "type": "product",
+        "id": "lbp_30",
+        "label": "30 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -435,9 +583,19 @@
         "label": "31 · Row 9 · Beige bag on a chair"
       },
       {
+        "type": "product",
+        "id": "lbp_31",
+        "label": "31 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_32",
         "label": "32 · Row 9 · Green bag on a chair"
+      },
+      {
+        "type": "product",
+        "id": "lbp_32",
+        "label": "32 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -445,9 +603,19 @@
         "label": "33 · Row 9 · Blue bag on a pink chair"
       },
       {
+        "type": "product",
+        "id": "lbp_33",
+        "label": "33 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_34",
         "label": "34 · Row 9 · Navy bag on a beige armchair"
+      },
+      {
+        "type": "product",
+        "id": "lbp_34",
+        "label": "34 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -455,9 +623,19 @@
         "label": "35 · Row 10 · Pink armchair"
       },
       {
+        "type": "product",
+        "id": "lbp_35",
+        "label": "35 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_36",
         "label": "36 · Row 10 · Woman on a pink sofa, wide"
+      },
+      {
+        "type": "product",
+        "id": "lbp_36",
+        "label": "36 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -465,9 +643,19 @@
         "label": "37 · Row 10 · Chair with a heart-shaped back"
       },
       {
+        "type": "product",
+        "id": "lbp_37",
+        "label": "37 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_38",
         "label": "38 · Row 10 · Woman with a blue bag"
+      },
+      {
+        "type": "product",
+        "id": "lbp_38",
+        "label": "38 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -475,9 +663,19 @@
         "label": "39 · Row 11 · Pink bag on a round stand"
       },
       {
+        "type": "product",
+        "id": "lbp_39",
+        "label": "39 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_40",
         "label": "40 · Row 11 · Pink bag on a sideboard"
+      },
+      {
+        "type": "product",
+        "id": "lbp_40",
+        "label": "40 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -485,9 +683,19 @@
         "label": "41 · Row 11 · Black bag on a gold chest"
       },
       {
+        "type": "product",
+        "id": "lbp_41",
+        "label": "41 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_42",
         "label": "42 · Row 12 · Woman in blue with a gold bag"
+      },
+      {
+        "type": "product",
+        "id": "lbp_42",
+        "label": "42 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -495,9 +703,19 @@
         "label": "43 · Row 12 · Blue bag on a chair, wide"
       },
       {
+        "type": "product",
+        "id": "lbp_43",
+        "label": "43 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_44",
         "label": "44 · Row 12 · Woman with a red bag at a window"
+      },
+      {
+        "type": "product",
+        "id": "lbp_44",
+        "label": "44 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -505,9 +723,19 @@
         "label": "45 · Row 13 · Silver box"
       },
       {
+        "type": "product",
+        "id": "lbp_45",
+        "label": "45 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_46",
         "label": "46 · Row 13 · Woman floating above a desk"
+      },
+      {
+        "type": "product",
+        "id": "lbp_46",
+        "label": "46 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -515,9 +743,19 @@
         "label": "47 · Row 13 · Tartan blanket"
       },
       {
+        "type": "product",
+        "id": "lbp_47",
+        "label": "47 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_48",
         "label": "48 · Row 13 · Garden with a dark chair"
+      },
+      {
+        "type": "product",
+        "id": "lbp_48",
+        "label": "48 · Piece in the photo (link)"
       },
       {
         "type": "image_picker",
@@ -525,9 +763,19 @@
         "label": "49 · Row 14 · Carousel-horse bag"
       },
       {
+        "type": "product",
+        "id": "lbp_49",
+        "label": "49 · Piece in the photo (link)"
+      },
+      {
         "type": "image_picker",
         "id": "lb_50",
         "label": "50 · Row 14 · Red-trimmed bag with a vase"
+      },
+      {
+        "type": "product",
+        "id": "lbp_50",
+        "label": "50 · Piece in the photo (link)"
       }
     ]
   },

@@ -138,9 +138,13 @@ middle of its column), both optional; "-" is an empty place (computers only). {%
       <button type="button" class="absolute inset-y-0 left-0 w-1/2" data-g-zone="-1" aria-label="{{ ⟪Foto precedente‖Previous photo⟫ }}"></button>
       <button type="button" class="absolute inset-y-0 right-0 w-1/2" data-g-zone="1" aria-label="{{ ⟪Foto successiva‖Next photo⟫ }}"></button>
     </div>
-    <nav class="flex flex-col items-start gap-2 px-4 pb-5 pt-4 md:px-10 md:pb-7 md:pt-5 {{ nav }}" aria-label="{{ ⟪Lookbook, navigazione‖Lookbook navigation⟫ }}">
-      <p class="flex items-center gap-1.5 font-semibold"><button type="button" class="font-semibold {{ btn }}" data-g-go="-1">⟦Prec.‖Prev⟧</button><span aria-hidden="true">/</span><button type="button" class="font-semibold {{ btn }}" data-g-go="1">⟦Succ.‖Next⟧</button></p>
-      <button type="button" class="text-stone {{ btn }}" data-g-all>⟦Mostra tutte‖Show all⟧</button>
+    <nav class="flex items-end justify-between gap-6 px-4 pb-5 pt-4 md:px-10 md:pb-7 md:pt-5 {{ nav }}" aria-label="{{ ⟪Lookbook, navigazione‖Lookbook navigation⟫ }}">
+      <div class="flex shrink-0 flex-col items-start gap-2">
+        <p class="flex items-center gap-1.5 font-semibold"><button type="button" class="font-semibold {{ btn }}" data-g-go="-1">⟦Prec.‖Prev⟧</button><span aria-hidden="true">/</span><button type="button" class="font-semibold {{ btn }}" data-g-go="1">⟦Succ.‖Next⟧</button></p>
+        <button type="button" class="text-stone {{ btn }}" data-g-all>⟦Mostra tutte‖Show all⟧</button>
+      </div>
+      {%- comment -%} The piece in the photo, linked to its page; "Sold out" in grey beside a sold piece (still linked); nothing when the photo has no piece {%- endcomment -%}
+      <p class="min-w-0 max-w-[62%] text-right leading-relaxed md:max-w-[45%]" data-g-piece hidden><a href="{{ routes.all_products_collection_url }}" class="underline decoration-stone/50 underline-offset-4 transition-opacity hover:opacity-60" data-g-piece-link></a><span class="text-stone" data-g-piece-sold hidden> · ⟦Esaurito‖Sold Out⟧</span></p>
       <p class="sr-only" aria-live="polite" data-g-count></p>
     </nav>
   </section>

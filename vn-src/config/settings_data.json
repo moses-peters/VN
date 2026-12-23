@@ -1,8 +1,8 @@
 {
   "current": {
     "vn_email": "info@villaniccolai.com",
-    "vn_whatsapp": "393201710290",
-    "vn_phone": "+39 320 171 0290",
+    "vn_whatsapp": "",
+    "vn_phone": "",
     "vn_instagram": "https://www.instagram.com/villaniccolai_brand/",
     "vn_privacy": "https://villaniccolaibrand.com/policies/privacy-policy",
     "vn_international_shipping": false,
@@ -10,7 +10,22 @@
     "klaviyo_list_newsletter": "Upq3CQ",
     "klaviyo_list_contact": "Yqmks3",
     "klaviyo_list_gold": "QQdwGX",
-    "klaviyo_key": "RSfBa8"
+    "klaviyo_key": "RSfBa8",
+    "lbp_3": "borsa-gioda-medium-in-paracadute",
+    "lbp_6": "gioda-medium-in-shearling",
+    "lbp_7": "borsa-giotto-medium-in-velluto",
+    "lbp_8": "gioda-medium-in-naplak",
+    "lbp_17": "gioda-maxi-in-velluto-jacquard",
+    "lbp_22": "gioda-maxi-in-pelle-di-tapiro",
+    "lbp_25": "gioda-maxi-in-velluto",
+    "lbp_27": "gioda-medium-in-naplak",
+    "lbp_28": "beatrice-in-paillettes-reversibili",
+    "lbp_33": "borsa-giotto-medium-in-pelliccia",
+    "lbp_36": "borsa-giotto-medium-in-pelliccia",
+    "lbp_38": "borsa-giotto-medium-in-pelle-di-tapiro",
+    "lbp_44": "borsa-gioda-medium-in-pelle-di-tapiro-1",
+    "lbp_46": "gioda-maxi-in-canvas-stampato-1",
+    "lbp_47": "borsa-giotto-medium-in-velluto"
   },
   "presets": {}
 }

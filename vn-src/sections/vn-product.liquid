@@ -70,7 +70,8 @@
   assign worn = ⟪, indossata‖, worn⟫
   assign detail_word = ⟪, dettaglio ‖, detail ⟫
 -%}
-{%- capture ask -%}https://wa.me/{{ settings.vn_whatsapp }}?text={{ ask_text | url_encode }}{%- endcapture -%}
+{%- comment -%} Moses, 23 Dec: "Remove the mobile number" from the website: questions go by email, not WhatsApp. {%- endcomment -%}
+{%- capture ask -%}mailto:{{ settings.vn_email }}?subject={{ title | url_encode }}&amp;body={{ ask_text | url_encode }}{%- endcapture -%}
 
 <div data-vn-product="{{ h }}" class="vn-plain">
   <nav class="wrap pt-5 text-[0.6875rem] text-stone md:pt-6" aria-label="Breadcrumb">
@@ -202,7 +203,7 @@
 
         <div class="mt-5 flex items-center justify-between gap-4 text-stone">
           <button type="button" data-vn-wish="{{ h }}" data-with-label class="inline-flex items-center gap-2 transition-colors hover:text-ink">{% render 'vn-icon', name: 'heart', class: 'h-[0.95rem] w-[0.95rem] transition', stroke: 1.25 %}<span class="text-[0.625rem] uppercase tracking-[0.12em]" data-wish-label>⟦Salva‖Save⟧</span></button>
-          <a href="{{ ask }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[0.625rem] uppercase tracking-[0.12em] transition-colors hover:text-ink">{% render 'vn-icon', name: 'message-circle', class: 'h-[0.95rem] w-[0.95rem]', stroke: 1.25 %} ⟦Domande? Scrivici‖Questions? Message us⟧</a>
+          <a href="{{ ask }}" class="inline-flex items-center gap-2 text-[0.625rem] uppercase tracking-[0.12em] transition-colors hover:text-ink">{% render 'vn-icon', name: 'message-circle', class: 'h-[0.95rem] w-[0.95rem]', stroke: 1.25 %} ⟦Domande? Scrivici‖Questions? Message us⟧</a>
         </div>
         <button type="button" class="mt-5 self-start text-left text-[0.6875rem] text-stone underline underline-offset-4 transition-colors hover:text-ink" data-vn-book-open="{{ h }}">⟦Prenota un appuntamento virtuale nello showroom‖Book a virtual showroom appointment⟧</button>
       </div>
@@ -242,7 +243,7 @@
             </div>
           {%- endif -%}
           <div class="{{ part_cls }}" data-info-part="size" data-info-name="{{ w_size | escape }}" hidden>
-            {%- if dims != blank -%}<p>{{ dims }}</p>{%- else -%}<p>⟦Misure esatte su richiesta: ‖Exact measurements on request: ⟧<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">⟦chiedi su WhatsApp‖ask on WhatsApp⟧</a>.</p>{%- endif -%}
+            {%- if dims != blank -%}<p>{{ dims }}</p>{%- else -%}<p>⟦Misure esatte su richiesta: ‖Exact measurements on request: ⟧<a class="underline underline-offset-4" href="{{ ask }}">⟦scrivici‖write to us⟧</a>.</p>{%- endif -%}
             {%- assign k = 'lines.' | append: line | append: '.text' -%}
             <p>{% render 'vn-cat', k: k %}</p>
           </div>
@@ -256,14 +257,14 @@
             <p>⟦Hai 14 giorni dalla consegna per il recesso: il prezzo ti viene rimborsato per intero, la spedizione del reso è a tuo carico.‖You have 14 days from delivery to withdraw: the price is refunded in full, return shipping is at your expense.⟧</p>
             <p>⟦Pagamento sicuro con Shopify: Visa, Mastercard, Maestro, American Express, UnionPay.‖Secure Shopify checkout: Visa, Mastercard, Maestro, American Express, UnionPay.⟧</p>
             {%- unless settings.vn_international_shipping -%}
-              <p>⟦Fuori dall'Italia? ‖Outside Italy? ⟧<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">⟦Scrivici e organizziamo la spedizione.‖Write to us and we will arrange delivery.⟧</a></p>
+              <p>⟦Fuori dall'Italia? ‖Outside Italy? ⟧<a class="underline underline-offset-4" href="{{ ask }}">⟦Scrivici e organizziamo la spedizione.‖Write to us and we will arrange delivery.⟧</a></p>
             {%- endunless -%}
             <p><a href="{% render 'vn-pol-url', k: 'shipping' %}" class="underline underline-offset-4">⟦Tutte le condizioni‖Full policy⟧</a></p>
           </div>
           <div class="{{ part_cls }}" data-info-part="care" data-info-name="{{ w_care | escape }}" hidden>
             <p>{% render 'vn-cat', k: 'care' %}</p>
             <p>⟦Conservala lontano dalla luce diretta del sole e da fonti di calore, riempita di carta velina perché mantenga la sua forma.‖Store it away from direct sunlight and heat, filled with tissue paper so it keeps its shape.⟧</p>
-            <p>⟦Ogni pezzo è cucito a mano da un'unica stoffa: per una macchia o un dubbio, ‖Every piece is sewn by hand from a single fabric: for a stain or any doubt, ⟧<a class="underline underline-offset-4" href="{{ ask }}" target="_blank" rel="noopener noreferrer">⟦scrivi all'atelier‖write to the atelier⟧</a>.</p>
+            <p>⟦Ogni pezzo è cucito a mano da un'unica stoffa: per una macchia o un dubbio, ‖Every piece is sewn by hand from a single fabric: for a stain or any doubt, ⟧<a class="underline underline-offset-4" href="{{ ask }}">⟦scrivi all'atelier‖write to the atelier⟧</a>.</p>
           </div>
         </div>
       </div>

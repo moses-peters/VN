@@ -19,7 +19,7 @@
     <div class="mt-12 flex flex-col items-start gap-4 border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
       <p class="font-display text-xl">⟦Vuoi vederli meglio?‖Want a closer look?⟧</p>
       <div class="flex flex-wrap gap-2">
-        <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_sel | url_encode }}" target="_blank" rel="noopener noreferrer" class="btn-solid">{% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4' %} ⟦Videochiamata su WhatsApp‖Video call on WhatsApp⟧</a>
+        <a href="mailto:{{ settings.vn_email }}?subject={{ wa_sel | url_encode }}" class="btn-solid">{% render 'vn-icon', name: 'mail', class: 'h-4 w-4' %} ⟦Scrivici‖Write to us⟧</a>
         <a href="{{ routes.all_products_collection_url }}" class="btn-line">⟦Tutta la collezione‖The whole collection⟧</a>
       </div>
     </div>

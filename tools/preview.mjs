@@ -15,6 +15,7 @@ const settings = JSON.parse(fs.readFileSync(path.join(THEME, 'config/settings_da
 // ?img=1 (portrait) or ?img=land fills every photo setting with a stand-in "uploaded" image, to check that path.
 const FAKE = { '1': { src: '/assets/vn-pt-17150-1600.jpg', width: 1600, height: 2000, aspect_ratio: 0.8, alt: '', presentation: { focal_point: '50% 45%' } },
   land: { src: '/assets/vn-hz-17129-1920.jpg', width: 1920, height: 1080, aspect_ratio: 1.778, alt: '', presentation: { focal_point: '50% 50%' } } };
+const themeProductIds = () => JSON.parse(fs.readFileSync(path.join(THEME, 'config/settings_schema.json'), 'utf8')).flatMap((g) => (g.settings || []).filter((x) => x.type === 'product').map((x) => x.id));
 const themeImageIds = () => JSON.parse(fs.readFileSync(path.join(THEME, 'config/settings_schema.json'), 'utf8')).flatMap((g) => (g.settings || []).filter((x) => x.type === 'image_picker').map((x) => x.id));
 
 const engine = new Liquid({ root: [path.join(THEME, 'snippets')], extname: '.liquid', strictFilters: true, jsTruthy: false, dynamicPartials: true, relativeReference: false });
@@ -119,6 +120,8 @@ async function page(url) {
   const fake = FAKE[u.searchParams.get('img')] || null;
   const st = { ...settings };
   for (const id of themeImageIds()) st[id] = fake;
+  // Theme settings of type product (Photos · Lookbook lbp_N): the handle becomes the product, as Shopify does.
+  for (const id of themeProductIds()) if (typeof st[id] === 'string' && st[id]) { const h = st[id]; st[id] = products.find((x) => x.handle === h) || { handle: h, url: `/products/${h}`, title: h, available: true }; }
   const base = {
     ...scope, template, settings: st, __fake: fake, request: { locale: { iso_code: LANG }, design_mode: false, page_type: template.name, path: u.pathname },
     // ?have=terms-of-sale,cookie-policy: page handles that exist in Online Store → Pages (none by default).

@@ -1,4 +1,4 @@
-{%- comment -%} Bag drawer, newsletter pop-up, floating WhatsApp, notices and the cookie banner. vn.js opens and fills them. {%- endcomment -%}
+{%- comment -%} Bag drawer, newsletter pop-up, notices and the cookie banner. vn.js opens and fills them. {%- endcomment -%}
 {%- assign wa_hello = ⟪Buongiorno Villa Niccolai, ‖Hello Villa Niccolai, ⟫ -%}
 
 {%- comment -%} Bag drawer {%- endcomment -%}
@@ -28,8 +28,8 @@
       <p class="text-center text-xs text-destructive" data-vn-cart-allsold hidden>⟦I pezzi nella borsa hanno trovato casa.‖The pieces in your bag have found their home.⟧</p>
       <div class="flex items-center justify-between text-xs">
         <a href="{{ routes.cart_url }}" class="underline-offset-4 hover:underline">⟦Vedi la borsa‖View bag⟧</a>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 underline-offset-4 hover:underline" data-vn-cart-wa>
-          {% render 'vn-icon', name: 'message-circle', class: 'h-3.5 w-3.5', stroke: 1.5 %} ⟦Domande? WhatsApp‖Questions? WhatsApp⟧
+        <a href="mailto:{{ settings.vn_email }}" class="inline-flex items-center gap-1.5 underline-offset-4 hover:underline" data-vn-cart-wa>
+          {% render 'vn-icon', name: 'mail', class: 'h-3.5 w-3.5', stroke: 1.5 %} ⟦Domande? Scrivici‖Questions? Write to us⟧
         </a>
       </div>
     </div>
@@ -169,13 +169,7 @@ handle saved, wishlist or preferiti, when it exists, shows the same pieces as a 
   </div>
 </div>
 
-{%- comment -%} Floating WhatsApp: not on product pages (they have their own link), and it steps aside at the footer. {%- endcomment -%}
-{%- unless template.name == 'product' -%}
-  <a href="https://wa.me/{{ settings.vn_whatsapp }}?text={{ wa_hello | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ⟪Scrivici su WhatsApp‖Message us on WhatsApp⟫ }}" data-vn-wa-float class="fixed bottom-4 right-4 z-40 flex h-11 items-center gap-2.5 border border-border bg-ivory px-3.5 text-ink shadow-[0_6px_24px_-12px_oklch(0_0_0/0.35)] transition-[opacity,background-color,color,border-color] duration-300 hover:border-ink hover:bg-ink hover:text-ivory md:bottom-6 md:right-6">
-    {% render 'vn-icon', name: 'message-circle', class: 'h-4 w-4', stroke: 1.5 %}
-    <span class="eyebrow hidden sm:inline">⟦Parla con noi‖Talk to us⟧</span>
-  </a>
-{%- endunless -%}
+{%- comment -%} The floating "Talk to us" (WhatsApp) button was removed on 23 Dec (Moses: "Remove the mobile number and talk to us in the website"). {%- endcomment -%}
 
 {%- comment -%} A short message at the bottom of the screen (e.g. a piece that just sold). {%- endcomment -%}
 <div class="fixed inset-x-3 bottom-20 z-[80] mx-auto max-w-md animate-fade-up sm:bottom-6" role="status" aria-live="polite" data-vn-notice hidden>
