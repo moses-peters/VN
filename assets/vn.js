@@ -1637,6 +1637,13 @@
       gBigLink.setAttribute('aria-label', pr ? tr(pr.title) : (it.pName || it.p));
       gBig.classList.add('relative', 'z-10');
     };
+    // the click on the photo itself goes to the piece (also where a browser does not follow a link without a box)
+    if (gBigLink) gBig.addEventListener('click', function (e) {
+      var href = gBigLink.getAttribute('href');
+      if (!href || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
+      e.preventDefault();
+      window.location.href = href;
+    });
     var gN = gItems.length, gI = 0, gWarm = {};
     gBig.loading = 'eager';
     var gJump = function (y) {
@@ -1692,7 +1699,8 @@
       b.addEventListener('click', function () { gShowAt(gI + Number(b.getAttribute('data-g-zone') || b.getAttribute('data-g-go'))); });
     });
     $('[data-g-all]', gPage).addEventListener('click', function () { gOpen(true); });
-    $$('[data-g-thumb]', gPage).forEach(function (b) {
+    // a photo with a piece is a link to its page (an <a>, it just goes there); the others open large
+    $$('button[data-g-thumb]', gPage).forEach(function (b) {
       b.addEventListener('click', function () { gShowAt(Number(b.getAttribute('data-g-thumb'))); gOpen(false, true); });
     });
     window.addEventListener('popstate', function () {
