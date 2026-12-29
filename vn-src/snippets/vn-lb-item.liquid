@@ -7,17 +7,33 @@ when it shares its place with a second photo (smaller on phones); 'n01' … 'n22
 vn-lb-nXX.jpg; n08 and n19 came last, sent in chat). In the grid a photo keeps its own shape, except where his grid shows it trimmed
 (the list "framed": a thumbnail framed as in his picture, bag never cut); a click always opens the
 whole photo. The piece in the photo (Theme settings → Photos · Lookbook, lbp_<slot>, a product) rides on the button as
-data-p (handle), data-p-url, data-p-name, data-p-sold, and the photo is then a link to the piece's page (no big view on the
+data-p (handle), data-p-url, data-p-name (the list "pieces" below when the field is empty), and the photo is then a link to the piece's page (no big view on the
 way); a photo without a piece opens large. Reached with PREV / NEXT, a photo with a piece is also a link when large.
 render 'vn-lb-item', k: 'a12', slot: 12, i: 9, total: 28, h: '17.7', two: true, alt_base: alt_base, alt_strip: alt_strip {%- endcomment -%}
 {%- liquid
   assign aos = 'a01:1061:1600|a02:1061:1600|a03:1600:1061|a04:1600:1061|a05:1061:1600|a06:1061:1600|a07:1024:1280|a08:1280:853|a09:1025:1280|a10:1025:1280|a11:1024:1280|a12:1024:1280|a13:1024:1280|a14:1280:1600|a15:1280:1600|a16:1067:1600|a17:1280:1600|a18:1280:1600|a19:1280:1600|a20:1280:1600|a21:1280:1600|a22:1280:1600|a23:1280:1600|a24:1280:1600|a25:1280:1600|a26:1061:1600' | split: '|'
   assign ns = 'n01:1280:1600|n02:1600:1067|n03:1280:1600|n04:1280:1600|n05:1280:1600|n06:1280:1600|n07:1280:1600|n08:1280:1600|n09:1600:1067|n10:1280:1600|n11:1600:1061|n12:1280:1600|n13:1600:1143|n14:1280:1600|n15:1280:1600|n16:1280:1600|n17:1066:1600|n18:1280:1600|n19:1600:1061|n20:1067:1600|n21:1280:1600|n22:1280:1600' | split: '|'
+  comment
+    The piece in each photo, by place (23 Dec): used when the place's product field in Theme settings is empty.
+  endcomment
+  assign pieces = '3:borsa-gioda-medium-in-paracadute|6:gioda-medium-in-shearling|7:borsa-giotto-medium-in-velluto|8:gioda-medium-in-naplak|17:gioda-maxi-in-velluto-jacquard|22:gioda-maxi-in-pelle-di-tapiro|25:gioda-maxi-in-velluto|27:gioda-medium-in-naplak|28:beatrice-in-paillettes-reversibili|33:borsa-giotto-medium-in-pelliccia|36:borsa-giotto-medium-in-pelliccia|38:borsa-giotto-medium-in-pelle-di-tapiro|44:borsa-gioda-medium-in-pelle-di-tapiro-1|46:gioda-maxi-in-canvas-stampato-1|47:borsa-giotto-medium-in-velluto' | split: '|'
   assign framed = 'n02:834:600|n06:432:600|n08:408:600|n09:480:600|n11:828:600|n17:480:600|n19:480:600|n20:480:600|a05:480:600|a06:480:600|a08:846:600|16967:438:600|17161:400:600|a22:400:600' | split: '|'
   assign slot_id = 'lb_' | append: slot
   assign img = settings[slot_id]
   assign piece_id = 'lbp_' | append: slot
   assign piece = settings[piece_id]
+  assign ph_handle = ''
+  if piece != blank and piece.handle != blank
+    assign ph_handle = piece.handle
+  else
+    for a in pieces
+      assign f = a | split: ':'
+      if f[0] == slot
+        assign ph_handle = f[1]
+        break
+      endif
+    endfor
+  endif
   assign alt = alt_base | replace: '[n]', i | replace: '[t]', total
   assign first = k | slice: 0, 1
   assign srcset = ''
@@ -135,10 +151,12 @@ render 'vn-lb-item', k: 'a12', slot: 12, i: 9, total: 28, h: '17.7', two: true, 
 -%}
 {%- capture pic -%}<img src="{{ thumb }}" alt="" width="{{ tw }}" height="{{ th }}" class="vn-lb-i block w-auto" style="--hd: {{ hd }}vw; --hm: {{ hm }}vw;" loading="lazy" decoding="async">{%- endcapture -%}
 {%- capture data -%}data-g-thumb="{{ i0 }}" data-full="{{ full }}" data-srcset="{{ srcset }}" data-w="{{ fw }}" data-h="{{ fh }}" data-alt="{{ alt | escape }}"{%- endcapture -%}
-{%- if piece != blank and piece.handle != blank -%}
+{%- if ph_handle != blank -%}
   {%- comment -%} A photo with a piece is a plain link to its page (Moses, 23 and 29 Dec: "just link the image to the product") {%- endcomment -%}
-  {%- assign purl = routes.root_url | append: '/products/' | append: piece.handle | replace: '//', '/' -%}
-<a href="{{ purl }}" class="vn-lb-b block shrink-0 transition-opacity duration-300 hover:opacity-80" {{ data }} data-p="{{ piece.handle }}" data-p-url="{{ purl }}" data-p-name="{{ piece.title | escape }}" data-p-sold="{% if piece.available %}0{% else %}1{% endif %}" aria-label="{{ piece.title | escape }}">
+  {%- assign purl = routes.root_url | append: '/products/' | append: ph_handle | replace: '//', '/' -%}
+  {%- assign pname = ph_handle | replace: '-', ' ' -%}
+  {%- if piece != blank and piece.title != blank -%}{%- assign pname = piece.title -%}{%- endif -%}
+<a href="{{ purl }}" class="vn-lb-b block shrink-0 transition-opacity duration-300 hover:opacity-80" {{ data }} data-p="{{ ph_handle }}" data-p-url="{{ purl }}" data-p-name="{{ pname | escape }}" aria-label="{{ pname | escape }}">
   {{ pic }}
 </a>
 {%- else -%}
