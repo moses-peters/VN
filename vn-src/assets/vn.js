@@ -2097,7 +2097,7 @@
       try { window.sessionStorage.setItem('vn.popup.seen', '1'); } catch (e) { /* ignore */ }
       open(popupEl);
     };
-    timer = setTimeout(fire, 25000);
+    timer = setTimeout(fire, 10000); // 10 seconds in (Moses, 29 Dec)
     // The homepage and Our Story move with the wheel, a swipe or the arrow keys, not by scrolling: that counts too.
     var moved = function () { lastScroll = Date.now(); };
     window.addEventListener('wheel', moved, { passive: true });
