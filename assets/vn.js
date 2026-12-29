@@ -2076,13 +2076,13 @@
     el.textContent = prices.length ? t('Da ' + eur(Math.min.apply(null, prices)), 'From ' + eur(Math.min.apply(null, prices))) : t('Trova un pezzo simile', 'Find something similar');
   });
 
-  // ——— Newsletter pop-up: once per visitor (SignupPopup.tsx) ———
+  // ——— Newsletter pop-up: once in every visit (Moses, 29 Dec: "make it come every session basically"); not again in
+  // the same visit once seen, and never for someone who signed up on this browser ———
   (function () {
     if (!popupEl) return;
     var skip = false;
     try {
       skip = !!window.localStorage.getItem('vn.subscribed') || !!window.sessionStorage.getItem('vn.popup.seen');
-      if (!skip) skip = Date.now() - Number(window.localStorage.getItem('vn.popup.seen') || 0) < 7 * 864e5;
     } catch (e) { skip = true; }
     if (skip) return;
     // It never opens in the middle of a scroll, nor right after a panel closes: it waits until the visitor
@@ -2094,7 +2094,7 @@
       if (openLayer || wait > 0) { clearTimeout(timer); timer = setTimeout(fire, openLayer ? 2000 : wait + 50); return; }
       fired = true;
       clearTimeout(timer);
-      try { window.sessionStorage.setItem('vn.popup.seen', '1'); window.localStorage.setItem('vn.popup.seen', String(Date.now())); } catch (e) { /* ignore */ }
+      try { window.sessionStorage.setItem('vn.popup.seen', '1'); } catch (e) { /* ignore */ }
       open(popupEl);
     };
     timer = setTimeout(fire, 25000);
