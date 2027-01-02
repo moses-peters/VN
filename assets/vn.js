@@ -846,7 +846,8 @@
     toKlaviyo(l);
     return fetch(root + 'contact', { method: 'POST', body: body, credentials: 'same-origin', keepalive: true }).catch(function () { /* ignore */ });
   }
-  var markSubscribed = function () { try { window.localStorage.setItem('vn.subscribed', new Date().toISOString()); } catch (e) { /* ignore */ } };
+  // (until 2 Jan 2027 a sign-up was remembered to hide the pop-up; it now shows to everyone, so nothing is stored)
+  var markSubscribed = function () { try { window.localStorage.removeItem('vn.subscribed'); } catch (e) { /* ignore */ } };
 
   // ——— Klaviyo (Theme settings → Klaviyo). With the public key set, every form also reaches Klaviyo:
   // Sign-ups on the Golden Circle page join the Golden Circle list; every other sign-up (footer, pop-up, homepage, the
@@ -2076,15 +2077,22 @@
     el.textContent = prices.length ? t('Da ' + eur(Math.min.apply(null, prices)), 'From ' + eur(Math.min.apply(null, prices))) : t('Trova un pezzo simile', 'Find something similar');
   });
 
-  // ——— Newsletter pop-up: once in every visit (Moses, 29 Dec: "make it come every session basically"); not again in
-  // the same visit once seen, and never for someone who signed up on this browser ———
+  // ——— Newsletter pop-up (Moses, 2 Jan 2027: "make it come in 3 seconds every session for everyone"): 3 seconds
+  // into every visit, for every visitor, also those who signed up before. A visit starts when someone arrives from
+  // outside the site (a link, a search, the address typed), in a new tab, or after 30 minutes away; moving between
+  // pages or reloading within a visit does not show it again. ———
   (function () {
     if (!popupEl) return;
-    var skip = false;
+    var show = true;
     try {
-      skip = !!window.localStorage.getItem('vn.subscribed') || !!window.sessionStorage.getItem('vn.popup.seen');
-    } catch (e) { skip = true; }
-    if (skip) return;
+      var navEntry = (window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+      var ref = ''; try { ref = document.referrer ? new URL(document.referrer).host : ''; } catch (e2) { ref = ''; }
+      var arrived = ref !== location.host && navEntry.type !== 'reload' && navEntry.type !== 'back_forward';
+      var seenHere = !!window.sessionStorage.getItem('vn.popup.seen');
+      var away = Date.now() - Number(window.localStorage.getItem('vn.popup.at') || 0) > 30 * 60e3;
+      show = arrived || !seenHere || away;
+    } catch (e) { show = true; }
+    if (!show) return;
     // It never opens in the middle of a scroll, nor right after a panel closes: it waits until the visitor
     // has stopped scrolling for a moment (1.5 seconds) and no panel has been open for 3 seconds.
     var fired = false, timer, lastScroll = 0;
@@ -2094,10 +2102,10 @@
       if (openLayer || wait > 0) { clearTimeout(timer); timer = setTimeout(fire, openLayer ? 2000 : wait + 50); return; }
       fired = true;
       clearTimeout(timer);
-      try { window.sessionStorage.setItem('vn.popup.seen', '1'); } catch (e) { /* ignore */ }
+      try { window.sessionStorage.setItem('vn.popup.seen', '1'); window.localStorage.setItem('vn.popup.at', String(Date.now())); } catch (e) { /* ignore */ }
       open(popupEl);
     };
-    timer = setTimeout(fire, 10000); // 10 seconds in (Moses, 29 Dec)
+    timer = setTimeout(fire, 3000); // 3 seconds in (Moses, 2 Jan 2027)
     // The homepage and Our Story move with the wheel, a swipe or the arrow keys, not by scrolling: that counts too.
     var moved = function () { lastScroll = Date.now(); };
     window.addEventListener('wheel', moved, { passive: true });
