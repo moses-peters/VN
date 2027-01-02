@@ -28,16 +28,14 @@ LS_EN = [
  ['vn.store.v2', 'The pieces you save (the heart icon)', 'Until you remove them'],
  ['vn.attribution', 'The personal shopper code of a link you opened', '30 days'],
  ['vn.cookies.ok', 'That you have seen this cookie notice', 'Until you clear it or use Cookie Settings'],
- ['vn.popup.seen (session)', 'That you have seen the newsletter invitation during this visit', 'Until you close the tab'],
- ['vn.subscribed', 'That you have joined the newsletter, so we do not show the invitation again', 'Until you clear it'],
+ ['vn.popup.seen (session), vn.popup.at', 'That you have seen the newsletter invitation during this visit, and when, so it shows once per visit', 'Until you close the tab; until you clear it'],
  ['vn.kv.pending (session)', 'A form you sent, until the confirmation page loads', 'Until you close the tab'],
 ]
 LS_IT = [
  ['vn.store.v2', "I pezzi che salvi (l'icona a cuore)", 'Finché non li rimuovi'],
  ['vn.attribution', 'Il codice personal shopper di un link che hai aperto', '30 giorni'],
  ['vn.cookies.ok', 'Che hai visto questo avviso sui cookie', 'Finché non lo cancelli o usi Impostazioni cookie'],
- ['vn.popup.seen (sessione)', "Che hai visto l'invito alla newsletter durante questa visita", 'Finché non chiudi la scheda'],
- ['vn.subscribed', "Che ti sei iscritto alla newsletter, per non mostrarti di nuovo l'invito", 'Finché non lo cancelli'],
+ ['vn.popup.seen (sessione), vn.popup.at', "Che hai visto l'invito alla newsletter durante questa visita, e quando, per mostrarlo una volta per visita", 'Finché non chiudi la scheda; finché non lo cancelli'],
  ['vn.kv.pending (sessione)', 'Un modulo inviato, fino al caricamento della pagina di conferma', 'Finché non chiudi la scheda'],
 ]
 
